@@ -27,6 +27,7 @@ import {
   ListToolsRequestSchema,
 } from "@modelcontextprotocol/sdk/types.js";
 import { ConvexHttpClient } from "convex/browser";
+import { bumpPaperVersion } from "./bump.js";
 import { z } from "zod";
 
 const CONVEX_URL = process.env.CONVEX_URL || process.env.NEXT_PUBLIC_CONVEX_URL;
@@ -148,7 +149,7 @@ const TOOLS = [
   {
     name: "bigbounce_bump_paper_version",
     description:
-      "Append a new paper_version row (atomic .tex version bump). Site re-renders on Convex subscription — eliminates the 'I forgot to update the site version after pdflatex compile' drift. Args: paperSlug, version (e.g. 'v3.1.70'), datestamp (ISO), texCommit (git SHA), pdfMd5, pdfPages, pdfSizeBytes, changelog (short human summary), arxivTarballPath/Size optional.",
+      "Record a working manuscript revision and optional PDF pointer atomically. The default backend is Convex. The staged SQL writer requires an expected parent and returns a namespaced SQL handle. Args: paperSlug, version (e.g. 'v3.1.70'), datestamp (ISO), texCommit (git SHA), pdfMd5, pdfPages, pdfSizeBytes, changelog (short human summary), arxivTarballPath/Size optional.",
     inputSchema: {
       type: "object",
       properties: {
@@ -160,6 +161,8 @@ const TOOLS = [
         pdfPages: { type: "number" },
         pdfSizeBytes: { type: "number" },
         changelog: { type: "string" },
+        sitePdfPath: { type: "string" },
+        expectedParentId: { type: ["string","null"], description: "SQL only: sql-paper-version:<id> of current record, or null for empty history" },
         arxivTarballPath: { type: "string" },
         arxivTarballSizeBytes: { type: "number" },
       },
@@ -175,7 +178,7 @@ const TOOLS = [
       ],
     },
     handler: async (args: any) =>
-      convex.mutation("paperVersions:bump" as any, args),
+      bumpPaperVersion(args, (fields) => convex.mutation("paperVersions:bump" as any, fields)),
   },
   {
     name: "bigbounce_list_pathc_caveats",
