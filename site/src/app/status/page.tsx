@@ -111,7 +111,7 @@ export default async function StatusPage() {
                   );
                 },
               },
-              { key: "version", header: "Version", mono: true, render: (p) => displayVersion(p.currentVersion) },
+              { key: "version", header: isLive ? "Latest recorded" : "Snapshot version", mono: true, render: (p) => displayVersion(p.currentVersion) },
               {
                 key: "readiness",
                 header: "Readiness",
@@ -170,7 +170,7 @@ export default async function StatusPage() {
                 <ReadinessBar value={p.publicationReadiness} />
                 {pdf && (
                   <a className="page-header-action" href={pdf.href} target="_blank" rel="noreferrer">
-                    Open exact PDF ↗
+                    Open review PDF ↗
                   </a>
                 )}
               </div>
