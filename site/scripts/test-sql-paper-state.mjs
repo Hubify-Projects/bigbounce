@@ -48,26 +48,27 @@ const rows = {
   ),
   pathc_caveats: [{ id: 1, paper_slug: "a", status: "deferred" }],
 };
-function mock(change = (page) => page) {
+const snapshot = {
+  papers: rows.papers,
+  versions: rows.paper_versions,
+  findings: rows.findings,
+  caveats: rows.pathc_caveats,
+};
+function mock(doc) {
   return async (url, options) => {
-    assert.deepEqual(options.headers, {
-      apikey: "public-test",
-      Prefer: "count=exact",
-    });
-    const table = url.pathname.split("/").at(-1);
-    const cursor = Number((url.searchParams.get("id") || "gt.0").slice(3));
-    const filtered = rows[table].filter((r) => r.id > cursor);
-    const page = change(filtered.slice(0, 1), cursor, table);
-    return Response.json(page, {
-      headers: { "Content-Range": "0-0/" + filtered.length },
-    });
+    assert.equal(
+      url,
+      "https://example.org/rest/v1/rpc/public_portfolio_snapshot",
+    );
+    assert.deepEqual(options.headers, { apikey: "public-test" });
+    return Response.json(doc);
   };
 }
-test("capped pages reconstruct mixed dates, ties, caps, penalties and sign-off", async () => {
+test("one complete snapshot preserves dates, ties, caps, penalties and sign-off", async () => {
   const [b, a] = await readSqlPaperStates(
     "https://example.org/rest/v1",
     "public-test",
-    mock(),
+    mock(snapshot),
   );
   assert.equal(b.slug, "b");
   assert.equal(b.currentVersion, null);
@@ -91,17 +92,19 @@ test("capped pages reconstruct mixed dates, ties, caps, penalties and sign-off",
     96,
   );
 });
-test("incomplete and repeated pages fail closed", async () => {
-  for (const bad of [
-    () => [],
-    (page, cursor) =>
-      cursor && page.length ? [{ ...page[0], id: cursor }] : page,
+test("empty or partial results fail closed", async () => {
+  for (const doc of [
+    null,
+    {},
+    { ...snapshot, papers: [] },
+    { ...snapshot, versions: null },
+    { ...snapshot, findings: [{ id: 1 }] },
   ]) {
     await assert.rejects(
       readSqlPaperStates(
         "https://example.org/rest/v1",
         "public-test",
-        mock(bad),
+        mock(doc),
       ),
     );
   }

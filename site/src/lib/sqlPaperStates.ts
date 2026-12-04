@@ -1,4 +1,3 @@
-// Public columns only. ID keysets also work when PostgREST caps a page below the requested limit.
 type Paper = {
   id: number;
   slug: string;
@@ -104,63 +103,49 @@ export async function readSqlPaperStates(
   request: typeof fetch = fetch,
 ) {
   if (!anon || !rest) throw new Error("Missing public Supabase configuration");
-  async function read<T extends { id: number }>(
-    table: string,
-    select: string,
-  ): Promise<T[]> {
-    const rows: T[] = [];
-    let last: number | undefined, total: number | undefined;
-    do {
-      const url = new URL(rest.replace(/\/$/, "") + "/" + table);
-      url.search = new URLSearchParams({
-        select,
-        order: "id.asc",
-        limit: "500",
-        ...(last === undefined ? {} : { id: "gt." + last }),
-      }).toString();
-      const res = await request(url, {
-        headers: { apikey: anon, Prefer: "count=exact" },
-        cache: "no-store",
-      });
-      if (!res.ok)
-        throw new Error(
-          "Public paper state query failed on " + table + ": " + res.status,
-        );
-      const count = /\/(\d+)$/.exec(res.headers.get("content-range") ?? "");
-      const page: T[] = await res.json();
-      if (!count || !Array.isArray(page))
-        throw new Error("Incomplete public paper state on " + table);
-      total ??= Number(count[1]);
-      if (
-        Number(count[1]) !== total - rows.length ||
-        (!page.length && rows.length < total)
-      )
-        throw new Error("Paper state row count changed on " + table);
-      for (const row of page) {
-        if (
+  const url = rest.replace(/\/$/, "") + "/rpc/public_portfolio_snapshot";
+  const response = await request(url, {
+    headers: { apikey: anon },
+    cache: "no-store",
+  });
+  if (!response.ok)
+    throw new Error("Public portfolio snapshot failed: " + response.status);
+  const snapshot = await response.json();
+  for (const [key, fields] of Object.entries({
+    papers: [
+      "slug",
+      "number",
+      "status",
+      "short_title",
+      "site_pdf_path",
+      "focus_areas",
+      "houston_sign_off",
+      "novelty",
+      "readiness_cap",
+    ],
+    versions: ["paper_slug", "version", "datestamp", "created_at"],
+    findings: ["paper_slug", "classification", "closure_status"],
+    caveats: ["paper_slug", "status"],
+  })) {
+    const rows = snapshot?.[key];
+    if (
+      !Array.isArray(rows) ||
+      rows.some(
+        (row) =>
+          !row ||
           !Number.isSafeInteger(row.id) ||
-          (last !== undefined && row.id <= last)
-        )
-          throw new Error("Invalid paper state cursor on " + table);
-        rows.push(row);
-        last = row.id;
-      }
-      if (rows.length > total)
-        throw new Error("Excess paper state rows on " + table);
-    } while (rows.length < total);
-    return rows;
+          fields.some((f) => !Object.prototype.hasOwnProperty.call(row, f)),
+      )
+    ) {
+      throw new Error("Incomplete public portfolio snapshot: " + key);
+    }
   }
-  const [papers, versions, findings, caveats] = await Promise.all([
-    read<Paper>(
-      "papers",
-      "id,slug,number,short_title,status,site_pdf_path,focus_areas,houston_sign_off,novelty,readiness_cap",
-    ),
-    read<Version>(
-      "paper_versions",
-      "id,paper_slug,version,datestamp,created_at",
-    ),
-    read<Finding>("findings", "id,paper_slug,closure_status,classification"),
-    read<Caveat>("pathc_caveats", "id,paper_slug,status"),
-  ]);
-  return derivePaperStates(papers, versions, findings, caveats);
+  if (!snapshot.papers.length)
+    throw new Error("Empty public portfolio snapshot");
+  return derivePaperStates(
+    snapshot.papers,
+    snapshot.versions,
+    snapshot.findings,
+    snapshot.caveats,
+  );
 }
