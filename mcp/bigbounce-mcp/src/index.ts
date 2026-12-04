@@ -27,7 +27,7 @@ import {
   ListToolsRequestSchema,
 } from "@modelcontextprotocol/sdk/types.js";
 import { ConvexHttpClient } from "convex/browser";
-import { bumpPaperVersion } from "./bump.js";
+import { bumpPaperVersion, readPaperState } from "./bump.js";
 import { z } from "zod";
 
 const CONVEX_URL = process.env.CONVEX_URL || process.env.NEXT_PUBLIC_CONVEX_URL;
@@ -50,7 +50,7 @@ const TOOLS = [
     description:
       "List all 6 (or however many) papers with their computed-readiness state. Returns each paper's number, slug, shortTitle, status (active-drive-to-100 | paused-houston-external | submitted-arxiv | ...), currentVersion, lastUpdated, readinessComputed (0-100, derived from open findings + open caveats; capped at 95 pre-Houston-sign-off), and counts of open BLOCKER/MAJOR/MINOR findings + open §pathc_caveats items. Read-only. The single canonical 'where are we?' query.",
     inputSchema: { type: "object", properties: {}, required: [] },
-    handler: async () => convex.query("papers:listAllPaperStates" as any, {}),
+    handler: async () => readPaperState(null, () => convex.query("papers:listAllPaperStates" as any, {})),
   },
   {
     name: "bigbounce_get_paper",
@@ -64,7 +64,7 @@ const TOOLS = [
       required: ["slug"],
     },
     handler: async (args: { slug: string }) =>
-      convex.query("papers:getPaperState" as any, { slug: args.slug }),
+      readPaperState(args.slug, () => convex.query("papers:getPaperState" as any, { slug: args.slug })),
   },
   {
     name: "bigbounce_list_open_findings",
