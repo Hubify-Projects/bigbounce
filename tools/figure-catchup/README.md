@@ -12,3 +12,7 @@ The 1,000-row and 2 MB capture limits fail closed on growth. PostgreSQL uses one
 ## Reproduce the disposable test
 
 Use an empty Unix-socket PostgreSQL database named figuretest_* with the canonical paper_figures table definition from supabase/migrations/20261130000000_init.sql and no additional objects. Set PGHOST, PGPORT, PGUSER and PGDATABASE. Run `python3 test_replay.py before.json`. The test exercises a correction, retraction, removal, identity replacement, retry, stale checkpoint and independent destination edit. The fixture keeps every real version string. Synthetic mutations run solely inside the disposable database.
+
+## Hosted acceptance
+
+Run hosted_acceptance.py from a linked, trusted Supabase CLI directory. It copies the existing hosted table definition and data into an exclusive schema inside a rollback-only transaction, substitutes only schema-qualified destinations in replay.sql, and validates a bootstrap, a synthetic correction and deletion, and an exact retry. Actual anon and authenticated role reads must fail. Separate queries verify both transient schemas disappeared and the full canonical row digest and figure_batch_receipts count held across the transaction. The existing figure_batch_receipts recorder belongs to reviewed seeder batches; it cannot order legacy source captures. The cursor checkpoint serves that separate purpose. The checked-in hosted-result.json records the actual run. This acceptance installs no persistent service, migration or checkpoint.
