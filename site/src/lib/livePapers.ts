@@ -105,13 +105,13 @@ function staticFallback(): LivePaperState[] {
  * falls back to static if unavailable.
  */
 export async function getLivePapers(): Promise<LivePaperState[]> {
-  // Independent rollout gate while the SQL version histories are reconciled.
-  if (process.env.PAPER_STATE_SOURCE === "supabase" &&
-      !["convex", "snapshot"].includes(process.env.DATA_SOURCE ?? "")) {
+  if (!["convex", "snapshot"].includes(process.env.DATA_SOURCE ?? "")) {
     const origin = process.env.NEXT_PUBLIC_SUPABASE_URL;
     const rest = process.env.SUPABASE_REST_URL || (origin && origin.replace(/\/$/, "") + "/rest/v1");
+    const anon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+    if (!rest || !anon) return staticFallback();
     try {
-      const states = await readSqlPaperStates(rest ?? "", process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? "");
+      const states = await readSqlPaperStates(rest, anon);
       if (states.length) return states;
     } catch (error) {
       console.warn("[livePapers] Public SQL read failed, using static fallback:", error);
