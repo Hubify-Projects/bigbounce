@@ -11,8 +11,8 @@ from urllib.request import urlopen
 site = Path(__file__).resolve().parents[1]
 anon_jwt = os.environ["ACTIVITY_TEST_ANON_JWT"]
 for mode, rest, key, expected in [
-    ("supabase", sys.argv[1], anon_jwt, "Live research activity"),
-    ("supabase", sys.argv[1], "sb_publishable_local_fixture", "Live research activity"),
+    ("supabase", sys.argv[1], anon_jwt, "Research activity"),
+    ("supabase", sys.argv[1], "sb_publishable_local_fixture", "Research activity"),
     ("supabase", "http://127.0.0.1:1", anon_jwt, "The activity history is unavailable."),
     ("snapshot", sys.argv[1], anon_jwt, "Activity feed offline"),
 ]:

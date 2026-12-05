@@ -40,7 +40,7 @@ with tempfile.TemporaryDirectory(dir=Path.cwd()) as temp:
     gateway = None
     try:
         query("create role anon; create role authenticated; create role service_role;")
-        for name in ["20261130000000_init.sql", "20261205193000_public_activity_snapshot.sql"]:
+        for name in ["20261130000000_init.sql", "20261205201500_public_activity_snapshot.sql"]:
             subprocess.run(cmd + ["-f", migrations/name], env=env, check=True, stdout=subprocess.DEVNULL)
         assert query("select has_function_privilege('authenticated','public_activity_snapshot(integer)','execute')") == "f"
         assert query("select has_table_privilege('anon','paper_versions','insert')") == "f"

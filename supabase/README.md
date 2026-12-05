@@ -100,7 +100,7 @@ Run `POSTGREST=/path/to/postgrest python3 supabase/tests/figure_seeder_entrypoin
 
 ### Public Activity page
 
-Migration `20261205193000_public_activity_snapshot.sql` adds the anonymous
+Migration `20261205201500_public_activity_snapshot.sql` adds the anonymous
 `POST /rest/v1/rpc/public_activity_snapshot` read. The optional integer
 `p_limit` defaults to 200 and is clamped to 0–300. The response contains
 ordered milestone events and aggregate counts from the same database snapshot.
@@ -109,7 +109,8 @@ Milestone labels exclude prompts, claims and text notes, provider identities,
 backup locations, and compute costs. Compute counts reflect recorded pod status.
 
 With the normal Supabase configuration, `/activity` reads that projection on
-each request. An unavailable RPC produces an offline state. A valid empty
+each request. Milestone dates reflect the stored records and their original
+event timestamps. An unavailable RPC produces an offline state. A valid empty
 snapshot reports an empty timeline. The existing explicit `DATA_SOURCE=convex`
 and `DATA_SOURCE=snapshot` options remain available.
 

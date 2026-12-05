@@ -71,7 +71,7 @@ export default async function ActivityPage() {
     <>
       <Band>
         <PageHeader
-          eyebrow={live ? "Live research activity" : "Activity feed offline"}
+          eyebrow={live ? "Research activity" : "Activity feed offline"}
           title="Activity"
           lead="Public research milestones, newest first. Follow paper versions, review rounds, closures and compute runs."
           actions={[{ label: "Review activity →", href: "/reviews" }]}
