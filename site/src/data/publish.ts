@@ -33,7 +33,7 @@ export const publicationArchitecture = {
     {
       title: "Track C — DESI data products (on-vision)",
       detail:
-        "P4′ combines the galaxy chirality-dipole and void-environment tests. v4P.0.12 records the in-domain sensitivity correction. AF vAF.0.8 presents the DESI anomaly catalogue and corrected taxonomy. P1B is a software verification note.",
+        "P4′ combines the galaxy chirality-dipole and void-environment tests. v4P.0.12 records the in-domain rotation test. Physical sensitivity still requires calibration at the released orientation. AF vAF.0.8 presents the DESI anomaly catalogue and corrected taxonomy. P1B is a software verification note.",
     },
   ],
 } as const;
