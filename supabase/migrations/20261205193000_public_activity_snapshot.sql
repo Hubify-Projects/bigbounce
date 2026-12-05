@@ -3,7 +3,7 @@ create function public.public_activity_snapshot(p_limit integer default 200)
 returns jsonb language sql stable security invoker set search_path = '' as $$
   with
     public_papers as (
-      select distinct slug from public.papers where slug ~ '^paper-[0-9]+[a-z]?$'
+      select distinct slug from public.papers where slug ~ '^paper-[a-z0-9]+$'
     ),
     versions as (
       select v.id, v.paper_slug, v.version, v.created_at

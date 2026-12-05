@@ -78,10 +78,12 @@ with tempfile.TemporaryDirectory(dir=Path.cwd()) as temp:
         assert empty["events"] == [] and empty["summary"]["paperVersions"] == 0
         query("""
         insert into papers(slug,number,title,short_title,target_journal,status,tex_path,site_pdf_path,focus_areas)
-          values ('paper-1','1','Paper','Paper','PRD','in-revision','paper.tex','/paper.pdf','[]');
+          values ('paper-1','1','Paper','Paper','PRD','in-revision','paper.tex','/paper.pdf','[]'),
+                 ('paper-a3m','A3','Flagship','Flagship','PRD','in-revision','a3.tex','/a3.pdf','[]');
         insert into paper_versions(paper_slug,version,datestamp,tex_commit,pdf_md5,pdf_pages,pdf_size_bytes,changelog,created_at)
           values ('paper-1','v1.2.3','date','secretCommit','secretMD5',1,1,'secretChangelog',1735776000000),
-                 ('private-paper','secretNumber','date','secretCommit','secretMD5',1,1,'secretChangelog',1735776000000);
+                 ('paper-a3m','v3M.0.26','date','a','b',1,1,'',1735776000000),
+                 ('paper-unregistered','secretNumber','date','secretCommit','secretMD5',1,1,'secretChangelog',1735776000000);
         insert into r_rounds(paper_slug,paper_version_reviewed,round_label,source,vendors,dispatched_at,completed_at,prompt_text)
           values ('paper-1','v1.2.3','secretLabel','direct','["secretVendor"]',1735776000000,1735776000001,'secretPrompt');
         insert into findings(round_id,paper_slug,reviewer_name,finding_id,classification,location,claim,proposed_fix,closure_status,closed_at)
@@ -96,12 +98,13 @@ with tempfile.TemporaryDirectory(dir=Path.cwd()) as temp:
         """)
         result = snapshot(300)
         events = result["events"]
-        assert len(events) == 7 and "secret" not in json.dumps(result)
+        assert len(events) == 8 and "secret" not in json.dumps(result)
         assert [row["kind"] for row in events] == [
-            "pod_stop", "pod_start", "caveat_close", "finding_audit_close", "r_round_done", "r_round", "version_bump"
+            "pod_stop", "pod_start", "caveat_close", "finding_audit_close", "r_round_done", "r_round", "version_bump", "version_bump"
         ]
-        assert events[-1]["headline"] == "Version v1.2.3 released"
-        assert result["summary"] == {"paperVersions": 1, "rRounds": 1,
+        assert events[-2]["headline"] == "Version v1.2.3 released"
+        assert events[-1]["paperSlug"] == "paper-a3m"
+        assert result["summary"] == {"paperVersions": 2, "rRounds": 1,
                                      "findings": {"total": 1, "open": 0, "closed": 1},
                                      "caveats": {"total": 1, "open": 0, "closed": 1},
                                      "pods": {"total": 1, "running": 0}}
@@ -112,7 +115,7 @@ with tempfile.TemporaryDirectory(dir=Path.cwd()) as temp:
              select 'paper-1','v1.2.4','date','a','b',1,1,'',1735776000010+i from generate_series(1,320)i;
         """)
         capped = snapshot(10000)
-        assert len(capped["events"]) == 300 and capped["summary"]["paperVersions"] == 321
+        assert len(capped["events"]) == 300 and capped["summary"]["paperVersions"] == 322
         print("PostgreSQL and PostgREST: empty, deterministic order, bounded results, redaction, grants and count semantics passed.")
         if os.environ.get("VERIFY_ACTIVITY_PAGE") == "1":
             verifier = Path(__file__).with_name("verify-activity-page.py")

@@ -10,7 +10,7 @@ function isEvent(row: unknown): row is ActivityEvent {
   if (!row || typeof row !== "object") return false;
   const event = row as Partial<ActivityEvent>;
   return typeof event.id === "string" && typeof event.kind === "string" &&
-    (event.paperSlug === null || (typeof event.paperSlug === "string" && /^paper-[0-9]+[a-z]?$/.test(event.paperSlug))) &&
+    (event.paperSlug === null || (typeof event.paperSlug === "string" && /^paper-[a-z0-9]+$/.test(event.paperSlug))) &&
     typeof event.headline === "string" && typeof event.detail === "string" &&
     typeof event.colorHint === "string" && isCount(event.timestamp) && event.timestamp < 8.64e15;
 }
