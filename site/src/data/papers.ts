@@ -883,7 +883,7 @@ export const papers: Paper[] = [
     plainTitle: "A galaxy spin-axis test using DESI classifier labels and an in-domain sensitivity calibration",
     version: "v4P.0.12",
     lastUpdated: "2026-09-22",
-    tldr: "The primary observed-label dipole test was null (one-sided rank p=0.238) with about 0.98% sensitivity at 95% coverage. v4P.0.12 uses the classifier’s own imaging to bound dilution. The resulting physical sensitivity threshold is at least 1.63% in the primary high-confidence sample. The sky-dependent systematic still needs an in-domain test.",
+    tldr: "The primary observed-label dipole test was null (one-sided rank p=0.238) with about 0.98% sensitivity at 95% coverage. v4P.0.12 uses the classifier’s own imaging to bound dilution. The central dilution bound gives a conditional physical sensitivity floor of about 1.63% for the primary high-confidence sample. The sky-dependent systematic still needs an in-domain test.",
     path: publicationPath({}),
     pages: "16",
     refs: "—",
@@ -895,7 +895,7 @@ export const papers: Paper[] = [
     keyResults: [
       "8,474,531 DESI Legacy DR8 galaxies catalogued; primary real-space chirality-dipole null on 890,069 quality-controlled high-confidence rows (887,472 support the fit): z_mom=+0.635, one-sided rank p=0.238",
       "New Sec. 5 — 'The black-hole-universe prediction and its exclusion': Popławski's papers (arXiv:1007.0587, 1111.4595, 1410.3881, 1910.10819) state only a qualitative preferred-axis alignment tendency, not a computed dipole amplitude",
-      "The observed-label sensitivity is about 0.98% at 95% coverage. The in-domain tests imply a physical sensitivity threshold of at least 1.63% for the primary high-confidence sample.",
+      "The observed-label sensitivity is about 0.98% at 95% coverage. The central in-domain dilution bound gives a conditional physical sensitivity floor of about 1.63% for the primary high-confidence sample.",
       "Confirms the independent reanalyses of Iye, Yagi & Fukumoto (2021, arXiv:2011.00662) and Patel & Desmond (2024, arXiv:2404.06617)",
       "DESIVAST void/non-void environment contrast (145,766 classifier-labelled galaxies, folded in from P5): Δf_CW=+0.00145, p=0.66 — null across NSIDE=2/4/8 and 3,750 nearest-VoidFinder-MAXIMALS clusters",
       "No bounce-cosmology claim is made beyond this test — Sec. 6 is explicit this bears on the black-hole-universe model's spin-axis claim only",

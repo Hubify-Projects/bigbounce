@@ -166,13 +166,13 @@ export const tracks: Track[] = [
     question:
       "What do DESI's public galaxy and spectral data show when tested directly against the rotating-black-hole-universe spin-axis prediction and scanned for early-universe anomalies — and what does that say about bounce vs. inflation?",
     leadResult:
-      "The DESI galaxy spin-axis test found no significant dipole in the classifier labels. Its observed-label sensitivity was about 0.98% at 95% coverage. In-domain image tests put the physical sensitivity threshold at 1.63% or higher for the primary high-confidence sample.",
+      "The DESI galaxy spin-axis test found no significant dipole in the classifier labels. Its observed-label sensitivity was about 0.98% at 95% coverage. Using the central in-domain dilution bound gives a conditional physical sensitivity floor of about 1.63% for the primary high-confidence sample.",
     leadGrade: "null",
     channels: [
       {
         channel: "Galaxy spin-axis alignment (chirality dipole)",
         prediction: "A preferred large-scale spin axis per the rotating-black-hole-universe model.",
-        currentData: "Observed-label null (rank p=0.238). The in-domain classifier correction raises the physical sensitivity threshold to at least 1.63% for the primary high-confidence sample.",
+        currentData: "Observed-label null (rank p=0.238). For the primary high-confidence sample, the central in-domain dilution bound gives a conditional physical sensitivity floor of about 1.63%.",
         grade: "null",
         receiptLabel: "paper-4p source",
         receiptHref: `${REPO}/pipelines/p4prime_chirality_test/paper/main.tex`,
