@@ -108,14 +108,16 @@ Paper events are limited to canonical paper slugs present in the papers table.
 Milestone labels exclude prompts, claims and text notes, provider identities,
 backup locations, and compute costs. Compute counts reflect recorded pod status.
 
-With the normal Supabase configuration, `/activity` reads that projection on
-each request. Milestone dates reflect the stored records and their original
-event timestamps. An unavailable RPC produces an offline state. A valid empty
+With the normal Supabase configuration, the static site build reads that
+projection for `/activity`. Each deployment reflects the records available at
+its build time, ordered by their original event timestamps. An unavailable RPC produces an offline state. A valid empty
 snapshot reports an empty timeline. The existing explicit `DATA_SOURCE=convex`
 and `DATA_SOURCE=snapshot` options remain available.
 
 Rehearse the migration with local PostgreSQL tools on PATH and
 `POSTGREST=/path/to/postgrest python3 scripts/test-public-activity.py` from
 `site/`. Add `VERIFY_ACTIVITY_PAGE=1` to verify the actual Next.js route
-against the disposable gateway. The hosted deployment order is migration,
+against the disposable gateway. Add `VERIFY_ACTIVITY_EXPORT=1` with
+`VERIFY_ACTIVITY_PAGE=1` to exercise the production static export. The hosted
+deployment order is migration,
 anonymous API readback, then site release verification at `/activity`.

@@ -6,7 +6,7 @@ import { Band, PageHeader, StatRow, TimelineList, type TimelineEntry } from "@/c
 export const metadata: Metadata = {
   title: "Activity",
   description:
-    "Time-stamped activity feed for the BigBounce research program — version bumps, review rounds, finding closures, and compute events from the live research database.",
+    "Time-stamped activity feed for the BigBounce research program — version bumps, review rounds, finding closures, and compute events recorded by the research program.",
 };
 
 const ptFormat = new Intl.DateTimeFormat("en-CA", {
@@ -95,7 +95,7 @@ export default async function ActivityPage() {
           <p className="row-purpose">{live ? "No activity in the feed yet." : "The activity history is unavailable."}</p>
         )}
         <p className="timeline-list-empty" style={{ marginTop: 16 }}>
-          Showing up to 300 events. Older history in{" "}
+          Showing up to 300 events as of the latest site build. Older history in{" "}
           <Link href="https://github.com/Hubify-Projects/bigbounce">git log</Link> and SSOT/queue.md.
         </p>
       </Band>

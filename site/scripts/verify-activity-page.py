@@ -52,4 +52,18 @@ for mode, rest, key, expected in [
         finally:
             os.killpg(server.pid, 15)
             server.wait(timeout=10)
-print("Next.js rendered live activity, unavailable history, and explicit snapshot fallback.")
+print("Next.js rendered research activity, unavailable history, and explicit snapshot fallback.")
+
+if os.environ.get("VERIFY_ACTIVITY_EXPORT") == "1":
+    subprocess.run(
+        ["heavy-run", site / "node_modules/.bin/next", "build", "--webpack"],
+        cwd=site,
+        env=dict(os.environ, DATA_SOURCE="supabase", SUPABASE_REST_URL=sys.argv[1],
+                 NEXT_PUBLIC_SUPABASE_ANON_KEY=anon_jwt, NEXT_PUBLIC_CONVEX_URL=""),
+        check=True,
+    )
+    exported = (site / "out/activity.html").read_text()
+    assert "Research activity" in exported and "Activity feed offline" not in exported
+    assert "Version v1.2.4 released" in exported
+    assert exported.count('class="timeline-list-row"') == 300
+    print("The production static export contains 300 SQL-backed Activity milestones.")

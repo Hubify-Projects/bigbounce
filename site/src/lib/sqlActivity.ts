@@ -32,7 +32,6 @@ export async function readSqlActivity(rest: string, anon: string, limit: number)
       "Content-Type": "application/json",
     },
     body: JSON.stringify({ p_limit: limit }),
-    cache: "no-store",
     signal: AbortSignal.timeout(5000),
   });
   if (!response.ok) throw new Error(`Activity snapshot unavailable (${response.status})`);
