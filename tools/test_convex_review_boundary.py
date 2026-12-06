@@ -44,7 +44,7 @@ def send(origin, path, args=None, key=None):
 
 def test_import_archive(rows):
     captured = []
-    expected = {"convex_id", "paper_slug", "source", "notes", "pdf_url"}
+    expected = {"convex_id", "paper_slug", "source", "notes", "pdf_url", "source_created_at_ms"}
 
     class RestStub(BaseHTTPRequestHandler):
         def log_message(self, format, *args):
@@ -88,6 +88,7 @@ def test_import_archive(rows):
                 assert saved["convex_id"] == original["_id"]
                 assert saved["notes"] == original["notes"]
                 assert saved["pdf_url"] == original["pdfUrl"]
+                assert saved["source_created_at_ms"] == original["_creationTime"]
         finally:
             target.unlink(missing_ok=True)
             http.shutdown()

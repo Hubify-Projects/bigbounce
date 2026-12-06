@@ -44,7 +44,8 @@ if (reviewArchive && (!only || only.includes("papers_external_reviews"))) {
     const data = JSON.parse(await archive.readFile("utf8"));
     if (data.schema !== "bigbounce/reviews-archive/v1" ||
         data.deployment !== "brilliant-panther-471" || !Array.isArray(data.rows) ||
-        data.rows.some((row) => typeof row?._id !== "string" || !row._id) ||
+        data.rows.some((row) => typeof row?._id !== "string" || !row._id ||
+          !Number.isFinite(row._creationTime) || row._creationTime < 0) ||
         new Set(data.rows.map((row) => row._id)).size !== data.rows.length) {
       throw new Error("Expected an intact operator review archive from the site-serving deployment.");
     }
@@ -92,7 +93,12 @@ for (const f of files) {
   const mapped = rows.map((r) => {
     const o = {};
     for (const [k, v] of Object.entries(r)) {
-      if (k === "_creationTime") continue;
+      if (k === "_creationTime") {
+        if (table === "papers_external_reviews" && allowed.has("source_created_at_ms")) {
+          o.source_created_at_ms = v;
+        }
+        continue;
+      }
       const c = k === "_id" ? "convex_id" : snake(k);
       if (!allowed.has(c)) { dropped.add(k); continue; }
       o[c] = v;

@@ -228,3 +228,23 @@ authored backend change is confined to `externalReviews.ts`. Compare the
 actual bundle plan and retain the verified previous release before an
 operator pushes it. The review exporter, verdict scorer and readiness
 automation must be validated against the private paths before activation.
+
+### Source ordering for readiness replay
+
+The review importer preserves the original Convex creation time as epoch
+milliseconds when the `source_created_at_ms` column is installed. The review
+source timestamp stays private. Existing insert dates reflect import batches.
+
+Migration `20261206013000_review_source_creation_time.sql` adds a nullable
+column without populating existing rows. The guarded backfill compares a
+checksum-pinned operator archive with the linked rows, including private
+fields, and fills only missing timestamps. Identity, content, prior timestamp,
+or public-access drift aborts the transaction. PostgreSQL-native rows without
+a Convex ID are outside the backfill.
+
+Point `PGHOST` and `PGDATABASE` at the intended database, with ordinary
+libpq credentials such as an owner-only password file. Run
+`python3 tools/backfill_review_source_time.py <archive-filename> --expect-sha256 <archive-sha256>`
+for a rolled-back rehearsal. After coordinating the operator window, add
+`--apply` to commit. An exact retry reports zero updates. Reconcile the source
+and target again before transferring the writer.
