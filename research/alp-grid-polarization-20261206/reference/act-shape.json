@@ -1,0 +1,40 @@
+{
+  "scope": "noiseless ACT shape-only distance with common covariance, full constant design and zero-mean calibration perturbations",
+  "results": [
+    {
+      "draw_id": 0,
+      "profiled_shape_delta_chi2": 7.153654373305947e-14,
+      "constant_injection_closure_chi2": 2.9865462242771594e-29,
+      "physical_beta_deg": 0.2369020075449064,
+      "profiled_constant_beta_deg": 0.2369020079133494
+    },
+    {
+      "draw_id": 1,
+      "profiled_shape_delta_chi2": 1.8652514410818474e-13,
+      "constant_injection_closure_chi2": 1.1337493552439974e-28,
+      "physical_beta_deg": 0.277,
+      "profiled_constant_beta_deg": 0.27700000071380904
+    },
+    {
+      "draw_id": 2,
+      "profiled_shape_delta_chi2": 1.2284721259786796e-13,
+      "constant_injection_closure_chi2": 1.4615041037637366e-28,
+      "physical_beta_deg": 0.2585973496307157,
+      "profiled_constant_beta_deg": 0.25859734969199766
+    },
+    {
+      "draw_id": 3,
+      "profiled_shape_delta_chi2": 1.0012217904939916e-12,
+      "constant_injection_closure_chi2": 4.1479639604149785e-28,
+      "physical_beta_deg": 0.2540264573226386,
+      "profiled_constant_beta_deg": 0.2540264375946433
+    },
+    {
+      "draw_id": 4,
+      "profiled_shape_delta_chi2": 1.2452164146290693e-09,
+      "constant_injection_closure_chi2": 3.653787709797904e-29,
+      "physical_beta_deg": 0.2521264511336342,
+      "profiled_constant_beta_deg": 0.25212471392874186
+    }
+  ]
+}

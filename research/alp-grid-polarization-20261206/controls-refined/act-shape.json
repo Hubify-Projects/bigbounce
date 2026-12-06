@@ -1,0 +1,19 @@
+{
+  "scope": "noiseless ACT shape-only distance with common covariance, full constant design and zero-mean calibration perturbations",
+  "results": [
+    {
+      "draw_id": 17751,
+      "profiled_shape_delta_chi2": 8.131070463870725e-15,
+      "constant_injection_closure_chi2": 1.9015366051755485e-28,
+      "physical_beta_deg": 0.22768939836338292,
+      "profiled_constant_beta_deg": 0.2276893986752445
+    },
+    {
+      "draw_id": 17752,
+      "profiled_shape_delta_chi2": 8.13143605641872e-15,
+      "constant_injection_closure_chi2": 2.2917961179840153e-29,
+      "physical_beta_deg": 0.22768712935375907,
+      "profiled_constant_beta_deg": 0.227687129665817
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "lmax": 8500,
+  "accuracy": 1.3,
+  "records": [
+    {
+      "draw_id": 0,
+      "tag": "m3-a1",
+      "angle_rad": 0.12024337367860656,
+      "log10_mass_eV": -32.3,
+      "coupling": 60.0,
+      "beta_at_fiducial_peak_deg": 0.23690200754490642,
+      "beta_at_z_7_7_deg": 0.23586866558711916,
+      "visibility_peak_redshift": 1088.8,
+      "vacuum_fraction": 0.9973670186006418,
+      "parameters": {
+        "H0": 67.36,
+        "ombh2": 0.02237,
+        "omch2": 0.12,
+        "ln_1e9_As": 0.7421992152002171,
+        "ns": 0.9649,
+        "tau": 0.0544
+      },
+      "signed_controls": {}
+    },
+    {
+      "draw_id": 1,
+      "tag": "m3-a2",
+      "angle_rad": 0.14729813275629303,
+      "log10_mass_eV": -32.3,
+      "coupling": 57.33406089981025,
+      "beta_at_fiducial_peak_deg": 0.2770000000000004,
+      "beta_at_z_7_7_deg": 0.27579188659563314,
+      "visibility_peak_redshift": 1088.8,
+      "vacuum_fraction": 0.9960209850252331,
+      "parameters": {
+        "H0": 67.36,
+        "ombh2": 0.02237,
+        "omch2": 0.12,
+        "ln_1e9_As": 0.7421992152002171,
+        "ns": 0.9649,
+        "tau": 0.0544
+      },
+      "signed_controls": {}
+    },
+    {
+      "draw_id": 2,
+      "tag": "m4-a2",
+      "angle_rad": 0.13296350557551925,
+      "log10_mass_eV": -32.0,
+      "coupling": 60.0,
+      "beta_at_fiducial_peak_deg": 0.25859734963071634,
+      "beta_at_z_7_7_deg": 0.25406912975126755,
+      "visibility_peak_redshift": 1088.8,
+      "vacuum_fraction": 0.997185690849401,
+      "parameters": {
+        "H0": 67.36,
+        "ombh2": 0.02237,
+        "omch2": 0.12,
+        "ln_1e9_As": 0.7421992152002171,
+        "ns": 0.9649,
+        "tau": 0.0544
+      },
+      "signed_controls": {}
+    },
+    {
+      "draw_id": 3,
+      "tag": "m5-a2",
+      "angle_rad": 0.12715454663918024,
+      "log10_mass_eV": -31.0,
+      "coupling": 60.0,
+      "beta_at_fiducial_peak_deg": 0.2540264573226399,
+      "beta_at_z_7_7_deg": -0.004360136196989711,
+      "visibility_peak_redshift": 1088.8,
+      "vacuum_fraction": 0.9971800415716475,
+      "parameters": {
+        "H0": 67.36,
+        "ombh2": 0.02237,
+        "omch2": 0.12,
+        "ln_1e9_As": 0.7421992152002171,
+        "ns": 0.9649,
+        "tau": 0.0544
+      },
+      "signed_controls": {}
+    },
+    {
+      "draw_id": 4,
+      "tag": "m6-a2",
+      "angle_rad": 0.12640478129208224,
+      "log10_mass_eV": -30.0,
+      "coupling": 60.0,
+      "beta_at_fiducial_peak_deg": 0.2521264507600294,
+      "beta_at_z_7_7_deg": 0.004227983065326778,
+      "visibility_peak_redshift": 1088.8,
+      "vacuum_fraction": 0.9971464335463286,
+      "parameters": {
+        "H0": 67.36,
+        "ombh2": 0.02237,
+        "omch2": 0.12,
+        "ln_1e9_As": 0.7421992152002171,
+        "ns": 0.9649,
+        "tau": 0.0544
+      },
+      "signed_controls": {}
+    }
+  ]
+}

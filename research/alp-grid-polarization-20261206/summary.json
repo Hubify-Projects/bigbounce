@@ -1,0 +1,165 @@
+{
+  "controls": [
+    {
+      "tag": "survey0-17751",
+      "coupling": 57.37476611927898,
+      "log10_mass_eV": -32.278896956749016,
+      "beta_recombination_deg": 0.22768939836338292,
+      "beta_z_7_7_deg": 0.2266220652063094,
+      "act": {
+        "same_array_rho_0.90_free_beta": 1.9295043784950394e-07,
+        "same_array_rho_0.90_physical_beta": 2.066356046270812e-07,
+        "independent_free_beta": 1.781072569428943e-07,
+        "independent_physical_beta": 2.005190253839828e-07
+      },
+      "planck": {
+        "-0.1": -0.005098367458089115,
+        "0.0": -0.005432988533996763,
+        "0.1": -0.00576740369432116
+      },
+      "act_profiled_shape_delta_chi2": 8.131070463870725e-15,
+      "signed_controls": {
+        "native_-1": 8.048807319273905e-14,
+        "table_-1": 8.303732131670648e-08,
+        "native_+1": 8.048807319273905e-14,
+        "table_+1": 8.303732131670648e-08
+      },
+      "largest_act_accuracy_difference": 3.2554567042097915e-07,
+      "largest_planck_accuracy_difference": 1.1592532160875635e-06
+    },
+    {
+      "tag": "survey1-17751",
+      "coupling": 57.37476611927898,
+      "log10_mass_eV": -32.278896956749016,
+      "beta_recombination_deg": 0.22768712935375907,
+      "beta_z_7_7_deg": 0.22661976237151207,
+      "act": {
+        "same_array_rho_0.90_free_beta": 1.9290882846689783e-07,
+        "same_array_rho_0.90_physical_beta": 2.0659558686020318e-07,
+        "independent_free_beta": 1.780756520020077e-07,
+        "independent_physical_beta": 2.0048332771693822e-07
+      },
+      "planck": {
+        "-0.1": -0.005103265380896005,
+        "0.0": -0.005437427595111899,
+        "0.1": -0.005771383273852848
+      },
+      "act_profiled_shape_delta_chi2": 8.13143605641872e-15,
+      "signed_controls": {},
+      "largest_act_accuracy_difference": 3.25410155710415e-07,
+      "largest_planck_accuracy_difference": 1.1518560256718047e-06
+    }
+  ],
+  "reference": [
+    {
+      "tag": "m3-a1",
+      "coupling": 60.0,
+      "log10_mass_eV": -32.3,
+      "beta_recombination_deg": 0.23690200754490642,
+      "beta_z_7_7_deg": 0.23586866558711916,
+      "act": {
+        "same_array_rho_0.90_free_beta": 2.058829977613641e-07,
+        "same_array_rho_0.90_physical_beta": 2.2842345970275346e-07,
+        "independent_free_beta": 1.899134076666087e-07,
+        "independent_physical_beta": 2.223848696303321e-07
+      },
+      "planck": {
+        "-0.1": -0.005373312089034243,
+        "0.0": -0.005659702179869441,
+        "0.1": -0.005945848897923156
+      },
+      "act_profiled_shape_delta_chi2": 1.0344462085590606e-14,
+      "signed_controls": {},
+      "largest_act_accuracy_difference": 3.467375790933147e-07,
+      "largest_planck_accuracy_difference": 5.090813459673882e-07
+    },
+    {
+      "tag": "m3-a2",
+      "coupling": 57.33406089981025,
+      "log10_mass_eV": -32.3,
+      "beta_recombination_deg": 0.2770000000000004,
+      "beta_z_7_7_deg": 0.27579188659563314,
+      "act": {
+        "same_array_rho_0.90_free_beta": 2.7315650186210405e-07,
+        "same_array_rho_0.90_physical_beta": 3.646450750238728e-07,
+        "independent_free_beta": 2.520157522667432e-07,
+        "independent_physical_beta": 3.605364327086136e-07
+      },
+      "planck": {
+        "-0.1": -0.006400580387378341,
+        "0.0": -0.006734754882259608,
+        "0.1": -0.007068616867485389
+      },
+      "act_profiled_shape_delta_chi2": 2.674981521447235e-14,
+      "signed_controls": {},
+      "largest_act_accuracy_difference": 5.154922746442026e-07,
+      "largest_planck_accuracy_difference": 5.712827544357424e-07
+    },
+    {
+      "tag": "m4-a2",
+      "coupling": 60.0,
+      "log10_mass_eV": -32.0,
+      "beta_recombination_deg": 0.25859734963071634,
+      "beta_z_7_7_deg": 0.25406912975126755,
+      "act": {
+        "same_array_rho_0.90_free_beta": 2.8641534299822524e-07,
+        "same_array_rho_0.90_physical_beta": 3.4703452911344357e-07,
+        "independent_free_beta": 2.637898433022201e-07,
+        "independent_physical_beta": 3.3610081118240487e-07
+      },
+      "planck": {
+        "-0.1": -0.02122763198688915,
+        "0.0": -0.022300641625619733,
+        "0.1": -0.02337278572322532
+      },
+      "act_profiled_shape_delta_chi2": 1.739582985376106e-14,
+      "signed_controls": {},
+      "largest_act_accuracy_difference": 6.176385340950219e-07,
+      "largest_planck_accuracy_difference": 8.08650227668295e-07
+    },
+    {
+      "tag": "m5-a2",
+      "coupling": 60.0,
+      "log10_mass_eV": -31.0,
+      "beta_recombination_deg": 0.2540264573226399,
+      "beta_z_7_7_deg": -0.004360136196989711,
+      "act": {
+        "same_array_rho_0.90_free_beta": 1.0854403171833837e-06,
+        "same_array_rho_0.90_physical_beta": 1.0244918939861236e-06,
+        "independent_free_beta": 9.276661785406759e-07,
+        "independent_physical_beta": 6.72743453833391e-07
+      },
+      "planck": {
+        "-0.1": -0.3206029459140325,
+        "0.0": -0.3314466757686034,
+        "0.1": -0.3422798609094997
+      },
+      "act_profiled_shape_delta_chi2": 1.9691035271180773e-13,
+      "signed_controls": {},
+      "largest_act_accuracy_difference": 1.7800764453568263e-06,
+      "largest_planck_accuracy_difference": 3.232993336155232e-06
+    },
+    {
+      "tag": "m6-a2",
+      "coupling": 60.0,
+      "log10_mass_eV": -30.0,
+      "beta_recombination_deg": 0.2521264507600294,
+      "beta_z_7_7_deg": 0.004227983065326778,
+      "act": {
+        "same_array_rho_0.90_free_beta": 5.427188261819538e-05,
+        "same_array_rho_0.90_physical_beta": 3.976351899837027e-05,
+        "independent_free_beta": 4.25393473051372e-05,
+        "independent_physical_beta": 7.968563068061485e-06
+      },
+      "planck": {
+        "-0.1": -0.29289033206325144,
+        "0.0": -0.30297958056848984,
+        "0.1": -0.31305929116993525
+      },
+      "act_profiled_shape_delta_chi2": 1.2410526201525202e-09,
+      "signed_controls": {},
+      "largest_act_accuracy_difference": 2.496019078535028e-06,
+      "largest_planck_accuracy_difference": 4.600369152285566e-06
+    }
+  ]
+}

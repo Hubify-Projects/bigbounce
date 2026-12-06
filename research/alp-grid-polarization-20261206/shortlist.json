@@ -1,0 +1,37 @@
+[
+  {
+    "grid_key": "m3-a1",
+    "angle_rad": 0.12024337367860656,
+    "log10_mass_eV": -32.3,
+    "coupling": 60.0,
+    "reference_beta_deg": 0.2369020075449064
+  },
+  {
+    "grid_key": "m3-a2",
+    "angle_rad": 0.14729813275629303,
+    "log10_mass_eV": -32.3,
+    "coupling": 57.33406089981025,
+    "reference_beta_deg": 0.277
+  },
+  {
+    "grid_key": "m4-a2",
+    "angle_rad": 0.13296350557551925,
+    "log10_mass_eV": -32.0,
+    "coupling": 60.0,
+    "reference_beta_deg": 0.2585973496307156
+  },
+  {
+    "grid_key": "m5-a2",
+    "angle_rad": 0.12715454663918024,
+    "log10_mass_eV": -31.0,
+    "coupling": 60.0,
+    "reference_beta_deg": 0.2540264573226386
+  },
+  {
+    "grid_key": "m6-a2",
+    "angle_rad": 0.12640478129208224,
+    "log10_mass_eV": -30.0,
+    "coupling": 60.0,
+    "reference_beta_deg": 0.2521264511336342
+  }
+]

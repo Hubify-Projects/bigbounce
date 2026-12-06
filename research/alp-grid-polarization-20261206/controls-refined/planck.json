@@ -1,0 +1,92 @@
+{
+  "likelihood": "Planck PR4 LoLLiPoP EE+BB+EB, ell 2\u201330",
+  "scope": "Fixed fiducial source cosmology, per-pair fixed recombination angle, profiled Planck amplitude with released prior. Instrument angle offsets are assumed stress cases.",
+  "fixture_chi2": 101.32637922258971,
+  "fixture_published_chi2": 101.33,
+  "max_signed_rotation_check_error_muK2": 6.938893903907228e-17,
+  "data_archive_sha256": "115564f7acc239f1d47ecac264c93baa702f15f814497211bd24f7ebf9f19a3c",
+  "scores": [
+    {
+      "draw_id": 17751,
+      "cases": [
+        {
+          "angle_deg": -0.1,
+          "constant": {
+            "score": 102.47708845942661,
+            "amplitude_calibration": 0.9988624610096071
+          },
+          "evolving": {
+            "score": 102.47199009196852,
+            "amplitude_calibration": 0.9988624964105075
+          },
+          "evolving_minus_constant": -0.005098367458089115
+        },
+        {
+          "angle_deg": 0.0,
+          "constant": {
+            "score": 102.5875883266726,
+            "amplitude_calibration": 0.9988617098183505
+          },
+          "evolving": {
+            "score": 102.5821553381386,
+            "amplitude_calibration": 0.9988617453584743
+          },
+          "evolving_minus_constant": -0.005432988533996763
+        },
+        {
+          "angle_deg": 0.1,
+          "constant": {
+            "score": 102.70491162239944,
+            "amplitude_calibration": 0.9988609468545945
+          },
+          "evolving": {
+            "score": 102.69914421870511,
+            "amplitude_calibration": 0.9988609825313295
+          },
+          "evolving_minus_constant": -0.00576740369432116
+        }
+      ]
+    },
+    {
+      "draw_id": 17752,
+      "cases": [
+        {
+          "angle_deg": -0.1,
+          "constant": {
+            "score": 102.44931571549347,
+            "amplitude_calibration": 0.9988619161507986
+          },
+          "evolving": {
+            "score": 102.44421245011257,
+            "amplitude_calibration": 0.9988619515513281
+          },
+          "evolving_minus_constant": -0.005103265380896005
+        },
+        {
+          "angle_deg": 0.0,
+          "constant": {
+            "score": 102.55968701840055,
+            "amplitude_calibration": 0.9988611663906043
+          },
+          "evolving": {
+            "score": 102.55424959080544,
+            "amplitude_calibration": 0.9988612019298084
+          },
+          "evolving_minus_constant": -0.005437427595111899
+        },
+        {
+          "angle_deg": 0.1,
+          "constant": {
+            "score": 102.67686725300199,
+            "amplitude_calibration": 0.9988604048838821
+          },
+          "evolving": {
+            "score": 102.67109586972813,
+            "amplitude_calibration": 0.9988604405591494
+          },
+          "evolving_minus_constant": -0.005771383273852848
+        }
+      ]
+    }
+  ]
+}

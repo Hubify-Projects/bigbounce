@@ -1,0 +1,104 @@
+{
+  "points": 1990,
+  "draws": 2,
+  "fiducial_replay_beta_deg": 0.21507962108766782,
+  "fiducial_replay_quadratic_with_prior": 2031.2298206227508,
+  "fiducial_iterations": 4,
+  "templates_sha256": "b3035663bed5823f539a4e981bc8b1dbcbd177aa2c700be39f821c3a552bd1aa",
+  "records": [
+    {
+      "draw_id": 17751,
+      "log10_mass_eV": -32.278896956749016,
+      "beta_peak_deg": 0.22768939836338292,
+      "covariance_weighted_fixed_nuisance_distance": 9.082284146914856e-08,
+      "fits": {
+        "same_array_rho_0.90_free_beta": {
+          "constant_penalized_quadratic": 2031.1642839376582,
+          "evolving_penalized_quadratic": 2031.1642841306086,
+          "evolving_minus_constant": 1.9295043784950394e-07,
+          "constant_beta_deg": 0.21426679517851252,
+          "evolving_beta_deg": 0.21426679253234038
+        },
+        "same_array_rho_0.90_physical_beta": {
+          "constant_penalized_quadratic": 2031.1987630404237,
+          "evolving_penalized_quadratic": 2031.1987632470593,
+          "evolving_minus_constant": 2.066356046270812e-07,
+          "constant_beta_deg": 0.22768939836338292,
+          "evolving_beta_deg": 0.22768939836338292
+        },
+        "independent_free_beta": {
+          "constant_penalized_quadratic": 2028.2777230728068,
+          "evolving_penalized_quadratic": 2028.277723250914,
+          "evolving_minus_constant": 1.781072569428943e-07,
+          "constant_beta_deg": 0.2062056599291483,
+          "evolving_beta_deg": 0.20620565822085454
+        },
+        "independent_physical_beta": {
+          "constant_penalized_quadratic": 2028.4163508355205,
+          "evolving_penalized_quadratic": 2028.4163510360395,
+          "evolving_minus_constant": 2.005190253839828e-07,
+          "constant_beta_deg": 0.22768939836338292,
+          "evolving_beta_deg": 0.22768939836338292
+        }
+      }
+    },
+    {
+      "draw_id": 17752,
+      "log10_mass_eV": -32.278896956749016,
+      "beta_peak_deg": 0.22768712935375907,
+      "covariance_weighted_fixed_nuisance_distance": 9.082514393028462e-08,
+      "fits": {
+        "same_array_rho_0.90_free_beta": {
+          "constant_penalized_quadratic": 2031.1643711903089,
+          "evolving_penalized_quadratic": 2031.1643713832177,
+          "evolving_minus_constant": 1.9290882846689783e-07,
+          "constant_beta_deg": 0.21426353589483232,
+          "evolving_beta_deg": 0.21426353324893
+        },
+        "same_array_rho_0.90_physical_beta": {
+          "constant_penalized_quadratic": 2031.1988560874156,
+          "evolving_penalized_quadratic": 2031.1988562940112,
+          "evolving_minus_constant": 2.0659558686020318e-07,
+          "constant_beta_deg": 0.22768712935375907,
+          "evolving_beta_deg": 0.22768712935375907
+        },
+        "independent_free_beta": {
+          "constant_penalized_quadratic": 2028.2777930174086,
+          "evolving_penalized_quadratic": 2028.2777931954843,
+          "evolving_minus_constant": 1.780756520020077e-07,
+          "constant_beta_deg": 0.20620298379691343,
+          "evolving_beta_deg": 0.2062029820887728
+        },
+        "independent_physical_beta": {
+          "constant_penalized_quadratic": 2028.4164288733853,
+          "evolving_penalized_quadratic": 2028.4164290738686,
+          "evolving_minus_constant": 2.0048332771693822e-07,
+          "constant_beta_deg": 0.22768712935375907,
+          "evolving_beta_deg": 0.22768712935375907
+        }
+      }
+    }
+  ],
+  "iterated_witnesses": {
+    "same_array_rho_0.90_free_beta": {
+      "draw_id": 17751,
+      "frozen_difference": 1.9295043784950394e-07,
+      "iterated_difference": 1.938838067871984e-07,
+      "logdet_difference_at_iterated_solution": -2.398792275926098e-10,
+      "iterations": [
+        4,
+        4
+      ]
+    },
+    "same_array_rho_0.90_physical_beta": {
+      "draw_id": 17751,
+      "frozen_difference": 2.066356046270812e-07,
+      "iterated_difference": 2.0641869014070835e-07,
+      "logdet_difference_at_iterated_solution": 9.458744898438454e-11,
+      "iterations": [
+        4,
+        4
+      ]
+    }
+  }
+}

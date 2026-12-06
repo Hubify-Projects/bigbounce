@@ -1,0 +1,104 @@
+{
+  "points": 1990,
+  "draws": 2,
+  "fiducial_replay_beta_deg": 0.21507962108766782,
+  "fiducial_replay_quadratic_with_prior": 2031.2298206227508,
+  "fiducial_iterations": 4,
+  "templates_sha256": "0d728bf5c12a71a9db5649b3f00be6ee4fd36c9bb3c9a0831dce451ba64266b7",
+  "records": [
+    {
+      "draw_id": 17751,
+      "log10_mass_eV": -32.278896956749016,
+      "beta_peak_deg": 0.22768939836338242,
+      "covariance_weighted_fixed_nuisance_distance": 2.3733492451080263e-07,
+      "fits": {
+        "same_array_rho_0.90_free_beta": {
+          "constant_penalized_quadratic": 2031.1671374588284,
+          "evolving_penalized_quadratic": 2031.1671379582951,
+          "evolving_minus_constant": 4.994667506252881e-07,
+          "constant_beta_deg": 0.2142761801628397,
+          "evolving_beta_deg": 0.21427617380554925
+        },
+        "same_array_rho_0.90_physical_beta": {
+          "constant_penalized_quadratic": 2031.201554165922,
+          "evolving_penalized_quadratic": 2031.2015546981033,
+          "evolving_minus_constant": 5.321812750480603e-07,
+          "constant_beta_deg": 0.22768939836338242,
+          "evolving_beta_deg": 0.22768939836338242
+        },
+        "independent_free_beta": {
+          "constant_penalized_quadratic": 2028.280288150208,
+          "evolving_penalized_quadratic": 2028.280288601785,
+          "evolving_minus_constant": 4.5157707972975913e-07,
+          "constant_beta_deg": 0.20622729313258392,
+          "evolving_beta_deg": 0.20622728925448103
+        },
+        "independent_physical_beta": {
+          "constant_penalized_quadratic": 2028.4185800637617,
+          "evolving_penalized_quadratic": 2028.4185805656268,
+          "evolving_minus_constant": 5.018650881538633e-07,
+          "constant_beta_deg": 0.22768939836338242,
+          "evolving_beta_deg": 0.22768939836338242
+        }
+      }
+    },
+    {
+      "draw_id": 17752,
+      "log10_mass_eV": -32.278896956749016,
+      "beta_peak_deg": 0.22768712935375837,
+      "covariance_weighted_fixed_nuisance_distance": 2.3734410929250825e-07,
+      "fits": {
+        "same_array_rho_0.90_free_beta": {
+          "constant_penalized_quadratic": 2031.1672247646695,
+          "evolving_penalized_quadratic": 2031.1672252639785,
+          "evolving_minus_constant": 4.993089532945305e-07,
+          "constant_beta_deg": 0.21427291816570465,
+          "evolving_beta_deg": 0.21427291180988217
+        },
+        "same_array_rho_0.90_physical_beta": {
+          "constant_penalized_quadratic": 2031.2016472736127,
+          "evolving_penalized_quadratic": 2031.2016478056184,
+          "evolving_minus_constant": 5.320057425706182e-07,
+          "constant_beta_deg": 0.22768712935375837,
+          "evolving_beta_deg": 0.22768712935375837
+        },
+        "independent_free_beta": {
+          "constant_penalized_quadratic": 2028.2803581270098,
+          "evolving_penalized_quadratic": 2028.2803585784366,
+          "evolving_minus_constant": 4.5142678573029116e-07,
+          "constant_beta_deg": 0.20622461493071922,
+          "evolving_beta_deg": 0.20622461105345727
+        },
+        "independent_physical_beta": {
+          "constant_penalized_quadratic": 2028.4186581480676,
+          "evolving_penalized_quadratic": 2028.4186586497742,
+          "evolving_minus_constant": 5.017066087020794e-07,
+          "constant_beta_deg": 0.22768712935375837,
+          "evolving_beta_deg": 0.22768712935375837
+        }
+      }
+    }
+  ],
+  "iterated_witnesses": {
+    "same_array_rho_0.90_free_beta": {
+      "draw_id": 17751,
+      "frozen_difference": 4.994667506252881e-07,
+      "iterated_difference": 5.018910087528639e-07,
+      "logdet_difference_at_iterated_solution": -6.195932655828074e-10,
+      "iterations": [
+        4,
+        4
+      ]
+    },
+    "same_array_rho_0.90_physical_beta": {
+      "draw_id": 17751,
+      "frozen_difference": 5.321812750480603e-07,
+      "iterated_difference": 5.318679541232996e-07,
+      "logdet_difference_at_iterated_solution": 1.4733814168721437e-10,
+      "iterations": [
+        4,
+        4
+      ]
+    }
+  }
+}
