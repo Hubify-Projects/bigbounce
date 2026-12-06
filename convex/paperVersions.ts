@@ -1,5 +1,6 @@
 import { mutation, query, internalMutation } from "./_generated/server";
 import { v } from "convex/values";
+import { requireLegacyPaperVersionAuthority } from "./paperVersionAuthority";
 
 /** Sort paper_versions newest-first. Datestamps are parsed as dates (handles
  * both "July 10, 2026" and ISO); lexicographic localeCompare mis-orders
@@ -65,6 +66,7 @@ export const bump = mutation({
     sitePdfPath: v.optional(v.string()),
   },
   handler: async (ctx, args) => {
+    requireLegacyPaperVersionAuthority();
     const { sitePdfPath, ...versionFields } = args;
     const versionId = await ctx.db.insert("paper_versions", {
       ...versionFields,
@@ -92,6 +94,7 @@ export const bump = mutation({
 export const patchUtcLeakedDates = mutation({
   args: {},
   handler: async (ctx) => {
+    requireLegacyPaperVersionAuthority();
     const badDates = ["2026-06-11", "2026-06-12"];
     const correctDate = "2026-06-10";
     let patched = 0;

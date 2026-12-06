@@ -1,5 +1,6 @@
 import { mutation, query } from "./_generated/server";
 import { v } from "convex/values";
+import { requireLegacyPaperVersionAuthority } from "./paperVersionAuthority";
 
 /** Sort mixed human-readable and ISO datestamps newest-first. */
 function sortVersions<T extends { datestamp: string; createdAt?: number }>(vs: T[]): T[] {
@@ -67,6 +68,9 @@ export const upsert = mutation({
       .query("papers")
       .withIndex("by_slug", (q) => q.eq("slug", args.slug))
       .unique();
+    if (existing?.sitePdfPath !== args.sitePdfPath) {
+      requireLegacyPaperVersionAuthority();
+    }
     if (existing) {
       await ctx.db.patch(existing._id, args);
       return existing._id;
