@@ -13,4 +13,4 @@ The primary parity-even CMB and reconstruction scores still favor flat ΛCDM. Su
 
 [Primary family scan and baselines](https://github.com/Hubify-Projects/bigbounce/tree/4e6ed7d97b0668b718d10f3394e8ffc83ac39ef6/research/alp-joint-family-scan-20261206) · [Per-probe score changes](near-cap-results.json) · [Fixed-cosmology cap brackets](fixed-cosmology-cap.json) · [Refinement protocol](PROTOCOL.md)
 
-Use the parent scan's pinned dependencies and four-decimal convergence criteria. Run `bash run-local.sh /absolute/path/to/refine-angle.py /absolute/path/to/refit-output` from the completed parent scan directory. The two matched flat ΛCDM and previous-angle fits in the parent archive supply the score comparisons. The numerical outputs are linked under `fits/`. All runs were on the Pro CPU.
+Use the parent scan's pinned dependencies and same convergence criteria. Run `bash run-local.sh /absolute/path/to/refine-angle.py /absolute/path/to/refit-output` from the completed parent scan directory. The two matched flat ΛCDM and previous-angle fits in the parent archive supply the score comparisons. The numerical outputs are linked under `fits/`. All runs were on the Pro CPU.
