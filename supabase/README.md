@@ -283,3 +283,18 @@ wave history. Enable Supabase only after the remaining operator entry
 points are ready and the legacy fence has been verified. After Supabase has
 accepted a write, restoring Convex requires reconciling the changed records
 before reopening it.
+
+### Staged wave adjudication and history import
+
+`tools/record_wave.sh` uses the same review authority setting and
+service connection as the verdict tool. Its Supabase path supports
+registered paper slugs, records direct adjudications by paper and wave,
+and preserves failed review legs, counters, notes and explicit ordering.
+Identical requests leave the existing row unchanged.
+
+`tools/backfill_readiness_metrics.py` accepts `--ext-rounds` and
+`--int-verdicts` to point at reviewed source files. In Supabase mode it
+fills missing wave identities and preserves every existing wave, including
+audited rows. Rigor-event backfill still runs through the legacy path.
+Run `python3 supabase/tests/test_post_review_verdict.py` to exercise both
+commands against disposable PostgreSQL and PostgREST.
