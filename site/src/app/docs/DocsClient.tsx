@@ -351,22 +351,6 @@ const SECTIONS: DocSection[] = [
       },
       {
         method: "MUTATION",
-        name: "externalReviews:add",
-        description: "Log an external review pass (journal, arxiv, colleague-private, internal-stage3, etc).",
-        input: [
-          { name: "paperSlug", type: "string", required: true, description: "paper slug" },
-          { name: "source", type: "enum", required: true, description: "journal | arxiv | houston-paste | colleague-private | internal-stage3" },
-          { name: "reviewerLabel", type: "string", required: true, description: "who/what (e.g. 'Reviewer 2')" },
-          { name: "receivedAt", type: "number", required: true, description: "ms timestamp" },
-          { name: "blocker", type: "number", required: true, description: "count" },
-          { name: "major", type: "number", required: true, description: "count" },
-          { name: "minorCount", type: "number", required: true, description: "count" },
-          { name: "recommendation", type: "enum", required: true, description: "accept | minor-revision | major-revision | reject | withdraw" },
-        ],
-        returns: "Id<papers_externalReviews>",
-      },
-      {
-        method: "MUTATION",
         name: "findings:applyTruthAudit",
         description:
           "REQUIRED before close. Records the truth-audit verdict (VERIFIED / STALE / FALSIFIED / OPINION / LOW-RIGOR) with evidence citations.",
@@ -551,7 +535,7 @@ const SECTIONS: DocSection[] = [
           <li>
             <strong>Stage 3 — External journal-style review.</strong> Houston
             pastes the dynamically generated prompt into ChatGPT / Gemini /
-            Claude. Results logged via <code>externalReviews:add</code>.
+            Claude. Operators record evidence-backed verdicts and wave adjudications through the project’s review tools.
           </li>
         </ol>
         <p>

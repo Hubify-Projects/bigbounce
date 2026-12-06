@@ -28,12 +28,15 @@ re-extracts ext rounds directly from reviewTimeline.ts.
 
 Usage:  python3 tools/backfill_readiness_metrics.py [--dry-run]
 """
+import argparse
 import json
 import os
 import re
 import sys
 import time
 import urllib.request
+
+from post_review_wave import record_wave
 
 CONVEX_MUT = "https://brilliant-panther-471.convex.cloud/api/mutation"
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -49,6 +52,7 @@ VERDICT_MAP = {
 }
 
 DRY = "--dry-run" in sys.argv
+WRITE_SOURCE = os.environ.get("BIGBOUNCE_REVIEW_WRITE_SOURCE") or "convex"
 
 
 def post_mutation(path, args):
@@ -56,6 +60,8 @@ def post_mutation(path, args):
     if DRY:
         print(f"  [dry] {path} :: {json.dumps(args)[:110]}")
         return {"status": "success", "value": {"dry": True}}
+    if WRITE_SOURCE == "supabase":
+        return {"status": "success", "value": record_wave(args, insert_only=True)}
     req = urllib.request.Request(
         CONVEX_MUT, data=payload, headers={"Content-Type": "application/json"}
     )
@@ -66,8 +72,7 @@ def post_mutation(path, args):
     return resp
 
 
-def load_ext_rounds():
-    p = "/tmp/ext_rounds.json"
+def load_ext_rounds(p="/tmp/ext_rounds.json"):
     if os.path.exists(p):
         return json.load(open(p))
     # Fallback: regex-extract from reviewTimeline.ts (roundId/dateISO/verdicts only)
@@ -104,8 +109,8 @@ def load_ext_rounds():
     return out
 
 
-def load_int():
-    return json.load(open("/tmp/int_verdicts.json"))
+def load_int(path="/tmp/int_verdicts.json"):
+    return json.load(open(path))
 
 
 def seq_for(date_iso, tiebreak=0):
@@ -147,8 +152,15 @@ DOC_ZERO_NEW_WAVES = {
 
 
 def main():
-    ext = load_ext_rounds()
-    intv = load_int()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--ext-rounds", default="/tmp/ext_rounds.json")
+    parser.add_argument("--int-verdicts", default="/tmp/int_verdicts.json")
+    args = parser.parse_args()
+    if WRITE_SOURCE not in {"convex", "supabase"}:
+        parser.error("Unknown review write source.")
+    ext = load_ext_rounds(args.ext_rounds)
+    intv = load_int(args.int_verdicts)
 
     # ── Build wave rows ──
     # rows keyed by (paperId, waveLabel) → {dateISO, seq, verdicts:[...]}
@@ -229,14 +241,15 @@ def main():
 
     ok = 0
     for p in payloads:
-        post_mutation("readinessMetrics:recordWave", p)
-        ok += 1
+        receipt = post_mutation("readinessMetrics:recordWave", p)
+        ok += int(receipt["value"].get("changed", not DRY))
     print(f"Posted {ok} readinessMetrics rows.")
 
     re_ok = 0
-    for e in RIGOR_EVENTS:
-        post_mutation("readinessMetrics:recordRigorEvent", e)
-        re_ok += 1
+    if WRITE_SOURCE == "convex":
+        for e in RIGOR_EVENTS:
+            post_mutation("readinessMetrics:recordRigorEvent", e)
+            re_ok += int(not DRY)
     print(f"Posted {re_ok} rigorEvents.")
 
     print("BACKFILL COMPLETE"
