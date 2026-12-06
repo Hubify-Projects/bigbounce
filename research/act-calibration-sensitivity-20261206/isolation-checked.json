@@ -1,0 +1,29 @@
+{
+  "frozen_at": "independently assembled fit at its converged zero-mean prior solution",
+  "relative_spectral_covariance_asymmetry": 7.652478565427418e-17,
+  "released_lower_to_upper_norm": 1.8732006962381172e-15,
+  "upper_block_relative_difference_from_independent": 1.8980869118798792e-14,
+  "rhs_relative_difference": 6.8944014215292265e-15,
+  "relative_released_asymmetry_outside_alpha_gamma": 9.434656362277807e-16,
+  "largest_scaled_matrix_difference_after_transpose": {
+    "row": "alpha_pa6_f090",
+    "column": "alpha_pa4_f220",
+    "difference": 0.0001000583173242177
+  },
+  "transpose_only_relative_scaled_normal_difference_from_independent": 7.351454418892285e-05,
+  "released": {
+    "beta_deg": 0.215346769967022,
+    "reported_sigma_deg": 0.07381280362345265,
+    "relative_matrix_asymmetry": 0.08193548401518637
+  },
+  "transpose_only": {
+    "beta_deg": 0.21506678528175818,
+    "reported_sigma_deg": 0.07283069358294546,
+    "relative_matrix_asymmetry": 9.4188614044834e-16
+  },
+  "independent": {
+    "beta_deg": 0.21507962108767104,
+    "reported_sigma_deg": 0.07283313067462431,
+    "relative_matrix_asymmetry": 5.2937353614595975e-17
+  }
+}
