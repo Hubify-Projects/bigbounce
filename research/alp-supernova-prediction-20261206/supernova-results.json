@@ -1,0 +1,551 @@
+{
+  "input_sha256": {
+    "draws.npz": "ecc891ec46e2d5122a3892a5f7fae3a79cc6dac5691c4a84db0e33422ea74ad1",
+    "profile-results.json": "f61dc98a905f6df4ccee72960e582c49dc4406e951b08df36299a297144c5468",
+    "joint-results.json": "74b0bba6a7cebee5345d30bfe5afd3d817efd9907fb25e34a0b4261a9b722b80",
+    "pantheon.dat": "1cb0fc379ef066afdc2ffd1857681cc478024570d8a3eba284fb645775198cf8",
+    "pantheon.cov": "abf806d966485e64afdb359c87bffc0ecc00d05eff0a31ced66f247385df0fdc",
+    "des.csv": "95ab1e9f5460a056de37d2b4e28df73ce0c7fd471baba9fb37f1667f41b7901c",
+    "des.cov.gz": "20bc94a881893235a94fc5a1b1c995f4b35bfae333996c2a0ce2696cb05381f2"
+  },
+  "training": {
+    "cmb": [
+      {
+        "draw_id": null,
+        "fit_parameters": {
+          "H0": 67.56158854202624,
+          "ombh2": 0.022482571026009684,
+          "omch2": 0.11945326916860115,
+          "ln_1e9_As": 0.7513301332715616,
+          "ns": 0.9703441146963314,
+          "tau": 0.05914426861317941
+        },
+        "evaluations": [
+          {
+            "accuracy": 1.0,
+            "vacuum_fraction": 1.0,
+            "surveys": {
+              "Pantheon+": {
+                "chi2": 1404.049707869524,
+                "chi2_minus_lcdm": 0.0,
+                "magnitude_offset": -19.434539526380302,
+                "fixed_prediction_noise_sd": 0.0,
+                "distance_quadrature_max_relative": 1.27675647831893e-14
+              },
+              "DES-SN5YR v1.2": {
+                "chi2": 1645.8913549969227,
+                "chi2_minus_lcdm": 0.0,
+                "magnitude_offset": -0.07978838432494317,
+                "fixed_prediction_noise_sd": 0.0,
+                "distance_quadrature_max_relative": 5.995204332975845e-15
+              }
+            }
+          },
+          {
+            "accuracy": 1.3,
+            "vacuum_fraction": 1.0,
+            "surveys": {
+              "Pantheon+": {
+                "chi2": 1404.049707869524,
+                "chi2_minus_lcdm": 0.0,
+                "magnitude_offset": -19.434539526380302,
+                "fixed_prediction_noise_sd": 0.0,
+                "distance_quadrature_max_relative": 1.27675647831893e-14
+              },
+              "DES-SN5YR v1.2": {
+                "chi2": 1645.8913549969227,
+                "chi2_minus_lcdm": 0.0,
+                "magnitude_offset": -0.07978838432494317,
+                "fixed_prediction_noise_sd": 0.0,
+                "distance_quadrature_max_relative": 5.995204332975845e-15
+              }
+            }
+          }
+        ]
+      },
+      {
+        "draw_id": 78555,
+        "fit_parameters": {
+          "H0": 66.6657641979465,
+          "ombh2": 0.02246421092532345,
+          "omch2": 0.11972593023580842,
+          "ln_1e9_As": 0.753435004832907,
+          "ns": 0.9697462780000564,
+          "tau": 0.059667079933144476
+        },
+        "evaluations": [
+          {
+            "accuracy": 1.0,
+            "vacuum_fraction": 0.9969595763891235,
+            "surveys": {
+              "Pantheon+": {
+                "chi2": 1403.1156971133562,
+                "chi2_minus_lcdm": -0.9340107561677087,
+                "magnitude_offset": -19.459940268062983,
+                "fixed_prediction_noise_sd": 1.2462518614583267,
+                "distance_quadrature_max_relative": 4.41233864711954e-06
+              },
+              "DES-SN5YR v1.2": {
+                "chi2": 1643.03859850751,
+                "chi2_minus_lcdm": -2.852756489412741,
+                "magnitude_offset": -0.10188837669945056,
+                "fixed_prediction_noise_sd": 1.3893530925081152,
+                "distance_quadrature_max_relative": 5.306184145403847e-06
+              }
+            }
+          },
+          {
+            "accuracy": 1.3,
+            "vacuum_fraction": 0.9969595763733258,
+            "surveys": {
+              "Pantheon+": {
+                "chi2": 1403.1156955297747,
+                "chi2_minus_lcdm": -0.934012339749188,
+                "magnitude_offset": -19.459940270819075,
+                "fixed_prediction_noise_sd": 1.2462523690323144,
+                "distance_quadrature_max_relative": 4.41228236258695e-06
+              },
+              "DES-SN5YR v1.2": {
+                "chi2": 1643.0385979965206,
+                "chi2_minus_lcdm": -2.8527570004021072,
+                "magnitude_offset": -0.10188837696951167,
+                "fixed_prediction_noise_sd": 1.3893532284223205,
+                "distance_quadrature_max_relative": 5.305982226699868e-06
+              }
+            }
+          }
+        ]
+      },
+      {
+        "draw_id": 91551,
+        "fit_parameters": {
+          "H0": 66.62285370819662,
+          "ombh2": 0.02245932623531182,
+          "omch2": 0.11980407660830557,
+          "ln_1e9_As": 0.754122094328123,
+          "ns": 0.9696239770228687,
+          "tau": 0.05986750487949447
+        },
+        "evaluations": [
+          {
+            "accuracy": 1.0,
+            "vacuum_fraction": 0.9970651740113389,
+            "surveys": {
+              "Pantheon+": {
+                "chi2": 1403.091604665209,
+                "chi2_minus_lcdm": -0.9581032043149662,
+                "magnitude_offset": -19.46117316619368,
+                "fixed_prediction_noise_sd": 1.3029830833545177,
+                "distance_quadrature_max_relative": 2.2864994122517857e-06
+              },
+              "DES-SN5YR v1.2": {
+                "chi2": 1642.9311024843964,
+                "chi2_minus_lcdm": -2.9602525125262673,
+                "magnitude_offset": -0.10297090642485227,
+                "fixed_prediction_noise_sd": 1.4525171776629662,
+                "distance_quadrature_max_relative": 2.640941669018737e-06
+              }
+            }
+          },
+          {
+            "accuracy": 1.3,
+            "vacuum_fraction": 0.9970651703698484,
+            "surveys": {
+              "Pantheon+": {
+                "chi2": 1403.0915964346825,
+                "chi2_minus_lcdm": -0.9581114348413848,
+                "magnitude_offset": -19.461173179808796,
+                "fixed_prediction_noise_sd": 1.3029858554124234,
+                "distance_quadrature_max_relative": 2.286049941346846e-06
+              },
+              "DES-SN5YR v1.2": {
+                "chi2": 1642.9310993723207,
+                "chi2_minus_lcdm": -2.9602556246020413,
+                "magnitude_offset": -0.10297090686788447,
+                "fixed_prediction_noise_sd": 1.4525180814348673,
+                "distance_quadrature_max_relative": 2.6405600941359353e-06
+              }
+            }
+          }
+        ]
+      },
+      {
+        "draw_id": 8244,
+        "fit_parameters": {
+          "H0": 66.87357493674925,
+          "ombh2": 0.022470788378789422,
+          "omch2": 0.11962507197151176,
+          "ln_1e9_As": 0.7526451849375485,
+          "ns": 0.9699652759448906,
+          "tau": 0.059434794693016636
+        },
+        "evaluations": [
+          {
+            "accuracy": 1.0,
+            "vacuum_fraction": 0.9974608648671144,
+            "surveys": {
+              "Pantheon+": {
+                "chi2": 1403.2606701848895,
+                "chi2_minus_lcdm": -0.7890376846344225,
+                "magnitude_offset": -19.453992034690042,
+                "fixed_prediction_noise_sd": 0.9646804392521485,
+                "distance_quadrature_max_relative": 2.35698871531298e-09
+              },
+              "DES-SN5YR v1.2": {
+                "chi2": 1643.6006194812076,
+                "chi2_minus_lcdm": -2.2907355157151414,
+                "magnitude_offset": -0.09668373055156262,
+                "fixed_prediction_noise_sd": 1.0750328770023694,
+                "distance_quadrature_max_relative": 1.2689715944702584e-10
+              }
+            }
+          },
+          {
+            "accuracy": 1.3,
+            "vacuum_fraction": 0.9974608648671137,
+            "surveys": {
+              "Pantheon+": {
+                "chi2": 1403.26067000851,
+                "chi2_minus_lcdm": -0.7890378610138669,
+                "magnitude_offset": -19.453992034984985,
+                "fixed_prediction_noise_sd": 0.9646804935136087,
+                "distance_quadrature_max_relative": 2.3629467271746307e-09
+              },
+              "DES-SN5YR v1.2": {
+                "chi2": 1643.6006194191477,
+                "chi2_minus_lcdm": -2.290735577774967,
+                "magnitude_offset": -0.09668373058465826,
+                "fixed_prediction_noise_sd": 1.075032892772425,
+                "distance_quadrature_max_relative": 1.1442391478766467e-10
+              }
+            }
+          }
+        ]
+      },
+      {
+        "draw_id": 17751,
+        "fit_parameters": {
+          "H0": 67.23929764556108,
+          "ombh2": 0.022478698471398606,
+          "omch2": 0.11949926150880905,
+          "ln_1e9_As": 0.7510559034949508,
+          "ns": 0.9702529320985306,
+          "tau": 0.058946527369131405
+        },
+        "evaluations": [
+          {
+            "accuracy": 1.0,
+            "vacuum_fraction": 0.9979110946155509,
+            "surveys": {
+              "Pantheon+": {
+                "chi2": 1403.362204855996,
+                "chi2_minus_lcdm": -0.6875030135279303,
+                "magnitude_offset": -19.44280475740902,
+                "fixed_prediction_noise_sd": 0.7416345597618983,
+                "distance_quadrature_max_relative": 1.8837327253606873e-09
+              },
+              "DES-SN5YR v1.2": {
+                "chi2": 1644.1057572760026,
+                "chi2_minus_lcdm": -1.7855977209201228,
+                "magnitude_offset": -0.08604800592813046,
+                "fixed_prediction_noise_sd": 0.8327269471736057,
+                "distance_quadrature_max_relative": 3.9172132204612353e-10
+              }
+            }
+          },
+          {
+            "accuracy": 1.3,
+            "vacuum_fraction": 0.9979110946155509,
+            "surveys": {
+              "Pantheon+": {
+                "chi2": 1403.3622046693752,
+                "chi2_minus_lcdm": -0.6875032001487398,
+                "magnitude_offset": -19.442804757711077,
+                "fixed_prediction_noise_sd": 0.7416346153581418,
+                "distance_quadrature_max_relative": 8.452636368616595e-10
+              },
+              "DES-SN5YR v1.2": {
+                "chi2": 1644.105757249502,
+                "chi2_minus_lcdm": -1.785597747420752,
+                "magnitude_offset": -0.08604800594196345,
+                "fixed_prediction_noise_sd": 0.8327269537743864,
+                "distance_quadrature_max_relative": 2.445359470470976e-10
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "cmb_bao": [
+      {
+        "draw_id": null,
+        "fit_parameters": {
+          "H0": 68.45060111018434,
+          "ombh2": 0.02256952623317596,
+          "omch2": 0.11733632192182998,
+          "ln_1e9_As": 0.7530077459074795,
+          "ns": 0.9748594771221599,
+          "tau": 0.062148344564977046
+        },
+        "evaluations": [
+          {
+            "accuracy": 1.0,
+            "vacuum_fraction": 1.0,
+            "surveys": {
+              "Pantheon+": {
+                "chi2": 1406.0486629287884,
+                "chi2_minus_lcdm": 0.0,
+                "magnitude_offset": -19.410210329198993,
+                "fixed_prediction_noise_sd": 0.0,
+                "distance_quadrature_max_relative": 1.2434497875801753e-14
+              },
+              "DES-SN5YR v1.2": {
+                "chi2": 1650.3027434826479,
+                "chi2_minus_lcdm": 0.0,
+                "magnitude_offset": -0.059211287952079895,
+                "fixed_prediction_noise_sd": 0.0,
+                "distance_quadrature_max_relative": 5.662137425588298e-15
+              }
+            }
+          },
+          {
+            "accuracy": 1.3,
+            "vacuum_fraction": 1.0,
+            "surveys": {
+              "Pantheon+": {
+                "chi2": 1406.0486629287884,
+                "chi2_minus_lcdm": 0.0,
+                "magnitude_offset": -19.410210329198993,
+                "fixed_prediction_noise_sd": 0.0,
+                "distance_quadrature_max_relative": 1.2434497875801753e-14
+              },
+              "DES-SN5YR v1.2": {
+                "chi2": 1650.3027434826479,
+                "chi2_minus_lcdm": 0.0,
+                "magnitude_offset": -0.059211287952079895,
+                "fixed_prediction_noise_sd": 0.0,
+                "distance_quadrature_max_relative": 5.662137425588298e-15
+              }
+            }
+          }
+        ]
+      },
+      {
+        "draw_id": 78555,
+        "fit_parameters": {
+          "H0": 68.0845779861175,
+          "ombh2": 0.022604135645539866,
+          "omch2": 0.11635091681492053,
+          "ln_1e9_As": 0.7572266601182265,
+          "ns": 0.9769976160619382,
+          "tau": 0.06502882737306072
+        },
+        "evaluations": [
+          {
+            "accuracy": 1.0,
+            "vacuum_fraction": 0.9972210596564998,
+            "surveys": {
+              "Pantheon+": {
+                "chi2": 1405.4485383362344,
+                "chi2_minus_lcdm": -0.6001245925540388,
+                "magnitude_offset": -19.420846421344805,
+                "fixed_prediction_noise_sd": 0.35862573020971555,
+                "distance_quadrature_max_relative": 4.164694575425898e-06
+              },
+              "DES-SN5YR v1.2": {
+                "chi2": 1649.0696742598693,
+                "chi2_minus_lcdm": -1.2330692227785676,
+                "magnitude_offset": -0.06889850876073524,
+                "fixed_prediction_noise_sd": 0.4003091609157109,
+                "distance_quadrature_max_relative": 5.353528016227571e-06
+              }
+            }
+          },
+          {
+            "accuracy": 1.3,
+            "vacuum_fraction": 0.9972210596432436,
+            "surveys": {
+              "Pantheon+": {
+                "chi2": 1405.4485365098712,
+                "chi2_minus_lcdm": -0.6001264189171707,
+                "magnitude_offset": -19.42084642366409,
+                "fixed_prediction_noise_sd": 0.35862615428854583,
+                "distance_quadrature_max_relative": 4.164621812519087e-06
+              },
+              "DES-SN5YR v1.2": {
+                "chi2": 1649.0696736615537,
+                "chi2_minus_lcdm": -1.2330698210942046,
+                "magnitude_offset": -0.06889850899454086,
+                "fixed_prediction_noise_sd": 0.40030927889984447,
+                "distance_quadrature_max_relative": 5.353359949777925e-06
+              }
+            }
+          }
+        ]
+      },
+      {
+        "draw_id": 91551,
+        "fit_parameters": {
+          "H0": 68.07341042875736,
+          "ombh2": 0.022601839608526225,
+          "omch2": 0.11634805690356584,
+          "ln_1e9_As": 0.7577874205862836,
+          "ns": 0.9770259607076696,
+          "tau": 0.06526123671642473
+        },
+        "evaluations": [
+          {
+            "accuracy": 1.0,
+            "vacuum_fraction": 0.9973499031092219,
+            "surveys": {
+              "Pantheon+": {
+                "chi2": 1405.4465605087144,
+                "chi2_minus_lcdm": -0.6021024200740612,
+                "magnitude_offset": -19.421175550567717,
+                "fixed_prediction_noise_sd": 0.3600570838129036,
+                "distance_quadrature_max_relative": 2.5139655885908496e-06
+              },
+              "DES-SN5YR v1.2": {
+                "chi2": 1649.0645870023832,
+                "chi2_minus_lcdm": -1.2381564802647063,
+                "magnitude_offset": -0.06922385548732457,
+                "fixed_prediction_noise_sd": 0.40186865556095785,
+                "distance_quadrature_max_relative": 2.120321708432016e-06
+              }
+            }
+          },
+          {
+            "accuracy": 1.3,
+            "vacuum_fraction": 0.9973498999150328,
+            "surveys": {
+              "Pantheon+": {
+                "chi2": 1405.4465501505686,
+                "chi2_minus_lcdm": -0.6021127782198619,
+                "magnitude_offset": -19.421175562768227,
+                "fixed_prediction_noise_sd": 0.36005956728863425,
+                "distance_quadrature_max_relative": 2.514309302426021e-06
+              },
+              "DES-SN5YR v1.2": {
+                "chi2": 1649.064583082048,
+                "chi2_minus_lcdm": -1.2381604005997815,
+                "magnitude_offset": -0.06922385581712273,
+                "fixed_prediction_noise_sd": 0.4018694812934677,
+                "distance_quadrature_max_relative": 2.12117660391975e-06
+              }
+            }
+          }
+        ]
+      },
+      {
+        "draw_id": 8244,
+        "fit_parameters": {
+          "H0": 68.1528750637108,
+          "ombh2": 0.022595611042779844,
+          "omch2": 0.11657855422321714,
+          "ln_1e9_As": 0.7555020514506922,
+          "ns": 0.9765020769911282,
+          "tau": 0.06400909155570894
+        },
+        "evaluations": [
+          {
+            "accuracy": 1.0,
+            "vacuum_fraction": 0.9976831436028001,
+            "surveys": {
+              "Pantheon+": {
+                "chi2": 1405.526909592532,
+                "chi2_minus_lcdm": -0.5217533362563245,
+                "magnitude_offset": -19.41878236893639,
+                "fixed_prediction_noise_sd": 0.3099968046529527,
+                "distance_quadrature_max_relative": 1.5552220622438995e-09
+              },
+              "DES-SN5YR v1.2": {
+                "chi2": 1649.2346863418843,
+                "chi2_minus_lcdm": -1.0680571407635853,
+                "magnitude_offset": -0.06696076039956238,
+                "fixed_prediction_noise_sd": 0.3455313788736086,
+                "distance_quadrature_max_relative": 1.2797674031617134e-10
+              }
+            }
+          },
+          {
+            "accuracy": 1.3,
+            "vacuum_fraction": 0.9976831436027965,
+            "surveys": {
+              "Pantheon+": {
+                "chi2": 1405.526909366989,
+                "chi2_minus_lcdm": -0.5217535617994145,
+                "magnitude_offset": -19.418782369222768,
+                "fixed_prediction_noise_sd": 0.3099968574629131,
+                "distance_quadrature_max_relative": 1.56092172520772e-09
+              },
+              "DES-SN5YR v1.2": {
+                "chi2": 1649.234686266661,
+                "chi2_minus_lcdm": -1.0680572159869826,
+                "magnitude_offset": -0.06696076043052943,
+                "fixed_prediction_noise_sd": 0.3455313935850319,
+                "distance_quadrature_max_relative": 8.265599316104044e-11
+              }
+            }
+          }
+        ]
+      },
+      {
+        "draw_id": 17751,
+        "fit_parameters": {
+          "H0": 68.22670455659186,
+          "ombh2": 0.02257708532112967,
+          "omch2": 0.11715479705589305,
+          "ln_1e9_As": 0.7534399233385629,
+          "ns": 0.9752632545443158,
+          "tau": 0.06250998908013583
+        },
+        "evaluations": [
+          {
+            "accuracy": 1.0,
+            "vacuum_fraction": 0.9980177118243558,
+            "surveys": {
+              "Pantheon+": {
+                "chi2": 1405.089766430291,
+                "chi2_minus_lcdm": -0.9588964984973245,
+                "magnitude_offset": -19.41571385506739,
+                "fixed_prediction_noise_sd": 0.568692326471657,
+                "distance_quadrature_max_relative": 1.8334873619352265e-09
+              },
+              "DES-SN5YR v1.2": {
+                "chi2": 1648.4064697395618,
+                "chi2_minus_lcdm": -1.8962737430861125,
+                "magnitude_offset": -0.06316919291253609,
+                "fixed_prediction_noise_sd": 0.6403620099822855,
+                "distance_quadrature_max_relative": 3.8122838219578625e-10
+              }
+            }
+          },
+          {
+            "accuracy": 1.3,
+            "vacuum_fraction": 0.9980177118243558,
+            "surveys": {
+              "Pantheon+": {
+                "chi2": 1405.0897662059988,
+                "chi2_minus_lcdm": -0.9588967227896319,
+                "magnitude_offset": -19.415713855361222,
+                "fixed_prediction_noise_sd": 0.5686923803505249,
+                "distance_quadrature_max_relative": 8.227420966733234e-10
+              },
+              "DES-SN5YR v1.2": {
+                "chi2": 1648.4064697081421,
+                "chi2_minus_lcdm": -1.8962737745057439,
+                "magnitude_offset": -0.06316919292597453,
+                "fixed_prediction_noise_sd": 0.6403620163964132,
+                "distance_quadrature_max_relative": 2.379956232090308e-10
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "survey_rows": {
+    "Pantheon+": 1590,
+    "DES-SN5YR v1.2": 1829
+  }
+}
