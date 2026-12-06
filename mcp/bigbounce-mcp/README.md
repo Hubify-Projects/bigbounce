@@ -69,6 +69,8 @@ Historical tools/p*_convex_bump*.mjs scripts and other direct callers still disp
 
 Build with `npm install && npm run build` in this package. Run `python3 tests/bump.py` with local PostgreSQL binaries available. The test uses a disposable database and a loopback HTTP fixture with the real MCP stdio entry point. Bundle `tools/test-paper-version-authority.mjs` with esbuild for Node ESM and run it with `convex-test` for the separate Convex fence test.
 
+The named site-serving Convex backend already includes review authority checks in `papers.ts`. Integrate those checks before deploying the version fence. The [December 6 hosted preflight](../../supabase/receipts/paper-version-fence-hosted-preflight-2026-12-06.json) rebuilt the exact hosted baseline, then dry-ran a candidate retaining both protections. Run the named dry run again from the final integrated commit and verify both sets of mutation checks before activation.
+
 ### Disposable rollback rehearsal
 
 Bundle `tools/test-paper-version-reconciliation.mjs` with esbuild for Node ESM, then pass a local fixture JSON as the first argument. The fixture has a capture timestamp `captured_at_utc` and a `targets` array with one entry per affected paper. Each entry contains the legacy Convex `paper` row, its complete `history` from `paperVersions:listForPaper`, the `expected` legacy paper state (slug, currentVersion, lastUpdated, sitePdfPath), and the SQL version `source` row including its PDF path. Before building the fixture, verify each public PDF against the SQL size and MD5, then record its SHA-256 as `pdf_sha256`.

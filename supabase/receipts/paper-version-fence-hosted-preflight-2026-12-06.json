@@ -1,0 +1,33 @@
+{
+  "observed_at": "2026-12-06T18:33:19.197439+00:00",
+  "deployment": "brilliant-panther-471",
+  "deployment_type": "dev",
+  "source_commit": "b9787065639d1c6e4b59810d3536ee428d07df17",
+  "authority_default": "legacy",
+  "authority_flag_configured": false,
+  "hosted_module_count": 30,
+  "exact_baseline_without_changes": true,
+  "candidate_changed_module_count": 4,
+  "candidate_source_files": [
+    "paperVersionAuthority.ts",
+    "paperVersions.ts",
+    "papers.ts"
+  ],
+  "candidate_bundle_hashes": {
+    "paperVersionAuthority.js": "e1e0dca96e9b86893e3ae53657008db0d934fd6caf034c5404fa664381712ef1",
+    "paperVersions.js": "1fec32bf6351235645303be4b5b0eee3def80b1a08f795410d9852ff8544e923",
+    "papers.js": "f33864006c464c7ca6dd80a4333c270d46300a59042104c3ce4ef94334988fa4",
+    "_deps/W622DTIH.js": "5c0b0db14f38c55868f4883813af573a17ec3faa34f2bc63aa3bfee3305e586b"
+  },
+  "schema_definition_and_dependencies_unchanged": true,
+  "public_papers_unchanged": 12,
+  "preserved_hosted_review_fence": true,
+  "composed_registered_mutation_flag_matrix_passed": true,
+  "hosted_writes": false,
+  "review_draft_source_parity": {
+    "pull_request": 68,
+    "head": "22e45976d53cc267ff764f719065e97a77a8bf35",
+    "matching_hosted_review_source_files": 4
+  },
+  "rollout_gate": "Build on a revision containing both fences and rerun the named dry run. No hosted changes were applied."
+}
