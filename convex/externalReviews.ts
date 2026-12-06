@@ -1,5 +1,6 @@
 import { internalQuery, mutation, query } from "./_generated/server";
 import { v } from "convex/values";
+import { requireConvexReviewWriter } from "./reviewWriteAuthority";
 import type { QueryCtx } from "./_generated/server";
 import type { Doc } from "./_generated/dataModel";
 
@@ -113,6 +114,7 @@ export const add = mutation({
     notes: v.optional(v.string()),
   },
   handler: async (ctx, args) => {
+    requireConvexReviewWriter();
     return await ctx.db.insert("papers_externalReviews", args);
   },
 });
@@ -137,6 +139,7 @@ export const upsertByLabelDate = mutation({
     paperVersionReviewed: v.optional(v.string()),
   },
   handler: async (ctx, args) => {
+    requireConvexReviewWriter();
     const rows = await ctx.db
       .query("papers_externalReviews")
       .withIndex("by_paper", (q) => q.eq("paperSlug", args.paperSlug))
@@ -156,6 +159,7 @@ export const upsertByLabelDate = mutation({
 export const remove = mutation({
   args: { id: v.id("papers_externalReviews") },
   handler: async (ctx, args) => {
+    requireConvexReviewWriter();
     await ctx.db.delete(args.id);
   },
 });

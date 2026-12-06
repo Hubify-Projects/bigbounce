@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BACKEND = os.environ["CONVEX_FIXTURE_BACKEND"]
 CLI = ROOT / "node_modules/.bin/convex"
 MODE = "BIGBOUNCE_REVIEW_PUBLIC_METADATA"
+WRITE_AUTHORITY = "BIGBOUNCE_REVIEW_WRITE_AUTHORITY"
 
 
 def free_port():
@@ -94,6 +95,68 @@ def test_import_archive(rows):
             http.shutdown()
             thread.join(timeout=5)
 
+
+def test_write_authority(origin, key, env, review_args, original):
+    slug = review_args["paperSlug"]
+    paper = {
+        "slug": slug, "number": "P4", "title": "Fixture", "shortTitle": "Fixture",
+        "targetJournal": "MNRAS", "status": "active-drive-to-100", "texPath": "fixture.tex",
+        "sitePdfPath": "/fixture.pdf", "focusAreas": [], "readinessCap": 73,
+    }
+    wave = {
+        "paperSlug": slug, "paperId": "P4", "waveLabel": "Fixture", "dateISO": "2026-12-05",
+        "genuinelyNewCount": 2, "cleanWaveStreak": 3, "openComputeCount": 0, "openVenueCount": 0,
+        "verdicts": [{"reviewer": "Grok", "channel": "EXT", "verdict": "accept"}],
+    }
+    assert send(origin, "papers:upsert", paper, key)["status"] == "success"
+    assert send(origin, "readinessMetrics:recordWave", wave, key)["status"] == "success"
+    original_wave = send(origin, "readinessMetrics:listWaves")["value"]
+    original_reviews = reader.call("externalReviews:operatorArchive", {})["rows"]
+
+    def set_authority(authority):
+        subprocess.run([CLI, "env", "set", WRITE_AUTHORITY, authority], env=env, cwd=ROOT,
+                       check=True, timeout=30, capture_output=True)
+
+    def assert_fenced(path, args):
+        result = send(origin, path, args, key)
+        message = result.get("message") or result.get("errorMessage") or ""
+        assert result["status"] == "error" and "does not own BigBounce review writes" in message, path
+
+    set_authority("supabase")
+    for path, args in (
+        ("externalReviews:add", review_args),
+        ("externalReviews:upsertByLabelDate", review_args),
+        ("externalReviews:remove", {"id": original["_id"]}),
+        ("papers:upsert", {**paper, "readinessCap": 85}),
+        ("papers:setReadinessCap", {"slug": slug, "cap": 85}),
+        ("papers:setReadinessCap", {"slug": slug, "cap": None}),
+        ("readinessMetrics:recordWave", {**wave, "cleanWaveStreak": 0}),
+    ):
+        assert_fenced(path, args)
+    assert reader.call("externalReviews:operatorArchive", {})["rows"] == original_reviews
+    assert send(origin, "readinessMetrics:listWaves")["value"] == original_wave
+    assert send(origin, "papers:getBySlug", {"slug": slug})["value"]["readinessCap"] == 73
+
+    metadata = {**paper, "title": "Metadata change during fence"}
+    del metadata["readinessCap"]
+    assert send(origin, "papers:upsert", metadata, key)["status"] == "success"
+    after = send(origin, "papers:getBySlug", {"slug": slug})["value"]
+    assert after["title"] == metadata["title"] and after["readinessCap"] == 73
+    assert send(origin, "readinessMetrics:recordRigorEvent", {
+        "label": "fixture", "dateISO": "2026-12-05", "description": "fixture", "source": "fixture",
+    }, key)["status"] == "success"
+
+    set_authority("unknown-owner")
+    assert_fenced("externalReviews:add", review_args)
+    set_authority("convex")
+    assert send(origin, "papers:setReadinessCap", {"slug": slug, "cap": 74}, key)["status"] == "success"
+    assert send(origin, "readinessMetrics:recordWave", {**wave, "cleanWaveStreak": 4}, key)["status"] == "success"
+    subprocess.run([CLI, "env", "remove", WRITE_AUTHORITY], env=env, cwd=ROOT,
+                   check=True, timeout=30, capture_output=True)
+    assert send(origin, "externalReviews:remove", {"id": original["_id"]}, key)["status"] == "success"
+    print("Loopback Convex write fence: six mutations denied, cap clear denied, reads and unrelated writes preserved, rollback restored writes.")
+
+
 def run():
     with tempfile.TemporaryDirectory(prefix="review-fixture-", dir=ROOT) as folder:
         root = Path(folder)
@@ -160,6 +223,11 @@ def run():
                                check=True, timeout=30, capture_output=True)
                 assert send(origin, "externalReviews:list", paper)["value"] == legacy
                 print("Loopback Convex: protected calls deny anonymous access, public mode redacts, score and raw archive agree, rollback restores legacy reads.")
+                original = next(row for row in legacy if row["source"] == "internal-stage3")
+                test_write_authority(origin, key, env, {
+                    **common, "source": "internal-stage3", "reviewerLabel": original["reviewerLabel"],
+                    "recommendation": "reject",
+                }, original)
             finally:
                 server.terminate()
                 server.wait(timeout=10)
