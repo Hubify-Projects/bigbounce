@@ -1,0 +1,70 @@
+{
+  "observed_at": "2026-12-06T18:27:18.088Z",
+  "captured_fixture_at": "2026-12-06T18:16:03.137502+00:00",
+  "evidence_scope": "Read-only public history comparison and disposable Convex-test rehearsal",
+  "portfolio_history": {
+    "paper_count": 12,
+    "supabase_row_count": 831,
+    "convex_row_count": 828,
+    "matched_fields": [
+      "paper_slug",
+      "version",
+      "datestamp",
+      "created_at"
+    ],
+    "comparator_time_zone": "UTC",
+    "shared_history_rows_in_matching_per_paper_order": 828,
+    "supabase_only_rows": 3,
+    "convex_only_rows": 0
+  },
+  "public_pdfs_verified": [
+    {
+      "slug": "paper-1n",
+      "legacy_version": "v1N.0.6",
+      "target_version": "v1N.0.9",
+      "target_datestamp": "2026-09-22",
+      "target_created_at_ms": 1790076060000,
+      "site_pdf_path": "/papers/paper1bc_ech_note_v1N.0.9.pdf",
+      "pdf_size_bytes": 435272,
+      "pdf_md5": "adc34e683bbc1f0c00b5f937fb63cc42",
+      "pdf_sha256": "fd0da925f0853912aa4bb9a2f1958ee2fb905174fc5cdfbf09946384b03e0915"
+    },
+    {
+      "slug": "paper-4p",
+      "legacy_version": "v4P.0.9",
+      "target_version": "v4P.0.12",
+      "target_datestamp": "2026-09-22",
+      "target_created_at_ms": 1790069662000,
+      "site_pdf_path": "/papers/paper4prime_chirality_test_v4P.0.12.pdf",
+      "pdf_size_bytes": 1132763,
+      "pdf_md5": "afff6bec7b78bac271104d89a3582bf9",
+      "pdf_sha256": "025bec74e3b947e760c398f0eaaf5a82d6569207ed2769d9d355581906614768"
+    },
+    {
+      "slug": "paper-af",
+      "legacy_version": "vAF.0.4",
+      "target_version": "vAF.0.8",
+      "target_datestamp": "2026-09-22",
+      "target_created_at_ms": 1790078113000,
+      "site_pdf_path": "/papers/anomaly_flagship_vAF.0.8.pdf",
+      "pdf_size_bytes": 710605,
+      "pdf_md5": "795bba62d57aada93bdf9428388c06bd",
+      "pdf_sha256": "8308bb6950795a942598875c8c2b8ce0bed4231d85caffc4cc2d38509b3dc5c1"
+    }
+  ],
+  "rehearsal": {
+    "targets": 3,
+    "legacyHistoryRows": 21,
+    "exactReleaseMetadata": true,
+    "retryPreservedIDs": true,
+    "staleBatchRejectedAtomically": true,
+    "conflictingPayloadRejected": true,
+    "fenceStillEnabled": true,
+    "hostedWrites": false
+  },
+  "outstanding": [
+    "Authenticate and attest the intended hosted deployment and deployed fence.",
+    "Drain both writer paths before any approved administrative reconciliation.",
+    "Verify hosted rollback readback and preserve the provider ID mapping."
+  ]
+}

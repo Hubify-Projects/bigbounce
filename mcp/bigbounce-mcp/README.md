@@ -69,6 +69,12 @@ Historical tools/p*_convex_bump*.mjs scripts and other direct callers still disp
 
 Build with `npm install && npm run build` in this package. Run `python3 tests/bump.py` with local PostgreSQL binaries available. The test uses a disposable database and a loopback HTTP fixture with the real MCP stdio entry point. Bundle `tools/test-paper-version-authority.mjs` with esbuild for Node ESM and run it with `convex-test` for the separate Convex fence test.
 
+### Disposable rollback rehearsal
+
+Bundle `tools/test-paper-version-reconciliation.mjs` with esbuild for Node ESM, then pass a local fixture JSON as the first argument. The fixture has a capture timestamp `captured_at_utc` and a `targets` array with one entry per affected paper. Each entry contains the legacy Convex `paper` row, its complete `history` from `paperVersions:listForPaper`, the `expected` legacy paper state (slug, currentVersion, lastUpdated, sitePdfPath), and the SQL version `source` row including its PDF path. Before building the fixture, verify each public PDF against the SQL size and MD5, then record its SHA-256 as `pdf_sha256`.
+
+The test exercises the actual Convex queries and write fence in a disposable instance. It checks full release metadata and PDF pointers, atomic rejection of stale input, identity preservation on exact retry, and rejection of a same-label collision. The fixture transaction creates no administrative endpoint. The [December 6 rehearsal receipt](../../supabase/receipts/paper-version-rollback-rehearsal-2026-12-06.json) records the observed coverage. The hosted reconciliation and rollback validation remain separate operations.
+
 ### Staged review inputs
 
 The two review reads are service-only. The prompt combines the working PDF pointer, the latest chronologically recorded version and its PDF metadata, focus areas, and open/deferred caveats in one database snapshot. It prepares text without sending it or reading PDF bytes. The standalone caveat list includes closed items and retains imported IDs and source ordering; SQL-native caveats use sql-paper-caveat:<id>. Original Convex system creation times are unavailable. The existing label-based closure tool still writes to Convex and cannot close a SQL-only caveat.
