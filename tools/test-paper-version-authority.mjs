@@ -56,9 +56,11 @@ try {
   assert.equal((await bySlug(paper.slug)).title, "Updated metadata");
   assert.deepEqual(await history(), baseline);
 
-  process.env.PAPER_VERSION_AUTHORITY = "misspelled";
-  await assert.rejects(lab.mutation(api.paperVersions.bump, version), forbidden);
-  await assert.rejects(lab.mutation(api.papers.upsert, paper), forbidden);
+  for (const invalid of ["", "misspelled"]) {
+    process.env.PAPER_VERSION_AUTHORITY = invalid;
+    await assert.rejects(lab.mutation(api.paperVersions.bump, version), forbidden);
+    await assert.rejects(lab.mutation(api.papers.upsert, paper), forbidden);
+  }
 
   process.env.PAPER_VERSION_AUTHORITY = "convex";
   const repair = await lab.mutation(api.paperVersions.patchUtcLeakedDates, {});
