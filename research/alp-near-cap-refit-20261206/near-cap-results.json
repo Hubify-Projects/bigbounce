@@ -1,0 +1,46 @@
+[
+  {
+    "survey": "Pantheon+",
+    "angle_rad": 0.15067997764100383,
+    "mass_eV": 5.0118723362727556e-33,
+    "delta_chi2_vs_lcdm": -0.873568333058758,
+    "new_minus_previous_delta_chi2": -0.03037880669889681,
+    "delta_by_probe": {
+      "CMB": 1.104796191542846,
+      "BAO": -0.1699373193465714,
+      "SN": -1.893806709035971,
+      "lensing": 0.08537950378093839
+    },
+    "independent_peak": 0.00997185699329517,
+    "peak": {
+      "lower": 0.009971856993295577,
+      "upper": 0.009982011033357312,
+      "vacuum_fraction_of_dark_energy_today": 0.9960151489908269
+    },
+    "rounds": 2,
+    "default_delta_vs_lcdm": -0.8502391482256826,
+    "default_new_minus_previous_delta": -0.024084757861601247
+  },
+  {
+    "survey": "DES-Dovekie",
+    "angle_rad": 0.15067997764100383,
+    "mass_eV": 5.0118723362727556e-33,
+    "delta_chi2_vs_lcdm": -0.7857768605189399,
+    "new_minus_previous_delta_chi2": -0.014011581967364961,
+    "delta_by_probe": {
+      "CMB": 1.176899905164646,
+      "BAO": -0.2922344262342804,
+      "SN": -1.7653397800017956,
+      "lensing": 0.09489744055249005
+    },
+    "independent_peak": 0.009971108708513893,
+    "peak": {
+      "lower": 0.009971108708514042,
+      "upper": 0.009981260617545114,
+      "vacuum_fraction_of_dark_energy_today": 0.9960164194098462
+    },
+    "rounds": 2,
+    "default_delta_vs_lcdm": -0.746364078939223,
+    "default_new_minus_previous_delta": -0.009097007242871769
+  }
+]

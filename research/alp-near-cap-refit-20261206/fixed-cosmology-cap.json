@@ -1,0 +1,136 @@
+{
+  "scope": "Fixed cosmological vectors; cap calculation without likelihood refit",
+  "reference_angle_rad": 0.1503042170982582,
+  "mass_eV": 5.0118723362727556e-33,
+  "rows": [
+    {
+      "survey": "Reference cosmology",
+      "cap_fraction_of_reference_angle": [
+        0.9994840374929629,
+        0.9999995596870438
+      ],
+      "cap_angle_rad": [
+        0.15022666575758592,
+        0.15030415091736404
+      ],
+      "samples": [
+        {
+          "fraction_of_reference_angle": 0.98,
+          "lower": 0.009605446489151251,
+          "upper": 0.009615322354198054,
+          "vacuum_fraction_of_dark_energy_today": 0.9960209850252331
+        },
+        {
+          "fraction_of_reference_angle": 0.99,
+          "lower": 0.009801745030922022,
+          "upper": 0.009811822776847891,
+          "vacuum_fraction_of_dark_energy_today": 0.9959376102090071
+        },
+        {
+          "fraction_of_reference_angle": 1.0,
+          "lower": 0.010000008772935168,
+          "upper": 0.01001028812951292,
+          "vacuum_fraction_of_dark_energy_today": 0.995853316595665
+        },
+        {
+          "fraction_of_reference_angle": 1.01,
+          "lower": 0.010200234622889343,
+          "upper": 0.01021071800087877,
+          "vacuum_fraction_of_dark_energy_today": 0.9957681019516383
+        },
+        {
+          "fraction_of_reference_angle": 1.02,
+          "lower": 0.010402421658248536,
+          "upper": 0.010413113102945664,
+          "vacuum_fraction_of_dark_energy_today": 0.9956819640188634
+        }
+      ]
+    },
+    {
+      "survey": "Pantheon+",
+      "cap_fraction_of_reference_angle": [
+        1.003498193900774,
+        1.0040108256949771
+      ],
+      "cap_angle_rad": [
+        0.15083001039377195,
+        0.1509070611142593
+      ],
+      "samples": [
+        {
+          "fraction_of_reference_angle": 0.98,
+          "lower": 0.009529143947275774,
+          "upper": 0.009538844448273142,
+          "vacuum_fraction_of_dark_energy_today": 0.9961963145049523
+        },
+        {
+          "fraction_of_reference_angle": 0.99,
+          "lower": 0.009723881479742935,
+          "upper": 0.009733780454198954,
+          "vacuum_fraction_of_dark_energy_today": 0.99611660501864
+        },
+        {
+          "fraction_of_reference_angle": 1.0,
+          "lower": 0.009920566247858401,
+          "upper": 0.009930665689201269,
+          "vacuum_fraction_of_dark_energy_today": 0.9960360167862418
+        },
+        {
+          "fraction_of_reference_angle": 1.01,
+          "lower": 0.010119197341582953,
+          "upper": 0.010129499242536016,
+          "vacuum_fraction_of_dark_energy_today": 0.9959545476618423
+        },
+        {
+          "fraction_of_reference_angle": 1.02,
+          "lower": 0.01031977434342357,
+          "upper": 0.01033028019397122,
+          "vacuum_fraction_of_dark_energy_today": 0.9958721954759959
+        }
+      ]
+    },
+    {
+      "survey": "DES-Dovekie",
+      "cap_fraction_of_reference_angle": [
+        1.0035218702243187,
+        1.0040344717428926
+      ],
+      "cap_angle_rad": [
+        0.15083356904504608,
+        0.15091061521497873
+      ],
+      "samples": [
+        {
+          "fraction_of_reference_angle": 0.98,
+          "lower": 0.009528696529027412,
+          "upper": 0.009538395776350994,
+          "vacuum_fraction_of_dark_energy_today": 0.9961970220421847
+        },
+        {
+          "fraction_of_reference_angle": 0.99,
+          "lower": 0.009723425044131031,
+          "upper": 0.00973332273957028,
+          "vacuum_fraction_of_dark_energy_today": 0.9961173273589369
+        },
+        {
+          "fraction_of_reference_angle": 1.0,
+          "lower": 0.009920100709824941,
+          "upper": 0.00993019884656596,
+          "vacuum_fraction_of_dark_energy_today": 0.9960367540918936
+        },
+        {
+          "fraction_of_reference_angle": 1.01,
+          "lower": 0.010118722616264422,
+          "upper": 0.010129023186788929,
+          "vacuum_fraction_of_dark_energy_today": 0.9959553000955167
+        },
+        {
+          "fraction_of_reference_angle": 1.02,
+          "lower": 0.010319289844127133,
+          "upper": 0.01032979484020282,
+          "vacuum_fraction_of_dark_energy_today": 0.9958729632007353
+        }
+      ]
+    }
+  ]
+}
