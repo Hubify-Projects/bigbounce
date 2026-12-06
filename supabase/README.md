@@ -298,3 +298,15 @@ fills missing wave identities and preserves every existing wave, including
 audited rows. Rigor-event backfill still runs through the legacy path.
 Run `python3 supabase/tests/test_post_review_verdict.py` to exercise both
 commands against disposable PostgreSQL and PostgREST.
+
+### Staged external review seed
+
+`tools/seed_external_reviews.mjs --dry-run` builds candidates from the
+current checkout. With `BIGBOUNCE_REVIEW_WRITE_SOURCE=supabase` the
+service-only writer accepts one bounded transaction keyed by paper,
+reviewer label and received date. It fills absent identities and preserves
+existing rows by default. `--replace-existing` permits a reviewed update
+for the same source and identity. That preserves the recorded paper
+version and original creation time. Source conflicts and invalid rows
+abort the batch. The seeder leaves stored readiness caps and wave records
+as they were.

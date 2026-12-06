@@ -9,6 +9,7 @@ import json
 import os
 from pathlib import Path
 import secrets
+import shutil
 import socket
 import subprocess
 import tempfile
@@ -64,7 +65,7 @@ def main():
                 raise RuntimeError(result.stderr)
             return result.stdout.strip()
 
-        pg('initdb', '-D', data, '-A', 'trust', '-U', 'postgres', '--no-locale', check=True)
+        pg('initdb', '-D', data, '-A', 'trust', '-U', 'postgres', '--no-locale', '--encoding=UTF8', check=True)
         pg('pg_ctl', '-D', data, '-o', f"-p {db_port} -h 127.0.0.1 -k ''",
            '-l', temp / 'pg.log', '-w', 'start', check=True)
         server = None
@@ -75,6 +76,7 @@ def main():
             sql((MIGRATIONS / '20261206013035_review_source_creation_time.sql').read_text())
             sql((MIGRATIONS / '20261206020000_stage_review_verdict_writer.sql').read_text())
             sql((MIGRATIONS / '20261206023000_stage_review_wave_writer.sql').read_text())
+            sql((MIGRATIONS / '20261206030000_stage_bulk_review_writer.sql').read_text())
             assert sql("select has_column_privilege('service_role','public.review_write_authority','backend','UPDATE');")=='f'
             sql("""grant select, insert, update on public.papers, public.papers_external_reviews,
                   public.readiness_metrics to service_role;
@@ -112,7 +114,8 @@ def main():
                     pass
 
                 def do_POST(self):
-                    assert self.path in {'/rest/v1/rpc/post_review_verdict', '/rest/v1/rpc/record_review_wave'}
+                    assert self.path in {'/rest/v1/rpc/post_review_verdict', '/rest/v1/rpc/record_review_wave',
+                                         '/rest/v1/rpc/seed_external_reviews'}
                     req = Request(f'http://127.0.0.1:{rest_port}'+self.path.removeprefix('/rest/v1'),
                                   data=self.rfile.read(int(self.headers['Content-Length'])),
                                   headers={k:self.headers[k] for k in ('Authorization','content-type')})
@@ -130,10 +133,10 @@ def main():
             with ThreadingHTTPServer(('127.0.0.1',0), Proxy) as proxy:
                 thread = threading.Thread(target=proxy.serve_forever,daemon=True)
                 thread.start()
-                def request(command, role='service_role'):
+                def request(command, role='service_role', body=None):
                     env={**os.environ,'SUPABASE_URL':f'http://127.0.0.1:{proxy.server_port}',
                          'SUPABASE_SERVICE_ROLE_KEY':token(secret,role),'BIGBOUNCE_REVIEW_WRITE_SOURCE':'supabase'}
-                    return subprocess.run(command, env=env,text=True,capture_output=True,timeout=15)
+                    return subprocess.run(command, env=env,input=body,text=True,capture_output=True,timeout=15)
 
                 def run(paper='P4',label='Rich-Grok',decision='accept',role='service_role', ok=True):
                     result=request([ROOT/'tools/post_verdict.sh',paper,label,decision,'0','1',raw],role)
@@ -212,7 +215,52 @@ def main():
                     assert sql("select verdicts->1->>'verdict' from readiness_metrics where wave_label='Backfill';") == 'failed'
                     again = request(backfill)
                     assert again.returncode == 0 and 'Posted 0 readinessMetrics rows.' in again.stdout
+                    sources = temp/'project-context/peer-reviews/findings-archive'
+                    sources.mkdir(parents=True)
+                    destination = temp/'tools'
+                    destination.mkdir()
+                    for entry in ('seed_external_reviews.mjs','seed_external_reviews_supabase.py','supabase_review_client.py'):
+                        shutil.copy2(ROOT/'tools'/entry,destination/entry)
+                    fixture = sources/'2026-12-03-bulk-fixture.json'
+                    report = {'round_label':'Bulk fixture','date':'2026-12-03','papers':{'P4':{
+                        'reviewers':{'Fixture':[{'raw_classification':'minor','truth_audit_verdict':'VERIFIED'}]},
+                        'summary':{'by_audit_verdict':{'VERIFIED':1}}}}}
+                    fixture.write_text(json.dumps(report))
+                    seed = [destination/'seed_external_reviews.mjs']
+                    dry = request([*seed,'--dry-run'])
+                    assert dry.returncode == 0 and json.loads(dry.stdout) == {'candidateRows':1,'wrote':False}
+                    assert request(seed,'anon').returncode != 0
+                    first_seed = request(seed)
+                    assert first_seed.returncode == 0, first_seed.stderr
+                    assert json.loads(first_seed.stdout) == {'inserted':1,'updated':0,'preserved':0}
+                    assert sql("select minor_count from papers_external_reviews where reviewer_label='Bulk fixture (Fixture)';")=='1'
+                    sql("update papers_external_reviews set paper_version_reviewed='v-fixture' where reviewer_label='Bulk fixture (Fixture)';")
+                    clock = sql("select source_created_at_ms from papers_external_reviews where reviewer_label='Bulk fixture (Fixture)';")
+                    report['papers']['P4']['reviewers']['Fixture'].append({'raw_classification':'minor','truth_audit_verdict':'VERIFIED'})
+                    fixture.write_text(json.dumps(report))
+                    preserved = request(seed)
+                    assert preserved.returncode == 0 and json.loads(preserved.stdout)['preserved']==1
+                    assert sql("select minor_count from papers_external_reviews where reviewer_label='Bulk fixture (Fixture)';")=='1'
+                    replacement = request([*seed,'--replace-existing'])
+                    assert replacement.returncode==0 and json.loads(replacement.stdout)['updated']==1
+                    assert sql("select minor_count from papers_external_reviews where reviewer_label='Bulk fixture (Fixture)';")=='2'
+                    assert sql("select source_created_at_ms from papers_external_reviews where reviewer_label='Bulk fixture (Fixture)';")==clock
+                    assert sql("select paper_version_reviewed from papers_external_reviews where reviewer_label='Bulk fixture (Fixture)';")=='v-fixture'
+                    assert sql("select readiness_cap from papers where slug='paper-4';")==cap
+
+                    row={'paperSlug':'paper-4','reviewerLabel':'Bulk atomic leading fixture','receivedAt':'2026-12-04',
+                         'source':'internal-stage3','recommendation':'accept','blockerCount':0,'majorCount':0,'minorCount':0}
+                    batch=[row,{**row,'reviewerLabel':'Bulk atomic invalid fixture','minorCount':-1}]
+                    before_batch=sql(before)
+                    helper=['python3',destination/'seed_external_reviews_supabase.py']
+                    assert request(helper,body=json.dumps(batch)).returncode!=0
+                    assert sql(before)==before_batch
+                    assert request(helper,body=json.dumps([row,row])).returncode!=0
+                    conflict={**row,'reviewerLabel':'Bulk fixture (Fixture)','receivedAt':'2026-12-03','source':'houston-paste'}
+                    assert request([*helper,'--replace-existing'],body=json.dumps([conflict])).returncode!=0
+                    assert sql(before)==before_batch
                     sql("update review_write_authority set backend='convex';")
+                    assert request(seed).returncode != 0
                     assert request(explicit).returncode != 0
                     assert request(backfill).returncode != 0
                     receipt={'checked_at':datetime.now(timezone.utc).isoformat(),'normal_shell_through_postgrest':True,
@@ -221,6 +269,8 @@ def main():
                              'pending_wave_skipped':True,'missing_clock_refused':True,'late_failure_rolled_back':True,
                              'explicit_wave_failed_leg_preserved':True,'wave_backfill_preserved_adjudication':True,
                              'historic_backfill_retry_no_changes':True,'wave_operations_respect_authority':True,
+                             'real_bulk_seeder_fixture':True,'bulk_batch_late_failure_rolled_back':True,
+                             'bulk_replacement_preserved_review_provenance':True,'bulk_refused_source_conflict':True,
                              'hosted_writes':0}
                     print(json.dumps(receipt))
                 finally:
