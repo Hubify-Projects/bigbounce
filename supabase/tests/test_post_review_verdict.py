@@ -74,9 +74,9 @@ def main():
                 'create role authenticator login noinherit; grant anon, authenticated, service_role to authenticator;'
                 + '\n'.join(pg_schema(t) for t in ('papers', 'papers_external_reviews', 'readiness_metrics')))
             sql((MIGRATIONS / '20261206013035_review_source_creation_time.sql').read_text())
-            sql((MIGRATIONS / '20261206020000_stage_review_verdict_writer.sql').read_text())
-            sql((MIGRATIONS / '20261206023000_stage_review_wave_writer.sql').read_text())
-            sql((MIGRATIONS / '20261206030000_stage_bulk_review_writer.sql').read_text())
+            sql((MIGRATIONS / '20261206015730_stage_review_verdict_writer.sql').read_text())
+            sql((MIGRATIONS / '20261206015731_stage_review_wave_writer.sql').read_text())
+            sql((MIGRATIONS / '20261206015733_stage_bulk_review_writer.sql').read_text())
             assert sql("select has_column_privilege('service_role','public.review_write_authority','backend','UPDATE');")=='f'
             sql("""grant select, insert, update on public.papers, public.papers_external_reviews,
                   public.readiness_metrics to service_role;

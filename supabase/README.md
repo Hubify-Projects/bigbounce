@@ -310,3 +310,6 @@ for the same source and identity. That preserves the recorded paper
 version and original creation time. Source conflicts and invalid rows
 abort the batch. The seeder leaves stored readiness caps and wave records
 as they were.
+
+The hosted BigBounce project has installed the verdict, wave, and seed
+functions. All three remain dormant under Convex write authority.
