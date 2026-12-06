@@ -1,0 +1,79 @@
+{
+  "models": [
+    {
+      "draw_id": null,
+      "h0_at_joint_fit": 68.45060111018434,
+      "cmb_score_at_joint_fit": 792.6120129806374,
+      "bao_score_at_joint_fit": 11.565777343241528,
+      "cmb_change_within_model": 3.195027045802135,
+      "bao_change_within_model": -14.356296153279427,
+      "bao_penalty_at_cmb_fit": 0.0,
+      "cmb_penalty_at_joint_fit": 0.0,
+      "bao_penalty_at_joint_fit": 0.0,
+      "total_penalty_at_joint_fit": 0.0,
+      "total_penalty_at_higher_resolution_same_cosmology": 0.0,
+      "bao_penalty_at_higher_resolution_same_cosmology": 0.0
+    },
+    {
+      "draw_id": 78555,
+      "h0_at_joint_fit": 68.0845779861175,
+      "cmb_score_at_joint_fit": 799.5830607203301,
+      "bao_score_at_joint_fit": 13.334955960175492,
+      "cmb_change_within_model": 8.19026989991778,
+      "bao_change_within_model": -36.587411435570196,
+      "bao_penalty_at_cmb_fit": 24.000293899224733,
+      "cmb_penalty_at_joint_fit": 6.971047739692722,
+      "bao_penalty_at_joint_fit": 1.7691786169339636,
+      "total_penalty_at_joint_fit": 8.740226356626685,
+      "total_penalty_at_higher_resolution_same_cosmology": 8.654876185153547,
+      "bao_penalty_at_higher_resolution_same_cosmology": 1.769210276924504
+    },
+    {
+      "draw_id": 91551,
+      "h0_at_joint_fit": 68.07341042875736,
+      "cmb_score_at_joint_fit": 800.1710028265409,
+      "bao_score_at_joint_fit": 13.478901910153361,
+      "cmb_change_within_model": 8.414590017980231,
+      "bao_change_within_model": -38.30726555313473,
+      "bao_penalty_at_cmb_fit": 25.864093966767133,
+      "cmb_penalty_at_joint_fit": 7.558989845903511,
+      "bao_penalty_at_joint_fit": 1.9131245669118329,
+      "total_penalty_at_joint_fit": 9.472114412815344,
+      "total_penalty_at_higher_resolution_same_cosmology": 9.38819296016921,
+      "bao_penalty_at_higher_resolution_same_cosmology": 1.913163581226133,
+      "smooth_joint_score_difference_from_alternate_start": -5.5826118114055134e-05,
+      "h0_difference_from_alternate_start": 0.0004156462483138057
+    },
+    {
+      "draw_id": 8244,
+      "h0_at_joint_fit": 68.1528750637108,
+      "cmb_score_at_joint_fit": 797.3464071218851,
+      "bao_score_at_joint_fit": 12.914149622959275,
+      "cmb_change_within_model": 6.6440247713405824,
+      "bao_change_within_model": -30.079359996293885,
+      "bao_penalty_at_cmb_fit": 17.071436122732205,
+      "cmb_penalty_at_joint_fit": 4.734394141247776,
+      "bao_penalty_at_joint_fit": 1.348372279717747,
+      "total_penalty_at_joint_fit": 6.082766420965523,
+      "total_penalty_at_higher_resolution_same_cosmology": 6.008347657357685,
+      "bao_penalty_at_higher_resolution_same_cosmology": 1.3485676151555843
+    },
+    {
+      "draw_id": 17751,
+      "h0_at_joint_fit": 68.22670455659186,
+      "cmb_score_at_joint_fit": 793.2816992467732,
+      "bao_score_at_joint_fit": 11.437832838173069,
+      "cmb_change_within_model": 3.747676019859796,
+      "bao_change_within_model": -17.5010912368239,
+      "bao_penalty_at_cmb_fit": 3.0168505784760136,
+      "cmb_penalty_at_joint_fit": 0.6696862661358409,
+      "bao_penalty_at_joint_fit": -0.12794450506845934,
+      "total_penalty_at_joint_fit": 0.5417417610673816,
+      "total_penalty_at_higher_resolution_same_cosmology": 0.5290704640027517,
+      "bao_penalty_at_higher_resolution_same_cosmology": -0.12790995695377738,
+      "smooth_joint_score_difference_from_alternate_start": 0.000693662096978187,
+      "h0_difference_from_alternate_start": 0.00197608412919692
+    }
+  ],
+  "max_joint_delta_change_at_higher_resolution": 0.08535017147313795
+}

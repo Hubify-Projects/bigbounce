@@ -1,0 +1,446 @@
+{
+  "lmax": 7300,
+  "accuracy": 1.0,
+  "results": [
+    {
+      "draw_id": null,
+      "fit_parameters": {
+        "H0": 68.45060111018434,
+        "ombh2": 0.02256952623317596,
+        "omch2": 0.11733632192182998,
+        "ln_1e9_As": 0.7530077459074795,
+        "ns": 0.9748594771221599,
+        "tau": 0.062148344564977046
+      },
+      "starting_cmb_fit_score": {
+        "cmb_smooth": 789.433572340292,
+        "bao": 25.92207349652095
+      },
+      "joint_smooth_score": 804.1948133383281,
+      "calibrations": [
+        1.0012604555127345,
+        1.0024904570400472
+      ],
+      "native_cmb_terms": {
+        "act_dr6_lite": 158.95064833021038,
+        "planck_cut_plik_lite": 220.8237422449725,
+        "planck_low_tt": 21.760977434367135,
+        "sroll2_low_ee": 390.9044145842188,
+        "dipole_calibration_prior": 0.17652756662029884
+      },
+      "bao_score": 11.56577734324153,
+      "distances": [
+        7.936727683124686,
+        13.311906216999182,
+        22.541110326910598,
+        17.481727385741724,
+        20.052459975510665,
+        21.75677623331863,
+        17.513670554319997,
+        27.834174564887697,
+        14.06287528377554,
+        30.028783035218478,
+        12.889399779025666,
+        8.643809962995903,
+        38.95449081083783
+      ],
+      "rdrag_mpc": 147.58819845558006,
+      "100_theta_star": 1.04112426839511,
+      "local_convergence": true,
+      "trace": [
+        {
+          "round": 1,
+          "predicted_improvement": 10.75438005446506,
+          "measured_improvement": 10.706158654370057,
+          "largest_step": 2.0,
+          "accepted": true,
+          "radius": 2.0,
+          "candidate_cmb": 791.5303522241893,
+          "candidate_bao": 13.119134958253625
+        },
+        {
+          "round": 2,
+          "predicted_improvement": 0.4798188644462016,
+          "measured_improvement": 0.45462888601669604,
+          "largest_step": 0.5399323035851038,
+          "accepted": true,
+          "radius": 2.0,
+          "candidate_cmb": 792.6288117406718,
+          "candidate_bao": 11.566046555754422
+        },
+        {
+          "round": 3,
+          "predicted_improvement": 5.644675422900036e-05,
+          "measured_improvement": 4.495809807814055e-05,
+          "largest_step": 0.0005361480098349098,
+          "accepted": true,
+          "radius": 2.0,
+          "candidate_cmb": 792.6290359950866,
+          "candidate_bao": 11.56577734324153
+        }
+      ],
+      "initial_scaled_offset": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "draw_id": 78555,
+      "fit_parameters": {
+        "H0": 68.0845779861175,
+        "ombh2": 0.022604135645539866,
+        "omch2": 0.11635091681492053,
+        "ln_1e9_As": 0.7572266601182265,
+        "ns": 0.9769976160619382,
+        "tau": 0.06502882737306072
+      },
+      "starting_cmb_fit_score": {
+        "cmb_smooth": 791.4472180258289,
+        "bao": 49.92236739574568
+      },
+      "joint_smooth_score": 812.9771127046901,
+      "calibrations": [
+        1.0017178623027887,
+        1.0027433055364143
+      ],
+      "native_cmb_terms": {
+        "act_dr6_lite": 163.9178986086659,
+        "planck_cut_plik_lite": 222.1149094655247,
+        "planck_low_tt": 21.45896356472673,
+        "sroll2_low_ee": 391.76339808216295,
+        "dipole_calibration_prior": 0.32789454348249847
+      },
+      "bao_score": 13.334955960175494,
+      "distances": [
+        7.960113444086263,
+        13.348494152492732,
+        22.578194687972232,
+        17.523880849013093,
+        20.073160108613415,
+        21.802111768901238,
+        17.521534596657762,
+        27.880329047174673,
+        14.06115373638656,
+        30.074354356642363,
+        12.884803061278003,
+        8.636434761093497,
+        38.99428075935401
+      ],
+      "rdrag_mpc": 147.81392937432204,
+      "100_theta_star": 1.041211228094214,
+      "local_convergence": true,
+      "trace": [
+        {
+          "round": 1,
+          "predicted_improvement": 21.762680162325182,
+          "measured_improvement": 21.68106988678513,
+          "largest_step": 2.0,
+          "accepted": true,
+          "radius": 2.0,
+          "candidate_cmb": 794.25029631088,
+          "candidate_bao": 25.43821922390945
+        },
+        {
+          "round": 2,
+          "predicted_improvement": 6.748025357521215,
+          "measured_improvement": 6.699525988783575,
+          "largest_step": 2.0,
+          "accepted": true,
+          "radius": 2.0,
+          "candidate_cmb": 799.4566682565504,
+          "candidate_bao": 13.532321289455426
+        },
+        {
+          "round": 3,
+          "predicted_improvement": 0.012618102994679248,
+          "measured_improvement": 0.01187684131586586,
+          "largest_step": 0.0601230976432979,
+          "accepted": true,
+          "radius": 2.0,
+          "candidate_cmb": 799.6421567445145,
+          "candidate_bao": 13.334955960175494
+        }
+      ],
+      "initial_scaled_offset": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "draw_id": 91551,
+      "fit_parameters": {
+        "H0": 68.07341042875736,
+        "ombh2": 0.022601839608526225,
+        "omch2": 0.11634805690356584,
+        "ln_1e9_As": 0.7577874205862836,
+        "ns": 0.9770259607076696,
+        "tau": 0.06526123671642473
+      },
+      "starting_cmb_fit_score": {
+        "cmb_smooth": 791.7615094799778,
+        "bao": 51.786167463288095
+      },
+      "joint_smooth_score": 813.6856436582538,
+      "calibrations": [
+        1.0017794046604358,
+        1.0027643637893644
+      ],
+      "native_cmb_terms": {
+        "act_dr6_lite": 164.4024731583135,
+        "planck_cut_plik_lite": 222.1198700692828,
+        "planck_low_tt": 21.42984745073022,
+        "sroll2_low_ee": 391.86700741822943,
+        "dipole_calibration_prior": 0.35180899395340554
+      },
+      "bao_score": 13.478901910153361,
+      "distances": [
+        7.961178162743656,
+        13.350185070556968,
+        22.581265883242832,
+        17.526078494036504,
+        20.07533424310643,
+        21.804811139258195,
+        17.52418331104689,
+        27.883743057930474,
+        14.06238524209747,
+        30.078028903691862,
+        12.886074964992329,
+        8.637006868231515,
+        38.99898631005794
+      ],
+      "rdrag_mpc": 147.81725203188057,
+      "100_theta_star": 1.0412127366774888,
+      "local_convergence": true,
+      "trace": [
+        {
+          "round": 1,
+          "predicted_improvement": 22.53886877377829,
+          "measured_improvement": 22.454480264461566,
+          "largest_step": 2.0,
+          "accepted": true,
+          "radius": 2.0,
+          "candidate_cmb": 794.5556918929907,
+          "candidate_bao": 26.537504785813596
+        },
+        {
+          "round": 2,
+          "predicted_improvement": 7.4105638581069115,
+          "measured_improvement": 7.372068056527841,
+          "largest_step": 2.0,
+          "accepted": true,
+          "radius": 2.0,
+          "candidate_cmb": 799.681231060873,
+          "candidate_bao": 14.039897561403446
+        },
+        {
+          "round": 3,
+          "predicted_improvement": 0.04235170190486315,
+          "measured_improvement": 0.03548494510368272,
+          "largest_step": 0.14444783479053644,
+          "accepted": true,
+          "radius": 2.0,
+          "candidate_cmb": 800.206741920261,
+          "candidate_bao": 13.47890175691169
+        },
+        {
+          "round": 4,
+          "predicted_improvement": 5.264382707537152e-09,
+          "measured_improvement": 1.891896062033993e-08,
+          "largest_step": 1.5820106957408737e-07,
+          "accepted": true,
+          "radius": 2.0,
+          "candidate_cmb": 800.2067417481004,
+          "candidate_bao": 13.478901910153361
+        }
+      ],
+      "initial_scaled_offset": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "draw_id": 8244,
+      "fit_parameters": {
+        "H0": 68.1528750637108,
+        "ombh2": 0.022595611042779844,
+        "omch2": 0.11657855422321714,
+        "ln_1e9_As": 0.7555020514506922,
+        "ns": 0.9765020769911282,
+        "tau": 0.06400909155570894
+      },
+      "starting_cmb_fit_score": {
+        "cmb_smooth": 790.7091685822436,
+        "bao": 42.99350961925316
+      },
+      "joint_smooth_score": 810.3020821294847,
+      "calibrations": [
+        1.0015893641510103,
+        1.002679064776126
+      ],
+      "native_cmb_terms": {
+        "act_dr6_lite": 162.37529344574017,
+        "planck_cut_plik_lite": 221.74893969971296,
+        "planck_low_tt": 21.506112179231195,
+        "sroll2_low_ee": 391.4353877536687,
+        "dipole_calibration_prior": 0.28067537827963146
+      },
+      "bao_score": 12.914149622959275,
+      "distances": [
+        7.955845608521968,
+        13.34159193824456,
+        22.571099487244524,
+        17.515626275314126,
+        20.068504252749086,
+        21.792799989300256,
+        17.517805064161074,
+        27.87004926273792,
+        14.059609766389773,
+        30.063889227062052,
+        12.88219007956469,
+        8.63692141536087,
+        38.98326664218064
+      ],
+      "rdrag_mpc": 147.7622580060724,
+      "100_theta_star": 1.0411906545306873,
+      "local_convergence": true,
+      "trace": [
+        {
+          "round": 1,
+          "predicted_improvement": 18.982783377530723,
+          "measured_improvement": 18.938860458821246,
+          "largest_step": 2.0,
+          "accepted": true,
+          "radius": 2.0,
+          "candidate_cmb": 793.2681076388778,
+          "candidate_bao": 21.49571010379764
+        },
+        {
+          "round": 2,
+          "predicted_improvement": 4.522164268392203,
+          "measured_improvement": 4.455934259730547,
+          "largest_step": 1.6650039838610657,
+          "accepted": true,
+          "radius": 2.0,
+          "candidate_cmb": 797.42095735016,
+          "candidate_bao": 12.88692613278483
+        },
+        {
+          "round": 3,
+          "predicted_improvement": 0.006138315863836397,
+          "measured_improvement": 0.00580135346022459,
+          "largest_step": 0.06474510017420702,
+          "accepted": true,
+          "radius": 2.0,
+          "candidate_cmb": 797.3879325065254,
+          "candidate_bao": 12.914149622959275
+        }
+      ],
+      "initial_scaled_offset": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "draw_id": 17751,
+      "fit_parameters": {
+        "H0": 68.22670455659186,
+        "ombh2": 0.02257708532112967,
+        "omch2": 0.11715479705589305,
+        "ln_1e9_As": 0.7534399233385629,
+        "ns": 0.9752632545443158,
+        "tau": 0.06250998908013583
+      },
+      "starting_cmb_fit_score": {
+        "cmb_smooth": 789.5423716714605,
+        "bao": 28.93892407499697
+      },
+      "joint_smooth_score": 804.7824702376417,
+      "calibrations": [
+        1.0013386863160942,
+        1.0025226887574934
+      ],
+      "native_cmb_terms": {
+        "act_dr6_lite": 159.44823500174508,
+        "planck_cut_plik_lite": 220.97334789597414,
+        "planck_low_tt": 21.717586645496795,
+        "sroll2_low_ee": 390.9434096076963,
+        "dipole_calibration_prior": 0.19912011698866294
+      },
+      "bao_score": 11.437832838173067,
+      "distances": [
+        7.948985036581341,
+        13.328117752760432,
+        22.52950783020317,
+        17.494334219362607,
+        20.02944876504575,
+        21.763806896015986,
+        17.489157061068962,
+        27.832914656969677,
+        14.045233997566283,
+        30.024914710176954,
+        12.874986814484371,
+        8.639732875414026,
+        38.94353830423132
+      ],
+      "rdrag_mpc": 147.62835946699775,
+      "100_theta_star": 1.0411376001718786,
+      "local_convergence": true,
+      "trace": [
+        {
+          "round": 1,
+          "predicted_improvement": 12.70107511530398,
+          "measured_improvement": 12.635613924357,
+          "largest_step": 2.0,
+          "accepted": true,
+          "radius": 2.0,
+          "candidate_cmb": 791.6229692425437,
+          "candidate_bao": 14.22271257955676
+        },
+        {
+          "round": 2,
+          "predicted_improvement": 1.0959263796175946,
+          "measured_improvement": 1.0630632352196407,
+          "largest_step": 0.8209251550218396,
+          "accepted": true,
+          "radius": 2.0,
+          "candidate_cmb": 793.3446625095561,
+          "candidate_bao": 11.437956077324731
+        },
+        {
+          "round": 3,
+          "predicted_improvement": 0.0001579929190711482,
+          "measured_improvement": 0.00014834923915252318,
+          "largest_step": 0.0009217797394080583,
+          "accepted": true,
+          "radius": 2.0,
+          "candidate_cmb": 793.3446373994686,
+          "candidate_bao": 11.437832838173067
+        }
+      ],
+      "initial_scaled_offset": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}
