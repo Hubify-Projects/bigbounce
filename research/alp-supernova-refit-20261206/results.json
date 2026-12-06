@@ -1,0 +1,411 @@
+{
+  "alternate_start": false,
+  "input_sha256": {
+    "draws.npz": "ecc891ec46e2d5122a3892a5f7fae3a79cc6dac5691c4a84db0e33422ea74ad1",
+    "joint-results.json": "74b0bba6a7cebee5345d30bfe5afd3d817efd9907fb25e34a0b4261a9b722b80",
+    "pantheon.dat": "1cb0fc379ef066afdc2ffd1857681cc478024570d8a3eba284fb645775198cf8",
+    "pantheon.cov": "abf806d966485e64afdb359c87bffc0ecc00d05eff0a31ced66f247385df0fdc",
+    "des.csv": "95ab1e9f5460a056de37d2b4e28df73ce0c7fd471baba9fb37f1667f41b7901c",
+    "des.cov.gz": "20bc94a881893235a94fc5a1b1c995f4b35bfae333996c2a0ce2696cb05381f2",
+    "dovekie.csv": "2f57019d783eaa976df80a41b0054171a2d994ee9808d715ce850c2df5720aaf",
+    "dovekie.precision.npz": "ffd3124b32148b1372bd95fda9299269f0352a9f8eee02d416c610e38495463b"
+  },
+  "results": [
+    {
+      "survey": "Pantheon+",
+      "draw_id": null,
+      "supernova_rows": 1590,
+      "converged": true,
+      "initial_smooth_scores": [
+        792.6290359950866,
+        11.565777343241637,
+        1406.048662928788
+      ],
+      "final_smooth_scores": [
+        791.9777436046409,
+        12.337807287080981,
+        1405.7826775187996
+      ],
+      "fit_parameters": {
+        "H0": 68.35128712597125,
+        "ombh2": 0.02255567693877535,
+        "omch2": 0.11756796005429579,
+        "ln_1e9_As": 0.7525528592703395,
+        "ns": 0.9744019753590395,
+        "tau": 0.061684530730000804
+      },
+      "evaluations": [
+        {
+          "accuracy": 1.0,
+          "lmax": 7300,
+          "CMB": 791.9344147934953,
+          "BAO": 12.337807287080981,
+          "SN": 1405.7826775187996,
+          "native_calibration": [
+            1.0012199637047228,
+            1.0024706737147386
+          ]
+        },
+        {
+          "accuracy": 1.25,
+          "lmax": 8050,
+          "CMB": 792.1689421012475,
+          "BAO": 12.33785508300452,
+          "SN": 1405.7826775187996,
+          "native_calibration": [
+            1.0013035170804248,
+            1.0024538445321023
+          ]
+        }
+      ],
+      "trace": [
+        {
+          "round": 1,
+          "expected_improvement": 0.13964694202604733,
+          "measured_improvement": 0.14524752221677772,
+          "largest_step": 0.28382120961164153,
+          "radius": 2.0,
+          "accepted": true
+        },
+        {
+          "round": 2,
+          "expected_improvement": 4.121325218875427e-06,
+          "measured_improvement": 3.343784555909224e-07,
+          "largest_step": 0.00017120674228870633,
+          "radius": 2.0,
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "survey": "Pantheon+",
+      "draw_id": 17751,
+      "supernova_rows": 1590,
+      "converged": true,
+      "initial_smooth_scores": [
+        793.3446373994685,
+        11.437832831778492,
+        1405.0897664302906
+      ],
+      "final_smooth_scores": [
+        792.737107641666,
+        12.138937185377882,
+        1404.8971731679026
+      ],
+      "fit_parameters": {
+        "H0": 68.14226696011477,
+        "ombh2": 0.022566132990079448,
+        "omch2": 0.11735293264573926,
+        "ln_1e9_As": 0.753401645716284,
+        "ns": 0.9748719959657132,
+        "tau": 0.062264058961237344
+      },
+      "evaluations": [
+        {
+          "accuracy": 1.0,
+          "lmax": 7300,
+          "CMB": 792.6944494432036,
+          "BAO": 12.138937185377882,
+          "SN": 1404.8971731679026,
+          "native_calibration": [
+            1.001353349981037,
+            1.002487869999751
+          ]
+        },
+        {
+          "accuracy": 1.25,
+          "lmax": 8050,
+          "CMB": 792.9031734492571,
+          "BAO": 12.138875261107435,
+          "SN": 1404.8971729466707,
+          "native_calibration": [
+            1.001408415180742,
+            1.002485663462088
+          ]
+        }
+      ],
+      "trace": [
+        {
+          "round": 1,
+          "expected_improvement": 0.10205893836064206,
+          "measured_improvement": 0.09861598093539214,
+          "largest_step": 0.24156484211273827,
+          "radius": 2.0,
+          "accepted": true
+        },
+        {
+          "round": 2,
+          "expected_improvement": 0.0003839345758933632,
+          "measured_improvement": 0.0004026856558994041,
+          "largest_step": 0.009793107660499038,
+          "radius": 2.0,
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "survey": "DES-SN5YR v1.2",
+      "draw_id": null,
+      "supernova_rows": 1829,
+      "converged": true,
+      "initial_smooth_scores": [
+        792.6290359950866,
+        11.565777343241745,
+        1650.302743482648
+      ],
+      "final_smooth_scores": [
+        791.4256671549615,
+        13.264091300335757,
+        1649.2537750497452
+      ],
+      "fit_parameters": {
+        "H0": 68.2564447589034,
+        "ombh2": 0.022543808522103935,
+        "omch2": 0.1177932691528694,
+        "ln_1e9_As": 0.7522038107256453,
+        "ns": 0.9739456468477218,
+        "tau": 0.061286860106326
+      },
+      "evaluations": [
+        {
+          "accuracy": 1.0,
+          "lmax": 7300,
+          "CMB": 791.4110753328466,
+          "BAO": 13.264091300335757,
+          "SN": 1649.2537750497452,
+          "native_calibration": [
+            1.0011706555312232,
+            1.002446025769052
+          ]
+        },
+        {
+          "accuracy": 1.25,
+          "lmax": 8050,
+          "CMB": 791.6802971480648,
+          "BAO": 13.26437973279642,
+          "SN": 1649.2537750497452,
+          "native_calibration": [
+            1.0011650137679524,
+            1.002475565090371
+          ]
+        }
+      ],
+      "trace": [
+        {
+          "round": 1,
+          "expected_improvement": 0.5446674619970509,
+          "measured_improvement": 0.5540217942402705,
+          "largest_step": 0.5548974353753736,
+          "radius": 2.0,
+          "accepted": true
+        },
+        {
+          "round": 2,
+          "expected_improvement": 1.3034862149652326e-05,
+          "measured_improvement": 1.5216937754303217e-06,
+          "largest_step": 0.00028652122534995916,
+          "radius": 2.0,
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "survey": "DES-SN5YR v1.2",
+      "draw_id": 17751,
+      "supernova_rows": 1829,
+      "converged": true,
+      "initial_smooth_scores": [
+        793.3446373994685,
+        11.437832837730037,
+        1648.406469739561
+      ],
+      "final_smooth_scores": [
+        792.123267053693,
+        13.072212077613424,
+        1647.5350349927426
+      ],
+      "fit_parameters": {
+        "H0": 68.04879870996365,
+        "ombh2": 0.02255338543359662,
+        "omch2": 0.11757157760330429,
+        "ln_1e9_As": 0.7525881561978583,
+        "ns": 0.9744207765638566,
+        "tau": 0.061697171579547544
+      },
+      "evaluations": [
+        {
+          "accuracy": 1.0,
+          "lmax": 7300,
+          "CMB": 792.084798303181,
+          "BAO": 13.072212077613424,
+          "SN": 1647.5350349927426,
+          "native_calibration": [
+            1.001225696748035,
+            1.0024820079824688
+          ]
+        },
+        {
+          "accuracy": 1.25,
+          "lmax": 8050,
+          "CMB": 792.3158515664763,
+          "BAO": 13.072271197068599,
+          "SN": 1647.535034962173,
+          "native_calibration": [
+            1.001309262596986,
+            1.0024651870917531
+          ]
+        }
+      ],
+      "trace": [
+        {
+          "round": 1,
+          "expected_improvement": 0.4558641109706514,
+          "measured_improvement": 0.45841640191974875,
+          "largest_step": 0.5084118010652117,
+          "radius": 2.0,
+          "accepted": true
+        },
+        {
+          "round": 2,
+          "expected_improvement": 1.5666887065890478e-05,
+          "measured_improvement": 9.450790912524099e-06,
+          "largest_step": 0.00031159297217319635,
+          "radius": 2.0,
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "survey": "DES-Dovekie",
+      "draw_id": null,
+      "supernova_rows": 1820,
+      "converged": true,
+      "initial_smooth_scores": [
+        792.6290359950866,
+        11.565777343241658,
+        1635.5274529739322
+      ],
+      "final_smooth_scores": [
+        791.7801016485156,
+        12.629073417485909,
+        1635.0514568989734
+      ],
+      "fit_parameters": {
+        "H0": 68.32111816009949,
+        "ombh2": 0.022554011689741558,
+        "omch2": 0.11764460153952878,
+        "ln_1e9_As": 0.752710847303215,
+        "ns": 0.9742124272492432,
+        "tau": 0.061659611879725545
+      },
+      "evaluations": [
+        {
+          "accuracy": 1.0,
+          "lmax": 7300,
+          "CMB": 791.7344939137677,
+          "BAO": 12.629073417485909,
+          "SN": 1635.0514568989734,
+          "native_calibration": [
+            1.0012405027910722,
+            1.002444015259189
+          ]
+        },
+        {
+          "accuracy": 1.25,
+          "lmax": 8050,
+          "CMB": 791.970821335841,
+          "BAO": 12.62904712260219,
+          "SN": 1635.0514568989734,
+          "native_calibration": [
+            1.0013054083950195,
+            1.0024370078784182
+          ]
+        }
+      ],
+      "trace": [
+        {
+          "round": 1,
+          "expected_improvement": 0.24959985659916128,
+          "measured_improvement": 0.25984744685683836,
+          "largest_step": 0.3730141497932072,
+          "radius": 2.0,
+          "accepted": true
+        },
+        {
+          "round": 2,
+          "expected_improvement": 0.002382978679634107,
+          "measured_improvement": 0.001786900428669469,
+          "largest_step": 0.03892149132833747,
+          "radius": 2.0,
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "survey": "DES-Dovekie",
+      "draw_id": 17751,
+      "supernova_rows": 1820,
+      "converged": true,
+      "initial_smooth_scores": [
+        793.3446373994685,
+        11.437832837730173,
+        1634.2904398001701
+      ],
+      "final_smooth_scores": [
+        792.5514709171896,
+        12.397775923718626,
+        1633.947020650928
+      ],
+      "fit_parameters": {
+        "H0": 68.11414492564478,
+        "ombh2": 0.02256173599596248,
+        "omch2": 0.11741740675977078,
+        "ln_1e9_As": 0.7527395078039039,
+        "ns": 0.9747315600573336,
+        "tau": 0.061920454465374315
+      },
+      "evaluations": [
+        {
+          "accuracy": 1.0,
+          "lmax": 7300,
+          "CMB": 792.4848782119954,
+          "BAO": 12.397775923718626,
+          "SN": 1633.947020650928,
+          "native_calibration": [
+            1.0013643718095002,
+            1.002446812785392
+          ]
+        },
+        {
+          "accuracy": 1.25,
+          "lmax": 8050,
+          "CMB": 792.6948291482797,
+          "BAO": 12.397761607280373,
+          "SN": 1633.9470206303859,
+          "native_calibration": [
+            1.0013473346136323,
+            1.0024820835435424
+          ]
+        }
+      ],
+      "trace": [
+        {
+          "round": 1,
+          "expected_improvement": 0.18246801583563865,
+          "measured_improvement": 0.17664156546697996,
+          "largest_step": 0.32162674547564957,
+          "radius": 2.0,
+          "accepted": true
+        },
+        {
+          "round": 2,
+          "expected_improvement": 4.627043836080702e-06,
+          "measured_improvement": 9.80065578914946e-07,
+          "largest_step": 0.00019966956220555574,
+          "radius": 2.0,
+          "accepted": true
+        }
+      ]
+    }
+  ]
+}

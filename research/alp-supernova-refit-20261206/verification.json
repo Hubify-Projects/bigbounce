@@ -1,0 +1,35 @@
+{
+  "precision_quadratic_error": 1.1368683772161603e-13,
+  "checks": [
+    {
+      "survey": "Pantheon+",
+      "draw_id": null,
+      "difference": 4.547473508864641e-13
+    },
+    {
+      "survey": "Pantheon+",
+      "draw_id": 17751,
+      "difference": 4.547473508864641e-13
+    },
+    {
+      "survey": "DES-SN5YR v1.2",
+      "draw_id": null,
+      "difference": 2.2737367544323206e-13
+    },
+    {
+      "survey": "DES-SN5YR v1.2",
+      "draw_id": 17751,
+      "difference": 6.821210263296962e-13
+    },
+    {
+      "survey": "DES-Dovekie",
+      "draw_id": null,
+      "difference": 2.2737367544323206e-13
+    },
+    {
+      "survey": "DES-Dovekie",
+      "draw_id": 17751,
+      "difference": 0.0
+    }
+  ]
+}
