@@ -1,0 +1,132 @@
+{
+  "draws": 58,
+  "spectral_metrics": {
+    "reionization_2_20": {
+      "EB": {
+        "scale": {
+          "min": 0.02509260723531943,
+          "min_draw": 75962,
+          "max": 0.9703082041208898,
+          "max_draw": 35296,
+          "max_absolute_resolution_shift": 5.768120451563746e-05
+        },
+        "difference_rms_rel": {
+          "min": 0.03990856825576169,
+          "min_draw": 35296,
+          "max": 1.0089473613419544,
+          "max_draw": 75962,
+          "max_absolute_resolution_shift": 3.694207792070969e-05
+        },
+        "shape_residual_rms_rel": {
+          "min": 0.026666291037526196,
+          "min_draw": 35296,
+          "max": 0.25986602989168256,
+          "max_draw": 75962,
+          "max_absolute_resolution_shift": 7.635983083623121e-05
+        }
+      },
+      "TB": {
+        "scale": {
+          "min": 0.4738677075027776,
+          "min_draw": 75962,
+          "max": 0.9761363225964818,
+          "max_draw": 35296,
+          "max_absolute_resolution_shift": 0.0003850014068039753
+        },
+        "difference_rms_rel": {
+          "min": 0.0440979802542455,
+          "min_draw": 35296,
+          "max": 0.6913899717569028,
+          "max_draw": 75962,
+          "max_absolute_resolution_shift": 7.239855391755201e-05
+        },
+        "shape_residual_rms_rel": {
+          "min": 0.03708310617093232,
+          "min_draw": 35296,
+          "max": 0.44855869608962884,
+          "max_draw": 75962,
+          "max_absolute_resolution_shift": 0.00038336286101608996
+        }
+      }
+    },
+    "acoustic_600_1500": {
+      "EB": {
+        "scale": {
+          "min": 0.9999941527556401,
+          "min_draw": 50571,
+          "max": 1.0000000160544347,
+          "max_draw": 67121,
+          "max_absolute_resolution_shift": 1.1353071815989324e-08
+        },
+        "difference_rms_rel": {
+          "min": 4.698275299989993e-08,
+          "min_draw": 15262,
+          "max": 6.831198210808177e-06,
+          "max_draw": 50571,
+          "max_absolute_resolution_shift": 5.8705340815780156e-08
+        },
+        "shape_residual_rms_rel": {
+          "min": 4.5997503604264275e-08,
+          "min_draw": 15262,
+          "max": 3.5319969410344387e-06,
+          "max_draw": 50571,
+          "max_absolute_resolution_shift": 5.7613123408105884e-08
+        }
+      },
+      "TB": {
+        "scale": {
+          "min": 0.9999990763792421,
+          "min_draw": 50571,
+          "max": 1.0000000267006022,
+          "max_draw": 85410,
+          "max_absolute_resolution_shift": 2.7251888790047474e-07
+        },
+        "difference_rms_rel": {
+          "min": 7.028884393042948e-10,
+          "min_draw": 12017,
+          "max": 1.0535115677788518e-05,
+          "max_draw": 50571,
+          "max_absolute_resolution_shift": 4.326825171171785e-07
+        },
+        "shape_residual_rms_rel": {
+          "min": 6.469815870772555e-10,
+          "min_draw": 12017,
+          "max": 1.049455034957669e-05,
+          "max_draw": 50571,
+          "max_absolute_resolution_shift": 3.4720938125273486e-07
+        }
+      }
+    }
+  },
+  "planck_score_deltas": {
+    "-0.1": {
+      "min": -0.3007036384188524,
+      "max": -0.005004218523922077,
+      "max_absolute_resolution_shift": 8.763828105884386e-06
+    },
+    "0.0": {
+      "min": -0.31093085402316945,
+      "max": -0.005271985208565866,
+      "max_absolute_resolution_shift": 7.1263468157667376e-06
+    },
+    "0.1": {
+      "min": -0.32114829825967206,
+      "max": -0.005539525380996224,
+      "max_absolute_resolution_shift": 5.48365514418947e-06
+    }
+  },
+  "validation_controls": {
+    "1.0": {
+      "compared_to_uniform_rotation": 2.3107793821638456e-15,
+      "constant_table_vs_constant_parameter": 7.878537283514905e-08
+    },
+    "1.4": {
+      "compared_to_uniform_rotation": 3.82699108733479e-15,
+      "constant_table_vs_constant_parameter": 1.8485774284054572e-08
+    }
+  },
+  "run_times_seconds": [
+    19.569027291960083,
+    81.36091300001135
+  ]
+}

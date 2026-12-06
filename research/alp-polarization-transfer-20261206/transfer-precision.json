@@ -1,0 +1,1877 @@
+{
+  "fiducial": {
+    "H0": 67.36,
+    "ombh2": 0.02237,
+    "omch2": 0.12,
+    "mnu": 0.06,
+    "tau": 0.0544,
+    "As": 2.10055e-09,
+    "ns": 0.9649
+  },
+  "lmax": 2200,
+  "accuracy": 1.4,
+  "visibility_peak_z": 1088.8,
+  "bands": {
+    "reionization_2_20": [
+      2,
+      20
+    ],
+    "acoustic_600_1500": [
+      600,
+      1500
+    ]
+  },
+  "controls": {
+    "0.25": {
+      "lensed": {
+        "EB": {
+          "compared_to_uniform_rotation": {
+            "scale": 0.9999999999999999,
+            "difference_rms_rel": 2.2173264743452134e-15,
+            "shape_residual_rms_rel": 2.208544761454357e-15
+          },
+          "constant_table_vs_constant_parameter": {
+            "scale": 1.0000000038102352,
+            "difference_rms_rel": 1.612948135394927e-08,
+            "shape_residual_rms_rel": 1.5672979133963545e-08
+          }
+        },
+        "TB": {
+          "compared_to_uniform_rotation": {
+            "scale": 1.0000000000000018,
+            "difference_rms_rel": 3.764907040064625e-15,
+            "shape_residual_rms_rel": 3.2967591932098838e-15
+          },
+          "constant_table_vs_constant_parameter": {
+            "scale": 1.0000000109706138,
+            "difference_rms_rel": 1.8485774284054572e-08,
+            "shape_residual_rms_rel": 1.4878490653062005e-08
+          }
+        }
+      },
+      "unlensed": {
+        "EB": {
+          "compared_to_uniform_rotation": {
+            "scale": 1.0,
+            "difference_rms_rel": 2.5067015826211387e-15,
+            "shape_residual_rms_rel": 2.5067015826211387e-15
+          },
+          "constant_table_vs_constant_parameter": {
+            "scale": 1.0000000044451054,
+            "difference_rms_rel": 1.6874106897109267e-08,
+            "shape_residual_rms_rel": 1.6278099529055505e-08
+          }
+        },
+        "TB": {
+          "compared_to_uniform_rotation": {
+            "scale": 1.0000000000000018,
+            "difference_rms_rel": 3.82699108733479e-15,
+            "shape_residual_rms_rel": 3.4229634772994255e-15
+          },
+          "constant_table_vs_constant_parameter": {
+            "scale": 1.0000000113445406,
+            "difference_rms_rel": 1.8258711278583874e-08,
+            "shape_residual_rms_rel": 1.4306709675316491e-08
+          }
+        }
+      }
+    },
+    "-0.25": {
+      "lensed": {
+        "EB": {
+          "compared_to_uniform_rotation": {
+            "scale": 0.9999999999999999,
+            "difference_rms_rel": 2.2173264743452134e-15,
+            "shape_residual_rms_rel": 2.208544761454357e-15
+          },
+          "constant_table_vs_constant_parameter": {
+            "scale": 1.0000000038102352,
+            "difference_rms_rel": 1.612948135394927e-08,
+            "shape_residual_rms_rel": 1.5672979133963545e-08
+          }
+        },
+        "TB": {
+          "compared_to_uniform_rotation": {
+            "scale": 1.0000000000000018,
+            "difference_rms_rel": 3.764907040064625e-15,
+            "shape_residual_rms_rel": 3.2967591932098838e-15
+          },
+          "constant_table_vs_constant_parameter": {
+            "scale": 1.0000000109706138,
+            "difference_rms_rel": 1.8485774284054572e-08,
+            "shape_residual_rms_rel": 1.4878490653062005e-08
+          }
+        }
+      },
+      "unlensed": {
+        "EB": {
+          "compared_to_uniform_rotation": {
+            "scale": 1.0,
+            "difference_rms_rel": 2.5067015826211387e-15,
+            "shape_residual_rms_rel": 2.5067015826211387e-15
+          },
+          "constant_table_vs_constant_parameter": {
+            "scale": 1.0000000044451054,
+            "difference_rms_rel": 1.6874106897109267e-08,
+            "shape_residual_rms_rel": 1.6278099529055505e-08
+          }
+        },
+        "TB": {
+          "compared_to_uniform_rotation": {
+            "scale": 1.0000000000000018,
+            "difference_rms_rel": 3.82699108733479e-15,
+            "shape_residual_rms_rel": 3.4229634772994255e-15
+          },
+          "constant_table_vs_constant_parameter": {
+            "scale": 1.0000000113445406,
+            "difference_rms_rel": 1.8258711278583874e-08,
+            "shape_residual_rms_rel": 1.4306709675316491e-08
+          }
+        }
+      }
+    }
+  },
+  "records": [
+    {
+      "draw_id": 1752,
+      "log10_mass_eV": -31.316648907965288,
+      "beta_at_fiducial_peak_deg": 0.22699406047983273,
+      "elapsed_seconds": 4.505196707963478,
+      "reionization_2_20": {
+        "EB": {
+          "scale": 0.27466233768173914,
+          "difference_rms_rel": 0.7584129207249635,
+          "shape_residual_rms_rel": 0.2215297585997203
+        },
+        "TB": {
+          "scale": 0.6145675780915157,
+          "difference_rms_rel": 0.525234998853564,
+          "shape_residual_rms_rel": 0.35681038684778166
+        }
+      },
+      "acoustic_600_1500": {
+        "EB": {
+          "scale": 0.9999999860559965,
+          "difference_rms_rel": 2.0408960639282647e-08,
+          "shape_residual_rms_rel": 1.4902698822358706e-08
+        },
+        "TB": {
+          "scale": 0.9999999595526823,
+          "difference_rms_rel": 8.662991613217822e-08,
+          "shape_residual_rms_rel": 7.660781194232828e-08
+        }
+      }
+    },
+    {
+      "draw_id": 2528,
+      "log10_mass_eV": -31.60797151874676,
+      "beta_at_fiducial_peak_deg": 0.2592174198139942,
+      "elapsed_seconds": 4.47823458298808,
+      "reionization_2_20": {
+        "EB": {
+          "scale": 0.6317363438226348,
+          "difference_rms_rel": 0.40141848690112103,
+          "shape_residual_rms_rel": 0.1597456765138414
+        },
+        "TB": {
+          "scale": 0.791907182896043,
+          "difference_rms_rel": 0.3007607627126085,
+          "shape_residual_rms_rel": 0.21715067547030356
+        }
+      },
+      "acoustic_600_1500": {
+        "EB": {
+          "scale": 0.9999999998896232,
+          "difference_rms_rel": 1.575148528066284e-08,
+          "shape_residual_rms_rel": 1.5751098552056835e-08
+        },
+        "TB": {
+          "scale": 0.9999999825181441,
+          "difference_rms_rel": 3.4867814273647684e-08,
+          "shape_residual_rms_rel": 3.0168679084435974e-08
+        }
+      }
+    },
+    {
+      "draw_id": 5469,
+      "log10_mass_eV": -32.2264191000869,
+      "beta_at_fiducial_peak_deg": 0.2814734520360621,
+      "elapsed_seconds": 4.509616499999538,
+      "reionization_2_20": {
+        "EB": {
+          "scale": 0.9605659477659838,
+          "difference_rms_rel": 0.05186775874470236,
+          "shape_residual_rms_rel": 0.033693024821222536
+        },
+        "TB": {
+          "scale": 0.9693791969899216,
+          "difference_rms_rel": 0.05521368574504719,
+          "shape_residual_rms_rel": 0.04594472240171659
+        }
+      },
+      "acoustic_600_1500": {
+        "EB": {
+          "scale": 1.0000000047762945,
+          "difference_rms_rel": 1.9331623303508624e-08,
+          "shape_residual_rms_rel": 1.8732289538548287e-08
+        },
+        "TB": {
+          "scale": 1.0000000075298578,
+          "difference_rms_rel": 1.2894764852620412e-08,
+          "shape_residual_rms_rel": 1.0467864979632689e-08
+        }
+      }
+    },
+    {
+      "draw_id": 5829,
+      "log10_mass_eV": -32.24268518188664,
+      "beta_at_fiducial_peak_deg": 0.23311357809684188,
+      "elapsed_seconds": 4.537780249956995,
+      "reionization_2_20": {
+        "EB": {
+          "scale": 0.9623064161471703,
+          "difference_rms_rel": 0.04974648510464206,
+          "shape_residual_rms_rel": 0.03246392638908715
+        },
+        "TB": {
+          "scale": 0.9705821005013118,
+          "difference_rms_rel": 0.05326848858867988,
+          "shape_residual_rms_rel": 0.04440854721342946
+        }
+      },
+      "acoustic_600_1500": {
+        "EB": {
+          "scale": 1.0000000032151712,
+          "difference_rms_rel": 1.3239379124560126e-08,
+          "shape_residual_rms_rel": 1.2843046116207806e-08
+        },
+        "TB": {
+          "scale": 1.000000003840753,
+          "difference_rms_rel": 6.471270372433468e-09,
+          "shape_residual_rms_rel": 5.20825865484971e-09
+        }
+      }
+    },
+    {
+      "draw_id": 6317,
+      "log10_mass_eV": -32.168948152154606,
+      "beta_at_fiducial_peak_deg": 0.23876756212965233,
+      "elapsed_seconds": 4.316030209010933,
+      "reionization_2_20": {
+        "EB": {
+          "scale": 0.9522959300561289,
+          "difference_rms_rel": 0.061914117376807305,
+          "shape_residual_rms_rel": 0.03946745040333022
+        },
+        "TB": {
+          "scale": 0.9637089865499971,
+          "difference_rms_rel": 0.06434606188425346,
+          "shape_residual_rms_rel": 0.05313546859475219
+        }
+      },
+      "acoustic_600_1500": {
+        "EB": {
+          "scale": 1.0000000033151946,
+          "difference_rms_rel": 1.3870929728824129e-08,
+          "shape_residual_rms_rel": 1.3468933677183953e-08
+        },
+        "TB": {
+          "scale": 1.0000000032406895,
+          "difference_rms_rel": 5.375004404546451e-09,
+          "shape_residual_rms_rel": 4.28819361537281e-09
+        }
+      }
+    },
+    {
+      "draw_id": 7209,
+      "log10_mass_eV": -32.145870052603634,
+      "beta_at_fiducial_peak_deg": 0.27863630220462887,
+      "elapsed_seconds": 4.403458917047828,
+      "reionization_2_20": {
+        "EB": {
+          "scale": 0.9478303243851234,
+          "difference_rms_rel": 0.0672989224499924,
+          "shape_residual_rms_rel": 0.042514349450140335
+        },
+        "TB": {
+          "scale": 0.9606848359161825,
+          "difference_rms_rel": 0.0691773838982834,
+          "shape_residual_rms_rel": 0.05691948977347725
+        }
+      },
+      "acoustic_600_1500": {
+        "EB": {
+          "scale": 1.0000000045877135,
+          "difference_rms_rel": 1.8913675495636408e-08,
+          "shape_residual_rms_rel": 1.8348842129672526e-08
+        },
+        "TB": {
+          "scale": 1.000000006002426,
+          "difference_rms_rel": 1.0151812431694871e-08,
+          "shape_residual_rms_rel": 8.187196058884925e-09
+        }
+      }
+    },
+    {
+      "draw_id": 8244,
+      "log10_mass_eV": -30.992412257102902,
+      "beta_at_fiducial_peak_deg": 0.2409167168111851,
+      "elapsed_seconds": 4.394571124983486,
+      "reionization_2_20": {
+        "EB": {
+          "scale": 0.042145666027307835,
+          "difference_rms_rel": 0.9913611814171457,
+          "shape_residual_rms_rel": 0.2555622564279182
+        },
+        "TB": {
+          "scale": 0.48466002260237845,
+          "difference_rms_rel": 0.6786719814968974,
+          "shape_residual_rms_rel": 0.44161110285492594
+        }
+      },
+      "acoustic_600_1500": {
+        "EB": {
+          "scale": 0.9999999285752517,
+          "difference_rms_rel": 8.475631608521328e-08,
+          "shape_residual_rms_rel": 4.563045524377507e-08
+        },
+        "TB": {
+          "scale": 0.9999999426652794,
+          "difference_rms_rel": 1.86668943703016e-07,
+          "shape_residual_rms_rel": 1.7764578334060162e-07
+        }
+      }
+    },
+    {
+      "draw_id": 12017,
+      "log10_mass_eV": -32.12071530893639,
+      "beta_at_fiducial_peak_deg": 0.24467803157297702,
+      "elapsed_seconds": 4.411782958020922,
+      "reionization_2_20": {
+        "EB": {
+          "scale": 0.9418851399441673,
+          "difference_rms_rel": 0.0744413387383614,
+          "shape_residual_rms_rel": 0.04652070457173295
+        },
+        "TB": {
+          "scale": 0.9566897823399878,
+          "difference_rms_rel": 0.07553176195930875,
+          "shape_residual_rms_rel": 0.06188111271559399
+        }
+      },
+      "acoustic_600_1500": {
+        "EB": {
+          "scale": 1.0000000034222503,
+          "difference_rms_rel": 1.4547615902763967e-08,
+          "shape_residual_rms_rel": 1.4139353935521584e-08
+        },
+        "TB": {
+          "scale": 1.0000000026564526,
+          "difference_rms_rel": 4.3228308183548755e-09,
+          "shape_residual_rms_rel": 3.410297119213157e-09
+        }
+      }
+    },
+    {
+      "draw_id": 14097,
+      "log10_mass_eV": -30.239062925557086,
+      "beta_at_fiducial_peak_deg": 0.22393322653701736,
+      "elapsed_seconds": 4.949957499979064,
+      "reionization_2_20": {
+        "EB": {
+          "scale": 0.0943964829712319,
+          "difference_rms_rel": 0.9380149779244575,
+          "shape_residual_rms_rel": 0.24444706739035776
+        },
+        "TB": {
+          "scale": 0.5109834542404151,
+          "difference_rms_rel": 0.6451553179603952,
+          "shape_residual_rms_rel": 0.42081849087931306
+        }
+      },
+      "acoustic_600_1500": {
+        "EB": {
+          "scale": 0.9999975659842818,
+          "difference_rms_rel": 2.844651095619285e-06,
+          "shape_residual_rms_rel": 1.4722796407704924e-06
+        },
+        "TB": {
+          "scale": 0.999999690804196,
+          "difference_rms_rel": 4.331373117079448e-06,
+          "shape_residual_rms_rel": 4.320323024292321e-06
+        }
+      }
+    },
+    {
+      "draw_id": 15262,
+      "log10_mass_eV": -32.15757902360123,
+      "beta_at_fiducial_peak_deg": 0.22041316041445094,
+      "elapsed_seconds": 5.066214290971402,
+      "reionization_2_20": {
+        "EB": {
+          "scale": 0.950188776868686,
+          "difference_rms_rel": 0.06445866860088394,
+          "shape_residual_rms_rel": 0.04091163658375264
+        },
+        "TB": {
+          "scale": 0.9622792156982302,
+          "difference_rms_rel": 0.0666337655322045,
+          "shape_residual_rms_rel": 0.05492905552310325
+        }
+      },
+      "acoustic_600_1500": {
+        "EB": {
+          "scale": 1.0000000027677598,
+          "difference_rms_rel": 1.1802200598328463e-08,
+          "shape_residual_rms_rel": 1.147307481115696e-08
+        },
+        "TB": {
+          "scale": 1.000000001720988,
+          "difference_rms_rel": 2.759821222223779e-09,
+          "shape_residual_rms_rel": 2.1575017348327027e-09
+        }
+      }
+    },
+    {
+      "draw_id": 16856,
+      "log10_mass_eV": -32.03621519252611,
+      "beta_at_fiducial_peak_deg": 0.23745883155980538,
+      "elapsed_seconds": 5.067714583012275,
+      "reionization_2_20": {
+        "EB": {
+          "scale": 0.9103870011584158,
+          "difference_rms_rel": 0.11176079548360322,
+          "shape_residual_rms_rel": 0.06678312545655546
+        },
+        "TB": {
+          "scale": 0.936064437346563,
+          "difference_rms_rel": 0.10780699236832271,
+          "shape_residual_rms_rel": 0.08680202435250012
+        }
+      },
+      "acoustic_600_1500": {
+        "EB": {
+          "scale": 1.0000000029694094,
+          "difference_rms_rel": 1.3625660408074414e-08,
+          "shape_residual_rms_rel": 1.3298166462202957e-08
+        },
+        "TB": {
+          "scale": 0.9999999991322215,
+          "difference_rms_rel": 2.576142637591022e-09,
+          "shape_residual_rms_rel": 2.4255867076901723e-09
+        }
+      }
+    },
+    {
+      "draw_id": 17751,
+      "log10_mass_eV": -32.278896956749016,
+      "beta_at_fiducial_peak_deg": 0.22770201043961563,
+      "elapsed_seconds": 5.08113545802189,
+      "reionization_2_20": {
+        "EB": {
+          "scale": 0.9655267508602833,
+          "difference_rms_rel": 0.04581289617270927,
+          "shape_residual_rms_rel": 0.03017310970852139
+        },
+        "TB": {
+          "scale": 0.972816472388534,
+          "difference_rms_rel": 0.04964632130155115,
+          "shape_residual_rms_rel": 0.04154290607761469
+        }
+      },
+      "acoustic_600_1500": {
+        "EB": {
+          "scale": 1.000000003079307,
+          "difference_rms_rel": 1.263556646201825e-08,
+          "shape_residual_rms_rel": 1.2254607600295985e-08
+        },
+        "TB": {
+          "scale": 1.0000000037845542,
+          "difference_rms_rel": 6.39209793894744e-09,
+          "shape_residual_rms_rel": 5.151316903054787e-09
+        }
+      }
+    },
+    {
+      "draw_id": 18983,
+      "log10_mass_eV": -32.132977156539226,
+      "beta_at_fiducial_peak_deg": 0.24554599760385593,
+      "elapsed_seconds": 5.162898999988101,
+      "reionization_2_20": {
+        "EB": {
+          "scale": 0.9449081482981248,
+          "difference_rms_rel": 0.07081698282462355,
+          "shape_residual_rms_rel": 0.04449643730054816
+        },
+        "TB": {
+          "scale": 0.9587150615012605,
+          "difference_rms_rel": 0.07231733159639325,
+          "shape_residual_rms_rel": 0.05937466044010686
+        }
+      },
+      "acoustic_600_1500": {
+        "EB": {
+          "scale": 1.0000000034707468,
+          "difference_rms_rel": 1.4658582112330146e-08,
+          "shape_residual_rms_rel": 1.4241767696279614e-08
+        },
+        "TB": {
+          "scale": 1.0000000030184508,
+          "difference_rms_rel": 4.9566169895980546e-09,
+          "shape_residual_rms_rel": 3.931539953687531e-09
+        }
+      }
+    },
+    {
+      "draw_id": 24677,
+      "log10_mass_eV": -31.87469050921809,
+      "beta_at_fiducial_peak_deg": 0.225661329967543,
+      "elapsed_seconds": 5.049064582970459,
+      "reionization_2_20": {
+        "EB": {
+          "scale": 0.8226330825468652,
+          "difference_rms_rel": 0.20884561050201064,
+          "shape_residual_rms_rel": 0.11026089796083828
+        },
+        "TB": {
+          "scale": 0.8854880962507711,
+          "difference_rms_rel": 0.18029068172936352,
+          "shape_residual_rms_rel": 0.13925427755787606
+        }
+      },
+      "acoustic_600_1500": {
+        "EB": {
+          "scale": 1.0000000018277801,
+          "difference_rms_rel": 1.2099285051654451e-08,
+          "shape_residual_rms_rel": 1.1960431342125767e-08
+        },
+        "TB": {
+          "scale": 0.9999999913993523,
+          "difference_rms_rel": 1.662742230558642e-08,
+          "shape_residual_rms_rel": 1.4230250283370036e-08
+        }
+      }
+    },
+    {
+      "draw_id": 30507,
+      "log10_mass_eV": -31.405417998269602,
+      "beta_at_fiducial_peak_deg": 0.24581705351315483,
+      "elapsed_seconds": 5.059447500039823,
+      "reionization_2_20": {
+        "EB": {
+          "scale": 0.37740399029105626,
+          "difference_rms_rel": 0.6564066240318733,
+          "shape_residual_rms_rel": 0.20795159236567984
+        },
+        "TB": {
+          "scale": 0.6659628891031418,
+          "difference_rms_rel": 0.4617505261703438,
+          "shape_residual_rms_rel": 0.3187989287345073
+        }
+      },
+      "acoustic_600_1500": {
+        "EB": {
+          "scale": 0.9999999922484397,
+          "difference_rms_rel": 1.6909711169711612e-08,
+          "shape_residual_rms_rel": 1.5028361564243338e-08
+        },
+        "TB": {
+          "scale": 0.9999999667139072,
+          "difference_rms_rel": 6.888682540155557e-08,
+          "shape_residual_rms_rel": 6.031111643936868e-08
+        }
+      }
+    },
+    {
+      "draw_id": 33236,
+      "log10_mass_eV": -32.102876806454496,
+      "beta_at_fiducial_peak_deg": 0.27340656131072344,
+      "elapsed_seconds": 5.012934792030137,
+      "reionization_2_20": {
+        "EB": {
+          "scale": 0.9368671951031013,
+          "difference_rms_rel": 0.08044431265967195,
+          "shape_residual_rms_rel": 0.04985515404787335
+        },
+        "TB": {
+          "scale": 0.953343552785858,
+          "difference_rms_rel": 0.0808278609640867,
+          "shape_residual_rms_rel": 0.06600241693592512
+        }
+      },
+      "acoustic_600_1500": {
+        "EB": {
+          "scale": 1.0000000043269732,
+          "difference_rms_rel": 1.8181567746383785e-08,
+          "shape_residual_rms_rel": 1.765918200983289e-08
+        },
+        "TB": {
+          "scale": 1.0000000044814685,
+          "difference_rms_rel": 7.4474286501714396e-09,
+          "shape_residual_rms_rel": 5.94816225714037e-09
+        }
+      }
+    },
+    {
+      "draw_id": 34132,
+      "log10_mass_eV": -31.187261457897332,
+      "beta_at_fiducial_peak_deg": 0.25132013175108736,
+      "elapsed_seconds": 4.667173916997854,
+      "reionization_2_20": {
+        "EB": {
+          "scale": 0.15288337935816876,
+          "difference_rms_rel": 0.8796360490383573,
+          "shape_residual_rms_rel": 0.23696626299997897
+        },
+        "TB": {
+          "scale": 0.550843125626971,
+          "difference_rms_rel": 0.6021498477593018,
+          "shape_residual_rms_rel": 0.40105179386209117
+        }
+      },
+      "acoustic_600_1500": {
+        "EB": {
+          "scale": 0.9999999735961923,
+          "difference_rms_rel": 3.440388169507705e-08,
+          "shape_residual_rms_rel": 2.205597465600598e-08
+        },
+        "TB": {
+          "scale": 0.9999999540013422,
+          "difference_rms_rel": 1.1053246390689386e-07,
+          "shape_residual_rms_rel": 1.0050646288430918e-07
+        }
+      }
+    },
+    {
+      "draw_id": 35296,
+      "log10_mass_eV": -32.35668193371698,
+      "beta_at_fiducial_peak_deg": 0.2461179411589494,
+      "elapsed_seconds": 4.79072387504857,
+      "reionization_2_20": {
+        "EB": {
+          "scale": 0.9702965326548073,
+          "difference_rms_rel": 0.0399421802188769,
+          "shape_residual_rms_rel": 0.026703591299866644
+        },
+        "TB": {
+          "scale": 0.9761669279436412,
+          "difference_rms_rel": 0.044170378808163054,
+          "shape_residual_rms_rel": 0.03718880262139438
+        }
+      },
+      "acoustic_600_1500": {
+        "EB": {
+          "scale": 1.000000003662359,
+          "difference_rms_rel": 1.4783403098752676e-08,
+          "shape_residual_rms_rel": 1.4322574167008939e-08
+        },
+        "TB": {
+          "scale": 1.0000000056398863,
+          "difference_rms_rel": 9.657807903755476e-09,
+          "shape_residual_rms_rel": 7.839957536838084e-09
+        }
+      }
+    },
+    {
+      "draw_id": 36883,
+      "log10_mass_eV": -31.021771458803737,
+      "beta_at_fiducial_peak_deg": 0.23134637494466612,
+      "elapsed_seconds": 4.7725733339902945,
+      "reionization_2_20": {
+        "EB": {
+          "scale": 0.03809838556958039,
+          "difference_rms_rel": 0.9956834672001345,
+          "shape_residual_rms_rel": 0.25715919390881975
+        },
+        "TB": {
+          "scale": 0.4838883964975926,
+          "difference_rms_rel": 0.6810378034603567,
+          "shape_residual_rms_rel": 0.44434367607999237
+        }
+      },
+      "acoustic_600_1500": {
+        "EB": {
+          "scale": 0.999999937241767,
+          "difference_rms_rel": 7.457687002615765e-08,
+          "shape_residual_rms_rel": 4.0287885534661526e-08
+        },
+        "TB": {
+          "scale": 0.9999999426515016,
+          "difference_rms_rel": 1.7401784102666504e-07,
+          "shape_residual_rms_rel": 1.6429655725682517e-07
+        }
+      }
+    },
+    {
+      "draw_id": 37433,
+      "log10_mass_eV": -31.09249071862046,
+      "beta_at_fiducial_peak_deg": 0.240502698102404,
+      "elapsed_seconds": 4.783260458032601,
+      "reionization_2_20": {
+        "EB": {
+          "scale": 0.06165657823385179,
+          "difference_rms_rel": 0.9720525614983627,
+          "shape_residual_rms_rel": 0.25376722629946696
+        },
+        "TB": {
+          "scale": 0.49972717433929326,
+          "difference_rms_rel": 0.6641248949221453,
+          "shape_residual_rms_rel": 0.4367939742725428
+        }
+      },
+      "acoustic_600_1500": {
+        "EB": {
+          "scale": 0.9999999556692143,
+          "difference_rms_rel": 5.37301737044163e-08,
+          "shape_residual_rms_rel": 3.0359726734103994e-08
+        },
+        "TB": {
+          "scale": 0.9999999464511776,
+          "difference_rms_rel": 1.4409702254666172e-07,
+          "shape_residual_rms_rel": 1.3377770946078529e-07
+        }
+      }
+    },
+    {
+      "draw_id": 37542,
+      "log10_mass_eV": -32.165577465433884,
+      "beta_at_fiducial_peak_deg": 0.23880771110592733,
+      "elapsed_seconds": 4.552745208959095,
+      "reionization_2_20": {
+        "EB": {
+          "scale": 0.9516698949491218,
+          "difference_rms_rel": 0.06267378689177633,
+          "shape_residual_rms_rel": 0.03990243738328342
+        },
+        "TB": {
+          "scale": 0.9632815645741383,
+          "difference_rms_rel": 0.06503308601211985,
+          "shape_residual_rms_rel": 0.0536754951177592
+        }
+      },
+      "acoustic_600_1500": {
+        "EB": {
+          "scale": 1.000000003312107,
+          "difference_rms_rel": 1.3874262924168044e-08,
+          "shape_residual_rms_rel": 1.3473125823265063e-08
+        },
+        "TB": {
+          "scale": 1.0000000031807232,
+          "difference_rms_rel": 5.268101478366868e-09,
+          "shape_residual_rms_rel": 4.199511111427943e-09
+        }
+      }
+    },
+    {
+      "draw_id": 38190,
+      "log10_mass_eV": -32.085518669165296,
+      "beta_at_fiducial_peak_deg": 0.26757278577429316,
+      "elapsed_seconds": 4.771496000001207,
+      "reionization_2_20": {
+        "EB": {
+          "scale": 0.9312044641362114,
+          "difference_rms_rel": 0.08719416564642894,
+          "shape_residual_rms_rel": 0.05357235077902664
+        },
+        "TB": {
+          "scale": 0.9495947898168728,
+          "difference_rms_rel": 0.08673519453874037,
+          "shape_residual_rms_rel": 0.07058547129592521
+        }
+      },
+      "acoustic_600_1500": {
+        "EB": {
+          "scale": 1.0000000040863912,
+          "difference_rms_rel": 1.739574682091674e-08,
+          "shape_residual_rms_rel": 1.6908974387853628e-08
+        },
+        "TB": {
+          "scale": 1.000000003446188,
+          "difference_rms_rel": 5.6350381599600125e-09,
+          "shape_residual_rms_rel": 4.458412722829327e-09
+        }
+      }
+    },
+    {
+      "draw_id": 39148,
+      "log10_mass_eV": -32.22876855581349,
+      "beta_at_fiducial_peak_deg": 0.23118038671261062,
+      "elapsed_seconds": 4.8085745419957675,
+      "reionization_2_20": {
+        "EB": {
+          "scale": 0.960840239649089,
+          "difference_rms_rel": 0.05153094075326028,
+          "shape_residual_rms_rel": 0.03349553737701851
+        },
+        "TB": {
+          "scale": 0.9695709642556762,
+          "difference_rms_rel": 0.05490140224530572,
+          "shape_residual_rms_rel": 0.04569724009359343
+        }
+      },
+      "acoustic_600_1500": {
+        "EB": {
+          "scale": 1.0000000031484213,
+          "difference_rms_rel": 1.3016296758717779e-08,
+          "shape_residual_rms_rel": 1.2629783197891101e-08
+        },
+        "TB": {
+          "scale": 1.000000003551715,
+          "difference_rms_rel": 5.9599684943541945e-09,
+          "shape_residual_rms_rel": 4.786078315257028e-09
+        }
+      }
+    },
+    {
+      "draw_id": 40316,
+      "log10_mass_eV": -30.84054893569273,
+      "beta_at_fiducial_peak_deg": 0.2409293492619216,
+      "elapsed_seconds": 4.811328542011324,
+      "reionization_2_20": {
+        "EB": {
+          "scale": 0.06681175658002364,
+          "difference_rms_rel": 0.9663879365747955,
+          "shape_residual_rms_rel": 0.2511281471679947
+        },
+        "TB": {
+          "scale": 0.49444810017775803,
+          "difference_rms_rel": 0.6647537682740824,
+          "shape_residual_rms_rel": 0.4316420380601434
+        }
+      },
+      "acoustic_600_1500": {
+        "EB": {
+          "scale": 0.9999998500214512,
+          "difference_rms_rel": 1.7598595701088313e-07,
+          "shape_residual_rms_rel": 9.207329684430794e-08
+        },
+        "TB": {
+          "scale": 0.9999999352883429,
+          "difference_rms_rel": 3.1503719365340183e-07,
+          "shape_residual_rms_rel": 3.083193714710167e-07
+        }
+      }
+    },
+    {
+      "draw_id": 44477,
+      "log10_mass_eV": -30.64691073276151,
+      "beta_at_fiducial_peak_deg": 0.2211224149064593,
+      "elapsed_seconds": 4.581114874978084,
+      "reionization_2_20": {
+        "EB": {
+          "scale": 0.112124630885267,
+          "difference_rms_rel": 0.9200994508986929,
+          "shape_residual_rms_rel": 0.24137176401446173
+        },
+        "TB": {
+          "scale": 0.5229377604348379,
+          "difference_rms_rel": 0.632074962931034,
+          "shape_residual_rms_rel": 0.4146448822128883
+        }
+      },
+      "acoustic_600_1500": {
+        "EB": {
+          "scale": 0.999999632219424,
+          "difference_rms_rel": 4.301124974965528e-07,
+          "shape_residual_rms_rel": 2.230116774419646e-07
+        },
+        "TB": {
+          "scale": 0.9999999130690427,
+          "difference_rms_rel": 6.905370027882131e-07,
+          "shape_residual_rms_rel": 6.850433277488139e-07
+        }
+      }
+    },
+    {
+      "draw_id": 45690,
+      "log10_mass_eV": -32.20877806748753,
+      "beta_at_fiducial_peak_deg": 0.26559259980993005,
+      "elapsed_seconds": 5.032878250000067,
+      "reionization_2_20": {
+        "EB": {
+          "scale": 0.9583965385757551,
+          "difference_rms_rel": 0.054512668874624005,
+          "shape_residual_rms_rel": 0.0352247507493776
+        },
+        "TB": {
+          "scale": 0.9678824064923157,
+          "difference_rms_rel": 0.05763402273734557,
+          "shape_residual_rms_rel": 0.04785541520208575
+        }
+      },
+      "acoustic_600_1500": {
+        "EB": {
+          "scale": 1.0000000042124046,
+          "difference_rms_rel": 1.7198496881584e-08,
+          "shape_residual_rms_rel": 1.6674649589173486e-08
+        },
+        "TB": {
+          "scale": 1.0000000059583285,
+          "difference_rms_rel": 1.0138736863029974e-08,
+          "shape_residual_rms_rel": 8.203188803874517e-09
+        }
+      }
+    },
+    {
+      "draw_id": 50571,
+      "log10_mass_eV": -30.048257898879065,
+      "beta_at_fiducial_peak_deg": 0.23472838297664264,
+      "elapsed_seconds": 4.994839958031662,
+      "reionization_2_20": {
+        "EB": {
+          "scale": 0.09432057636960266,
+          "difference_rms_rel": 0.9378356560784055,
+          "shape_residual_rms_rel": 0.24347587031269474
+        },
+        "TB": {
+          "scale": 0.509920789342233,
+          "difference_rms_rel": 0.6454398884962914,
+          "shape_residual_rms_rel": 0.42001787693283377
+        }
+      },
+      "acoustic_600_1500": {
+        "EB": {
+          "scale": 0.9999941443903204,
+          "difference_rms_rel": 6.843228085500203e-06,
+          "shape_residual_rms_rel": 3.5414129818919893e-06
+        },
+        "TB": {
+          "scale": 0.9999993248975297,
+          "difference_rms_rel": 1.0365608336767406e-05,
+          "shape_residual_rms_rel": 1.0343600574542057e-05
+        }
+      }
+    },
+    {
+      "draw_id": 50767,
+      "log10_mass_eV": -30.177530315239455,
+      "beta_at_fiducial_peak_deg": 0.221380782888974,
+      "elapsed_seconds": 5.095476291957311,
+      "reionization_2_20": {
+        "EB": {
+          "scale": 0.09503780832295732,
+          "difference_rms_rel": 0.9372604823479149,
+          "shape_residual_rms_rel": 0.2439275372034278
+        },
+        "TB": {
+          "scale": 0.5110590871751088,
+          "difference_rms_rel": 0.644710572252878,
+          "shape_residual_rms_rel": 0.4202243516749066
+        }
+      },
+      "acoustic_600_1500": {
+        "EB": {
+          "scale": 0.9999967739138923,
+          "difference_rms_rel": 3.7702769399077847e-06,
+          "shape_residual_rms_rel": 1.951244892759558e-06
+        },
+        "TB": {
+          "scale": 0.9999996058455849,
+          "difference_rms_rel": 5.728077684317314e-06,
+          "shape_residual_rms_rel": 5.714500525408302e-06
+        }
+      }
+    },
+    {
+      "draw_id": 54364,
+      "log10_mass_eV": -32.32514187591697,
+      "beta_at_fiducial_peak_deg": 0.23271990502750378,
+      "elapsed_seconds": 4.593983124999795,
+      "reionization_2_20": {
+        "EB": {
+          "scale": 0.9686525684764434,
+          "difference_rms_rel": 0.04197147814414759,
+          "shape_residual_rms_rel": 0.027909559553683353
+        },
+        "TB": {
+          "scale": 0.9750065806136621,
+          "difference_rms_rel": 0.04607285507981508,
+          "shape_residual_rms_rel": 0.03870448246113449
+        }
+      },
+      "acoustic_600_1500": {
+        "EB": {
+          "scale": 1.00000000324608,
+          "difference_rms_rel": 1.3208259693641171e-08,
+          "shape_residual_rms_rel": 1.2803167208661144e-08
+        },
+        "TB": {
+          "scale": 1.0000000044696473,
+          "difference_rms_rel": 7.605246599119397e-09,
+          "shape_residual_rms_rel": 6.153213058443607e-09
+        }
+      }
+    },
+    {
+      "draw_id": 55824,
+      "log10_mass_eV": -32.110282862154996,
+      "beta_at_fiducial_peak_deg": 0.2577318258207253,
+      "elapsed_seconds": 5.263312458992004,
+      "reionization_2_20": {
+        "EB": {
+          "scale": 0.9390259757746942,
+          "difference_rms_rel": 0.07786596895976713,
+          "shape_residual_rms_rel": 0.04842806512566066
+        },
+        "TB": {
+          "scale": 0.9547794475398493,
+          "difference_rms_rel": 0.0785592455944659,
+          "shape_residual_rms_rel": 0.064239059018407
+        }
+      },
+      "acoustic_600_1500": {
+        "EB": {
+          "scale": 1.00000000381633,
+          "difference_rms_rel": 1.6147402650361712e-08,
+          "shape_residual_rms_rel": 1.5689940665427503e-08
+        },
+        "TB": {
+          "scale": 1.0000000033968366,
+          "difference_rms_rel": 5.582852475475569e-09,
+          "shape_residual_rms_rel": 4.430546941067824e-09
+        }
+      }
+    },
+    {
+      "draw_id": 60995,
+      "log10_mass_eV": -32.089947822549114,
+      "beta_at_fiducial_peak_deg": 0.2683289847097938,
+      "elapsed_seconds": 5.275204750010744,
+      "reionization_2_20": {
+        "EB": {
+          "scale": 0.932778299961669,
+          "difference_rms_rel": 0.08531611458929167,
+          "shape_residual_rms_rel": 0.052536486869315766
+        },
+        "TB": {
+          "scale": 0.9506365920178671,
+          "difference_rms_rel": 0.08509273271873555,
+          "shape_residual_rms_rel": 0.06931108940084303
+        }
+      },
+      "acoustic_600_1500": {
+        "EB": {
+          "scale": 1.0000000041233421,
+          "difference_rms_rel": 1.749852919712412e-08,
+          "shape_residual_rms_rel": 1.700578056630695e-08
+        },
+        "TB": {
+          "scale": 1.0000000036605812,
+          "difference_rms_rel": 6.01004755669217e-09,
+          "shape_residual_rms_rel": 4.766636166779007e-09
+        }
+      }
+    },
+    {
+      "draw_id": 61049,
+      "log10_mass_eV": -30.738504526043478,
+      "beta_at_fiducial_peak_deg": 0.22380941731958137,
+      "elapsed_seconds": 5.177901625051163,
+      "reionization_2_20": {
+        "EB": {
+          "scale": 0.1052482540684729,
+          "difference_rms_rel": 0.9273437969273216,
+          "shape_residual_rms_rel": 0.24369208204630996
+        },
+        "TB": {
+          "scale": 0.5178247521902462,
+          "difference_rms_rel": 0.6379728825410306,
+          "shape_residual_rms_rel": 0.41775163585234953
+        }
+      },
+      "acoustic_600_1500": {
+        "EB": {
+          "scale": 0.9999997576077508,
+          "difference_rms_rel": 2.836739425776995e-07,
+          "shape_residual_rms_rel": 1.4736656101438666e-07
+        },
+        "TB": {
+          "scale": 0.9999999262119852,
+          "difference_rms_rel": 4.7215979896148803e-07,
+          "shape_residual_rms_rel": 4.6635845082230386e-07
+        }
+      }
+    },
+    {
+      "draw_id": 63222,
+      "log10_mass_eV": -32.09778296279763,
+      "beta_at_fiducial_peak_deg": 0.22222988382599426,
+      "elapsed_seconds": 4.4031902920105495,
+      "reionization_2_20": {
+        "EB": {
+          "scale": 0.9352525240735362,
+          "difference_rms_rel": 0.0823749652565333,
+          "shape_residual_rms_rel": 0.050925428443627616
+        },
+        "TB": {
+          "scale": 0.9522707349890704,
+          "difference_rms_rel": 0.08252381572594056,
+          "shape_residual_rms_rel": 0.0673208542985415
+        }
+      },
+      "acoustic_600_1500": {
+        "EB": {
+          "scale": 1.0000000027121203,
+          "difference_rms_rel": 1.1966581146232232e-08,
+          "shape_residual_rms_rel": 1.1655190692729478e-08
+        },
+        "TB": {
+          "scale": 1.0000000003836715,
+          "difference_rms_rel": 1.0147977498688782e-09,
+          "shape_residual_rms_rel": 9.39473522322117e-10
+        }
+      }
+    },
+    {
+      "draw_id": 65482,
+      "log10_mass_eV": -30.759234910601435,
+      "beta_at_fiducial_peak_deg": 0.23506858843191325,
+      "elapsed_seconds": 4.955813042004593,
+      "reionization_2_20": {
+        "EB": {
+          "scale": 0.09866400736058556,
+          "difference_rms_rel": 0.9340592143336449,
+          "shape_residual_rms_rel": 0.2450715084507116
+        },
+        "TB": {
+          "scale": 0.5136103478204975,
+          "difference_rms_rel": 0.6427433778165113,
+          "shape_residual_rms_rel": 0.42017157921458853
+        }
+      },
+      "acoustic_600_1500": {
+        "EB": {
+          "scale": 0.999999779928446,
+          "difference_rms_rel": 2.5768877175457503e-07,
+          "shape_residual_rms_rel": 1.3405974127855807e-07
+        },
+        "TB": {
+          "scale": 0.9999999290035304,
+          "difference_rms_rel": 4.3368918124064636e-07,
+          "shape_residual_rms_rel": 4.2783852941552054e-07
+        }
+      }
+    },
+    {
+      "draw_id": 67121,
+      "log10_mass_eV": -32.092093899123526,
+      "beta_at_fiducial_peak_deg": 0.28471299845039105,
+      "elapsed_seconds": 5.0382367499987595,
+      "reionization_2_20": {
+        "EB": {
+          "scale": 0.9335080510589923,
+          "difference_rms_rel": 0.08444576570352501,
+          "shape_residual_rms_rel": 0.052056777380866025
+        },
+        "TB": {
+          "scale": 0.9511193884428507,
+          "difference_rms_rel": 0.08433169168675472,
+          "shape_residual_rms_rel": 0.06872059397698009
+        }
+      },
+      "acoustic_600_1500": {
+        "EB": {
+          "scale": 1.0000000047013629,
+          "difference_rms_rel": 1.97194322367335e-08,
+          "shape_residual_rms_rel": 1.915080141984697e-08
+        },
+        "TB": {
+          "scale": 1.0000000051387983,
+          "difference_rms_rel": 8.56994369990739e-09,
+          "shape_residual_rms_rel": 6.858329542018603e-09
+        }
+      }
+    },
+    {
+      "draw_id": 67290,
+      "log10_mass_eV": -31.75951558188562,
+      "beta_at_fiducial_peak_deg": 0.23128523687237906,
+      "elapsed_seconds": 4.75883458298631,
+      "reionization_2_20": {
+        "EB": {
+          "scale": 0.7721476046405039,
+          "difference_rms_rel": 0.25842251054022686,
+          "shape_residual_rms_rel": 0.12192407425465063
+        },
+        "TB": {
+          "scale": 0.8622470160000791,
+          "difference_rms_rel": 0.20830967164299155,
+          "shape_residual_rms_rel": 0.1562595107477572
+        }
+      },
+      "acoustic_600_1500": {
+        "EB": {
+          "scale": 1.0000000012950692,
+          "difference_rms_rel": 1.2610059008225238e-08,
+          "shape_residual_rms_rel": 1.254338010014223e-08
+        },
+        "TB": {
+          "scale": 0.9999999890480837,
+          "difference_rms_rel": 2.136349675854382e-08,
+          "shape_residual_rms_rel": 1.8342696745860778e-08
+        }
+      }
+    },
+    {
+      "draw_id": 67368,
+      "log10_mass_eV": -32.213129867541916,
+      "beta_at_fiducial_peak_deg": 0.22141589125727087,
+      "elapsed_seconds": 5.549155624990817,
+      "reionization_2_20": {
+        "EB": {
+          "scale": 0.9589528427292733,
+          "difference_rms_rel": 0.053836020856653725,
+          "shape_residual_rms_rel": 0.03483458083098293
+        },
+        "TB": {
+          "scale": 0.9682656100184075,
+          "difference_rms_rel": 0.05701585959440187,
+          "shape_residual_rms_rel": 0.04736809831294419
+        }
+      },
+      "acoustic_600_1500": {
+        "EB": {
+          "scale": 1.0000000028563356,
+          "difference_rms_rel": 1.192975321078854e-08,
+          "shape_residual_rms_rel": 1.1582761343925867e-08
+        },
+        "TB": {
+          "scale": 1.0000000026716676,
+          "difference_rms_rel": 4.422482578343685e-09,
+          "shape_residual_rms_rel": 3.5242794507026974e-09
+        }
+      }
+    },
+    {
+      "draw_id": 70065,
+      "log10_mass_eV": -31.818059688218998,
+      "beta_at_fiducial_peak_deg": 0.2387815294375268,
+      "elapsed_seconds": 5.672540207975544,
+      "reionization_2_20": {
+        "EB": {
+          "scale": 0.8065127239765696,
+          "difference_rms_rel": 0.2235064197808809,
+          "shape_residual_rms_rel": 0.11188294642303717
+        },
+        "TB": {
+          "scale": 0.8792386027134782,
+          "difference_rms_rel": 0.18621532027352178,
+          "shape_residual_rms_rel": 0.1417491814084904
+        }
+      },
+      "acoustic_600_1500": {
+        "EB": {
+          "scale": 1.000000001972899,
+          "difference_rms_rel": 1.3533812636517601e-08,
+          "shape_residual_rms_rel": 1.3389240245575624e-08
+        },
+        "TB": {
+          "scale": 0.9999999917084974,
+          "difference_rms_rel": 1.633191491524069e-08,
+          "shape_residual_rms_rel": 1.4070622891120049e-08
+        }
+      }
+    },
+    {
+      "draw_id": 71190,
+      "log10_mass_eV": -32.22998578672515,
+      "beta_at_fiducial_peak_deg": 0.27465767994653617,
+      "elapsed_seconds": 5.578057042032015,
+      "reionization_2_20": {
+        "EB": {
+          "scale": 0.9609576579303665,
+          "difference_rms_rel": 0.05139262317615002,
+          "shape_residual_rms_rel": 0.033420012606872045
+        },
+        "TB": {
+          "scale": 0.9696482093226942,
+          "difference_rms_rel": 0.05478072758532937,
+          "shape_residual_rms_rel": 0.04560369412075171
+        }
+      },
+      "acoustic_600_1500": {
+        "EB": {
+          "scale": 1.0000000045394062,
+          "difference_rms_rel": 1.8403926800333788e-08,
+          "shape_residual_rms_rel": 1.7835310879327825e-08
+        },
+        "TB": {
+          "scale": 1.0000000069805373,
+          "difference_rms_rel": 1.1938415109491911e-08,
+          "shape_residual_rms_rel": 9.684929407809885e-09
+        }
+      }
+    },
+    {
+      "draw_id": 71392,
+      "log10_mass_eV": -30.751058608871837,
+      "beta_at_fiducial_peak_deg": 0.23527687603215844,
+      "elapsed_seconds": 5.518058332963847,
+      "reionization_2_20": {
+        "EB": {
+          "scale": 0.11083506630002804,
+          "difference_rms_rel": 0.9214942465446968,
+          "shape_residual_rms_rel": 0.24194496707578558
+        },
+        "TB": {
+          "scale": 0.5204425349788249,
+          "difference_rms_rel": 0.6340453869637676,
+          "shape_residual_rms_rel": 0.41477486721412876
+        }
+      },
+      "acoustic_600_1500": {
+        "EB": {
+          "scale": 0.9999997738874848,
+          "difference_rms_rel": 2.6474119672485435e-07,
+          "shape_residual_rms_rel": 1.376990625104721e-07
+        },
+        "TB": {
+          "scale": 0.9999999291040881,
+          "difference_rms_rel": 4.434311168143437e-07,
+          "shape_residual_rms_rel": 4.3772699833679857e-07
+        }
+      }
+    },
+    {
+      "draw_id": 71564,
+      "log10_mass_eV": -30.69417670226413,
+      "beta_at_fiducial_peak_deg": 0.22185655969139645,
+      "elapsed_seconds": 5.026009541994426,
+      "reionization_2_20": {
+        "EB": {
+          "scale": 0.10874957990344399,
+          "difference_rms_rel": 0.9237736934292249,
+          "shape_residual_rms_rel": 0.24296198334221733
+        },
+        "TB": {
+          "scale": 0.52082246080746,
+          "difference_rms_rel": 0.6350535357455135,
+          "shape_residual_rms_rel": 0.41675157971657406
+        }
+      },
+      "acoustic_600_1500": {
+        "EB": {
+          "scale": 0.9999997017320393,
+          "difference_rms_rel": 3.489169684491989e-07,
+          "shape_residual_rms_rel": 1.81050475232397e-07
+        },
+        "TB": {
+          "scale": 0.9999999202966774,
+          "difference_rms_rel": 5.692421334363219e-07,
+          "shape_residual_rms_rel": 5.636346217693401e-07
+        }
+      }
+    },
+    {
+      "draw_id": 74887,
+      "log10_mass_eV": -31.151213347004656,
+      "beta_at_fiducial_peak_deg": 0.23579056598645134,
+      "elapsed_seconds": 5.172735416039359,
+      "reionization_2_20": {
+        "EB": {
+          "scale": 0.09648658563217594,
+          "difference_rms_rel": 0.9371461323420733,
+          "shape_residual_rms_rel": 0.24880993432960732
+        },
+        "TB": {
+          "scale": 0.5202284479408159,
+          "difference_rms_rel": 0.6406785336250496,
+          "shape_residual_rms_rel": 0.42460362843794136
+        }
+      },
+      "acoustic_600_1500": {
+        "EB": {
+          "scale": 0.9999999666169531,
+          "difference_rms_rel": 4.1298538692469674e-08,
+          "shape_residual_rms_rel": 2.431340105183742e-08
+        },
+        "TB": {
+          "scale": 0.9999999489993753,
+          "difference_rms_rel": 1.2620284347363168e-07,
+          "shape_residual_rms_rel": 1.1543870205569368e-07
+        }
+      }
+    },
+    {
+      "draw_id": 74984,
+      "log10_mass_eV": -31.77926285516703,
+      "beta_at_fiducial_peak_deg": 0.2539210783549282,
+      "elapsed_seconds": 5.356296041980386,
+      "reionization_2_20": {
+        "EB": {
+          "scale": 0.7875887704943524,
+          "difference_rms_rel": 0.2423638366273029,
+          "shape_residual_rms_rel": 0.11671203401794103
+        },
+        "TB": {
+          "scale": 0.8702403556232573,
+          "difference_rms_rel": 0.19748887653031308,
+          "shape_residual_rms_rel": 0.1488767646223767
+        }
+      },
+      "acoustic_600_1500": {
+        "EB": {
+          "scale": 1.0000000021858342,
+          "difference_rms_rel": 1.5296697874446587e-08,
+          "shape_residual_rms_rel": 1.5139719109096912e-08
+        },
+        "TB": {
+          "scale": 0.9999999917771406,
+          "difference_rms_rel": 1.6493928604694146e-08,
+          "shape_residual_rms_rel": 1.4298051130383694e-08
+        }
+      }
+    },
+    {
+      "draw_id": 75926,
+      "log10_mass_eV": -31.12505282783822,
+      "beta_at_fiducial_peak_deg": 0.22470621297884974,
+      "elapsed_seconds": 5.365172458987217,
+      "reionization_2_20": {
+        "EB": {
+          "scale": 0.0967726122463789,
+          "difference_rms_rel": 0.9362551134964352,
+          "shape_residual_rms_rel": 0.24648311009071713
+        },
+        "TB": {
+          "scale": 0.5196240936055927,
+          "difference_rms_rel": 0.639763974775164,
+          "shape_residual_rms_rel": 0.4225363084704891
+        }
+      },
+      "acoustic_600_1500": {
+        "EB": {
+          "scale": 0.999999962512102,
+          "difference_rms_rel": 4.553508992392913e-08,
+          "shape_residual_rms_rel": 2.58476679327273e-08
+        },
+        "TB": {
+          "scale": 0.9999999480309357,
+          "difference_rms_rel": 1.3230316088135577e-07,
+          "shape_residual_rms_rel": 1.2166898827816312e-07
+        }
+      }
+    },
+    {
+      "draw_id": 75962,
+      "log10_mass_eV": -30.96436024969809,
+      "beta_at_fiducial_peak_deg": 0.23395787765916107,
+      "elapsed_seconds": 5.43502187501872,
+      "reionization_2_20": {
+        "EB": {
+          "scale": 0.02514875088583465,
+          "difference_rms_rel": 1.0089104192640337,
+          "shape_residual_rms_rel": 0.2599332148842847
+        },
+        "TB": {
+          "scale": 0.4742527089095816,
+          "difference_rms_rel": 0.6913459238208882,
+          "shape_residual_rms_rel": 0.44894205895064493
+        }
+      },
+      "acoustic_600_1500": {
+        "EB": {
+          "scale": 0.9999999164624465,
+          "difference_rms_rel": 9.864037080167083e-08,
+          "shape_residual_rms_rel": 5.245378814827215e-08
+        },
+        "TB": {
+          "scale": 0.999999939823955,
+          "difference_rms_rel": 2.0764989496887485e-07,
+          "shape_residual_rms_rel": 1.9873933300633065e-07
+        }
+      }
+    },
+    {
+      "draw_id": 77599,
+      "log10_mass_eV": -30.236480878900544,
+      "beta_at_fiducial_peak_deg": 0.22100073590304908,
+      "elapsed_seconds": 5.055874666024465,
+      "reionization_2_20": {
+        "EB": {
+          "scale": 0.09648945761834461,
+          "difference_rms_rel": 0.9358452223404193,
+          "shape_residual_rms_rel": 0.2438749269248394
+        },
+        "TB": {
+          "scale": 0.5121156131576066,
+          "difference_rms_rel": 0.6436630484487441,
+          "shape_residual_rms_rel": 0.4198463350009765
+        }
+      },
+      "acoustic_600_1500": {
+        "EB": {
+          "scale": 0.9999975410348005,
+          "difference_rms_rel": 2.87380202665405e-06,
+          "shape_residual_rms_rel": 1.4873561225277193e-06
+        },
+        "TB": {
+          "scale": 0.9999996880673313,
+          "difference_rms_rel": 4.37525503201811e-06,
+          "shape_residual_rms_rel": 4.364121286737068e-06
+        }
+      }
+    },
+    {
+      "draw_id": 78555,
+      "log10_mass_eV": -30.577241589937692,
+      "beta_at_fiducial_peak_deg": 0.229529628212705,
+      "elapsed_seconds": 5.166061958007049,
+      "reionization_2_20": {
+        "EB": {
+          "scale": 0.09631166203950559,
+          "difference_rms_rel": 0.9361154772960952,
+          "shape_residual_rms_rel": 0.2442530955126169
+        },
+        "TB": {
+          "scale": 0.5133569238066138,
+          "difference_rms_rel": 0.6429899198536124,
+          "shape_residual_rms_rel": 0.4202553431265246
+        }
+      },
+      "acoustic_600_1500": {
+        "EB": {
+          "scale": 0.9999994925456743,
+          "difference_rms_rel": 5.933277618564381e-07,
+          "shape_residual_rms_rel": 3.074539642200786e-07
+        },
+        "TB": {
+          "scale": 0.9999998978333006,
+          "difference_rms_rel": 9.362935523676353e-07,
+          "shape_residual_rms_rel": 9.307027353963771e-07
+        }
+      }
+    },
+    {
+      "draw_id": 81859,
+      "log10_mass_eV": -32.209251305100466,
+      "beta_at_fiducial_peak_deg": 0.22445262123054885,
+      "elapsed_seconds": 5.2162084160372615,
+      "reionization_2_20": {
+        "EB": {
+          "scale": 0.9584703185104709,
+          "difference_rms_rel": 0.05442014979832412,
+          "shape_residual_rms_rel": 0.035168711370340326
+        },
+        "TB": {
+          "scale": 0.9679355595224723,
+          "difference_rms_rel": 0.0575458872056295,
+          "shape_residual_rms_rel": 0.04778494314264812
+        }
+      },
+      "acoustic_600_1500": {
+        "EB": {
+          "scale": 1.0000000029385636,
+          "difference_rms_rel": 1.2260316242725712e-08,
+          "shape_residual_rms_rel": 1.190294910799794e-08
+        },
+        "TB": {
+          "scale": 1.0000000028334217,
+          "difference_rms_rel": 4.7002143351437655e-09,
+          "shape_residual_rms_rel": 3.750165057971197e-09
+        }
+      }
+    },
+    {
+      "draw_id": 85410,
+      "log10_mass_eV": -32.29676457178065,
+      "beta_at_fiducial_peak_deg": 0.27797130070920617,
+      "elapsed_seconds": 5.60206725000171,
+      "reionization_2_20": {
+        "EB": {
+          "scale": 0.9668638996968442,
+          "difference_rms_rel": 0.04416525344075983,
+          "shape_residual_rms_rel": 0.02919877511447597
+        },
+        "TB": {
+          "scale": 0.973755156074876,
+          "difference_rms_rel": 0.048110837840641366,
+          "shape_residual_rms_rel": 0.040321965292807446
+        }
+      },
+      "acoustic_600_1500": {
+        "EB": {
+          "scale": 1.0000000046948536,
+          "difference_rms_rel": 1.886561803682226e-08,
+          "shape_residual_rms_rel": 1.82721069783498e-08
+        },
+        "TB": {
+          "scale": 1.0000000078746625,
+          "difference_rms_rel": 1.3537650307139998e-08,
+          "shape_residual_rms_rel": 1.1011705697851562e-08
+        }
+      }
+    },
+    {
+      "draw_id": 85598,
+      "log10_mass_eV": -31.07077470416062,
+      "beta_at_fiducial_peak_deg": 0.24525872315499128,
+      "elapsed_seconds": 5.469023832993116,
+      "reionization_2_20": {
+        "EB": {
+          "scale": 0.060444857836935165,
+          "difference_rms_rel": 0.9730048474104374,
+          "shape_residual_rms_rel": 0.25293194325579266
+        },
+        "TB": {
+          "scale": 0.49816671341491786,
+          "difference_rms_rel": 0.6648837559638746,
+          "shape_residual_rms_rel": 0.4361579546676227
+        }
+      },
+      "acoustic_600_1500": {
+        "EB": {
+          "scale": 0.9999999513489914,
+          "difference_rms_rel": 5.8764832119279825e-08,
+          "shape_residual_rms_rel": 3.296035293894848e-08
+        },
+        "TB": {
+          "scale": 0.9999999463639255,
+          "difference_rms_rel": 1.5011050887304446e-07,
+          "shape_residual_rms_rel": 1.4020105702298693e-07
+        }
+      }
+    },
+    {
+      "draw_id": 89192,
+      "log10_mass_eV": -32.200436582896394,
+      "beta_at_fiducial_peak_deg": 0.22367129252765353,
+      "elapsed_seconds": 5.700505540997256,
+      "reionization_2_20": {
+        "EB": {
+          "scale": 0.9572817896601382,
+          "difference_rms_rel": 0.05586588652213957,
+          "shape_residual_rms_rel": 0.0360021080252796
+        },
+        "TB": {
+          "scale": 0.9671185384500482,
+          "difference_rms_rel": 0.05886378142771605,
+          "shape_residual_rms_rel": 0.04882370582318568
+        }
+      },
+      "acoustic_600_1500": {
+        "EB": {
+          "scale": 1.000000002908304,
+          "difference_rms_rel": 1.2171976276429115e-08,
+          "shape_residual_rms_rel": 1.1819423552564167e-08
+        },
+        "TB": {
+          "scale": 1.000000002658337,
+          "difference_rms_rel": 4.39135584312395e-09,
+          "shape_residual_rms_rel": 3.495318346918601e-09
+        }
+      }
+    },
+    {
+      "draw_id": 89858,
+      "log10_mass_eV": -30.489750829844603,
+      "beta_at_fiducial_peak_deg": 0.2372517617051975,
+      "elapsed_seconds": 5.8190924590453506,
+      "reionization_2_20": {
+        "EB": {
+          "scale": 0.0896574325609444,
+          "difference_rms_rel": 0.9429813544810877,
+          "shape_residual_rms_rel": 0.24594764647675588
+        },
+        "TB": {
+          "scale": 0.5086350779370041,
+          "difference_rms_rel": 0.6483128473787524,
+          "shape_residual_rms_rel": 0.4229303269362125
+        }
+      },
+      "acoustic_600_1500": {
+        "EB": {
+          "scale": 0.9999992363737851,
+          "difference_rms_rel": 8.926786076473217e-07,
+          "shape_residual_rms_rel": 4.623311585048984e-07
+        },
+        "TB": {
+          "scale": 0.9999998705449497,
+          "difference_rms_rel": 1.3872872432694978e-06,
+          "shape_residual_rms_rel": 1.381233971959152e-06
+        }
+      }
+    },
+    {
+      "draw_id": 91551,
+      "log10_mass_eV": -30.179614700069386,
+      "beta_at_fiducial_peak_deg": 0.2315473745734516,
+      "elapsed_seconds": 5.082574624975678,
+      "reionization_2_20": {
+        "EB": {
+          "scale": 0.09213971344438181,
+          "difference_rms_rel": 0.9402654291061844,
+          "shape_residual_rms_rel": 0.24472183651523224
+        },
+        "TB": {
+          "scale": 0.5095113827820956,
+          "difference_rms_rel": 0.6467708966684033,
+          "shape_residual_rms_rel": 0.42158452196080254
+        }
+      },
+      "acoustic_600_1500": {
+        "EB": {
+          "scale": 0.9999967952334299,
+          "difference_rms_rel": 3.7453809867011836e-06,
+          "shape_residual_rms_rel": 1.9383884974556627e-06
+        },
+        "TB": {
+          "scale": 0.9999996086340185,
+          "difference_rms_rel": 5.690696359294651e-06,
+          "shape_residual_rms_rel": 5.677222712044076e-06
+        }
+      }
+    },
+    {
+      "draw_id": 91831,
+      "log10_mass_eV": -32.07821185365094,
+      "beta_at_fiducial_peak_deg": 0.23571468140047142,
+      "elapsed_seconds": 4.62968745798571,
+      "reionization_2_20": {
+        "EB": {
+          "scale": 0.9284993687465403,
+          "difference_rms_rel": 0.09041498462017558,
+          "shape_residual_rms_rel": 0.05534012264373239
+        },
+        "TB": {
+          "scale": 0.94781130926007,
+          "difference_rms_rel": 0.08954013671436621,
+          "shape_residual_rms_rel": 0.07275834413783296
+        }
+      },
+      "acoustic_600_1500": {
+        "EB": {
+          "scale": 1.0000000030533058,
+          "difference_rms_rel": 1.3463636077885975e-08,
+          "shape_residual_rms_rel": 1.3112849431639253e-08
+        },
+        "TB": {
+          "scale": 1.0000000006958474,
+          "difference_rms_rel": 1.3125089749081351e-09,
+          "shape_residual_rms_rel": 1.1128683840590767e-09
+        }
+      }
+    },
+    {
+      "draw_id": 94471,
+      "log10_mass_eV": -31.612521690914193,
+      "beta_at_fiducial_peak_deg": 0.24124453795370718,
+      "elapsed_seconds": 4.959791708970442,
+      "reionization_2_20": {
+        "EB": {
+          "scale": 0.6334405826314786,
+          "difference_rms_rel": 0.39995143726932897,
+          "shape_residual_rms_rel": 0.1599854546896441
+        },
+        "TB": {
+          "scale": 0.792537033817842,
+          "difference_rms_rel": 0.30020184488915824,
+          "shape_residual_rms_rel": 0.2169798731167362
+        }
+      },
+      "acoustic_600_1500": {
+        "EB": {
+          "scale": 0.9999999993791665,
+          "difference_rms_rel": 1.3668184666196137e-08,
+          "shape_residual_rms_rel": 1.3654077707847147e-08
+        },
+        "TB": {
+          "scale": 0.9999999811726927,
+          "difference_rms_rel": 3.7099645152845445e-08,
+          "shape_residual_rms_rel": 3.1967423603656886e-08
+        }
+      }
+    },
+    {
+      "draw_id": 96755,
+      "log10_mass_eV": -32.13462574268763,
+      "beta_at_fiducial_peak_deg": 0.25527413832257395,
+      "elapsed_seconds": 5.080690915987361,
+      "reionization_2_20": {
+        "EB": {
+          "scale": 0.9453122632637732,
+          "difference_rms_rel": 0.07032940660251868,
+          "shape_residual_rms_rel": 0.044220774345679996
+        },
+        "TB": {
+          "scale": 0.9589878122726372,
+          "difference_rms_rel": 0.0718818328218152,
+          "shape_residual_rms_rel": 0.05903387457755876
+        }
+      },
+      "acoustic_600_1500": {
+        "EB": {
+          "scale": 1.000000003781521,
+          "difference_rms_rel": 1.5852736692433147e-08,
+          "shape_residual_rms_rel": 1.5395108298538302e-08
+        },
+        "TB": {
+          "scale": 1.0000000038155281,
+          "difference_rms_rel": 6.3359731885249256e-09,
+          "shape_residual_rms_rel": 5.058290377994574e-09
+        }
+      }
+    },
+    {
+      "draw_id": 98699,
+      "log10_mass_eV": -31.729988374635592,
+      "beta_at_fiducial_peak_deg": 0.23496678944083688,
+      "elapsed_seconds": 4.406447125016712,
+      "reionization_2_20": {
+        "EB": {
+          "scale": 0.7405239107150063,
+          "difference_rms_rel": 0.2917635605680748,
+          "shape_residual_rms_rel": 0.13340964869426264
+        },
+        "TB": {
+          "scale": 0.8454257324524479,
+          "difference_rms_rel": 0.23156757007284332,
+          "shape_residual_rms_rel": 0.17242486862856826
+        }
+      },
+      "acoustic_600_1500": {
+        "EB": {
+          "scale": 1.0000000010041774,
+          "difference_rms_rel": 1.2978258160887223e-08,
+          "shape_residual_rms_rel": 1.2939351350783287e-08
+        },
+        "TB": {
+          "scale": 0.9999999871320023,
+          "difference_rms_rel": 2.5077215618133708e-08,
+          "shape_residual_rms_rel": 2.152397230162588e-08
+        }
+      }
+    },
+    {
+      "draw_id": 98816,
+      "log10_mass_eV": -32.31062227557638,
+      "beta_at_fiducial_peak_deg": 0.2533016944805874,
+      "elapsed_seconds": 3.9276643749908544,
+      "reionization_2_20": {
+        "EB": {
+          "scale": 0.9677788448040594,
+          "difference_rms_rel": 0.04304334975204374,
+          "shape_residual_rms_rel": 0.028539921438502144
+        },
+        "TB": {
+          "scale": 0.9743949228220504,
+          "difference_rms_rel": 0.04706923696806445,
+          "shape_residual_rms_rel": 0.03949548191207509
+        }
+      },
+      "acoustic_600_1500": {
+        "EB": {
+          "scale": 1.000000003872533,
+          "difference_rms_rel": 1.5656838348773112e-08,
+          "shape_residual_rms_rel": 1.517036841058116e-08
+        },
+        "TB": {
+          "scale": 1.0000000059330998,
+          "difference_rms_rel": 1.0153579357136015e-08,
+          "shape_residual_rms_rel": 8.239751282600907e-09
+        }
+      }
+    }
+  ],
+  "elapsed_seconds": 81.36091300001135
+}

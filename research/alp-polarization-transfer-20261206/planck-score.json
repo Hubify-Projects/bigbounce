@@ -1,0 +1,2388 @@
+{
+  "likelihood": "Planck PR4 LoLLiPoP EE+BB+EB, ell 2\u201330",
+  "scope": "Fixed fiducial source cosmology, per-pair fixed recombination angle, profiled Planck amplitude with released prior. Instrument angle offsets are assumed stress cases.",
+  "fixture_chi2": 101.32637922258971,
+  "fixture_published_chi2": 101.33,
+  "max_signed_rotation_check_error_muK2": 6.938893903907228e-17,
+  "data_archive_sha256": "115564f7acc239f1d47ecac264c93baa702f15f814497211bd24f7ebf9f19a3c",
+  "scores": [
+    {
+      "draw_id": 1752,
+      "cases": [
+        {
+          "angle_deg": -0.1,
+          "constant": {
+            "score": 100.7855248519251,
+            "amplitude_calibration": 0.9988181958137317
+          },
+          "evolving": {
+            "score": 100.59938385171914,
+            "amplitude_calibration": 0.9988191611066506
+          },
+          "evolving_minus_constant": -0.18614100020596425
+        },
+        {
+          "angle_deg": 0.0,
+          "constant": {
+            "score": 100.87795423339784,
+            "amplitude_calibration": 0.9988175845562519
+          },
+          "evolving": {
+            "score": 100.68474631455484,
+            "amplitude_calibration": 0.9988185583244349
+          },
+          "evolving_minus_constant": -0.19320791884300093
+        },
+        {
+          "angle_deg": 0.1,
+          "constant": {
+            "score": 100.97588494722024,
+            "amplitude_calibration": 0.9988169636325231
+          },
+          "evolving": {
+            "score": 100.77561574859166,
+            "amplitude_calibration": 0.9988179458181653
+          },
+          "evolving_minus_constant": -0.2002691986285754
+        }
+      ]
+    },
+    {
+      "draw_id": 2528,
+      "cases": [
+        {
+          "angle_deg": -0.1,
+          "constant": {
+            "score": 100.81470793503159,
+            "amplitude_calibration": 0.9988179999045056
+          },
+          "evolving": {
+            "score": 100.72770247182672,
+            "amplitude_calibration": 0.9988184823947377
+          },
+          "evolving_minus_constant": -0.0870054632048749
+        },
+        {
+          "angle_deg": 0.0,
+          "constant": {
+            "score": 100.90891008729625,
+            "amplitude_calibration": 0.9988173855269965
+          },
+          "evolving": {
+            "score": 100.81802630297224,
+            "amplitude_calibration": 0.9988178714402277
+          },
+          "evolving_minus_constant": -0.09088378432400646
+        },
+        {
+          "angle_deg": 0.1,
+          "constant": {
+            "score": 101.0086133399397,
+            "amplitude_calibration": 0.9988167614988256
+          },
+          "evolving": {
+            "score": 100.91385402055458,
+            "amplitude_calibration": 0.9988172508047211
+          },
+          "evolving_minus_constant": -0.09475931938511906
+        }
+      ]
+    },
+    {
+      "draw_id": 5469,
+      "cases": [
+        {
+          "angle_deg": -0.1,
+          "constant": {
+            "score": 100.83519764098082,
+            "amplitude_calibration": 0.9988178640058392
+          },
+          "evolving": {
+            "score": 100.82727096103325,
+            "amplitude_calibration": 0.9988179140158572
+          },
+          "evolving_minus_constant": -0.007926679947573234
+        },
+        {
+          "angle_deg": 0.0,
+          "constant": {
+            "score": 100.93062418760115,
+            "amplitude_calibration": 0.9988172474762802
+          },
+          "evolving": {
+            "score": 100.92228778243344,
+            "amplitude_calibration": 0.9988172976313011
+          },
+          "evolving_minus_constant": -0.008336405167710836
+        },
+        {
+          "angle_deg": 0.1,
+          "constant": {
+            "score": 101.0315516191731,
+            "amplitude_calibration": 0.9988166213069334
+          },
+          "evolving": {
+            "score": 101.02280587180437,
+            "amplitude_calibration": 0.9988166716032726
+          },
+          "evolving_minus_constant": -0.008745747368735124
+        }
+      ]
+    },
+    {
+      "draw_id": 5829,
+      "cases": [
+        {
+          "angle_deg": -0.1,
+          "constant": {
+            "score": 100.79102305086181,
+            "amplitude_calibration": 0.9988181586862719
+          },
+          "evolving": {
+            "score": 100.7849179741826,
+            "amplitude_calibration": 0.998818198177983
+          },
+          "evolving_minus_constant": -0.006105076679205013
+        },
+        {
+          "angle_deg": 0.0,
+          "constant": {
+            "score": 100.8837890999779,
+            "amplitude_calibration": 0.9988175468358907
+          },
+          "evolving": {
+            "score": 100.8773599421668,
+            "amplitude_calibration": 0.9988175864419935
+          },
+          "evolving_minus_constant": -0.006429157811098207
+        },
+        {
+          "angle_deg": 0.1,
+          "constant": {
+            "score": 100.98205644466152,
+            "amplitude_calibration": 0.9988169253222061
+          },
+          "evolving": {
+            "score": 100.97530347604354,
+            "amplitude_calibration": 0.998816965039801
+          },
+          "evolving_minus_constant": -0.006752968617988131
+        }
+      ]
+    },
+    {
+      "draw_id": 6317,
+      "cases": [
+        {
+          "angle_deg": -0.1,
+          "constant": {
+            "score": 100.79612129326634,
+            "amplitude_calibration": 0.9988181243509096
+          },
+          "evolving": {
+            "score": 100.78806826232746,
+            "amplitude_calibration": 0.9988181758533358
+          },
+          "evolving_minus_constant": -0.008053030938881989
+        },
+        {
+          "angle_deg": 0.0,
+          "constant": {
+            "score": 100.88919839794015,
+            "amplitude_calibration": 0.9988175119528885
+          },
+          "evolving": {
+            "score": 100.88072286061694,
+            "amplitude_calibration": 0.9988175636146474
+          },
+          "evolving_minus_constant": -0.00847553732320705
+        },
+        {
+          "angle_deg": 0.1,
+          "constant": {
+            "score": 100.9877767611681,
+            "amplitude_calibration": 0.9988168898942917
+          },
+          "evolving": {
+            "score": 100.97887906827873,
+            "amplitude_calibration": 0.9988169417116342
+          },
+          "evolving_minus_constant": -0.00889769288937714
+        }
+      ]
+    },
+    {
+      "draw_id": 7209,
+      "cases": [
+        {
+          "angle_deg": -0.1,
+          "constant": {
+            "score": 100.83257050323164,
+            "amplitude_calibration": 0.9988178813565999
+          },
+          "evolving": {
+            "score": 100.82203117106219,
+            "amplitude_calibration": 0.9988179473028181
+          },
+          "evolving_minus_constant": -0.010539332169443583
+        },
+        {
+          "angle_deg": 0.0,
+          "constant": {
+            "score": 100.92784096824522,
+            "amplitude_calibration": 0.9988172651012474
+          },
+          "evolving": {
+            "score": 100.91676139658276,
+            "amplitude_calibration": 0.9988173312546159
+          },
+          "evolving_minus_constant": -0.01107957166246365
+        },
+        {
+          "angle_deg": 0.1,
+          "constant": {
+            "score": 101.02861234818222,
+            "amplitude_calibration": 0.9988166392047153
+          },
+          "evolving": {
+            "score": 101.01699302802112,
+            "amplitude_calibration": 0.9988167055604282
+          },
+          "evolving_minus_constant": -0.011619320161102564
+        }
+      ]
+    },
+    {
+      "draw_id": 8244,
+      "cases": [
+        {
+          "angle_deg": -0.1,
+          "constant": {
+            "score": 100.79806381624586,
+            "amplitude_calibration": 0.9988181112914402
+          },
+          "evolving": {
+            "score": 100.497360177827,
+            "amplitude_calibration": 0.9988196158136935
+          },
+          "evolving_minus_constant": -0.3007036384188524
+        },
+        {
+          "angle_deg": 0.0,
+          "constant": {
+            "score": 100.89125915710244,
+            "amplitude_calibration": 0.9988174986852933
+          },
+          "evolving": {
+            "score": 100.58032830307927,
+            "amplitude_calibration": 0.9988190171332916
+          },
+          "evolving_minus_constant": -0.31093085402316945
+        },
+        {
+          "angle_deg": 0.1,
+          "constant": {
+            "score": 100.98995574168076,
+            "amplitude_calibration": 0.9988168764196096
+          },
+          "evolving": {
+            "score": 100.66880744342109,
+            "amplitude_calibration": 0.9988184087029396
+          },
+          "evolving_minus_constant": -0.32114829825967206
+        }
+      ]
+    },
+    {
+      "draw_id": 12017,
+      "cases": [
+        {
+          "angle_deg": -0.1,
+          "constant": {
+            "score": 100.80146961255815,
+            "amplitude_calibration": 0.9988180884247918
+          },
+          "evolving": {
+            "score": 100.79126964952832,
+            "amplitude_calibration": 0.9988181530321335
+          },
+          "evolving_minus_constant": -0.010199963029833725
+        },
+        {
+          "angle_deg": 0.0,
+          "constant": {
+            "score": 100.89487188263571,
+            "amplitude_calibration": 0.9988174754544495
+          },
+          "evolving": {
+            "score": 100.88414200875786,
+            "amplitude_calibration": 0.9988175402724131
+          },
+          "evolving_minus_constant": -0.010729873877849627
+        },
+        {
+          "angle_deg": 0.1,
+          "constant": {
+            "score": 100.99377536946342,
+            "amplitude_calibration": 0.9988168528263897
+          },
+          "evolving": {
+            "score": 100.98251602419732,
+            "amplitude_calibration": 0.9988169178503035
+          },
+          "evolving_minus_constant": -0.011259345266097398
+        }
+      ]
+    },
+    {
+      "draw_id": 14097,
+      "cases": [
+        {
+          "angle_deg": -0.1,
+          "constant": {
+            "score": 100.7827825160017,
+            "amplitude_calibration": 0.9988182143703378
+          },
+          "evolving": {
+            "score": 100.52463872464375,
+            "amplitude_calibration": 0.9988195153974071
+          },
+          "evolving_minus_constant": -0.25814379135795207
+        },
+        {
+          "angle_deg": 0.0,
+          "constant": {
+            "score": 100.87504350432494,
+            "amplitude_calibration": 0.9988176034094792
+          },
+          "evolving": {
+            "score": 100.6079579506069,
+            "amplitude_calibration": 0.9988189163771118
+          },
+          "evolving_minus_constant": -0.267085553718033
+        },
+        {
+          "angle_deg": 0.1,
+          "constant": {
+            "score": 100.97280584211595,
+            "amplitude_calibration": 0.998816982780901
+          },
+          "evolving": {
+            "score": 100.69678675740775,
+            "amplitude_calibration": 0.9988183076110141
+          },
+          "evolving_minus_constant": -0.2760190847081958
+        }
+      ]
+    },
+    {
+      "draw_id": 15262,
+      "cases": [
+        {
+          "angle_deg": -0.1,
+          "constant": {
+            "score": 100.77963510593067,
+            "amplitude_calibration": 0.9988182356998314
+          },
+          "evolving": {
+            "score": 100.7719245867022,
+            "amplitude_calibration": 0.9988182853691534
+          },
+          "evolving_minus_constant": -0.0077105192284676605
+        },
+        {
+          "angle_deg": 0.0,
+          "constant": {
+            "score": 100.87170243613708,
+            "amplitude_calibration": 0.9988176250801524
+          },
+          "evolving": {
+            "score": 100.86358419518466,
+            "amplitude_calibration": 0.9988176749056938
+          },
+          "evolving_minus_constant": -0.008118240952427414
+        },
+        {
+          "angle_deg": 0.1,
+          "constant": {
+            "score": 100.96927113444404,
+            "amplitude_calibration": 0.9988170047910638
+          },
+          "evolving": {
+            "score": 100.96074549320717,
+            "amplitude_calibration": 0.9988170547692226
+          },
+          "evolving_minus_constant": -0.008525641236872161
+        }
+      ]
+    },
+    {
+      "draw_id": 16856,
+      "cases": [
+        {
+          "angle_deg": -0.1,
+          "constant": {
+            "score": 100.79493963619232,
+            "amplitude_calibration": 0.9988181323012942
+          },
+          "evolving": {
+            "score": 100.77936716911243,
+            "amplitude_calibration": 0.9988182298921581
+          },
+          "evolving_minus_constant": -0.015572467079891794
+        },
+        {
+          "angle_deg": 0.0,
+          "constant": {
+            "score": 100.88794474073526,
+            "amplitude_calibration": 0.998817520030022
+          },
+          "evolving": {
+            "score": 100.87157126346555,
+            "amplitude_calibration": 0.9988176179769418
+          },
+          "evolving_minus_constant": -0.016373477269709724
+        },
+        {
+          "angle_deg": 0.1,
+          "constant": {
+            "score": 100.98645111265922,
+            "amplitude_calibration": 0.9988168980975425
+          },
+          "evolving": {
+            "score": 100.9692772521806,
+            "amplitude_calibration": 0.9988169963935819
+          },
+          "evolving_minus_constant": -0.01717386047862135
+        }
+      ]
+    },
+    {
+      "draw_id": 17751,
+      "cases": [
+        {
+          "angle_deg": -0.1,
+          "constant": {
+            "score": 100.7861598694045,
+            "amplitude_calibration": 0.9988181915204196
+          },
+          "evolving": {
+            "score": 100.78075426990937,
+            "amplitude_calibration": 0.9988182267084142
+          },
+          "evolving_minus_constant": -0.0054055994951340836
+        },
+        {
+          "angle_deg": 0.0,
+          "constant": {
+            "score": 100.87862819904662,
+            "amplitude_calibration": 0.9988175801943397
+          },
+          "evolving": {
+            "score": 100.87293375570495,
+            "amplitude_calibration": 0.9988176154815579
+          },
+          "evolving_minus_constant": -0.005694443341667466
+        },
+        {
+          "angle_deg": 0.1,
+          "constant": {
+            "score": 100.97659785695731,
+            "amplitude_calibration": 0.9988169592023514
+          },
+          "evolving": {
+            "score": 100.97061480910925,
+            "amplitude_calibration": 0.9988169945862015
+          },
+          "evolving_minus_constant": -0.005983047848062029
+        }
+      ]
+    },
+    {
+      "draw_id": 18983,
+      "cases": [
+        {
+          "angle_deg": -0.1,
+          "constant": {
+            "score": 100.80225664395716,
+            "amplitude_calibration": 0.9988180831461034
+          },
+          "evolving": {
+            "score": 100.79257873935445,
+            "amplitude_calibration": 0.9988181445343157
+          },
+          "evolving_minus_constant": -0.009677904602710896
+        },
+        {
+          "angle_deg": 0.0,
+          "constant": {
+            "score": 100.89570666524443,
+            "amplitude_calibration": 0.9988174700917285
+          },
+          "evolving": {
+            "score": 100.88552527336665,
+            "amplitude_calibration": 0.9988175316771445
+          },
+          "evolving_minus_constant": -0.010181391877779333
+        },
+        {
+          "angle_deg": 0.1,
+          "constant": {
+            "score": 100.9946578968751,
+            "amplitude_calibration": 0.9988168473800562
+          },
+          "evolving": {
+            "score": 100.98397343806101,
+            "amplitude_calibration": 0.9988169091582269
+          },
+          "evolving_minus_constant": -0.010684458814083087
+        }
+      ]
+    },
+    {
+      "draw_id": 24677,
+      "cases": [
+        {
+          "angle_deg": -0.1,
+          "constant": {
+            "score": 100.78433016644126,
+            "amplitude_calibration": 0.9988182038946598
+          },
+          "evolving": {
+            "score": 100.75341704306207,
+            "amplitude_calibration": 0.9988183916550541
+          },
+          "evolving_minus_constant": -0.030913123379193053
+        },
+        {
+          "angle_deg": 0.0,
+          "constant": {
+            "score": 100.87668622716039,
+            "amplitude_calibration": 0.9988175927663276
+          },
+          "evolving": {
+            "score": 100.84422821725904,
+            "amplitude_calibration": 0.9988177814169855
+          },
+          "evolving_minus_constant": -0.032458009901347395
+        },
+        {
+          "angle_deg": 0.1,
+          "constant": {
+            "score": 100.97454362778727,
+            "amplitude_calibration": 0.998816971971106
+          },
+          "evolving": {
+            "score": 100.94054180171197,
+            "amplitude_calibration": 0.998817161499279
+          },
+          "evolving_minus_constant": -0.034001826075297004
+        }
+      ]
+    },
+    {
+      "draw_id": 30507,
+      "cases": [
+        {
+          "angle_deg": -0.1,
+          "constant": {
+            "score": 100.8025025098298,
+            "amplitude_calibration": 0.9988180814974794
+          },
+          "evolving": {
+            "score": 100.64000323178351,
+            "amplitude_calibration": 0.9988189376249179
+          },
+          "evolving_minus_constant": -0.16249927804628328
+        },
+        {
+          "angle_deg": 0.0,
+          "constant": {
+            "score": 100.89596744327159,
+            "amplitude_calibration": 0.9988174684168627
+          },
+          "evolving": {
+            "score": 100.72699910616923,
+            "amplitude_calibration": 0.9988183317548542
+          },
+          "evolving_minus_constant": -0.16896833710235626
+        },
+        {
+          "angle_deg": 0.1,
+          "constant": {
+            "score": 100.99493358504252,
+            "amplitude_calibration": 0.9988168456790798
+          },
+          "evolving": {
+            "score": 100.81950114736993,
+            "amplitude_calibration": 0.9988177161758842
+          },
+          "evolving_minus_constant": -0.17543243767258332
+        }
+      ]
+    },
+    {
+      "draw_id": 33236,
+      "cases": [
+        {
+          "angle_deg": -0.1,
+          "constant": {
+            "score": 100.82773948424624,
+            "amplitude_calibration": 0.9988179133189554
+          },
+          "evolving": {
+            "score": 100.81512429195513,
+            "amplitude_calibration": 0.9988179919607744
+          },
+          "evolving_minus_constant": -0.012615192291107746
+        },
+        {
+          "angle_deg": 0.0,
+          "constant": {
+            "score": 100.92272224156521,
+            "amplitude_calibration": 0.9988172975691508
+          },
+          "evolving": {
+            "score": 100.90946267142641,
+            "amplitude_calibration": 0.9988173764712143
+          },
+          "evolving_minus_constant": -0.013259570138799859
+        },
+        {
+          "angle_deg": 0.1,
+          "constant": {
+            "score": 101.02320596713248,
+            "amplitude_calibration": 0.9988166721756068
+          },
+          "evolving": {
+            "score": 101.00930258871756,
+            "amplitude_calibration": 0.9988167513322257
+          },
+          "evolving_minus_constant": -0.013903378414923395
+        }
+      ]
+    },
+    {
+      "draw_id": 34132,
+      "cases": [
+        {
+          "angle_deg": -0.1,
+          "constant": {
+            "score": 100.80750291131133,
+            "amplitude_calibration": 0.9988180480110803
+          },
+          "evolving": {
+            "score": 100.54542339656028,
+            "amplitude_calibration": 0.9988193742682268
+          },
+          "evolving_minus_constant": -0.2620795147510506
+        },
+        {
+          "angle_deg": 0.0,
+          "constant": {
+            "score": 100.9012705963994,
+            "amplitude_calibration": 0.9988174343977703
+          },
+          "evolving": {
+            "score": 100.6298875065614,
+            "amplitude_calibration": 0.9988187726786312
+          },
+          "evolving_minus_constant": -0.27138308983799675
+        },
+        {
+          "angle_deg": 0.1,
+          "constant": {
+            "score": 101.00053944746377,
+            "amplitude_calibration": 0.9988168111299611
+          },
+          "evolving": {
+            "score": 100.71986120272906,
+            "amplitude_calibration": 0.9988181613548883
+          },
+          "evolving_minus_constant": -0.2806782447347018
+        }
+      ]
+    },
+    {
+      "draw_id": 35296,
+      "cases": [
+        {
+          "angle_deg": -0.1,
+          "constant": {
+            "score": 100.80277548242489,
+            "amplitude_calibration": 0.9988180796673282
+          },
+          "evolving": {
+            "score": 100.79774444098395,
+            "amplitude_calibration": 0.9988181123173148
+          },
+          "evolving_minus_constant": -0.005031041440943795
+        },
+        {
+          "angle_deg": 0.0,
+          "constant": {
+            "score": 100.89625696921354,
+            "amplitude_calibration": 0.9988174665575823
+          },
+          "evolving": {
+            "score": 100.89095799933499,
+            "amplitude_calibration": 0.9988174992949342
+          },
+          "evolving_minus_constant": -0.005298969878552384
+        },
+        {
+          "angle_deg": 0.1,
+          "constant": {
+            "score": 100.99523966208668,
+            "amplitude_calibration": 0.9988168437908156
+          },
+          "evolving": {
+            "score": 100.98967299917162,
+            "amplitude_calibration": 0.9988168766131086
+          },
+          "evolving_minus_constant": -0.005566662915057918
+        }
+      ]
+    },
+    {
+      "draw_id": 36883,
+      "cases": [
+        {
+          "angle_deg": -0.1,
+          "constant": {
+            "score": 100.78943315728442,
+            "amplitude_calibration": 0.9988181694117284
+          },
+          "evolving": {
+            "score": 100.50111256499048,
+            "amplitude_calibration": 0.9988196152016252
+          },
+          "evolving_minus_constant": -0.28832059229394247
+        },
+        {
+          "angle_deg": 0.0,
+          "constant": {
+            "score": 100.88210198308887,
+            "amplitude_calibration": 0.9988175577325479
+          },
+          "evolving": {
+            "score": 100.5839270899877,
+            "amplitude_calibration": 0.9988190169053264
+          },
+          "evolving_minus_constant": -0.2981748931011765
+        },
+        {
+          "angle_deg": 0.1,
+          "constant": {
+            "score": 100.98027211543305,
+            "amplitude_calibration": 0.9988169363892132
+          },
+          "evolving": {
+            "score": 100.67225218190877,
+            "amplitude_calibration": 0.99881840885816
+          },
+          "evolving_minus_constant": -0.30801993352427814
+        }
+      ]
+    },
+    {
+      "draw_id": 37433,
+      "cases": [
+        {
+          "angle_deg": -0.1,
+          "constant": {
+            "score": 100.79768940599152,
+            "amplitude_calibration": 0.998818113807599
+          },
+          "evolving": {
+            "score": 100.50975880206131,
+            "amplitude_calibration": 0.998819561370342
+          },
+          "evolving_minus_constant": -0.28793060393020653
+        },
+        {
+          "angle_deg": 0.0,
+          "constant": {
+            "score": 100.89086196953299,
+            "amplitude_calibration": 0.9988175012415442
+          },
+          "evolving": {
+            "score": 100.59297805284588,
+            "amplitude_calibration": 0.9988189621274174
+          },
+          "evolving_minus_constant": -0.29788391668711256
+        },
+        {
+          "angle_deg": 0.1,
+          "constant": {
+            "score": 100.98953577968642,
+            "amplitude_calibration": 0.9988168790157524
+          },
+          "evolving": {
+            "score": 100.68170779731865,
+            "amplitude_calibration": 0.9988183531379276
+          },
+          "evolving_minus_constant": -0.307827982367769
+        }
+      ]
+    },
+    {
+      "draw_id": 37542,
+      "cases": [
+        {
+          "angle_deg": -0.1,
+          "constant": {
+            "score": 100.79615755880447,
+            "amplitude_calibration": 0.9988181241069831
+          },
+          "evolving": {
+            "score": 100.78799149921296,
+            "amplitude_calibration": 0.9988181763092836
+          },
+          "evolving_minus_constant": -0.008166059591502517
+        },
+        {
+          "angle_deg": 0.0,
+          "constant": {
+            "score": 100.88923687228319,
+            "amplitude_calibration": 0.9988175117050736
+          },
+          "evolving": {
+            "score": 100.88064256514204,
+            "amplitude_calibration": 0.9988175640693995
+          },
+          "evolving_minus_constant": -0.008594307141152058
+        },
+        {
+          "angle_deg": 0.1,
+          "constant": {
+            "score": 100.98781744404324,
+            "amplitude_calibration": 0.9988168896426081
+          },
+          "evolving": {
+            "score": 100.97879524459961,
+            "amplitude_calibration": 0.9988169421651609
+          },
+          "evolving_minus_constant": -0.009022199443634804
+        }
+      ]
+    },
+    {
+      "draw_id": 38190,
+      "cases": [
+        {
+          "angle_deg": -0.1,
+          "constant": {
+            "score": 100.82236823714932,
+            "amplitude_calibration": 0.9988179489416837
+          },
+          "evolving": {
+            "score": 100.8088916444214,
+            "amplitude_calibration": 0.9988180329538491
+          },
+          "evolving_minus_constant": -0.013476592727926118
+        },
+        {
+          "angle_deg": 0.0,
+          "constant": {
+            "score": 100.91703005481995,
+            "amplitude_calibration": 0.9988173337559731
+          },
+          "evolving": {
+            "score": 100.90286489576494,
+            "amplitude_calibration": 0.9988174180527226
+          },
+          "evolving_minus_constant": -0.014165159055011145
+        },
+        {
+          "angle_deg": 0.1,
+          "constant": {
+            "score": 101.01719289728369,
+            "amplitude_calibration": 0.9988167089236722
+          },
+          "evolving": {
+            "score": 101.00233976770741,
+            "amplitude_calibration": 0.9988167934989512
+          },
+          "evolving_minus_constant": -0.014853129576280821
+        }
+      ]
+    },
+    {
+      "draw_id": 39148,
+      "cases": [
+        {
+          "angle_deg": -0.1,
+          "constant": {
+            "score": 100.78928391149154,
+            "amplitude_calibration": 0.9988181704189834
+          },
+          "evolving": {
+            "score": 100.78298396397808,
+            "amplitude_calibration": 0.998818211146676
+          },
+          "evolving_minus_constant": -0.00629994751345464
+        },
+        {
+          "angle_deg": 0.0,
+          "constant": {
+            "score": 100.88194360539178,
+            "amplitude_calibration": 0.9988175587558841
+          },
+          "evolving": {
+            "score": 100.87530942527273,
+            "amplitude_calibration": 0.9988175996030374
+          },
+          "evolving_minus_constant": -0.00663418011905037
+        },
+        {
+          "angle_deg": 0.1,
+          "constant": {
+            "score": 100.98010460684749,
+            "amplitude_calibration": 0.9988169374285505
+          },
+          "evolving": {
+            "score": 100.97313647065485,
+            "amplitude_calibration": 0.9988169783921789
+          },
+          "evolving_minus_constant": -0.006968136192639918
+        }
+      ]
+    },
+    {
+      "draw_id": 40316,
+      "cases": [
+        {
+          "angle_deg": -0.1,
+          "constant": {
+            "score": 100.7980752416544,
+            "amplitude_calibration": 0.9988181112146651
+          },
+          "evolving": {
+            "score": 100.50769542549638,
+            "amplitude_calibration": 0.9988195672541802
+          },
+          "evolving_minus_constant": -0.29037981615802266
+        },
+        {
+          "angle_deg": 0.0,
+          "constant": {
+            "score": 100.89127127748762,
+            "amplitude_calibration": 0.9988174986072951
+          },
+          "evolving": {
+            "score": 100.59095321626637,
+            "amplitude_calibration": 0.9988189680484719
+          },
+          "evolving_minus_constant": -0.3003180612212475
+        },
+        {
+          "angle_deg": 0.1,
+          "constant": {
+            "score": 100.98996855695407,
+            "amplitude_calibration": 0.9988168763403941
+          },
+          "evolving": {
+            "score": 100.67972167953704,
+            "amplitude_calibration": 0.9988183590956933
+          },
+          "evolving_minus_constant": -0.31024687741702905
+        }
+      ]
+    },
+    {
+      "draw_id": 44477,
+      "cases": [
+        {
+          "angle_deg": -0.1,
+          "constant": {
+            "score": 100.7802687259542,
+            "amplitude_calibration": 0.9988182314031423
+          },
+          "evolving": {
+            "score": 100.53227336858326,
+            "amplitude_calibration": 0.9988194832946181
+          },
+          "evolving_minus_constant": -0.24799535737093947
+        },
+        {
+          "angle_deg": 0.0,
+          "constant": {
+            "score": 100.87237507614195,
+            "amplitude_calibration": 0.9988176207147145
+          },
+          "evolving": {
+            "score": 100.61573990504291,
+            "amplitude_calibration": 0.99881888406818
+          },
+          "evolving_minus_constant": -0.25663517109903466
+        },
+        {
+          "angle_deg": 0.1,
+          "constant": {
+            "score": 100.96998279076652,
+            "amplitude_calibration": 0.9988170003572174
+          },
+          "evolving": {
+            "score": 100.70471568243616,
+            "amplitude_calibration": 0.9988182750976109
+          },
+          "evolving_minus_constant": -0.26526710833036304
+        }
+      ]
+    },
+    {
+      "draw_id": 45690,
+      "cases": [
+        {
+          "angle_deg": -0.1,
+          "constant": {
+            "score": 100.820549305726,
+            "amplitude_calibration": 0.9988179610257748
+          },
+          "evolving": {
+            "score": 100.81269556289433,
+            "amplitude_calibration": 0.9988180108567705
+          },
+          "evolving_minus_constant": -0.00785374283167073
+        },
+        {
+          "angle_deg": 0.0,
+          "constant": {
+            "score": 100.91510218495098,
+            "amplitude_calibration": 0.998817346031574
+          },
+          "evolving": {
+            "score": 100.90683998909346,
+            "amplitude_calibration": 0.9988173960099055
+          },
+          "evolving_minus_constant": -0.008262195857525967
+        },
+        {
+          "angle_deg": 0.1,
+          "constant": {
+            "score": 101.01515610745764,
+            "amplitude_calibration": 0.9988167213898171
+          },
+          "evolving": {
+            "score": 101.0064858249652,
+            "amplitude_calibration": 0.9988167715118266
+          },
+          "evolving_minus_constant": -0.008670282492445835
+        }
+      ]
+    },
+    {
+      "draw_id": 50571,
+      "cases": [
+        {
+          "angle_deg": -0.1,
+          "constant": {
+            "score": 100.79247733908512,
+            "amplitude_calibration": 0.9988181488830948
+          },
+          "evolving": {
+            "score": 100.52114668322754,
+            "amplitude_calibration": 0.9988195147167928
+          },
+          "evolving_minus_constant": -0.2713306558575823
+        },
+        {
+          "angle_deg": 0.0,
+          "constant": {
+            "score": 100.88533222721999,
+            "amplitude_calibration": 0.9988175368762895
+          },
+          "evolving": {
+            "score": 100.60462258284086,
+            "amplitude_calibration": 0.9988189152448931
+          },
+          "evolving_minus_constant": -0.2807096443791295
+        },
+        {
+          "angle_deg": 0.1,
+          "constant": {
+            "score": 100.98368840064816,
+            "amplitude_calibration": 0.9988169152069595
+          },
+          "evolving": {
+            "score": 100.69360850443363,
+            "amplitude_calibration": 0.9988183060282985
+          },
+          "evolving_minus_constant": -0.2900798962145359
+        }
+      ]
+    },
+    {
+      "draw_id": 50767,
+      "cases": [
+        {
+          "angle_deg": -0.1,
+          "constant": {
+            "score": 100.78049961050156,
+            "amplitude_calibration": 0.9988182298378182
+          },
+          "evolving": {
+            "score": 100.52544667525127,
+            "amplitude_calibration": 0.9988195156517018
+          },
+          "evolving_minus_constant": -0.2550529352502906
+        },
+        {
+          "angle_deg": 0.0,
+          "constant": {
+            "score": 100.87262017492887,
+            "amplitude_calibration": 0.9988176191243472
+          },
+          "evolving": {
+            "score": 100.60873136782334,
+            "amplitude_calibration": 0.9988189167460118
+          },
+          "evolving_minus_constant": -0.26388880710553053
+        },
+        {
+          "angle_deg": 0.1,
+          "constant": {
+            "score": 100.97024210244707,
+            "amplitude_calibration": 0.9988169987419312
+          },
+          "evolving": {
+            "score": 100.69752553983861,
+            "amplitude_calibration": 0.9988183080942156
+          },
+          "evolving_minus_constant": -0.27271656260846555
+        }
+      ]
+    },
+    {
+      "draw_id": 54364,
+      "cases": [
+        {
+          "angle_deg": -0.1,
+          "constant": {
+            "score": 100.7906687276263,
+            "amplitude_calibration": 0.9988181610758033
+          },
+          "evolving": {
+            "score": 100.78566450910238,
+            "amplitude_calibration": 0.9988181936962502
+          },
+          "evolving_minus_constant": -0.005004218523922077
+        },
+        {
+          "angle_deg": 0.0,
+          "constant": {
+            "score": 100.88341311868243,
+            "amplitude_calibration": 0.9988175492635583
+          },
+          "evolving": {
+            "score": 100.87814113347386,
+            "amplitude_calibration": 0.9988175819731462
+          },
+          "evolving_minus_constant": -0.005271985208565866
+        },
+        {
+          "angle_deg": 0.1,
+          "constant": {
+            "score": 100.98165880777545,
+            "amplitude_calibration": 0.9988169277878208
+          },
+          "evolving": {
+            "score": 100.97611928239445,
+            "amplitude_calibration": 0.998816960584136
+          },
+          "evolving_minus_constant": -0.005539525380996224
+        }
+      ]
+    },
+    {
+      "draw_id": 55824,
+      "cases": [
+        {
+          "angle_deg": -0.1,
+          "constant": {
+            "score": 100.81334994578572,
+            "amplitude_calibration": 0.9988180089586671
+          },
+          "evolving": {
+            "score": 100.80197427586661,
+            "amplitude_calibration": 0.9988180804660889
+          },
+          "evolving_minus_constant": -0.011375669919104325
+        },
+        {
+          "angle_deg": 0.0,
+          "constant": {
+            "score": 100.90747036867917,
+            "amplitude_calibration": 0.9988173947248922
+          },
+          "evolving": {
+            "score": 100.89550845398155,
+            "amplitude_calibration": 0.9988174664676337
+          },
+          "evolving_minus_constant": -0.011961914697621978
+        },
+        {
+          "angle_deg": 0.1,
+          "constant": {
+            "score": 101.00709190472494,
+            "amplitude_calibration": 0.9988167708397326
+          },
+          "evolving": {
+            "score": 100.99454424557698,
+            "amplitude_calibration": 0.9988168428126244
+          },
+          "evolving_minus_constant": -0.012547659147969625
+        }
+      ]
+    },
+    {
+      "draw_id": 60995,
+      "cases": [
+        {
+          "angle_deg": -0.1,
+          "constant": {
+            "score": 100.82306342495966,
+            "amplitude_calibration": 0.9988179443259745
+          },
+          "evolving": {
+            "score": 100.80986793337247,
+            "amplitude_calibration": 0.9988180266114082
+          },
+          "evolving_minus_constant": -0.013195491587183028
+        },
+        {
+          "angle_deg": 0.0,
+          "constant": {
+            "score": 100.91776684429735,
+            "amplitude_calibration": 0.9988173290671342
+          },
+          "evolving": {
+            "score": 100.90389697686935,
+            "amplitude_calibration": 0.9988174116297351
+          },
+          "evolving_minus_constant": -0.013869867427999338
+        },
+        {
+          "angle_deg": 0.1,
+          "constant": {
+            "score": 101.01797128127387,
+            "amplitude_calibration": 0.9988167041620731
+          },
+          "evolving": {
+            "score": 101.003427623768,
+            "amplitude_calibration": 0.9988167869959059
+          },
+          "evolving_minus_constant": -0.014543657505868168
+        }
+      ]
+    },
+    {
+      "draw_id": 61049,
+      "cases": [
+        {
+          "angle_deg": -0.1,
+          "constant": {
+            "score": 100.78267169833045,
+            "amplitude_calibration": 0.9988182151207518
+          },
+          "evolving": {
+            "score": 100.529292222978,
+            "amplitude_calibration": 0.9988194934153464
+          },
+          "evolving_minus_constant": -0.2533794753524461
+        },
+        {
+          "angle_deg": 0.0,
+          "constant": {
+            "score": 100.8749258752324,
+            "amplitude_calibration": 0.9988176041718924
+          },
+          "evolving": {
+            "score": 100.61273316591075,
+            "amplitude_calibration": 0.9988188941651219
+          },
+          "evolving_minus_constant": -0.26219270932165273
+        },
+        {
+          "angle_deg": 0.1,
+          "constant": {
+            "score": 100.97268140227648,
+            "amplitude_calibration": 0.9988169835552535
+          },
+          "evolving": {
+            "score": 100.70168352565236,
+            "amplitude_calibration": 0.9988182851704727
+          },
+          "evolving_minus_constant": -0.2709978766241221
+        }
+      ]
+    },
+    {
+      "draw_id": 63222,
+      "cases": [
+        {
+          "angle_deg": -0.1,
+          "constant": {
+            "score": 100.78125864850225,
+            "amplitude_calibration": 0.9988182246930785
+          },
+          "evolving": {
+            "score": 100.77099080388406,
+            "amplitude_calibration": 0.998818290182913
+          },
+          "evolving_minus_constant": -0.010267844618184085
+        },
+        {
+          "angle_deg": 0.0,
+          "constant": {
+            "score": 100.87342592662547,
+            "amplitude_calibration": 0.9988176138973075
+          },
+          "evolving": {
+            "score": 100.86262046439346,
+            "amplitude_calibration": 0.9988176796077841
+          },
+          "evolving_minus_constant": -0.010805462232013952
+        },
+        {
+          "angle_deg": 0.1,
+          "constant": {
+            "score": 100.97109456337317,
+            "amplitude_calibration": 0.998816993432999
+          },
+          "evolving": {
+            "score": 100.95975189997074,
+            "amplitude_calibration": 0.9988170593594142
+          },
+          "evolving_minus_constant": -0.01134266340243073
+        }
+      ]
+    },
+    {
+      "draw_id": 65482,
+      "cases": [
+        {
+          "angle_deg": -0.1,
+          "constant": {
+            "score": 100.79278391000929,
+            "amplitude_calibration": 0.9988181468174485
+          },
+          "evolving": {
+            "score": 100.52339720628382,
+            "amplitude_calibration": 0.9988195029828125
+          },
+          "evolving_minus_constant": -0.26938670372547335
+        },
+        {
+          "angle_deg": 0.0,
+          "constant": {
+            "score": 100.88565751465227,
+            "amplitude_calibration": 0.9988175347776894
+          },
+          "evolving": {
+            "score": 100.6069402093732,
+            "amplitude_calibration": 0.998818903355204
+          },
+          "evolving_minus_constant": -0.27871730527905925
+        },
+        {
+          "angle_deg": 0.1,
+          "constant": {
+            "score": 100.98403240239396,
+            "amplitude_calibration": 0.9988169130755699
+          },
+          "evolving": {
+            "score": 100.69599316749583,
+            "amplitude_calibration": 0.9988182939837845
+          },
+          "evolving_minus_constant": -0.288039234898136
+        }
+      ]
+    },
+    {
+      "draw_id": 67121,
+      "cases": [
+        {
+          "angle_deg": -0.1,
+          "constant": {
+            "score": 100.83820280415885,
+            "amplitude_calibration": 0.9988178441846621
+          },
+          "evolving": {
+            "score": 100.82425109012533,
+            "amplitude_calibration": 0.9988179305695915
+          },
+          "evolving_minus_constant": -0.013951714033524354
+        },
+        {
+          "angle_deg": 0.0,
+          "constant": {
+            "score": 100.93380756903417,
+            "amplitude_calibration": 0.9988172273420534
+          },
+          "evolving": {
+            "score": 100.91914831435363,
+            "amplitude_calibration": 0.9988173140160905
+          },
+          "evolving_minus_constant": -0.01465925468053797
+        },
+        {
+          "angle_deg": 0.1,
+          "constant": {
+            "score": 101.03491318374151,
+            "amplitude_calibration": 0.9988166008612465
+          },
+          "evolving": {
+            "score": 101.01954702787333,
+            "amplitude_calibration": 0.9988166878181458
+          },
+          "evolving_minus_constant": -0.015366155868179021
+        }
+      ]
+    },
+    {
+      "draw_id": 67290,
+      "cases": [
+        {
+          "angle_deg": -0.1,
+          "constant": {
+            "score": 100.78937818415382,
+            "amplitude_calibration": 0.9988181697827315
+          },
+          "evolving": {
+            "score": 100.74619149875667,
+            "amplitude_calibration": 0.9988184227722939
+          },
+          "evolving_minus_constant": -0.04318668539714565
+        },
+        {
+          "angle_deg": 0.0,
+          "constant": {
+            "score": 100.88204364642459,
+            "amplitude_calibration": 0.9988175581094741
+          },
+          "evolving": {
+            "score": 100.83677962714675,
+            "amplitude_calibration": 0.9988178125534217
+          },
+          "evolving_minus_constant": -0.04526401927783752
+        },
+        {
+          "angle_deg": 0.1,
+          "constant": {
+            "score": 100.98021041560945,
+            "amplitude_calibration": 0.998816936772033
+          },
+          "evolving": {
+            "score": 100.93287047289324,
+            "amplitude_calibration": 0.998817192653805
+          },
+          "evolving_minus_constant": -0.04733994271620645
+        }
+      ]
+    },
+    {
+      "draw_id": 67368,
+      "cases": [
+        {
+          "angle_deg": -0.1,
+          "constant": {
+            "score": 100.78053098711361,
+            "amplitude_calibration": 0.9988182296251088
+          },
+          "evolving": {
+            "score": 100.77421995265209,
+            "amplitude_calibration": 0.9988182705492323
+          },
+          "evolving_minus_constant": -0.006311034461518261
+        },
+        {
+          "angle_deg": 0.0,
+          "constant": {
+            "score": 100.87265348304489,
+            "amplitude_calibration": 0.9988176189082352
+          },
+          "evolving": {
+            "score": 100.86600650816506,
+            "amplitude_calibration": 0.9988176599542725
+          },
+          "evolving_minus_constant": -0.006646974879828349
+        },
+        {
+          "angle_deg": 0.1,
+          "constant": {
+            "score": 100.97027734188364,
+            "amplitude_calibration": 0.9988169985224328
+          },
+          "evolving": {
+            "score": 100.96329469645899,
+            "amplitude_calibration": 0.9988170396873937
+          },
+          "evolving_minus_constant": -0.006982645424656653
+        }
+      ]
+    },
+    {
+      "draw_id": 70065,
+      "cases": [
+        {
+          "angle_deg": -0.1,
+          "constant": {
+            "score": 100.79613390947574,
+            "amplitude_calibration": 0.998818124266051
+          },
+          "evolving": {
+            "score": 100.75927114327541,
+            "amplitude_calibration": 0.9988183433487186
+          },
+          "evolving_minus_constant": -0.03686276620032913
+        },
+        {
+          "angle_deg": 0.0,
+          "constant": {
+            "score": 100.88921178256425,
+            "amplitude_calibration": 0.9988175118666771
+          },
+          "evolving": {
+            "score": 100.85054776391956,
+            "amplitude_calibration": 0.9988177320908228
+          },
+          "evolving_minus_constant": -0.038664018644681164
+        },
+        {
+          "angle_deg": 0.1,
+          "constant": {
+            "score": 100.98779091411184,
+            "amplitude_calibration": 0.9988168898067346
+          },
+          "evolving": {
+            "score": 100.94732691426877,
+            "amplitude_calibration": 0.998817111157719
+          },
+          "evolving_minus_constant": -0.04046399984306959
+        }
+      ]
+    },
+    {
+      "draw_id": 71190,
+      "cases": [
+        {
+          "angle_deg": -0.1,
+          "constant": {
+            "score": 100.82889384678228,
+            "amplitude_calibration": 0.998817905674966
+          },
+          "evolving": {
+            "score": 100.8212672760902,
+            "amplitude_calibration": 0.9988179539669085
+          },
+          "evolving_minus_constant": -0.0076265706920821685
+        },
+        {
+          "angle_deg": 0.0,
+          "constant": {
+            "score": 100.92394543297698,
+            "amplitude_calibration": 0.9988172898042064
+          },
+          "evolving": {
+            "score": 100.91592311826916,
+            "amplitude_calibration": 0.9988173382359584
+          },
+          "evolving_minus_constant": -0.00802231470781578
+        },
+        {
+          "angle_deg": 0.1,
+          "constant": {
+            "score": 101.0244979748899,
+            "amplitude_calibration": 0.9988166642903193
+          },
+          "evolving": {
+            "score": 101.0160802806119,
+            "amplitude_calibration": 0.9988167128583246
+          },
+          "evolving_minus_constant": -0.00841769427799477
+        }
+      ]
+    },
+    {
+      "draw_id": 71392,
+      "cases": [
+        {
+          "angle_deg": -0.1,
+          "constant": {
+            "score": 100.79297163660912,
+            "amplitude_calibration": 0.9988181455527203
+          },
+          "evolving": {
+            "score": 100.52718751357355,
+            "amplitude_calibration": 0.9988194834949016
+          },
+          "evolving_minus_constant": -0.26578412303557286
+        },
+        {
+          "angle_deg": 0.0,
+          "constant": {
+            "score": 100.88585670025803,
+            "amplitude_calibration": 0.998817533492786
+          },
+          "evolving": {
+            "score": 100.61086261273665,
+            "amplitude_calibration": 0.9988188836723934
+          },
+          "evolving_minus_constant": -0.2749940875213781
+        },
+        {
+          "angle_deg": 0.1,
+          "constant": {
+            "score": 100.98424304565619,
+            "amplitude_calibration": 0.9988169117705917
+          },
+          "evolving": {
+            "score": 100.70004756577436,
+            "amplitude_calibration": 0.9988182741072451
+          },
+          "evolving_minus_constant": -0.2841954798818307
+        }
+      ]
+    },
+    {
+      "draw_id": 71564,
+      "cases": [
+        {
+          "angle_deg": -0.1,
+          "constant": {
+            "score": 100.78092487347233,
+            "amplitude_calibration": 0.9988182269551518
+          },
+          "evolving": {
+            "score": 100.53161766689028,
+            "amplitude_calibration": 0.998819486032668
+          },
+          "evolving_minus_constant": -0.24930720658204564
+        },
+        {
+          "angle_deg": 0.0,
+          "constant": {
+            "score": 100.87307161298949,
+            "amplitude_calibration": 0.9988176161955654
+          },
+          "evolving": {
+            "score": 100.61506774026427,
+            "amplitude_calibration": 0.9988188867886997
+          },
+          "evolving_minus_constant": -0.25800387272522585
+        },
+        {
+          "angle_deg": 0.1,
+          "constant": {
+            "score": 100.97071971310324,
+            "amplitude_calibration": 0.9988169957672622
+          },
+          "evolving": {
+            "score": 100.70402708405216,
+            "amplitude_calibration": 0.9988182778005411
+          },
+          "evolving_minus_constant": -0.2666926290510787
+        }
+      ]
+    },
+    {
+      "draw_id": 74887,
+      "cases": [
+        {
+          "angle_deg": -0.1,
+          "constant": {
+            "score": 100.79343471995004,
+            "amplitude_calibration": 0.9988181424334007
+          },
+          "evolving": {
+            "score": 100.52779623681988,
+            "amplitude_calibration": 0.9988194855528989
+          },
+          "evolving_minus_constant": -0.2656384831301608
+        },
+        {
+          "angle_deg": 0.0,
+          "constant": {
+            "score": 100.88634804440414,
+            "amplitude_calibration": 0.9988175303237099
+          },
+          "evolving": {
+            "score": 100.61136191538363,
+            "amplitude_calibration": 0.9988188857188817
+          },
+          "evolving_minus_constant": -0.2749861290205189
+        },
+        {
+          "angle_deg": 0.1,
+          "constant": {
+            "score": 100.98476264726399,
+            "amplitude_calibration": 0.9988169085520067
+          },
+          "evolving": {
+            "score": 100.70043728379153,
+            "amplitude_calibration": 0.9988182761424212
+          },
+          "evolving_minus_constant": -0.28432536347246185
+        }
+      ]
+    },
+    {
+      "draw_id": 74984,
+      "cases": [
+        {
+          "angle_deg": -0.1,
+          "constant": {
+            "score": 100.80987207351038,
+            "amplitude_calibration": 0.9988180321740151
+          },
+          "evolving": {
+            "score": 100.7657061538612,
+            "amplitude_calibration": 0.9988182902145679
+          },
+          "evolving_minus_constant": -0.04416591964917416
+        },
+        {
+          "angle_deg": 0.0,
+          "constant": {
+            "score": 100.90378284923113,
+            "amplitude_calibration": 0.9988174183089857
+          },
+          "evolving": {
+            "score": 100.85749904890527,
+            "amplitude_calibration": 0.998817677780848
+          },
+          "evolving_minus_constant": -0.046283800325866764
+        },
+        {
+          "angle_deg": 0.1,
+          "constant": {
+            "score": 101.00319476995142,
+            "amplitude_calibration": 0.9988167947907196
+          },
+          "evolving": {
+            "score": 100.95479462629777,
+            "amplitude_calibration": 0.9988170556768168
+          },
+          "evolving_minus_constant": -0.04840014365365164
+        }
+      ]
+    },
+    {
+      "draw_id": 75926,
+      "cases": [
+        {
+          "angle_deg": -0.1,
+          "constant": {
+            "score": 100.7834745821311,
+            "amplitude_calibration": 0.9988182096848908
+          },
+          "evolving": {
+            "score": 100.52800482364839,
+            "amplitude_calibration": 0.9988194994060717
+          },
+          "evolving_minus_constant": -0.25546975848271813
+        },
+        {
+          "angle_deg": 0.0,
+          "constant": {
+            "score": 100.87577809665838,
+            "amplitude_calibration": 0.9988175986491188
+          },
+          "evolving": {
+            "score": 100.61138050512112,
+            "amplitude_calibration": 0.9988189002084888
+          },
+          "evolving_minus_constant": -0.2643975915372607
+        },
+        {
+          "angle_deg": 0.1,
+          "constant": {
+            "score": 100.97358295641102,
+            "amplitude_calibration": 0.9988169779459986
+          },
+          "evolving": {
+            "score": 100.70026560660096,
+            "amplitude_calibration": 0.9988182912663862
+          },
+          "evolving_minus_constant": -0.27331734981005695
+        }
+      ]
+    },
+    {
+      "draw_id": 75962,
+      "cases": [
+        {
+          "angle_deg": -0.1,
+          "constant": {
+            "score": 100.79178324545863,
+            "amplitude_calibration": 0.9988181535610037
+          },
+          "evolving": {
+            "score": 100.49459104077931,
+            "amplitude_calibration": 0.9988196419789226
+          },
+          "evolving_minus_constant": -0.2971922046793196
+        },
+        {
+          "angle_deg": 0.0,
+          "constant": {
+            "score": 100.8845957439969,
+            "amplitude_calibration": 0.9988175416288347
+          },
+          "evolving": {
+            "score": 100.5772912090558,
+            "amplitude_calibration": 0.9988190438376288
+          },
+          "evolving_minus_constant": -0.3073045349410961
+        },
+        {
+          "angle_deg": 0.1,
+          "constant": {
+            "score": 100.9829095327609,
+            "amplitude_calibration": 0.9988169200337695
+          },
+          "evolving": {
+            "score": 100.66550224899431,
+            "amplitude_calibration": 0.9988184359440949
+          },
+          "evolving_minus_constant": -0.31740728376658467
+        }
+      ]
+    },
+    {
+      "draw_id": 77599,
+      "cases": [
+        {
+          "angle_deg": -0.1,
+          "constant": {
+            "score": 100.78016000305917,
+            "amplitude_calibration": 0.9988182321403126
+          },
+          "evolving": {
+            "score": 100.52611123788274,
+            "amplitude_calibration": 0.9988195129736556
+          },
+          "evolving_minus_constant": -0.25404876517642094
+        },
+        {
+          "angle_deg": 0.0,
+          "constant": {
+            "score": 100.87225965901752,
+            "amplitude_calibration": 0.9988176214636791
+          },
+          "evolving": {
+            "score": 100.60940659242583,
+            "amplitude_calibration": 0.9988189140547049
+          },
+          "evolving_minus_constant": -0.2628530665916884
+        },
+        {
+          "angle_deg": 0.1,
+          "constant": {
+            "score": 100.96986068004452,
+            "amplitude_calibration": 0.9988170011179182
+          },
+          "evolving": {
+            "score": 100.69821139396929,
+            "amplitude_calibration": 0.9988183053897848
+          },
+          "evolving_minus_constant": -0.2716492860752311
+        }
+      ]
+    },
+    {
+      "draw_id": 78555,
+      "cases": [
+        {
+          "angle_deg": -0.1,
+          "constant": {
+            "score": 100.78780048206683,
+            "amplitude_calibration": 0.9988181804347116
+          },
+          "evolving": {
+            "score": 100.52344739218151,
+            "amplitude_calibration": 0.9988195112479581
+          },
+          "evolving_minus_constant": -0.2643530898853186
+        },
+        {
+          "angle_deg": 0.0,
+          "constant": {
+            "score": 100.88036935885091,
+            "amplitude_calibration": 0.9988175689315468
+          },
+          "evolving": {
+            "score": 100.60687119389964,
+            "amplitude_calibration": 0.9988189119587911
+          },
+          "evolving_minus_constant": -0.27349816495127754
+        },
+        {
+          "angle_deg": 0.1,
+          "constant": {
+            "score": 100.97843955315786,
+            "amplitude_calibration": 0.9988169477633531
+          },
+          "evolving": {
+            "score": 100.69580479123893,
+            "amplitude_calibration": 0.9988183029246911
+          },
+          "evolving_minus_constant": -0.2826347619189278
+        }
+      ]
+    },
+    {
+      "draw_id": 81859,
+      "cases": [
+        {
+          "angle_deg": -0.1,
+          "constant": {
+            "score": 100.78324750147775,
+            "amplitude_calibration": 0.9988182112220977
+          },
+          "evolving": {
+            "score": 100.77675935495424,
+            "amplitude_calibration": 0.9988182532120509
+          },
+          "evolving_minus_constant": -0.006488146523508931
+        },
+        {
+          "angle_deg": 0.0,
+          "constant": {
+            "score": 100.87553706453944,
+            "amplitude_calibration": 0.998817600210902
+          },
+          "evolving": {
+            "score": 100.86870426551839,
+            "amplitude_calibration": 0.9988176423263186
+          },
+          "evolving_minus_constant": -0.006832799021054825
+        },
+        {
+          "angle_deg": 0.1,
+          "constant": {
+            "score": 100.97332797422379,
+            "amplitude_calibration": 0.9988169795322364
+          },
+          "evolving": {
+            "score": 100.96615080154275,
+            "amplitude_calibration": 0.9988170217700474
+          },
+          "evolving_minus_constant": -0.0071771726810396785
+        }
+      ]
+    },
+    {
+      "draw_id": 85410,
+      "cases": [
+        {
+          "angle_deg": -0.1,
+          "constant": {
+            "score": 100.83195536725353,
+            "amplitude_calibration": 0.998817885422328
+          },
+          "evolving": {
+            "score": 100.82546291714054,
+            "amplitude_calibration": 0.9988179267221183
+          },
+          "evolving_minus_constant": -0.006492450112986603
+        },
+        {
+          "angle_deg": 0.0,
+          "constant": {
+            "score": 100.92718924812304,
+            "amplitude_calibration": 0.9988172692312528
+          },
+          "evolving": {
+            "score": 100.92035830383546,
+            "amplitude_calibration": 0.9988173106445839
+          },
+          "evolving_minus_constant": -0.006830944287585794
+        },
+        {
+          "angle_deg": 0.1,
+          "constant": {
+            "score": 101.02792405083466,
+            "amplitude_calibration": 0.9988166433986719
+          },
+          "evolving": {
+            "score": 101.02075493044075,
+            "amplitude_calibration": 0.9988166849224823
+          },
+          "evolving_minus_constant": -0.007169120393911044
+        }
+      ]
+    },
+    {
+      "draw_id": 85598,
+      "cases": [
+        {
+          "angle_deg": -0.1,
+          "constant": {
+            "score": 100.8019961109032,
+            "amplitude_calibration": 0.9988180848932946
+          },
+          "evolving": {
+            "score": 100.5057940222064,
+            "amplitude_calibration": 0.998819570679687
+          },
+          "evolving_minus_constant": -0.296202088696802
+        },
+        {
+          "angle_deg": 0.0,
+          "constant": {
+            "score": 100.89543032776974,
+            "amplitude_calibration": 0.9988174718667319
+          },
+          "evolving": {
+            "score": 100.58905018084174,
+            "amplitude_calibration": 0.9988189713473145
+          },
+          "evolving_minus_constant": -0.3063801469280065
+        },
+        {
+          "angle_deg": 0.1,
+          "constant": {
+            "score": 100.99436575710776,
+            "amplitude_calibration": 0.9988168491827326
+          },
+          "evolving": {
+            "score": 100.67781714733017,
+            "amplitude_calibration": 0.9988183622682693
+          },
+          "evolving_minus_constant": -0.31654860977758403
+        }
+      ]
+    },
+    {
+      "draw_id": 89192,
+      "cases": [
+        {
+          "angle_deg": -0.1,
+          "constant": {
+            "score": 100.78254807719878,
+            "amplitude_calibration": 0.9988182159579158
+          },
+          "evolving": {
+            "score": 100.77588851520281,
+            "amplitude_calibration": 0.9988182590284899
+          },
+          "evolving_minus_constant": -0.0066595619959741725
+        },
+        {
+          "angle_deg": 0.0,
+          "constant": {
+            "score": 100.87479465510097,
+            "amplitude_calibration": 0.9988176050224429
+          },
+          "evolving": {
+            "score": 100.86778156713895,
+            "amplitude_calibration": 0.9988176482227666
+          },
+          "evolving_minus_constant": -0.007013087962022269
+        },
+        {
+          "angle_deg": 0.1,
+          "constant": {
+            "score": 100.97254258389628,
+            "amplitude_calibration": 0.9988169844191245
+          },
+          "evolving": {
+            "score": 100.96517625473226,
+            "amplitude_calibration": 0.9988170277460544
+          },
+          "evolving_minus_constant": -0.007366329164028684
+        }
+      ]
+    },
+    {
+      "draw_id": 89858,
+      "cases": [
+        {
+          "angle_deg": -0.1,
+          "constant": {
+            "score": 100.79475275848993,
+            "amplitude_calibration": 0.9988181335590671
+          },
+          "evolving": {
+            "score": 100.51835744037716,
+            "amplitude_calibration": 0.9988195227460266
+          },
+          "evolving_minus_constant": -0.27639531811277607
+        },
+        {
+          "angle_deg": 0.0,
+          "constant": {
+            "score": 100.88774647103132,
+            "amplitude_calibration": 0.9988175213078501
+          },
+          "evolving": {
+            "score": 100.60182411153778,
+            "amplitude_calibration": 0.9988189232417073
+          },
+          "evolving_minus_constant": -0.28592235949354006
+        },
+        {
+          "angle_deg": 0.1,
+          "constant": {
+            "score": 100.98624145233516,
+            "amplitude_calibration": 0.9988168993953257
+          },
+          "evolving": {
+            "score": 100.69080098492104,
+            "amplitude_calibration": 0.9988183139925879
+          },
+          "evolving_minus_constant": -0.29544046741412444
+        }
+      ]
+    },
+    {
+      "draw_id": 91551,
+      "cases": [
+        {
+          "angle_deg": -0.1,
+          "constant": {
+            "score": 100.78961390333248,
+            "amplitude_calibration": 0.9988181681919803
+          },
+          "evolving": {
+            "score": 100.52154706019394,
+            "amplitude_calibration": 0.9988195179174245
+          },
+          "evolving_minus_constant": -0.26806684313854134
+        },
+        {
+          "angle_deg": 0.0,
+          "constant": {
+            "score": 100.88229378720585,
+            "amplitude_calibration": 0.9988175564933269
+          },
+          "evolving": {
+            "score": 100.60495614337742,
+            "amplitude_calibration": 0.998818918603119
+          },
+          "evolving_minus_constant": -0.2773376438284316
+        },
+        {
+          "angle_deg": 0.1,
+          "constant": {
+            "score": 100.98047497638528,
+            "amplitude_calibration": 0.9988169351306159
+          },
+          "evolving": {
+            "score": 100.69387513698862,
+            "amplitude_calibration": 0.9988183095436439
+          },
+          "evolving_minus_constant": -0.2865998393966578
+        }
+      ]
+    },
+    {
+      "draw_id": 91831,
+      "cases": [
+        {
+          "angle_deg": -0.1,
+          "constant": {
+            "score": 100.79336630206151,
+            "amplitude_calibration": 0.9988181428942168
+          },
+          "evolving": {
+            "score": 100.78119437333864,
+            "amplitude_calibration": 0.998818219798761
+          },
+          "evolving_minus_constant": -0.012171928722878533
+        },
+        {
+          "angle_deg": 0.0,
+          "constant": {
+            "score": 100.8862754517028,
+            "amplitude_calibration": 0.9988175307918761
+          },
+          "evolving": {
+            "score": 100.87347244044199,
+            "amplitude_calibration": 0.9988176079612316
+          },
+          "evolving_minus_constant": -0.012803011260814401
+        },
+        {
+          "angle_deg": 0.1,
+          "constant": {
+            "score": 100.98468588024532,
+            "amplitude_calibration": 0.9988169090274864
+          },
+          "evolving": {
+            "score": 100.97125228870621,
+            "amplitude_calibration": 0.9988169864561411
+          },
+          "evolving_minus_constant": -0.013433591539111944
+        }
+      ]
+    },
+    {
+      "draw_id": 94471,
+      "cases": [
+        {
+          "angle_deg": -0.1,
+          "constant": {
+            "score": 100.79836034220274,
+            "amplitude_calibration": 0.9988181092990206
+          },
+          "evolving": {
+            "score": 100.71854986018569,
+            "amplitude_calibration": 0.9988185549337544
+          },
+          "evolving_minus_constant": -0.07981048201705221
+        },
+        {
+          "angle_deg": 0.0,
+          "constant": {
+            "score": 100.89157371819657,
+            "amplitude_calibration": 0.9988174966611295
+          },
+          "evolving": {
+            "score": 100.80817348115092,
+            "amplitude_calibration": 0.9988179454486138
+          },
+          "evolving_minus_constant": -0.08340023704565169
+        },
+        {
+          "angle_deg": 0.1,
+          "constant": {
+            "score": 100.99028833561263,
+            "amplitude_calibration": 0.9988168743638596
+          },
+          "evolving": {
+            "score": 100.90330081084355,
+            "amplitude_calibration": 0.9988173262761516
+          },
+          "evolving_minus_constant": -0.08698752476908567
+        }
+      ]
+    },
+    {
+      "draw_id": 96755,
+      "cases": [
+        {
+          "angle_deg": -0.1,
+          "constant": {
+            "score": 100.81110602666955,
+            "amplitude_calibration": 0.9988180239326893
+          },
+          "evolving": {
+            "score": 100.80107386620884,
+            "amplitude_calibration": 0.9988180872929786
+          },
+          "evolving_minus_constant": -0.010032160460710315
+        },
+        {
+          "angle_deg": 0.0,
+          "constant": {
+            "score": 100.90509124065709,
+            "amplitude_calibration": 0.9988174099367236
+          },
+          "evolving": {
+            "score": 100.89453959834489,
+            "amplitude_calibration": 0.9988174734997196
+          },
+          "evolving_minus_constant": -0.010551642312194076
+        },
+        {
+          "angle_deg": 0.1,
+          "constant": {
+            "score": 101.00457758848782,
+            "amplitude_calibration": 0.9988167862881786
+          },
+          "evolving": {
+            "score": 100.99350690897927,
+            "amplitude_calibration": 0.9988168500492839
+          },
+          "evolving_minus_constant": -0.01107067950854912
+        }
+      ]
+    },
+    {
+      "draw_id": 98699,
+      "cases": [
+        {
+          "angle_deg": -0.1,
+          "constant": {
+            "score": 100.79269216873494,
+            "amplitude_calibration": 0.9988181474355594
+          },
+          "evolving": {
+            "score": 100.74185214141461,
+            "amplitude_calibration": 0.9988184423993877
+          },
+          "evolving_minus_constant": -0.05084002732033355
+        },
+        {
+          "angle_deg": 0.0,
+          "constant": {
+            "score": 100.88556017287536,
+            "amplitude_calibration": 0.9988175354056611
+          },
+          "evolving": {
+            "score": 100.83230307313785,
+            "amplitude_calibration": 0.9988178321453612
+          },
+          "evolving_minus_constant": -0.053257099737507474
+        },
+        {
+          "angle_deg": 0.1,
+          "constant": {
+            "score": 100.98392946077205,
+            "amplitude_calibration": 0.9988169137133532
+          },
+          "evolving": {
+            "score": 100.92825692655569,
+            "amplitude_calibration": 0.9988172122097889
+          },
+          "evolving_minus_constant": -0.055672534216355984
+        }
+      ]
+    },
+    {
+      "draw_id": 98816,
+      "cases": [
+        {
+          "angle_deg": -0.1,
+          "constant": {
+            "score": 100.80930754866196,
+            "amplitude_calibration": 0.9988180359460154
+          },
+          "evolving": {
+            "score": 100.80363776092649,
+            "amplitude_calibration": 0.9988180724891653
+          },
+          "evolving_minus_constant": -0.005669787735470777
+        },
+        {
+          "angle_deg": 0.0,
+          "constant": {
+            "score": 100.90318424910647,
+            "amplitude_calibration": 0.9988174221409272
+          },
+          "evolving": {
+            "score": 100.89721470240984,
+            "amplitude_calibration": 0.998817458784296
+          },
+          "evolving_minus_constant": -0.005969546696633188
+        },
+        {
+          "angle_deg": 0.1,
+          "constant": {
+            "score": 101.00256209960165,
+            "amplitude_calibration": 0.9988167986823012
+          },
+          "evolving": {
+            "score": 100.99629306025463,
+            "amplitude_calibration": 0.9988168354231834
+          },
+          "evolving_minus_constant": -0.006269039347017724
+        }
+      ]
+    }
+  ]
+}

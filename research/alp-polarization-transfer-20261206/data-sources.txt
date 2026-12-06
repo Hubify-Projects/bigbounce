@@ -1,0 +1,5 @@
+https://github.com/Debabrataadak/CAMBER.git 925b0960b86e721f37c8ad71cfb8915d29d0d148
+https://github.com/cmbant/forutils.git 6741ac4f49657a52f41d98d5500513b669162d46
+https://github.com/planck-npipe/lollipop.git 768a2b045b5ad633af29e992d66ae9b88a3f09fa
+https://portal.nersc.gov/cfs/cmb/planck2020/likelihoods/planck_2020_lollipop.tar.gz sha256:115564f7acc239f1d47ecac264c93baa702f15f814497211bd24f7ebf9f19a3c
+https://github.com/fxcoudert/gfortran-for-macOS/releases/download/14.2-sequoia/gfortran-14.2-ARM-Sequoia.dmg sha256:7751f333e0d2a3fb68923f6cdceedf61ac133cb81ffeb022c0496acae65709c6
