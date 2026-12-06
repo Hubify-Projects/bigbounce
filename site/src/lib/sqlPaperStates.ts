@@ -25,6 +25,15 @@ type Finding = {
 };
 type Caveat = { id: number; paper_slug: string; status: string };
 
+function parseVersionDate(datestamp: string) {
+  // Older releases store a calendar date such as "July 9, 2026".
+  // Interpret it in UTC, like an ISO date without a time.
+  if (/^[a-z]+ +[0-9]{1,2}, +[0-9]{4}$/i.test(datestamp.trim())) {
+    return Date.parse(datestamp.trim() + " UTC");
+  }
+  return Date.parse(datestamp);
+}
+
 export function derivePaperStates(
   papers: Paper[],
   versions: Version[],
@@ -35,8 +44,8 @@ export function derivePaperStates(
     .map((paper) => {
       const history = versions.filter((row) => row.paper_slug === paper.slug);
       history.sort((a, b) => {
-        const ta = Date.parse(a.datestamp),
-          tb = Date.parse(b.datestamp);
+        const ta = parseVersionDate(a.datestamp),
+          tb = parseVersionDate(b.datestamp);
         if (Number.isFinite(ta) && Number.isFinite(tb) && ta !== tb)
           return tb - ta;
         if (!Number.isFinite(ta) || !Number.isFinite(tb)) {

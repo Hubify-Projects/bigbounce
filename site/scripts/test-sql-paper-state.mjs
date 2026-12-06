@@ -92,6 +92,15 @@ test("one complete snapshot preserves dates, ties, caps, penalties and sign-off"
     96,
   );
 });
+test("same-day ISO and legacy dates use creation time as the tiebreaker", () => {
+  const versions = [
+    { paper_slug: "a", version: "legacy", datestamp: "July 9, 2026", created_at: 1 },
+    { paper_slug: "a", version: "newer", datestamp: "2026-07-09", created_at: 2 },
+  ];
+  const [result] = derivePaperStates([paper], versions, [], []);
+  assert.equal(result.currentVersion, "newer");
+  assert.equal(result.lastUpdated, "2026-07-09");
+});
 test("empty or partial results fail closed", async () => {
   for (const doc of [
     null,
