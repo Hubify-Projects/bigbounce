@@ -1,0 +1,75 @@
+{
+  "scope": "noiseless ACT shape-only distance with common covariance, full constant design and zero-mean calibration perturbations",
+  "results": [
+    {
+      "draw_id": 50,
+      "profiled_shape_delta_chi2": 7.059832127608884e-14,
+      "constant_injection_closure_chi2": 2.564593585052846e-28,
+      "physical_beta_deg": 0.23635840739512906,
+      "profiled_constant_beta_deg": 0.2363584077351058
+    },
+    {
+      "draw_id": 51,
+      "profiled_shape_delta_chi2": 7.058629467109749e-14,
+      "constant_injection_closure_chi2": 7.67252073803549e-29,
+      "physical_beta_deg": 0.23635671810405054,
+      "profiled_constant_beta_deg": 0.23635671844351613
+    },
+    {
+      "draw_id": 52,
+      "profiled_shape_delta_chi2": 1.8509643368289176e-13,
+      "constant_injection_closure_chi2": 5.723901636405619e-29,
+      "physical_beta_deg": 0.27664160113139885,
+      "profiled_constant_beta_deg": 0.2766416017671876
+    },
+    {
+      "draw_id": 53,
+      "profiled_shape_delta_chi2": 1.850855904438419e-13,
+      "constant_injection_closure_chi2": 8.389489547259969e-29,
+      "physical_beta_deg": 0.27663638209711516,
+      "profiled_constant_beta_deg": 0.2766363827333621
+    },
+    {
+      "draw_id": 54,
+      "profiled_shape_delta_chi2": 1.2581451764691293e-13,
+      "constant_injection_closure_chi2": 8.358886265385915e-29,
+      "physical_beta_deg": 0.25860026973200806,
+      "profiled_constant_beta_deg": 0.25860026977237943
+    },
+    {
+      "draw_id": 55,
+      "profiled_shape_delta_chi2": 1.258761313790359e-13,
+      "constant_injection_closure_chi2": 4.3034409746552055e-28,
+      "physical_beta_deg": 0.2586007104539128,
+      "profiled_constant_beta_deg": 0.2586007104925783
+    },
+    {
+      "draw_id": 56,
+      "profiled_shape_delta_chi2": 1.6845098832547881e-12,
+      "constant_injection_closure_chi2": 5.685301295513991e-29,
+      "physical_beta_deg": 0.25439934106380413,
+      "profiled_constant_beta_deg": 0.2543993216265032
+    },
+    {
+      "draw_id": 57,
+      "profiled_shape_delta_chi2": 1.6924789195540146e-12,
+      "constant_injection_closure_chi2": 1.2195145438123185e-28,
+      "physical_beta_deg": 0.2543990803710391,
+      "profiled_constant_beta_deg": 0.25439906092588116
+    },
+    {
+      "draw_id": 58,
+      "profiled_shape_delta_chi2": 1.3263736661759306e-09,
+      "constant_injection_closure_chi2": 2.118950311451098e-28,
+      "physical_beta_deg": 0.2521211990807117,
+      "profiled_constant_beta_deg": 0.2521195184607175
+    },
+    {
+      "draw_id": 59,
+      "profiled_shape_delta_chi2": 1.3261263782933908e-09,
+      "constant_injection_closure_chi2": 3.3072028147390127e-28,
+      "physical_beta_deg": 0.25212206138505877,
+      "profiled_constant_beta_deg": 0.2521203807904922
+    }
+  ]
+}

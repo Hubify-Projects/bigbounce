@@ -35,3 +35,5 @@ The source calculations reuse [the native coupled CAMBER transfer](https://githu
 The archive serves the scored ACT bandpower templates and the Planck low-multipole spectra. They allow the released likelihood checks to be replayed without rerunning the Boltzmann transfer. The input release archives were verified against the existing exact SHA-256 digests. See the [method](METHOD.md) and the [numerical checks](CHECKS.md).
 
 Codex ran the computations on the Pro CPU. A separate Codex/Astra reviewer checked the native rotation comparison, proposed the noiseless ACT shape test and independently recomputed the high-mass rotation lever arms and the scope of the score differences. No external compute was used.
+
+[Follow-up at the fitted cosmologies](ENDPOINTS.md)

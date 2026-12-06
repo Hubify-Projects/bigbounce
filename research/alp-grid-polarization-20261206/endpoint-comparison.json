@@ -1,0 +1,550 @@
+{
+  "pairs": [
+    {
+      "survey": "Pantheon+",
+      "tag": "survey0-m3-a1",
+      "log10_mass_eV": -32.3,
+      "angle_rad": 0.12024337367860656,
+      "gravity_delta_chi2": -0.6405267983559497,
+      "reference": {
+        "tag": "m3-a1",
+        "coupling": 60.0,
+        "log10_mass_eV": -32.3,
+        "beta_recombination_deg": 0.23690200754490642,
+        "beta_z_7_7_deg": 0.23586866558711916,
+        "act": {
+          "same_array_rho_0.90_free_beta": 2.058829977613641e-07,
+          "same_array_rho_0.90_physical_beta": 2.2842345970275346e-07,
+          "independent_free_beta": 1.899134076666087e-07,
+          "independent_physical_beta": 2.223848696303321e-07
+        },
+        "planck": {
+          "-0.1": -0.005373312089034243,
+          "0.0": -0.005659702179869441,
+          "0.1": -0.005945848897923156
+        },
+        "act_profiled_shape_delta_chi2": 1.0344462085590606e-14,
+        "signed_controls": {},
+        "largest_act_accuracy_difference": 3.467375790933147e-07,
+        "largest_planck_accuracy_difference": 5.090813459673882e-07
+      },
+      "fitted": {
+        "tag": "survey0-m3-a1",
+        "coupling": 60.0,
+        "log10_mass_eV": -32.3,
+        "beta_recombination_deg": 0.23635840739512937,
+        "beta_z_7_7_deg": 0.23530843366342136,
+        "act": {
+          "same_array_rho_0.90_free_beta": 2.0463585315155797e-07,
+          "same_array_rho_0.90_physical_beta": 2.2878907657286618e-07,
+          "independent_free_beta": 1.8891182662628125e-07,
+          "independent_physical_beta": 2.22781864067656e-07
+        },
+        "planck": {
+          "-0.1": -0.005075555606254056,
+          "0.0": -0.005406140513684932,
+          "0.1": -0.005736512275831274
+        },
+        "act_profiled_shape_delta_chi2": 1.0216128874341626e-14,
+        "signed_controls": {},
+        "largest_act_accuracy_difference": 3.512548119033454e-07,
+        "largest_planck_accuracy_difference": 1.168727720823881e-06
+      },
+      "fitted_rotation_difference_deg": 0.0010499737317080093,
+      "reference_rotation_difference_deg": 0.0010333419577872593
+    },
+    {
+      "survey": "Pantheon+",
+      "tag": "survey0-m3-a2",
+      "log10_mass_eV": -32.3,
+      "angle_rad": 0.14729813275629303,
+      "gravity_delta_chi2": -0.84318952636022,
+      "reference": {
+        "tag": "m3-a2",
+        "coupling": 57.33406089981025,
+        "log10_mass_eV": -32.3,
+        "beta_recombination_deg": 0.2770000000000004,
+        "beta_z_7_7_deg": 0.27579188659563314,
+        "act": {
+          "same_array_rho_0.90_free_beta": 2.7315650186210405e-07,
+          "same_array_rho_0.90_physical_beta": 3.646450750238728e-07,
+          "independent_free_beta": 2.520157522667432e-07,
+          "independent_physical_beta": 3.605364327086136e-07
+        },
+        "planck": {
+          "-0.1": -0.006400580387378341,
+          "0.0": -0.006734754882259608,
+          "0.1": -0.007068616867485389
+        },
+        "act_profiled_shape_delta_chi2": 2.674981521447235e-14,
+        "signed_controls": {},
+        "largest_act_accuracy_difference": 5.154922746442026e-07,
+        "largest_planck_accuracy_difference": 5.712827544357424e-07
+      },
+      "fitted": {
+        "tag": "survey0-m3-a2",
+        "coupling": 57.33406089981025,
+        "log10_mass_eV": -32.3,
+        "beta_recombination_deg": 0.27664160113139935,
+        "beta_z_7_7_deg": 0.27541317770955503,
+        "act": {
+          "same_array_rho_0.90_free_beta": 2.7061469154432416e-07,
+          "same_array_rho_0.90_physical_beta": 3.641719104052754e-07,
+          "independent_free_beta": 2.4987002689158544e-07,
+          "independent_physical_beta": 3.602037850214401e-07
+        },
+        "planck": {
+          "-0.1": -0.006065577150465629,
+          "0.0": -0.006453901127471795,
+          "0.1": -0.006841941251565231
+        },
+        "act_profiled_shape_delta_chi2": 2.657873973057342e-14,
+        "signed_controls": {},
+        "largest_act_accuracy_difference": 5.186989255889785e-07,
+        "largest_planck_accuracy_difference": 1.3810386718660084e-06
+      },
+      "fitted_rotation_difference_deg": 0.0012284234218443157,
+      "reference_rotation_difference_deg": 0.0012081134043672725
+    },
+    {
+      "survey": "Pantheon+",
+      "tag": "survey0-m4-a2",
+      "log10_mass_eV": -32.0,
+      "angle_rad": 0.13296350557551925,
+      "gravity_delta_chi2": 3.275007744516188,
+      "reference": {
+        "tag": "m4-a2",
+        "coupling": 60.0,
+        "log10_mass_eV": -32.0,
+        "beta_recombination_deg": 0.25859734963071634,
+        "beta_z_7_7_deg": 0.25406912975126755,
+        "act": {
+          "same_array_rho_0.90_free_beta": 2.8641534299822524e-07,
+          "same_array_rho_0.90_physical_beta": 3.4703452911344357e-07,
+          "independent_free_beta": 2.637898433022201e-07,
+          "independent_physical_beta": 3.3610081118240487e-07
+        },
+        "planck": {
+          "-0.1": -0.02122763198688915,
+          "0.0": -0.022300641625619733,
+          "0.1": -0.02337278572322532
+        },
+        "act_profiled_shape_delta_chi2": 1.739582985376106e-14,
+        "signed_controls": {},
+        "largest_act_accuracy_difference": 6.176385340950219e-07,
+        "largest_planck_accuracy_difference": 8.08650227668295e-07
+      },
+      "fitted": {
+        "tag": "survey0-m4-a2",
+        "coupling": 60.0,
+        "log10_mass_eV": -32.0,
+        "beta_recombination_deg": 0.25860026973200817,
+        "beta_z_7_7_deg": 0.2539888645569737,
+        "act": {
+          "same_array_rho_0.90_free_beta": 2.908118403865956e-07,
+          "same_array_rho_0.90_physical_beta": 3.559866854629945e-07,
+          "independent_free_beta": 2.680374109331751e-07,
+          "independent_physical_beta": 3.446759819780709e-07
+        },
+        "planck": {
+          "-0.1": -0.019584729131679524,
+          "0.0": -0.020856791052324297,
+          "0.1": -0.02212819146238587
+        },
+        "act_profiled_shape_delta_chi2": 1.755769067597805e-14,
+        "signed_controls": {},
+        "largest_act_accuracy_difference": 6.458426469180267e-07,
+        "largest_planck_accuracy_difference": 2.736011609272282e-06
+      },
+      "fitted_rotation_difference_deg": 0.004611405175034444,
+      "reference_rotation_difference_deg": 0.0045282198794487916
+    },
+    {
+      "survey": "Pantheon+",
+      "tag": "survey0-m5-a2",
+      "log10_mass_eV": -31.0,
+      "angle_rad": 0.12715454663918024,
+      "gravity_delta_chi2": 7.3989819137214,
+      "reference": {
+        "tag": "m5-a2",
+        "coupling": 60.0,
+        "log10_mass_eV": -31.0,
+        "beta_recombination_deg": 0.2540264573226399,
+        "beta_z_7_7_deg": -0.004360136196989711,
+        "act": {
+          "same_array_rho_0.90_free_beta": 1.0854403171833837e-06,
+          "same_array_rho_0.90_physical_beta": 1.0244918939861236e-06,
+          "independent_free_beta": 9.276661785406759e-07,
+          "independent_physical_beta": 6.72743453833391e-07
+        },
+        "planck": {
+          "-0.1": -0.3206029459140325,
+          "0.0": -0.3314466757686034,
+          "0.1": -0.3422798609094997
+        },
+        "act_profiled_shape_delta_chi2": 1.9691035271180773e-13,
+        "signed_controls": {},
+        "largest_act_accuracy_difference": 1.7800764453568263e-06,
+        "largest_planck_accuracy_difference": 3.232993336155232e-06
+      },
+      "fitted": {
+        "tag": "survey0-m5-a2",
+        "coupling": 60.0,
+        "log10_mass_eV": -31.0,
+        "beta_recombination_deg": 0.2543993410638066,
+        "beta_z_7_7_deg": -0.006478241969097977,
+        "act": {
+          "same_array_rho_0.90_free_beta": 1.3713818134419853e-06,
+          "same_array_rho_0.90_physical_beta": 1.3621906873595435e-06,
+          "independent_free_beta": 1.195077174998005e-06,
+          "independent_physical_beta": 9.790824151423294e-07
+        },
+        "planck": {
+          "-0.1": -0.37202148353985365,
+          "0.0": -0.38755547156003445,
+          "0.1": -0.4030823600897264
+        },
+        "act_profiled_shape_delta_chi2": 2.5674282017873457e-13,
+        "signed_controls": {},
+        "largest_act_accuracy_difference": 2.2540045847563306e-06,
+        "largest_planck_accuracy_difference": 2.5187539165472117e-06
+      },
+      "fitted_rotation_difference_deg": 0.2608775830329046,
+      "reference_rotation_difference_deg": 0.2583865935196296
+    },
+    {
+      "survey": "Pantheon+",
+      "tag": "survey0-m6-a2",
+      "log10_mass_eV": -30.0,
+      "angle_rad": 0.12640478129208224,
+      "gravity_delta_chi2": 11.190244685749803,
+      "reference": {
+        "tag": "m6-a2",
+        "coupling": 60.0,
+        "log10_mass_eV": -30.0,
+        "beta_recombination_deg": 0.2521264507600294,
+        "beta_z_7_7_deg": 0.004227983065326778,
+        "act": {
+          "same_array_rho_0.90_free_beta": 5.427188261819538e-05,
+          "same_array_rho_0.90_physical_beta": 3.976351899837027e-05,
+          "independent_free_beta": 4.25393473051372e-05,
+          "independent_physical_beta": 7.968563068061485e-06
+        },
+        "planck": {
+          "-0.1": -0.29289033206325144,
+          "0.0": -0.30297958056848984,
+          "0.1": -0.31305929116993525
+        },
+        "act_profiled_shape_delta_chi2": 1.2410526201525202e-09,
+        "signed_controls": {},
+        "largest_act_accuracy_difference": 2.496019078535028e-06,
+        "largest_planck_accuracy_difference": 4.600369152285566e-06
+      },
+      "fitted": {
+        "tag": "survey0-m6-a2",
+        "coupling": 60.0,
+        "log10_mass_eV": -30.0,
+        "beta_recombination_deg": 0.25212119656621185,
+        "beta_z_7_7_deg": 0.006091030705541575,
+        "act": {
+          "same_array_rho_0.90_free_beta": 6.297614095274184e-05,
+          "same_array_rho_0.90_physical_beta": 4.926423002871161e-05,
+          "independent_free_beta": 5.0519056458142586e-05,
+          "independent_physical_beta": 1.512577841822349e-05
+        },
+        "planck": {
+          "-0.1": -0.3580344090594991,
+          "0.0": -0.3736345125984286,
+          "0.1": -0.3892290569613124
+        },
+        "act_profiled_shape_delta_chi2": 1.3175849476099427e-09,
+        "signed_controls": {},
+        "largest_act_accuracy_difference": 3.095763076998992e-06,
+        "largest_planck_accuracy_difference": 2.606638332736111e-06
+      },
+      "fitted_rotation_difference_deg": 0.24603016586067028,
+      "reference_rotation_difference_deg": 0.24789846769470258
+    },
+    {
+      "survey": "DES-Dovekie",
+      "tag": "survey1-m3-a1",
+      "log10_mass_eV": -32.3,
+      "angle_rad": 0.12024337367860656,
+      "gravity_delta_chi2": -0.6062324891599928,
+      "reference": {
+        "tag": "m3-a1",
+        "coupling": 60.0,
+        "log10_mass_eV": -32.3,
+        "beta_recombination_deg": 0.23690200754490642,
+        "beta_z_7_7_deg": 0.23586866558711916,
+        "act": {
+          "same_array_rho_0.90_free_beta": 2.058829977613641e-07,
+          "same_array_rho_0.90_physical_beta": 2.2842345970275346e-07,
+          "independent_free_beta": 1.899134076666087e-07,
+          "independent_physical_beta": 2.223848696303321e-07
+        },
+        "planck": {
+          "-0.1": -0.005373312089034243,
+          "0.0": -0.005659702179869441,
+          "0.1": -0.005945848897923156
+        },
+        "act_profiled_shape_delta_chi2": 1.0344462085590606e-14,
+        "signed_controls": {},
+        "largest_act_accuracy_difference": 3.467375790933147e-07,
+        "largest_planck_accuracy_difference": 5.090813459673882e-07
+      },
+      "fitted": {
+        "tag": "survey1-m3-a1",
+        "coupling": 60.0,
+        "log10_mass_eV": -32.3,
+        "beta_recombination_deg": 0.23635671810405076,
+        "beta_z_7_7_deg": 0.23530670720875504,
+        "act": {
+          "same_array_rho_0.90_free_beta": 2.0467723516048864e-07,
+          "same_array_rho_0.90_physical_beta": 2.2881067707203329e-07,
+          "independent_free_beta": 1.889472969196504e-07,
+          "independent_physical_beta": 2.2281165001913905e-07
+        },
+        "planck": {
+          "-0.1": -0.005069400241282551,
+          "0.0": -0.005400553316405876,
+          "0.1": -0.005731493982779057
+        },
+        "act_profiled_shape_delta_chi2": 1.021477094295512e-14,
+        "signed_controls": {},
+        "largest_act_accuracy_difference": 3.514135187288048e-07,
+        "largest_planck_accuracy_difference": 1.1782361184486945e-06
+      },
+      "fitted_rotation_difference_deg": 0.0010500108952957166,
+      "reference_rotation_difference_deg": 0.0010333419577872593
+    },
+    {
+      "survey": "DES-Dovekie",
+      "tag": "survey1-m3-a2",
+      "log10_mass_eV": -32.3,
+      "angle_rad": 0.14729813275629303,
+      "gravity_delta_chi2": -0.7717652785513565,
+      "reference": {
+        "tag": "m3-a2",
+        "coupling": 57.33406089981025,
+        "log10_mass_eV": -32.3,
+        "beta_recombination_deg": 0.2770000000000004,
+        "beta_z_7_7_deg": 0.27579188659563314,
+        "act": {
+          "same_array_rho_0.90_free_beta": 2.7315650186210405e-07,
+          "same_array_rho_0.90_physical_beta": 3.646450750238728e-07,
+          "independent_free_beta": 2.520157522667432e-07,
+          "independent_physical_beta": 3.605364327086136e-07
+        },
+        "planck": {
+          "-0.1": -0.006400580387378341,
+          "0.0": -0.006734754882259608,
+          "0.1": -0.007068616867485389
+        },
+        "act_profiled_shape_delta_chi2": 2.674981521447235e-14,
+        "signed_controls": {},
+        "largest_act_accuracy_difference": 5.154922746442026e-07,
+        "largest_planck_accuracy_difference": 5.712827544357424e-07
+      },
+      "fitted": {
+        "tag": "survey1-m3-a2",
+        "coupling": 57.33406089981025,
+        "log10_mass_eV": -32.3,
+        "beta_recombination_deg": 0.27663638209711566,
+        "beta_z_7_7_deg": 0.27540788483427714,
+        "act": {
+          "same_array_rho_0.90_free_beta": 2.706024133658502e-07,
+          "same_array_rho_0.90_physical_beta": 3.641680450527929e-07,
+          "independent_free_beta": 2.498661615391029e-07,
+          "independent_physical_beta": 3.6019400795339607e-07
+        },
+        "planck": {
+          "-0.1": -0.006066296923535219,
+          "0.0": -0.006454568236634373,
+          "0.1": -0.00684255561276359
+        },
+        "act_profiled_shape_delta_chi2": 2.657684110547243e-14,
+        "signed_controls": {},
+        "largest_act_accuracy_difference": 5.1866891226382e-07,
+        "largest_planck_accuracy_difference": 1.3800790839013644e-06
+      },
+      "fitted_rotation_difference_deg": 0.0012284972628385238,
+      "reference_rotation_difference_deg": 0.0012081134043672725
+    },
+    {
+      "survey": "DES-Dovekie",
+      "tag": "survey1-m4-a2",
+      "log10_mass_eV": -32.0,
+      "angle_rad": 0.13296350557551925,
+      "gravity_delta_chi2": 3.0800730854357425,
+      "reference": {
+        "tag": "m4-a2",
+        "coupling": 60.0,
+        "log10_mass_eV": -32.0,
+        "beta_recombination_deg": 0.25859734963071634,
+        "beta_z_7_7_deg": 0.25406912975126755,
+        "act": {
+          "same_array_rho_0.90_free_beta": 2.8641534299822524e-07,
+          "same_array_rho_0.90_physical_beta": 3.4703452911344357e-07,
+          "independent_free_beta": 2.637898433022201e-07,
+          "independent_physical_beta": 3.3610081118240487e-07
+        },
+        "planck": {
+          "-0.1": -0.02122763198688915,
+          "0.0": -0.022300641625619733,
+          "0.1": -0.02337278572322532
+        },
+        "act_profiled_shape_delta_chi2": 1.739582985376106e-14,
+        "signed_controls": {},
+        "largest_act_accuracy_difference": 6.176385340950219e-07,
+        "largest_planck_accuracy_difference": 8.08650227668295e-07
+      },
+      "fitted": {
+        "tag": "survey1-m4-a2",
+        "coupling": 60.0,
+        "log10_mass_eV": -32.0,
+        "beta_recombination_deg": 0.2586007104539129,
+        "beta_z_7_7_deg": 0.25398945133603906,
+        "act": {
+          "same_array_rho_0.90_free_beta": 2.909987415478099e-07,
+          "same_array_rho_0.90_physical_beta": 3.5619427762867417e-07,
+          "independent_free_beta": 2.6821589926839806e-07,
+          "independent_physical_beta": 3.4487538869143464e-07
+        },
+        "planck": {
+          "-0.1": -0.01954888570816138,
+          "0.0": -0.020823671085167916,
+          "0.1": -0.022097799704965837
+        },
+        "act_profiled_shape_delta_chi2": 1.7560058703481646e-14,
+        "signed_controls": {},
+        "largest_act_accuracy_difference": 6.465206752181984e-07,
+        "largest_planck_accuracy_difference": 2.766608915294455e-06
+      },
+      "fitted_rotation_difference_deg": 0.004611259117873856,
+      "reference_rotation_difference_deg": 0.0045282198794487916
+    },
+    {
+      "survey": "DES-Dovekie",
+      "tag": "survey1-m5-a2",
+      "log10_mass_eV": -31.0,
+      "angle_rad": 0.12715454663918024,
+      "gravity_delta_chi2": 7.375560561121347,
+      "reference": {
+        "tag": "m5-a2",
+        "coupling": 60.0,
+        "log10_mass_eV": -31.0,
+        "beta_recombination_deg": 0.2540264573226399,
+        "beta_z_7_7_deg": -0.004360136196989711,
+        "act": {
+          "same_array_rho_0.90_free_beta": 1.0854403171833837e-06,
+          "same_array_rho_0.90_physical_beta": 1.0244918939861236e-06,
+          "independent_free_beta": 9.276661785406759e-07,
+          "independent_physical_beta": 6.72743453833391e-07
+        },
+        "planck": {
+          "-0.1": -0.3206029459140325,
+          "0.0": -0.3314466757686034,
+          "0.1": -0.3422798609094997
+        },
+        "act_profiled_shape_delta_chi2": 1.9691035271180773e-13,
+        "signed_controls": {},
+        "largest_act_accuracy_difference": 1.7800764453568263e-06,
+        "largest_planck_accuracy_difference": 3.232993336155232e-06
+      },
+      "fitted": {
+        "tag": "survey1-m5-a2",
+        "coupling": 60.0,
+        "log10_mass_eV": -31.0,
+        "beta_recombination_deg": 0.25439908037104164,
+        "beta_z_7_7_deg": -0.006466866009794278,
+        "act": {
+          "same_array_rho_0.90_free_beta": 1.3737601420871215e-06,
+          "same_array_rho_0.90_physical_beta": 1.3650142136611976e-06,
+          "independent_free_beta": 1.1973290838795947e-06,
+          "independent_physical_beta": 9.819214028539136e-07
+        },
+        "planck": {
+          "-0.1": -0.37214047123784155,
+          "0.0": -0.38770580059470205,
+          "0.1": -0.40326408011095793
+        },
+        "act_profiled_shape_delta_chi2": 2.5734229510133797e-13,
+        "signed_controls": {},
+        "largest_act_accuracy_difference": 2.2585654733120464e-06,
+        "largest_planck_accuracy_difference": 2.6215840591703454e-06
+      },
+      "fitted_rotation_difference_deg": 0.26086594638083593,
+      "reference_rotation_difference_deg": 0.2583865935196296
+    },
+    {
+      "survey": "DES-Dovekie",
+      "tag": "survey1-m6-a2",
+      "log10_mass_eV": -30.0,
+      "angle_rad": 0.12640478129208224,
+      "gravity_delta_chi2": 11.148796600495189,
+      "reference": {
+        "tag": "m6-a2",
+        "coupling": 60.0,
+        "log10_mass_eV": -30.0,
+        "beta_recombination_deg": 0.2521264507600294,
+        "beta_z_7_7_deg": 0.004227983065326778,
+        "act": {
+          "same_array_rho_0.90_free_beta": 5.427188261819538e-05,
+          "same_array_rho_0.90_physical_beta": 3.976351899837027e-05,
+          "independent_free_beta": 4.25393473051372e-05,
+          "independent_physical_beta": 7.968563068061485e-06
+        },
+        "planck": {
+          "-0.1": -0.29289033206325144,
+          "0.0": -0.30297958056848984,
+          "0.1": -0.31305929116993525
+        },
+        "act_profiled_shape_delta_chi2": 1.2410526201525202e-09,
+        "signed_controls": {},
+        "largest_act_accuracy_difference": 2.496019078535028e-06,
+        "largest_planck_accuracy_difference": 4.600369152285566e-06
+      },
+      "fitted": {
+        "tag": "survey1-m6-a2",
+        "coupling": 60.0,
+        "log10_mass_eV": -30.0,
+        "beta_recombination_deg": 0.25212205887260863,
+        "beta_z_7_7_deg": 0.00608997377043228,
+        "act": {
+          "same_array_rho_0.90_free_beta": 6.29756950729643e-05,
+          "same_array_rho_0.90_physical_beta": 4.92731123813428e-05,
+          "independent_free_beta": 5.051882772022509e-05,
+          "independent_physical_beta": 1.514480504738458e-05
+        },
+        "planck": {
+          "-0.1": -0.35850136396477694,
+          "0.0": -0.3741765944636626,
+          "0.1": -0.3898463782976904
+        },
+        "act_profiled_shape_delta_chi2": 1.3172770649356169e-09,
+        "signed_controls": {},
+        "largest_act_accuracy_difference": 3.106221356574679e-06,
+        "largest_planck_accuracy_difference": 2.9838788861979992e-06
+      },
+      "fitted_rotation_difference_deg": 0.24603208510217636,
+      "reference_rotation_difference_deg": 0.24789846769470258
+    }
+  ],
+  "coverage": {
+    "profiled": [
+      "survey0-m3-a1",
+      "survey1-m3-a1",
+      "survey0-m3-a2",
+      "survey1-m3-a2",
+      "survey0-m4-a2",
+      "survey1-m4-a2",
+      "survey0-m5-a2",
+      "survey1-m5-a2",
+      "survey0-m6-a2",
+      "survey1-m6-a2"
+    ],
+    "unresolved": [],
+    "missing": []
+  }
+}
