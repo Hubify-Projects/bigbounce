@@ -1,0 +1,90 @@
+{
+  "id": "survey1-m1-a0",
+  "fingerprint": {
+    "grid.json": "84173b659c1b8abb435d1be29495a523075fc35273585e1f472cf2d705a06c5c",
+    "joint-results.json": "2a3b24304a4b18cba68cd1c5555ce058b11885228544e7a6e27b0424495baa29",
+    "draws.npz": "ecc891ec46e2d5122a3892a5f7fae3a79cc6dac5691c4a84db0e33422ea74ad1",
+    "profile_model.py": "7638960dfd331df7d6fb4f5df80fc87d9e09874343ffecf9319fbd07b4f20eaa",
+    "energy.py": "a4d33dd6860973e89a5bf9356f8254b00ff1f4bb71f666bee7f433aee42828f8",
+    "PROTOCOL.md": "18be592b35de94d22d0bfec177cdf1af5031c921b32cbac1422417d6b30a1363",
+    "scan.py": "13e7079bac466c57344e46bd42f0b0a72d4e2c8f5aac32b807a8e2f8ebeb6380",
+    "lensing_theory.py": "ce7e928aea4ec2f2dbc23acfc5cc88e6e145f94d53bd93f9a83fa829ef735f9f"
+  },
+  "alternate_start": false,
+  "angle_rad": 1.5702963267948966,
+  "mass_eV": 1e-34,
+  "result": {
+    "survey": "DES-Dovekie",
+    "draw_id": "m1-a0",
+    "supernova_rows": 1820,
+    "initial_scores": [
+      793.5043479999969,
+      12.886939903406763,
+      1634.9631389243887,
+      19.694999204389937
+    ],
+    "fits": {
+      "with_lensing": {
+        "converged": true,
+        "fit_parameters": {
+          "H0": 68.30026038664712,
+          "ombh2": 0.02255903847357055,
+          "omch2": 0.11771496779020625,
+          "ln_1e9_As": 0.7575625223167681,
+          "ns": 0.9744492488189009,
+          "tau": 0.06294848961277744
+        },
+        "evaluations": [
+          {
+            "accuracy": 1.0,
+            "lmax": 7300,
+            "lens_potential_accuracy": 4,
+            "CMB": 793.4494410875731,
+            "BAO": 12.891158109019882,
+            "SN": 1634.9617031463058,
+            "lensing": 19.695546219491323,
+            "native_calibration": [
+              1.0021699289437214,
+              1.00247426892697
+            ]
+          },
+          {
+            "accuracy": 1.25,
+            "lmax": 8050,
+            "lens_potential_accuracy": 5,
+            "CMB": 793.6092717041084,
+            "BAO": 12.891265884363644,
+            "SN": 1634.9617031463013,
+            "lensing": 19.69209003582852,
+            "native_calibration": [
+              1.0022439251447317,
+              1.002461727842792
+            ]
+          }
+        ],
+        "energy_peak": {
+          "lower": 0.0015692315080243799,
+          "upper": 0.0015692323139803767,
+          "vacuum_fraction_of_dark_energy_today": 0.9977513043374242
+        },
+        "final_smooth_scores": [
+          793.5009144210142,
+          12.891158109019882,
+          1634.9617031463058,
+          19.695546219491323
+        ],
+        "trace": [
+          {
+            "round": 1,
+            "expected_improvement": 0.00010163552997255465,
+            "actual_improvement": 0.00010413635118311504,
+            "largest_step": 0.003381423592230305,
+            "radius": 1.0,
+            "accepted": true,
+            "spectator_cap_passed": true
+          }
+        ]
+      }
+    }
+  }
+}

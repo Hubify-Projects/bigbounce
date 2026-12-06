@@ -1,0 +1,101 @@
+{
+  "scope": "homogeneous endpoint diagnostic; excludes visibility weighting and polarization data likelihood",
+  "coupling_bounds": [
+    4.0,
+    60.0
+  ],
+  "summary_band_degrees": [
+    0.22,
+    0.334
+  ],
+  "points": [
+    {
+      "id": "survey0-m3-a2",
+      "alternate_start": false,
+      "angle_rad": 0.14729813275629303,
+      "mass_eV": 5.0118723362727556e-33,
+      "parameters": {
+        "H0": 67.97062588782865,
+        "ombh2": 0.022574153504735094,
+        "omch2": 0.11740944383992931,
+        "ln_1e9_As": 0.759424044679123,
+        "ns": 0.9751374872634568,
+        "tau": 0.06390771417338481
+      },
+      "angle_at_recombination": 0.1472981325388674,
+      "angle_today": 0.002278537454575204,
+      "homogeneous_degrees_per_coefficient": 0.004825082971667899,
+      "homogeneous_rotation_range_degrees": [
+        0.019300331886671598,
+        0.289504978300074
+      ],
+      "overlaps_summary_band": true
+    },
+    {
+      "id": "survey0-m3-a2",
+      "alternate_start": true,
+      "angle_rad": 0.14729813275629303,
+      "mass_eV": 5.0118723362727556e-33,
+      "parameters": {
+        "H0": 67.97311259467078,
+        "ombh2": 0.0225743324658917,
+        "omch2": 0.11740361866746739,
+        "ln_1e9_As": 0.7593243352426811,
+        "ns": 0.9751638319827137,
+        "tau": 0.06384539936839281
+      },
+      "angle_at_recombination": 0.14729813253886118,
+      "angle_today": 0.0022801561031982488,
+      "homogeneous_degrees_per_coefficient": 0.0048250291160911165,
+      "homogeneous_rotation_range_degrees": [
+        0.019300116464364466,
+        0.289501746965467
+      ],
+      "overlaps_summary_band": true
+    },
+    {
+      "id": "survey1-m3-a2",
+      "alternate_start": false,
+      "angle_rad": 0.14729813275629303,
+      "mass_eV": 5.0118723362727556e-33,
+      "parameters": {
+        "H0": 67.9746420680587,
+        "ombh2": 0.022574759684412252,
+        "omch2": 0.11740029019322581,
+        "ln_1e9_As": 0.7594042389590364,
+        "ns": 0.9751598604213974,
+        "tau": 0.06390301908867627
+      },
+      "angle_at_recombination": 0.14729813253885815,
+      "angle_today": 0.0022812733490793287,
+      "homogeneous_degrees_per_coefficient": 0.004824991943155367,
+      "homogeneous_rotation_range_degrees": [
+        0.019299967772621468,
+        0.28949951658932205
+      ],
+      "overlaps_summary_band": true
+    },
+    {
+      "id": "survey1-m3-a2",
+      "alternate_start": true,
+      "angle_rad": 0.14729813275629303,
+      "mass_eV": 5.0118723362727556e-33,
+      "parameters": {
+        "H0": 67.97439998444501,
+        "ombh2": 0.022574227989777703,
+        "omch2": 0.1173998099986233,
+        "ln_1e9_As": 0.7592397731684388,
+        "ns": 0.9751423880724245,
+        "tau": 0.06378812218141053
+      },
+      "angle_at_recombination": 0.1472981325388572,
+      "angle_today": 0.002280783215367608,
+      "homogeneous_degrees_per_coefficient": 0.004825008250853788,
+      "homogeneous_rotation_range_degrees": [
+        0.01930003300341515,
+        0.28950049505122727
+      ],
+      "overlaps_summary_band": true
+    }
+  ]
+}

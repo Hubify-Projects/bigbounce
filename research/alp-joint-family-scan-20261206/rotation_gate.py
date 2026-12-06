@@ -42,7 +42,8 @@ def endpoint(path):
         raise ValueError("Choose a nonzero-field profile")
     fit = document["result"]["fits"]["with_lensing"]
     parameters = np.array([fit["fit_parameters"][name] for name in COORD])
-    return {"id":document["id"], "angle_rad":document["angle_rad"], "mass_eV":document["mass_eV"],
+    return {"id":document["id"], "alternate_start":document["alternate_start"],
+            "angle_rad":document["angle_rad"], "mass_eV":document["mass_eV"],
             "parameters":fit["fit_parameters"],
             **compare(document["angle_rad"],document["mass_eV"],parameters)}
 
