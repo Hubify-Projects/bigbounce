@@ -1,0 +1,39 @@
+{
+  "scope": "ACT DR6 EB+TB only, five bands, fitted residual intensity-to-polarization leakage.",
+  "upstream_commit": "fccbe165e60a37ff436275180f7f046985515d42",
+  "data_sha256": {
+    "best-fits.tar.gz": "f63d900ac986bd5b5bd3f523556e42b7b4743c13a81547697675432590514992",
+    "binning_20": "cbfea1f11614d77bfe270d4c86ab2a6ffd4ea83d862189dbd6c1b29b08ad8a1b",
+    "binning_50": "30d70b0a87f7138baab79beb9e05a78ff60baae35af4ee05f2cdc5573022d69c",
+    "dr6_data.tar.gz": "5f5a68b76e0bb074bb0333e7c1b5ba9b556ccd29e58eb66f4cb4251805825383"
+  },
+  "fits": {
+    "same_array_rho_0.90": {
+      "beta_deg": 0.21534694688054504,
+      "sigma_deg": 0.07381280236001542,
+      "iterations": 2,
+      "chi2": 2030.216598102236,
+      "dof": 1979,
+      "pte": 0.20675102777203272,
+      "elapsed_seconds": 38.22666645899881
+    },
+    "independent": {
+      "beta_deg": 0.20762025557800393,
+      "sigma_deg": 0.05881843001892068,
+      "iterations": 2,
+      "chi2": 2027.018801749519,
+      "dof": 1979,
+      "pte": 0.22131787957446897,
+      "elapsed_seconds": 32.68848583300132
+    },
+    "same_frequency_rho_0.90": {
+      "beta_deg": 0.2159779206102616,
+      "sigma_deg": 0.07320554518765288,
+      "iterations": 2,
+      "chi2": 2028.6062788322313,
+      "dof": 1979,
+      "pte": 0.21401241311214655,
+      "elapsed_seconds": 33.195184583019
+    }
+  }
+}
