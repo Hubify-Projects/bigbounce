@@ -4,9 +4,9 @@ lock table public.papers_external_reviews in share row exclusive mode;
 
 do $backfill$
 begin
-  if has_column_privilege('anon', 'public.papers_external_reviews', 'source_created_at_ms', 'SELECT')
-      or has_column_privilege('authenticated', 'public.papers_external_reviews', 'source_created_at_ms', 'SELECT') then
-    raise exception 'Public roles can read the review source timestamp';
+  if has_column_privilege('anon', 'public.papers_external_reviews', 'source_created_at_ms', 'SELECT, INSERT, UPDATE, REFERENCES')
+      or has_column_privilege('authenticated', 'public.papers_external_reviews', 'source_created_at_ms', 'SELECT, INSERT, UPDATE, REFERENCES') then
+    raise exception 'Public roles can access the review source timestamp';
   end if;
 
   if not exists (select 1 from review_archive) then

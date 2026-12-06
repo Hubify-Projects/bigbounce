@@ -61,6 +61,7 @@ def load_archive(filename, expected_sha256):
 
 def sql_input(rows, apply):
     columns = ", ".join(column for column, _, _ in COLUMNS)
+    definitions = ",\n  ".join(f"{column} {kind or 'text'}" for column, _, kind in COLUMNS)
     expressions = []
     for _, key, kind in COLUMNS:
         expression = f"row->>'{key}'"
@@ -77,8 +78,9 @@ set local statement_timeout = '60s';
 create temp table raw_archive (row jsonb) on commit drop;
 copy raw_archive from stdin with (format csv);
 {data.getvalue()}\\.
-create temp table review_archive on commit drop as
-  select {columns} from public.papers_external_reviews with no data;
+create temp table review_archive (
+  {definitions}
+) on commit drop;
 alter table review_archive alter column source_created_at_ms set not null;
 alter table review_archive add constraint valid_review_source_time
   check (source_created_at_ms >= 0 and source_created_at_ms < 'Infinity'::double precision);
@@ -105,7 +107,7 @@ def main():
     )
     if output.returncode:
         for safe in (
-            "Public roles can read the review source timestamp",
+            "Public roles can access the review source timestamp",
             "Review identities, stored content, or previously verified timestamps differ",
         ):
             if safe in output.stderr:
