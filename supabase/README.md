@@ -313,3 +313,11 @@ as they were.
 
 The hosted BigBounce project has installed the verdict, wave, and seed
 functions. All three remain dormant under Convex write authority.
+
+### Historical review replay recipes
+
+The dated H17 retest and three release-specific recipes are retained as
+source text in `tools/historical-review-recipes/`. Their hardcoded versions,
+caps and partial multi-operation sequences describe historical releases.
+Use the verdict, wave and bulk-seed commands above for current review work.
+The scheduled review template calls the same operator entry points.

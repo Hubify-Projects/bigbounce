@@ -1,3 +1,8 @@
+# Historical research recipe
+
+Retained as a record of the original operation.
+
+~~~~js
 import { ConvexHttpClient } from "convex/browser";
 import { api } from "../convex/_generated/api.js";
 
@@ -93,3 +98,4 @@ const activity = await client.mutation(api.activityFeed.add, {
   ],
 });
 console.log("activityFeed.add:", activity);
+~~~~
