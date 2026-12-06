@@ -1,0 +1,7 @@
+# Rotation screening at the mass–angle grid
+
+At the common reference cosmology, five of the 21 fixed grid histories have a homogeneous endpoint rotation that overlaps the signed 0.220°–0.334° target band for some coupling coefficient C in [4,60]. The five histories occur at the upper two registered angles at log₁₀(m/eV)=−32.3 and the upper registered angle at each of −32, −31, and −30. The remaining histories do not reach the lower edge of the band within the specified coupling range. The count applies to these discrete points, sampled relative to an angle boundary that changes with mass. It is not a prior volume or probability. The interval and coupling range come from the [earlier study](https://github.com/Hubify-Projects/bigbounce/tree/7479458e2a8d8d03bd5dde0a4f52755f1541cd46/research/alp-radiation-expansion-20261206).
+
+This calculation evolves the homogeneous scalar and uses β in radians equal to αC[θ(z=1089.8)−θ(z=0)]/(4π). The same expansion, angle and effective mass conventions are used as in the independent energy check. It approximates recombination as a single epoch and omits visibility weighting, reionization, scale-dependent transfer, and polarization data. The result is a screen for which grid nodes merit a coupled polarization calculation. It is separate from the joint CMB, BAO, supernova and reconstruction score and does not restrict its optimization or rank the fitted models.
+
+[Computed ranges](rotation-reference.json) · [Replay](rotation_gate.py)

@@ -18,10 +18,10 @@ from energy import fitted_background
 from profile import CENTER
 
 
-def verify(angle, mass, baseline_peak):
+def integrate(angle, mass, parameters):
     model = (angle, mass)
-    h0 = CENTER[0]
-    _, baseline, vacuum = fitted_background(model, CENTER)
+    h0 = parameters[0]
+    _, baseline, vacuum = fitted_background(model, parameters)
     log_a = np.linspace(-np.log(3.e6), 0., 18001)
     z = np.expm1(-log_a)
     base = CubicSpline(log_a, (baseline.hubble_parameter(z) / h0)**2)
@@ -39,8 +39,13 @@ def verify(angle, mass, baseline_peak):
                            rtol=2e-11, atol=2e-14, max_step=.01, dense_output=True)
     if not trajectory.success:
         raise RuntimeError(trajectory.message)
+    return trajectory.sol, base, constant_change, energy
+
+
+def verify(angle, mass, baseline_peak):
+    solution, base, constant_change, energy = integrate(angle, mass, CENTER)
     samples = np.linspace(-np.log(3001.), 0., 16001)
-    scalar = energy(*trajectory.sol(samples))
+    scalar = energy(*solution(samples))
     denominator = base(samples)+constant_change+scalar
     independent_peak = float(np.max(scalar/denominator))
     difference = float(independent_peak-baseline_peak)

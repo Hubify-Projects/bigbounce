@@ -1,0 +1,265 @@
+{
+  "scope": "homogeneous endpoint diagnostic; excludes visibility weighting and polarization data likelihood",
+  "coupling_bounds": [
+    4.0,
+    60.0
+  ],
+  "summary_band_degrees": [
+    0.22,
+    0.334
+  ],
+  "points": [
+    {
+      "log10_mass_eV": -35.0,
+      "angle_rad": 1.5702963267948966,
+      "angle_at_recombination": 1.5702963267948928,
+      "angle_today": 1.5702896278322707,
+      "homogeneous_degrees_per_coefficient": 2.22887468809389e-07,
+      "homogeneous_rotation_range_degrees": [
+        8.91549875237556e-07,
+        1.337324812856334e-05
+      ],
+      "overlaps_summary_band": false
+    },
+    {
+      "log10_mass_eV": -35.0,
+      "angle_rad": 2.5124741228718346,
+      "angle_at_recombination": 2.5124741228718346,
+      "angle_today": 2.5124701809787866,
+      "homogeneous_degrees_per_coefficient": 1.3115442096546186e-07,
+      "homogeneous_rotation_range_degrees": [
+        5.246176838618475e-07,
+        7.869265257927713e-06
+      ],
+      "overlaps_summary_band": false
+    },
+    {
+      "log10_mass_eV": -35.0,
+      "angle_rad": 3.0777808005179974,
+      "angle_at_recombination": 3.0777808005179974,
+      "angle_today": 3.0777803733338738,
+      "homogeneous_degrees_per_coefficient": 1.4213243661984842e-08,
+      "homogeneous_rotation_range_degrees": [
+        5.6852974647939366e-08,
+        8.527946197190905e-07
+      ],
+      "overlaps_summary_band": false
+    },
+    {
+      "log10_mass_eV": -34.0,
+      "angle_rad": 1.5702963267948966,
+      "angle_at_recombination": 1.5702963267943157,
+      "angle_today": 1.569626430751414,
+      "homogeneous_degrees_per_coefficient": 2.228873958387392e-05,
+      "homogeneous_rotation_range_degrees": [
+        8.915495833549568e-05,
+        0.0013373243750324352
+      ],
+      "overlaps_summary_band": false
+    },
+    {
+      "log10_mass_eV": -34.0,
+      "angle_rad": 2.5124741228718346,
+      "angle_at_recombination": 2.5124741228714944,
+      "angle_today": 2.5120798671064146,
+      "homogeneous_degrees_per_coefficient": 1.3117653358931708e-05,
+      "homogeneous_rotation_range_degrees": [
+        5.2470613435726834e-05,
+        0.0007870592015359026
+      ],
+      "overlaps_summary_band": false
+    },
+    {
+      "log10_mass_eV": -34.0,
+      "angle_rad": 3.0777808005179974,
+      "angle_at_recombination": 3.0777808005179645,
+      "angle_today": 3.077738073212003,
+      "homogeneous_degrees_per_coefficient": 1.4216202734495014e-06,
+      "homogeneous_rotation_range_degrees": [
+        5.6864810937980054e-06,
+        8.529721640697008e-05
+      ],
+      "overlaps_summary_band": false
+    },
+    {
+      "log10_mass_eV": -33.0,
+      "angle_rad": 0.18572097089686082,
+      "angle_at_recombination": 0.18572097088609335,
+      "angle_today": 0.17360545998934176,
+      "homogeneous_degrees_per_coefficient": 0.0004031065269972257,
+      "homogeneous_rotation_range_degrees": [
+        0.001612426107988903,
+        0.024186391619833544
+      ],
+      "overlaps_summary_band": false
+    },
+    {
+      "log10_mass_eV": -33.0,
+      "angle_rad": 0.29715355343497735,
+      "angle_at_recombination": 0.29715355341790384,
+      "angle_today": 0.2779337948703077,
+      "homogeneous_degrees_per_coefficient": 0.0006394786141394997,
+      "homogeneous_rotation_range_degrees": [
+        0.002557914456557999,
+        0.03836871684836998
+      ],
+      "overlaps_summary_band": false
+    },
+    {
+      "log10_mass_eV": -33.0,
+      "angle_rad": 0.3640131029578472,
+      "angle_at_recombination": 0.36401310293708683,
+      "angle_today": 0.3406343210801392,
+      "homogeneous_degrees_per_coefficient": 0.0007778573796922354,
+      "homogeneous_rotation_range_degrees": [
+        0.0031114295187689416,
+        0.04667144278153412
+      ],
+      "overlaps_summary_band": false
+    },
+    {
+      "log10_mass_eV": -32.3,
+      "angle_rad": 0.0751521085491291,
+      "angle_at_recombination": 0.07515210843915456,
+      "angle_today": 0.0008827577080067989,
+      "homogeneous_degrees_per_coefficient": 0.0024710852303883404,
+      "homogeneous_rotation_range_degrees": [
+        0.009884340921553362,
+        0.14826511382330043
+      ],
+      "overlaps_summary_band": false
+    },
+    {
+      "log10_mass_eV": -32.3,
+      "angle_rad": 0.12024337367860656,
+      "angle_at_recombination": 0.12024337350290551,
+      "angle_today": 0.0015737969476412083,
+      "homogeneous_degrees_per_coefficient": 0.003948366789736446,
+      "homogeneous_rotation_range_degrees": [
+        0.015793467158945786,
+        0.2369020073841868
+      ],
+      "overlaps_summary_band": true
+    },
+    {
+      "log10_mass_eV": -32.3,
+      "angle_rad": 0.14729813275629303,
+      "angle_at_recombination": 0.1472981325413192,
+      "angle_today": 0.0020906595004425237,
+      "homogeneous_degrees_per_coefficient": 0.004831334035384779,
+      "homogeneous_rotation_range_degrees": [
+        0.019325336141539116,
+        0.2898800421230867
+      ],
+      "overlaps_summary_band": true
+    },
+    {
+      "log10_mass_eV": -32.0,
+      "angle_rad": 0.06783852325281595,
+      "angle_at_recombination": 0.06783852285753696,
+      "angle_today": 0.001848973592117852,
+      "homogeneous_degrees_per_coefficient": 0.0021956001896401775,
+      "homogeneous_rotation_range_degrees": [
+        0.00878240075856071,
+        0.13173601137841065
+      ],
+      "overlaps_summary_band": false
+    },
+    {
+      "log10_mass_eV": -32.0,
+      "angle_rad": 0.10854163720450552,
+      "angle_at_recombination": 0.10854163657281571,
+      "angle_today": 0.0028699318388443187,
+      "homogeneous_degrees_per_coefficient": 0.003515902404793232,
+      "homogeneous_rotation_range_degrees": [
+        0.014063609619172928,
+        0.2109541442875939
+      ],
+      "overlaps_summary_band": false
+    },
+    {
+      "log10_mass_eV": -32.0,
+      "angle_rad": 0.13296350557551925,
+      "angle_at_recombination": 0.13296350480246028,
+      "angle_today": 0.0034262404397112775,
+      "homogeneous_degrees_per_coefficient": 0.004309955824313589,
+      "homogeneous_rotation_range_degrees": [
+        0.017239823297254354,
+        0.2585973494588153
+      ],
+      "overlaps_summary_band": true
+    },
+    {
+      "log10_mass_eV": -31.0,
+      "angle_rad": 0.0648747686934593,
+      "angle_at_recombination": 0.06487473088998316,
+      "angle_today": -0.00011656014910902219,
+      "homogeneous_degrees_per_coefficient": 0.0021623862038586167,
+      "homogeneous_rotation_range_degrees": [
+        0.008649544815434467,
+        0.129743172231517
+      ],
+      "overlaps_summary_band": false
+    },
+    {
+      "log10_mass_eV": -31.0,
+      "angle_rad": 0.1037996299095349,
+      "angle_at_recombination": 0.10379956949015764,
+      "angle_today": -0.00012607808909747545,
+      "homogeneous_degrees_per_coefficient": 0.003457807699454388,
+      "homogeneous_rotation_range_degrees": [
+        0.013831230797817552,
+        0.20746846196726326
+      ],
+      "overlaps_summary_band": false
+    },
+    {
+      "log10_mass_eV": -31.0,
+      "angle_rad": 0.12715454663918024,
+      "angle_at_recombination": 0.1271544726920104,
+      "angle_today": -9.312850007486164e-05,
+      "homogeneous_degrees_per_coefficient": 0.004233774293333564,
+      "homogeneous_rotation_range_degrees": [
+        0.016935097173334256,
+        0.25402645760001386
+      ],
+      "overlaps_summary_band": true
+    },
+    {
+      "log10_mass_eV": -30.0,
+      "angle_rad": 0.06449223535310318,
+      "angle_at_recombination": 0.06448847732893567,
+      "angle_today": 7.925659749854997e-05,
+      "homogeneous_degrees_per_coefficient": 0.002143019596689789,
+      "homogeneous_rotation_range_degrees": [
+        0.008572078386759156,
+        0.12858117580138734
+      ],
+      "overlaps_summary_band": false
+    },
+    {
+      "log10_mass_eV": -30.0,
+      "angle_rad": 0.10318757656496509,
+      "angle_at_recombination": 0.1031815702303208,
+      "angle_today": 0.00011304452519815733,
+      "homogeneous_degrees_per_coefficient": 0.0034292895936279526,
+      "homogeneous_rotation_range_degrees": [
+        0.01371715837451181,
+        0.20575737561767715
+      ],
+      "overlaps_summary_band": false
+    },
+    {
+      "log10_mass_eV": -30.0,
+      "angle_rad": 0.12640478129208224,
+      "angle_at_recombination": 0.12639743007381965,
+      "angle_today": 0.0001015627801460729,
+      "homogeneous_degrees_per_coefficient": 0.004202108262104361,
+      "homogeneous_rotation_range_degrees": [
+        0.016808433048417445,
+        0.25212649572626167
+      ],
+      "overlaps_summary_band": true
+    }
+  ]
+}
