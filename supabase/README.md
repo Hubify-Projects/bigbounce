@@ -235,8 +235,9 @@ The review importer preserves the original Convex creation time as epoch
 milliseconds when the `source_created_at_ms` column is installed. The review
 source timestamp stays private. Existing insert dates reflect import batches.
 
-Migration `20261206013000_review_source_creation_time.sql` adds a nullable
-column without populating existing rows. The guarded backfill compares a
+Migration `20261206013035_review_source_creation_time.sql` adds a nullable
+column without populating existing rows. Supabase registered that exact
+migration on the hosted BigBounce project. The guarded backfill compares a
 checksum-pinned operator archive with the linked rows, including private
 fields, and fills only missing timestamps. Identity, content, prior timestamp,
 or public-access drift aborts the transaction. PostgreSQL-native rows without
