@@ -1,0 +1,149 @@
+[
+  {
+    "angle_rad": 1.5702963267948966,
+    "mass_eV": 1e-35,
+    "reference_peak": 1.614136138652261e-05,
+    "independent_peak": 1.614136138646401e-05,
+    "difference": -5.85977392910525e-17
+  },
+  {
+    "angle_rad": 2.5124741228718346,
+    "mass_eV": 1e-35,
+    "reference_peak": 2.920712346773327e-05,
+    "independent_peak": 2.9207123467689055e-05,
+    "difference": -4.421511984667448e-17
+  },
+  {
+    "angle_rad": 3.0777808005179974,
+    "mass_eV": 1e-35,
+    "reference_peak": 3.2266163291457835e-05,
+    "independent_peak": 3.226616329145683e-05,
+    "difference": -1.0028870095490916e-18
+  },
+  {
+    "angle_rad": 1.5702963267948966,
+    "mass_eV": 1e-34,
+    "reference_peak": 0.0016133431227187695,
+    "independent_peak": 0.0016133431227188118,
+    "difference": 4.228388472693467e-17
+  },
+  {
+    "angle_rad": 2.5124741228718346,
+    "mass_eV": 1e-34,
+    "reference_peak": 0.002920437665319094,
+    "independent_peak": 0.002920437665319121,
+    "difference": 2.688821387764051e-17
+  },
+  {
+    "angle_rad": 3.0777808005179974,
+    "mass_eV": 1e-34,
+    "reference_peak": 0.003226613102987373,
+    "independent_peak": 0.0032266131029873987,
+    "difference": 2.5587171270657905e-17
+  },
+  {
+    "angle_rad": 0.18572097089686082,
+    "mass_eV": 1e-33,
+    "reference_peak": 0.002515451883842186,
+    "independent_peak": 0.0025154518838421316,
+    "difference": -5.4643789493269423e-17
+  },
+  {
+    "angle_rad": 0.29715355343497735,
+    "mass_eV": 1e-33,
+    "reference_peak": 0.006419000937744897,
+    "independent_peak": 0.0064190009377447935,
+    "difference": -1.0321604682062002e-16
+  },
+  {
+    "angle_rad": 0.3640131029578472,
+    "mass_eV": 1e-33,
+    "reference_peak": 0.00960713824480113,
+    "independent_peak": 0.00960713824480101,
+    "difference": -1.196959198423997e-16
+  },
+  {
+    "angle_rad": 0.0751521085491291,
+    "mass_eV": 5.0118723362727556e-33,
+    "reference_peak": 0.002507127996596395,
+    "independent_peak": 0.0025071279965964313,
+    "difference": 3.642919299551295e-17
+  },
+  {
+    "angle_rad": 0.12024337367860656,
+    "mass_eV": 5.0118723362727556e-33,
+    "reference_peak": 0.00640873869273343,
+    "independent_peak": 0.0064087386927335665,
+    "difference": 1.3617579286417936e-16
+  },
+  {
+    "angle_rad": 0.14729813275629303,
+    "mass_eV": 5.0118723362727556e-33,
+    "reference_peak": 0.009605446489151251,
+    "independent_peak": 0.009605446489150862,
+    "difference": -3.885780586188048e-16
+  },
+  {
+    "angle_rad": 0.06783852325281595,
+    "mass_eV": 1e-32,
+    "reference_peak": 0.002507016144412933,
+    "independent_peak": 0.0025070161444130743,
+    "difference": 1.4137996329210978e-16
+  },
+  {
+    "angle_rad": 0.10854163720450552,
+    "mass_eV": 1e-32,
+    "reference_peak": 0.006408614971398954,
+    "independent_peak": 0.006408614971399257,
+    "difference": 3.0270924655795284e-16
+  },
+  {
+    "angle_rad": 0.13296350557551925,
+    "mass_eV": 1e-32,
+    "reference_peak": 0.009605422711052167,
+    "independent_peak": 0.0096054227110523,
+    "difference": 1.3183898417423734e-16
+  },
+  {
+    "angle_rad": 0.0648747686934593,
+    "mass_eV": 1e-31,
+    "reference_peak": 0.002506718500573648,
+    "independent_peak": 0.00250671850057818,
+    "difference": 4.5319650809894085e-15
+  },
+  {
+    "angle_rad": 0.1037996299095349,
+    "mass_eV": 1e-31,
+    "reference_peak": 0.0064082577139451015,
+    "independent_peak": 0.006408257713949106,
+    "difference": 4.004609144292459e-15
+  },
+  {
+    "angle_rad": 0.12715454663918024,
+    "mass_eV": 1e-31,
+    "reference_peak": 0.009605378488057656,
+    "independent_peak": 0.009605378488059074,
+    "difference": 1.4172690798730514e-15
+  },
+  {
+    "angle_rad": 0.06449223535310318,
+    "mass_eV": 1e-30,
+    "reference_peak": 0.0025067886335943534,
+    "independent_peak": 0.002506788633596663,
+    "difference": 2.3093506273941244e-15
+  },
+  {
+    "angle_rad": 0.10318757656496509,
+    "mass_eV": 1e-30,
+    "reference_peak": 0.006408339003858723,
+    "independent_peak": 0.0064083390038895596,
+    "difference": 3.083644450896372e-14
+  },
+  {
+    "angle_rad": 0.12640478129208224,
+    "mass_eV": 1e-30,
+    "reference_peak": 0.009605376580902835,
+    "independent_peak": 0.009605376580962121,
+    "difference": 5.928590951498336e-14
+  }
+]

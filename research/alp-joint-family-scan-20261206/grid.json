@@ -1,0 +1,255 @@
+[
+  {
+    "log10_mass_eV": -35.0,
+    "angle_boundary_rad": 3.1405926535897932,
+    "first_crossing_bracket_rad": null,
+    "points": [
+      {
+        "angle_fraction": 0.5,
+        "angle_rad": 1.5702963267948966,
+        "reference_peak": {
+          "lower": 1.614136138652261e-05,
+          "upper": 1.614136147076164e-05,
+          "vacuum_fraction_of_dark_energy_today": 0.9999764265727674
+        }
+      },
+      {
+        "angle_fraction": 0.8,
+        "angle_rad": 2.5124741228718346,
+        "reference_peak": {
+          "lower": 2.920712346773327e-05,
+          "upper": 2.9207123496832437e-05,
+          "vacuum_fraction_of_dark_energy_today": 0.9999573448618582
+        }
+      },
+      {
+        "angle_fraction": 0.98,
+        "angle_rad": 3.0777808005179974,
+        "reference_peak": {
+          "lower": 3.2266163291457835e-05,
+          "upper": 3.2266163291807375e-05,
+          "vacuum_fraction_of_dark_energy_today": 0.9999528773295998
+        }
+      }
+    ]
+  },
+  {
+    "log10_mass_eV": -34.0,
+    "angle_boundary_rad": 3.1405926535897932,
+    "first_crossing_bracket_rad": null,
+    "points": [
+      {
+        "angle_fraction": 0.5,
+        "angle_rad": 1.5702963267948966,
+        "reference_peak": {
+          "lower": 0.0016133431227187695,
+          "upper": 0.001613343965613543,
+          "vacuum_fraction_of_dark_energy_today": 0.9976438154258607
+        }
+      },
+      {
+        "angle_fraction": 0.8,
+        "angle_rad": 2.5124741228718346,
+        "reference_peak": {
+          "lower": 0.002920437665319094,
+          "upper": 0.002920437957377122,
+          "vacuum_fraction_of_dark_energy_today": 0.9957348873405399
+        }
+      },
+      {
+        "angle_fraction": 0.98,
+        "angle_rad": 3.0777808005179974,
+        "reference_peak": {
+          "lower": 0.003226613102987373,
+          "upper": 0.003226613106417929,
+          "vacuum_fraction_of_dark_energy_today": 0.9952877376715976
+        }
+      }
+    ]
+  },
+  {
+    "log10_mass_eV": -33.0,
+    "angle_boundary_rad": 0.37144194179372164,
+    "first_crossing_bracket_rad": [
+      0.36360701763523884,
+      0.4351749312348478
+    ],
+    "points": [
+      {
+        "angle_fraction": 0.5,
+        "angle_rad": 0.18572097089686082,
+        "reference_peak": {
+          "lower": 0.002515451883842186,
+          "upper": 0.002515715783644505,
+          "vacuum_fraction_of_dark_energy_today": 0.9963263432049331
+        }
+      },
+      {
+        "angle_fraction": 0.8,
+        "angle_rad": 0.29715355343497735,
+        "reference_peak": {
+          "lower": 0.006419000937744897,
+          "upper": 0.006419665880614945,
+          "vacuum_fraction_of_dark_energy_today": 0.9906254591625528
+        }
+      },
+      {
+        "angle_fraction": 0.98,
+        "angle_rad": 0.3640131029578472,
+        "reference_peak": {
+          "lower": 0.00960713824480113,
+          "upper": 0.009608123085427793,
+          "vacuum_fraction_of_dark_energy_today": 0.9859693882740462
+        }
+      }
+    ]
+  },
+  {
+    "log10_mass_eV": -32.3,
+    "angle_boundary_rad": 0.1503042170982582,
+    "first_crossing_bracket_rad": [
+      0.1480724261817565,
+      0.17721717336617782
+    ],
+    "points": [
+      {
+        "angle_fraction": 0.5,
+        "angle_rad": 0.0751521085491291,
+        "reference_peak": {
+          "lower": 0.002507127996596395,
+          "upper": 0.0025097093951991006,
+          "vacuum_fraction_of_dark_energy_today": 0.9989802711699284
+        }
+      },
+      {
+        "angle_fraction": 0.8,
+        "angle_rad": 0.12024337367860656,
+        "reference_peak": {
+          "lower": 0.00640873869273343,
+          "upper": 0.006415331303544246,
+          "vacuum_fraction_of_dark_energy_today": 0.9973670186006418
+        }
+      },
+      {
+        "angle_fraction": 0.98,
+        "angle_rad": 0.14729813275629303,
+        "reference_peak": {
+          "lower": 0.009605446489151251,
+          "upper": 0.009615322354198054,
+          "vacuum_fraction_of_dark_energy_today": 0.9960209850252331
+        }
+      }
+    ]
+  },
+  {
+    "log10_mass_eV": -32.0,
+    "angle_boundary_rad": 0.1356770465056319,
+    "first_crossing_bracket_rad": [
+      0.12372076012096155,
+      0.1480724261817565
+    ],
+    "points": [
+      {
+        "angle_fraction": 0.5,
+        "angle_rad": 0.06783852325281595,
+        "reference_peak": {
+          "lower": 0.002507016144412933,
+          "upper": 0.0025103592631266465,
+          "vacuum_fraction_of_dark_energy_today": 0.9992751930254189
+        }
+      },
+      {
+        "angle_fraction": 0.8,
+        "angle_rad": 0.10854163720450552,
+        "reference_peak": {
+          "lower": 0.006408614971398954,
+          "upper": 0.00641715909344176,
+          "vacuum_fraction_of_dark_energy_today": 0.9981336057037852
+        }
+      },
+      {
+        "angle_fraction": 0.98,
+        "angle_rad": 0.13296350557551925,
+        "reference_peak": {
+          "lower": 0.009605422711052167,
+          "upper": 0.009618225925625288,
+          "vacuum_fraction_of_dark_energy_today": 0.997185690849401
+        }
+      }
+    ]
+  },
+  {
+    "log10_mass_eV": -31.0,
+    "angle_boundary_rad": 0.1297495373869186,
+    "first_crossing_bracket_rad": [
+      0.12372076012096155,
+      0.1480724261817565
+    ],
+    "points": [
+      {
+        "angle_fraction": 0.5,
+        "angle_rad": 0.0648747686934593,
+        "reference_peak": {
+          "lower": 0.002506718500573648,
+          "upper": 0.0025104833398413825,
+          "vacuum_fraction_of_dark_energy_today": 0.9992722821803169
+        }
+      },
+      {
+        "angle_fraction": 0.8,
+        "angle_rad": 0.1037996299095349,
+        "reference_peak": {
+          "lower": 0.0064082577139451015,
+          "upper": 0.006417882222989363,
+          "vacuum_fraction_of_dark_energy_today": 0.9981281851209726
+        }
+      },
+      {
+        "angle_fraction": 0.98,
+        "angle_rad": 0.12715454663918024,
+        "reference_peak": {
+          "lower": 0.009605378488057656,
+          "upper": 0.009619804844100122,
+          "vacuum_fraction_of_dark_energy_today": 0.9971800415716475
+        }
+      }
+    ]
+  },
+  {
+    "log10_mass_eV": -30.0,
+    "angle_boundary_rad": 0.12898447070620636,
+    "first_crossing_bracket_rad": [
+      0.12372076012096155,
+      0.1480724261817565
+    ],
+    "points": [
+      {
+        "angle_fraction": 0.5,
+        "angle_rad": 0.06449223535310318,
+        "reference_peak": {
+          "lower": 0.0025067886335943534,
+          "upper": 0.002510573040387731,
+          "vacuum_fraction_of_dark_energy_today": 0.9992592377970165
+        }
+      },
+      {
+        "angle_fraction": 0.8,
+        "angle_rad": 0.10318757656496509,
+        "reference_peak": {
+          "lower": 0.006408339003858723,
+          "upper": 0.006418013399452232,
+          "vacuum_fraction_of_dark_energy_today": 0.9981018666459165
+        }
+      },
+      {
+        "angle_fraction": 0.98,
+        "angle_rad": 0.12640478129208224,
+        "reference_peak": {
+          "lower": 0.009605376580902835,
+          "upper": 0.009619877361330466,
+          "vacuum_fraction_of_dark_energy_today": 0.9971464335463286
+        }
+      }
+    ]
+  }
+]
