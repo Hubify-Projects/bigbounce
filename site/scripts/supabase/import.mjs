@@ -7,7 +7,10 @@
 //   SUPABASE_URL                 hosted project URL; '/rest/v1' is appended
 //   SUPABASE_SERVICE_ROLE_KEY    bearer/apikey for writes (required for hosted)
 //   IMPORT_ONLY=a,b              limit to these tables
-import { readdir, readFile } from "node:fs/promises";
+//   BIGBOUNCE_REVIEW_ARCHIVE     private operator archive filename, under ~/Code/.bigbounce-private
+import { open, readdir, readFile, lstat, realpath } from "node:fs/promises";
+import { constants } from "node:fs";
+import { homedir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -18,6 +21,39 @@ const KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
 const H = { "content-type": "application/json", ...(KEY ? { apikey: KEY, authorization: `Bearer ${KEY}` } : {}) };
 const SNAP = join(dirname(fileURLToPath(import.meta.url)), "snapshot");
 const only = process.env.IMPORT_ONLY?.split(",");
+const reviewArchive = process.env.BIGBOUNCE_REVIEW_ARCHIVE;
+let reviewRows;
+if (only?.includes("papers_external_reviews") && !reviewArchive) {
+  console.error("A private BigBounce review archive is required for this import.");
+  process.exit(1);
+}
+if (reviewArchive && (!only || only.includes("papers_external_reviews"))) {
+  if (!/^[A-Za-z0-9][A-Za-z0-9._-]*\.json$/.test(reviewArchive)) throw new Error("Use an archive filename without a directory.");
+  const archiveRoot = join(homedir(), "Code/.bigbounce-private");
+  const directory = await lstat(archiveRoot);
+  if (!directory.isDirectory() || directory.uid !== process.getuid() ||
+      (directory.mode & 0o077) || await realpath(archiveRoot) !== archiveRoot) {
+    throw new Error("The review archive directory must be owner-only and under Code.");
+  }
+  const archive = await open(join(archiveRoot, reviewArchive), constants.O_RDONLY | constants.O_NOFOLLOW);
+  try {
+    const info = await archive.stat();
+    if (!info.isFile() || info.uid !== process.getuid() || (info.mode & 0o077) || info.size > 16 * 1024 * 1024) {
+      throw new Error("The private review archive file did not pass validation.");
+    }
+    const data = JSON.parse(await archive.readFile("utf8"));
+    if (data.schema !== "bigbounce/reviews-archive/v1" ||
+        data.deployment !== "brilliant-panther-471" || !Array.isArray(data.rows) ||
+        data.rows.some((row) => typeof row?._id !== "string" || !row._id) ||
+        new Set(data.rows.map((row) => row._id)).size !== data.rows.length) {
+      throw new Error("Expected an intact operator review archive from the site-serving deployment.");
+    }
+    reviewRows = data.rows;
+  } finally {
+    await archive.close();
+  }
+}
+
 
 const snake = (k) => k.replace(/([a-z0-9])([A-Z])/g, "$1_$2").toLowerCase();
 
@@ -44,7 +80,11 @@ const files = (await readdir(SNAP)).filter((f) => f.endsWith(".json") && !f.star
 for (const f of files) {
   const table = f.replace(/\.json$/, "");
   if (only && !only.includes(table)) continue;
-  const rows = JSON.parse(await readFile(join(SNAP, f), "utf8"));
+  if (table === "papers_external_reviews" && !reviewRows) {
+    console.log("SKIP papers_external_reviews: no private source supplied.");
+    continue;
+  }
+  const rows = table === "papers_external_reviews" ? reviewRows : JSON.parse(await readFile(join(SNAP, f), "utf8"));
   if (!rows.length) { counts[table] = 0; continue; }
   const allowed = cols(table);
   if (!allowed.size) { console.error(`SKIP ${table}: not in schema`); continue; }

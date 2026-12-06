@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Export public Convex query results to site/scripts/supabase/snapshot/<table>.json
-// Raw rows (keeps _id / _creationTime). Tolerates per-table failure.
+// Most tables retain _id / _creationTime. Review rows contain display metadata only.
 // Skipped bulk/private tables: galaxies, spectral_results, chat_messages, page_views.
 import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
@@ -55,7 +55,23 @@ await table("papers", () => q("papers:list"));
 const slugs = (results.papers || []).map((p) => p.slug);
 await table("paper_versions", () => perKey("paperVersions:listForPaper", "paperSlug", slugs));
 await table("paper_figures", () => q("figures:listAll"));
-await table("papers_external_reviews", () => q("externalReviews:listAll"));
+// Public snapshots are separate from the private operator archive. Project
+// before writing, including when the older deployment still returns full rows.
+await table("papers_external_reviews", async () => {
+  const batches = await Promise.all([...new Set(slugs)].map((paperSlug) =>
+    q("externalReviews:list", { paperSlug })
+  ));
+  return batches.flat().filter(({ source }) => source === "internal-stage3").map((row) => ({
+    paperSlug: row.paperSlug,
+    source: row.source,
+    reviewerLabel: row.reviewerLabel,
+    receivedAt: row.receivedAt,
+    recommendation: row.recommendation,
+    majorCount: row.majorCount,
+    minorCount: row.minorCount,
+    paperVersionReviewed: row.paperVersionReviewed,
+  }));
+});
 await table("activity_feed", () => q("activityFeed:list", { limit: 5000 }));
 await table("r_rounds", () => perKey("rRounds:listForPaper", "paperSlug", slugs));
 await table("findings", () => perKey("findings:listForPaper", "paperSlug", slugs));

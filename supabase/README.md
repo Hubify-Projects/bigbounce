@@ -191,3 +191,39 @@ portfolio and activity RPCs and limits direct general-reader access to the
 columns those invoker functions need. Both hosted RPC responses matched the
 pre-migration content exactly, and the dedicated service role retained its
 operational access.
+
+### Preparing the legacy review read switch
+
+The Convex review module has two internal queries for operator workflows.
+The verdict tool reads only the creation time, label and recommendation
+needed by the existing readiness formula. It checks authorized access before
+posting a verdict. The private archive command retains original Convex IDs
+and all raw fields for an explicit import. Review writers stay on Convex in
+this phase.
+
+The review reader requires `BIGBOUNCE_REVIEW_OPERATOR_KEY` for the named
+site-serving deployment. After authorizing an operator through existing
+provider access, use `python3 tools/convex_review_reader.py score paper-4p`
+to verify the read. The `archive` subcommand accepts a new JSON filename
+and writes it under the owner-only `~/Code/.bigbounce-private` directory.
+The operation is snapshot-sized and rejects incomplete responses or
+responses larger than 16 MiB. It refuses an existing destination.
+
+For a review import, pass that archive filename as
+`BIGBOUNCE_REVIEW_ARCHIVE`. A review-only import requires it. A general
+import without an explicit private archive skips reviews. The committed
+site snapshot is for automated display metadata. It is unsuitable for
+review-history recovery. Use the retained private archive for recovery.
+
+Deploy the additive Convex module to the verified site-serving deployment
+with `BIGBOUNCE_REVIEW_PUBLIC_METADATA` unset. Verify both internal queries,
+the verdict operator and archive import before setting the flag to `1`.
+Then verify the existing public list and grouped list return only the
+automated display projection, and that anonymous calls to the internal
+queries are rejected. The migration does not rewrite repository history.
+
+The named backend dry run found a shared-bundle rebuild even though the
+authored backend change is confined to `externalReviews.ts`. Compare the
+actual bundle plan and retain the verified previous release before an
+operator pushes it. The review exporter, verdict scorer and readiness
+automation must be validated against the private paths before activation.

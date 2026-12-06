@@ -1,0 +1,168 @@
+"""Exercise the review boundary against a disposable loopback Convex backend."""
+import json
+from http.server import BaseHTTPRequestHandler, HTTPServer
+import os
+from pathlib import Path
+import secrets
+import socket
+import subprocess
+import sys
+import tempfile
+import threading
+import time
+from urllib.error import HTTPError, URLError
+from urllib.request import Request, urlopen
+
+import convex_review_reader as reader
+
+ROOT = Path(__file__).resolve().parents[1]
+BACKEND = os.environ["CONVEX_FIXTURE_BACKEND"]
+CLI = ROOT / "node_modules/.bin/convex"
+MODE = "BIGBOUNCE_REVIEW_PUBLIC_METADATA"
+
+
+def free_port():
+    with socket.socket() as listener:
+        listener.bind(("127.0.0.1", 0))
+        return listener.getsockname()[1]
+
+
+def send(origin, path, args=None, key=None):
+    headers = {"Content-Type": "application/json"}
+    if key:
+        headers["Authorization"] = "Convex " + key
+    try:
+        req = Request(origin + ("/api/function" if key else "/api/query"), headers=headers,
+                      data=json.dumps({"path": path, "args": args or {}, "format": "json"}).encode())
+        with urlopen(req, timeout=8) as response:
+            return json.load(response)
+    except HTTPError as error:
+        value = json.loads(error.read())
+        return {"status": "error", "message": value.get("errorMessage")}
+
+
+
+def test_import_archive(rows):
+    captured = []
+    expected = {"convex_id", "paper_slug", "source", "notes", "pdf_url"}
+
+    class RestStub(BaseHTTPRequestHandler):
+        def log_message(self, format, *args):
+            pass
+
+        def do_GET(self):
+            assert self.path == "/"
+            payload = {"definitions": {"papers_external_reviews": {
+                "properties": {key: {} for key in expected}
+            }}}
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.end_headers()
+            self.wfile.write(json.dumps(payload).encode())
+
+        def do_POST(self):
+            assert self.path == "/papers_external_reviews?on_conflict=convex_id"
+            captured.extend(json.loads(self.rfile.read(int(self.headers["Content-Length"]))))
+            self.send_response(201)
+            self.end_headers()
+
+    archive_name = f"fixture-review-{secrets.token_hex(5)}.json"
+    target = Path.home() / "Code/.bigbounce-private" / archive_name
+    with HTTPServer(("127.0.0.1", 0), RestStub) as http:
+        thread = threading.Thread(target=http.serve_forever, daemon=True)
+        thread.start()
+        env = {**os.environ, "IMPORT_ONLY": "papers_external_reviews",
+               "SUPABASE_REST_URL": f"http://127.0.0.1:{http.server_port}"}
+        env.pop("BIGBOUNCE_REVIEW_ARCHIVE", None)
+        env.pop("SUPABASE_SERVICE_ROLE_KEY", None)
+        importer = ["node", str(ROOT / "site/scripts/supabase/import.mjs")]
+        try:
+            blocked = subprocess.run(importer, env=env, capture_output=True, timeout=20)
+            assert blocked.returncode != 0 and not captured
+            reader.archive(archive_name)
+            assert target.stat().st_mode & 0o077 == 0
+            env["BIGBOUNCE_REVIEW_ARCHIVE"] = archive_name
+            subprocess.run(importer, env=env, check=True, timeout=20, capture_output=True)
+            assert len(captured) == len(rows)
+            for saved, original in zip(captured, rows, strict=True):
+                assert saved["convex_id"] == original["_id"]
+                assert saved["notes"] == original["notes"]
+                assert saved["pdf_url"] == original["pdfUrl"]
+        finally:
+            target.unlink(missing_ok=True)
+            http.shutdown()
+            thread.join(timeout=5)
+
+def run():
+    with tempfile.TemporaryDirectory(prefix="review-fixture-", dir=ROOT) as folder:
+        root = Path(folder)
+        server_port, proxy_port = free_port(), free_port()
+        origin = f"http://127.0.0.1:{server_port}"
+        instance = "bigbounce-review-fixture"
+        local_secret = secrets.token_hex(32)
+        instance_args = ["--instance-name", instance, "--instance-secret", local_secret]
+        key = subprocess.check_output([BACKEND, "keygen", "admin-key", *instance_args],
+                                      cwd=root, text=True).strip()
+        env = {**os.environ, "CONVEX_SELF_HOSTED_URL": origin, "CONVEX_SELF_HOSTED_ADMIN_KEY": key}
+        for name in ("CONVEX_DEPLOYMENT", "CONVEX_DEPLOY_KEY"):
+            env.pop(name, None)
+        with (root / "server.log").open("w") as log:
+            server = subprocess.Popen([BACKEND, "--interface", "127.0.0.1", "--port", str(server_port),
+                                       "--site-proxy-port", str(proxy_port), "--disable-beacon",
+                                       *instance_args, str(root / "fixture.sqlite3")], cwd=root, stdout=log, stderr=log)
+            try:
+                for _ in range(100):
+                    try:
+                        with urlopen(origin + "/version", timeout=0.7):
+                            break
+                    except (URLError, OSError):
+                        if server.poll() is not None:
+                            raise RuntimeError("The loopback Convex fixture stopped before setup.")
+                        time.sleep(.1)
+                else:
+                    raise RuntimeError("The loopback Convex fixture never became ready.")
+                subprocess.run([CLI, "deploy", "--yes", "--codegen", "disable", "--typecheck", "disable"],
+                               env=env, cwd=ROOT, check=True, timeout=60, capture_output=True)
+                common = {"paperSlug": "paper-4p", "receivedAt": "December 5, 2026", "blockerCount": 0,
+                          "majorCount": 0, "minorCount": 0, "notes": "fixture-only notes", "pdfUrl": "fixture-only URL"}
+                paper = {"paperSlug": common["paperSlug"]}
+                for source, label, verdict in (("internal-stage3", "fixture Grok", "accept"),
+                                                 ("colleague-private", "private ChatGPT", "reject")):
+                    args = {**common, "source": source, "reviewerLabel": label, "recommendation": verdict}
+                    assert send(origin, "externalReviews:add", args, key)["status"] == "success"
+                legacy_response = send(origin, "externalReviews:list", paper)
+                assert legacy_response["status"] == "success", legacy_response
+                legacy = legacy_response["value"]
+                assert len(legacy) == 2 and all("notes" in row for row in legacy)
+                reader.ENDPOINT = origin + "/api/function"
+                os.environ["BIGBOUNCE_REVIEW_OPERATOR_KEY"] = key
+                exact_before = reader.call("externalReviews:operatorScoreRows", paper)
+                assert [row["_creationTime"] for row in exact_before] == [row["_creationTime"] for row in legacy]
+                assert send(origin, "externalReviews:operatorScoreRows", paper)["status"] == "error"
+                assert send(origin, "externalReviews:operatorArchive")["status"] == "error"
+                subprocess.run([CLI, "env", "set", MODE, "1"], env=env, cwd=ROOT,
+                               check=True, timeout=30, capture_output=True)
+                public = send(origin, "externalReviews:list", paper)["value"]
+                assert len(public) == 1 and public[0]["source"] == "internal-stage3"
+                assert not ({"notes", "pdfUrl", "_id", "_creationTime"} & public[0].keys())
+                assert send(origin, "externalReviews:listAll")["value"] == {"paper-4p": public}
+                assert reader.call("externalReviews:operatorScoreRows", paper) == exact_before
+                archive = reader.call("externalReviews:operatorArchive", {})
+                assert archive["schema"] == reader.SCHEMA and len(archive["rows"]) == 2
+                assert all(row["notes"] == common["notes"] for row in archive["rows"])
+                test_import_archive(archive["rows"])
+                scorer = ROOT / "tools/score_verdict_rows.py"
+                for rows in (legacy, exact_before):
+                    cap = subprocess.check_output([sys.executable, scorer], input=json.dumps(rows), text=True)
+                    assert cap.strip()=="67"
+                subprocess.run([CLI, "env", "remove", MODE], env=env, cwd=ROOT,
+                               check=True, timeout=30, capture_output=True)
+                assert send(origin, "externalReviews:list", paper)["value"] == legacy
+                print("Loopback Convex: protected calls deny anonymous access, public mode redacts, score and raw archive agree, rollback restores legacy reads.")
+            finally:
+                server.terminate()
+                server.wait(timeout=10)
+
+
+if __name__ == "__main__":
+    run()
