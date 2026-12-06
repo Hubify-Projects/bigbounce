@@ -1,0 +1,11 @@
+# Joint reconstruction refit method
+
+Each paired fit starts from the same archived supernova-inclusive cosmology under its own model. The reference fit is repeated with the same CAMBER forward solver, primary spectrum settings and nonlinear prescription used in the reconstruction fit. This isolates the effect of including reconstruction from the solver changes needed to compute it.
+
+The fit varies H₀, the physical CDM and baryon densities, scalar amplitude and tilt, and optical depth. It profiles the two primary CMB calibrations and the supernova magnitude offset. The mass and initial field displacement of ALP draw 17751 stay fixed. Corrected Pantheon+ and DES-Dovekie enter separate fits. The reference primary likelihood includes ACT DR6 Lite, complementary Planck Plik Lite, the Planck low-ℓ temperature likelihood and SRoll2 low-ℓ polarization likelihood. The distance likelihood uses all 13 correlated DESI DR2 BAO summaries.
+
+The ACT DR6 and Planck PR4 reconstruction enters through the official 19-band `actplanck_baseline` likelihood, including its cross-survey bandpower covariance and response corrections computed from the trial CMB spectra. We assume zero primary-spectrum/reconstruction cross-covariance in the summed score, as the ACT analysis did for its stated noise sensitivity. That approximation has not been recalibrated here for these selected fits. [ACT lensing cosmological analysis](https://arxiv.org/abs/2304.05203) · [Reconstruction likelihood code](https://github.com/ACTCollaboration/act_dr6_lenslike/tree/5d54308ec60acbf545fd4e46a10091cc6f8a2237)
+
+Smooth SRoll2 interpolation is used only during the parameter search. Candidate steps must improve the fully recomputed smooth objective. At the final cosmologies we reprofile both CMB calibrations against the actual table at two numerical settings. The nonlinear prescription is Mead2016 applied consistently to both cosmologies. It lacks ALP-specific nonlinear calibration. Higher-resolution readback re-evaluates the same cosmological points.
+
+The analysis compares selected local profiles. It does not calibrate the impact of choosing draw 17751 among available histories. The two supernova comparisons share data and cannot be combined as independent results.

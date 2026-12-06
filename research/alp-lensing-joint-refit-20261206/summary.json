@@ -1,0 +1,74 @@
+{
+  "Corrected Pantheon+": {
+    "without_lensing_delta_chi2": -0.6124502481890399,
+    "frozen_lensing_delta_chi2": 0.2866101993039827,
+    "with_lensing_delta_chi2": -0.5078065361277808,
+    "relative_change_from_refitting": -0.18196648724272357,
+    "with_lensing_components": {
+      "CMB": 0.6758631574755327,
+      "BAO": -0.07895162565563396,
+      "SN": -1.173003345285906,
+      "lensing": 0.06828527733822654
+    },
+    "lower_accuracy": {
+      "without_lensing_delta_chi2": -0.5964712909582666,
+      "frozen_lensing_delta_chi2": 0.2953385740026597,
+      "with_lensing_delta_chi2": -0.48284562886117754,
+      "relative_change_from_refitting": -0.1817129119055707,
+      "with_lensing_components": {
+        "CMB": 0.6959022766266116,
+        "BAO": -0.07875738540582589,
+        "SN": -1.1730031075558145,
+        "lensing": 0.0730125874738512
+      }
+    },
+    "alternate_start": {
+      "without_lensing_delta_chi2": -0.6288900204538344,
+      "frozen_lensing_delta_chi2": 0.29406219428133085,
+      "with_lensing_delta_chi2": -0.4831876514515745,
+      "relative_change_from_refitting": -0.148359825279071,
+      "with_lensing_components": {
+        "CMB": 0.7093223350316293,
+        "BAO": -0.07870421699021968,
+        "SN": -1.1729347664472698,
+        "lensing": 0.05912899695428564
+      }
+    }
+  },
+  "DES-Dovekie": {
+    "without_lensing_delta_chi2": -0.5846452804967264,
+    "frozen_lensing_delta_chi2": 0.31560452348740853,
+    "with_lensing_delta_chi2": -0.45589502328822107,
+    "relative_change_from_refitting": -0.18685426627890322,
+    "with_lensing_components": {
+      "CMB": 0.765989984713201,
+      "BAO": -0.18080026188383158,
+      "SN": -1.1005582918019172,
+      "lensing": 0.05947354568432672
+    },
+    "lower_accuracy": {
+      "without_lensing_delta_chi2": -0.5613376973098667,
+      "frozen_lensing_delta_chi2": 0.32524259675752276,
+      "with_lensing_delta_chi2": -0.43602265353522185,
+      "relative_change_from_refitting": -0.1999275529828779,
+      "with_lensing_components": {
+        "CMB": 0.7832595053439491,
+        "BAO": -0.18060555751811336,
+        "SN": -1.1005582714024058,
+        "lensing": 0.06188167004134826
+      }
+    },
+    "alternate_start": {
+      "without_lensing_delta_chi2": -0.6082965203855082,
+      "frozen_lensing_delta_chi2": 0.3312793310620954,
+      "with_lensing_delta_chi2": -0.4392936977467983,
+      "relative_change_from_refitting": -0.16227650842338548,
+      "with_lensing_components": {
+        "CMB": 0.8043312568693182,
+        "BAO": -0.20391652367970892,
+        "SN": -1.0922806525336455,
+        "lensing": 0.052572221597237956
+      }
+    }
+  }
+}

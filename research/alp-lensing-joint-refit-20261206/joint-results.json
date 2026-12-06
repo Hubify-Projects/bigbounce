@@ -1,0 +1,586 @@
+{
+  "alternate_start": false,
+  "input_sha256": {
+    "draws.npz": "ecc891ec46e2d5122a3892a5f7fae3a79cc6dac5691c4a84db0e33422ea74ad1",
+    "corrected-fit.json": "72e7ca61111fe3d4054fb9d564a8b2cf9bdd7d3fe5a30c6201c905f9c9248c80",
+    "results.json": "302bcf650430a6708e90356e82bb22090e5fa1c821d685a4c5bbd83964db0a46",
+    "pantheon.dat": "9df8095e11d33541b95aebce2dfce9ddd95da970b7ed8bc403835cfce517128b",
+    "pantheon.cov": "abf806d966485e64afdb359c87bffc0ecc00d05eff0a31ced66f247385df0fdc",
+    "dovekie.csv": "2f57019d783eaa976df80a41b0054171a2d994ee9808d715ce850c2df5720aaf",
+    "dovekie.precision.npz": "ffd3124b32148b1372bd95fda9299269f0352a9f8eee02d416c610e38495463b"
+  },
+  "results": [
+    {
+      "survey": "Pantheon+",
+      "draw_id": null,
+      "supernova_rows": 1590,
+      "initial_scores": [
+        793.5269874140523,
+        12.599095361553468,
+        1409.3858255735352,
+        20.4007194214713
+      ],
+      "fits": {
+        "without_lensing": {
+          "converged": true,
+          "fit_parameters": {
+            "H0": 68.33332110348559,
+            "ombh2": 0.02255932144933016,
+            "omch2": 0.1176224823113343,
+            "ln_1e9_As": 0.7528134278821943,
+            "ns": 0.9745450192126907,
+            "tau": 0.06169605065558489
+          },
+          "evaluations": [
+            {
+              "accuracy": 1.0,
+              "lmax": 7300,
+              "lens_potential_accuracy": 4,
+              "CMB": 793.5025308763304,
+              "BAO": 12.5416755292912,
+              "SN": 1409.4116960557044,
+              "lensing": 20.35257316927847,
+              "native_calibration": [
+                1.0012337710869614,
+                1.0024778011792663
+              ]
+            },
+            {
+              "accuracy": 1.25,
+              "lmax": 8050,
+              "lens_potential_accuracy": 5,
+              "CMB": 793.6237474274373,
+              "BAO": 12.541679857157428,
+              "SN": 1409.4116960557044,
+              "lensing": 20.31836526724622,
+              "native_calibration": [
+                1.0013234754188698,
+                1.0024569482780974
+              ]
+            }
+          ],
+          "final_smooth_scores": [
+            793.5426146400706,
+            12.5416755292912,
+            1409.4116960557044,
+            20.35257316927847
+          ],
+          "trace": [
+            {
+              "round": 1,
+              "expected_improvement": 0.0167958672604982,
+              "actual_improvement": 0.0158516143678753,
+              "largest_step": 0.03834626738231105,
+              "radius": 1.0,
+              "accepted": true
+            },
+            {
+              "round": 2,
+              "expected_improvement": 0.00011201418465134338,
+              "actual_improvement": 7.050970680211321e-05,
+              "largest_step": 0.003347959171832591,
+              "radius": 1.35,
+              "accepted": true
+            }
+          ]
+        },
+        "with_lensing": {
+          "converged": true,
+          "fit_parameters": {
+            "H0": 68.3076872698775,
+            "ombh2": 0.02256016074972867,
+            "omch2": 0.11769733847689154,
+            "ln_1e9_As": 0.7582238965766982,
+            "ns": 0.9745026447956656,
+            "tau": 0.06329532189285765
+          },
+          "evaluations": [
+            {
+              "accuracy": 1.0,
+              "lmax": 7300,
+              "lens_potential_accuracy": 4,
+              "CMB": 793.5321807215811,
+              "BAO": 12.818933299922895,
+              "SN": 1409.3156268763287,
+              "lensing": 19.677381483224913,
+              "native_calibration": [
+                1.0021802541773501,
+                1.0024710537222699
+              ]
+            },
+            {
+              "accuracy": 1.25,
+              "lmax": 8050,
+              "lens_potential_accuracy": 5,
+              "CMB": 793.6903799676898,
+              "BAO": 12.819049368691953,
+              "SN": 1409.3156268763287,
+              "lensing": 19.67527061756165,
+              "native_calibration": [
+                1.0022660085538493,
+                1.0024523663037062
+              ]
+            }
+          ],
+          "final_smooth_scores": [
+            793.5690067257868,
+            12.818933299922895,
+            1409.3156268763287,
+            19.677381483224913
+          ],
+          "trace": [
+            {
+              "round": 1,
+              "expected_improvement": 0.47744709848348066,
+              "actual_improvement": 0.4672116095812271,
+              "largest_step": 0.36031428202180577,
+              "radius": 1.0,
+              "accepted": true
+            },
+            {
+              "round": 2,
+              "expected_improvement": 0.00039881397742647096,
+              "actual_improvement": 0.00039939950011103065,
+              "largest_step": 0.0057939724477743945,
+              "radius": 1.35,
+              "accepted": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "survey": "Pantheon+",
+      "draw_id": 17751,
+      "supernova_rows": 1590,
+      "initial_scores": [
+        794.2640882075922,
+        12.399258675228385,
+        1408.2370611560218,
+        20.745404340926342
+      ],
+      "fits": {
+        "without_lensing": {
+          "converged": true,
+          "fit_parameters": {
+            "H0": 68.12304158789038,
+            "ombh2": 0.022569432138452614,
+            "omch2": 0.11740995271384627,
+            "ln_1e9_As": 0.7532803672375746,
+            "ns": 0.9749845087807258,
+            "tau": 0.062133608863568154
+          },
+          "evaluations": [
+            {
+              "accuracy": 1.0,
+              "lmax": 7300,
+              "lens_potential_accuracy": 4,
+              "CMB": 794.2452893027853,
+              "BAO": 12.359756117886235,
+              "SN": 1408.2543857496962,
+              "lensing": 20.64791174328113,
+              "native_calibration": [
+                1.0013040850388517,
+                1.0025014444526568
+              ]
+            },
+            {
+              "accuracy": 1.25,
+              "lmax": 8050,
+              "lens_potential_accuracy": 5,
+              "CMB": 794.3505931701602,
+              "BAO": 12.359694411323392,
+              "SN": 1408.2543855106264,
+              "lensing": 20.604975466550204,
+              "native_calibration": [
+                1.0013400297850132,
+                1.0025083186996784
+              ]
+            }
+          ],
+          "final_smooth_scores": [
+            794.2683626859068,
+            12.359756117886235,
+            1408.2543857496962,
+            20.64791174328113
+          ],
+          "trace": [
+            {
+              "round": 1,
+              "expected_improvement": 0.017101634222399298,
+              "actual_improvement": 0.017903320127516054,
+              "largest_step": 0.03619913442033945,
+              "radius": 1.0,
+              "accepted": true
+            },
+            {
+              "round": 2,
+              "expected_improvement": 6.047685019439086e-08,
+              "actual_improvement": 1.6522517398698255e-07,
+              "largest_step": 2.221837293124965e-06,
+              "radius": 1.35,
+              "accepted": true
+            }
+          ]
+        },
+        "with_lensing": {
+          "converged": true,
+          "fit_parameters": {
+            "H0": 68.08846189094538,
+            "ombh2": 0.022569252253081807,
+            "omch2": 0.11750707100746238,
+            "ln_1e9_As": 0.7589465263917615,
+            "ns": 0.9749143618785755,
+            "tau": 0.06366201487346566
+          },
+          "evaluations": [
+            {
+              "accuracy": 1.0,
+              "lmax": 7300,
+              "lens_potential_accuracy": 4,
+              "CMB": 794.2280829982077,
+              "BAO": 12.740175914517069,
+              "SN": 1408.1426237687729,
+              "lensing": 19.750394070698764,
+              "native_calibration": [
+                1.0023915296314896,
+                1.002507635524827
+              ]
+            },
+            {
+              "accuracy": 1.25,
+              "lmax": 8050,
+              "lens_potential_accuracy": 5,
+              "CMB": 794.3662431251653,
+              "BAO": 12.74009774303632,
+              "SN": 1408.1426235310428,
+              "lensing": 19.743555894899878,
+              "native_calibration": [
+                1.0024811168611583,
+                1.002486743765762
+              ]
+            }
+          ],
+          "final_smooth_scores": [
+            794.2507695016038,
+            12.740175914517069,
+            1408.1426237687729,
+            19.750394070698764
+          ],
+          "trace": [
+            {
+              "round": 1,
+              "expected_improvement": 0.624902241581367,
+              "actual_improvement": 0.6292250441947544,
+              "largest_step": 0.3380404233864845,
+              "radius": 1.0,
+              "accepted": true
+            },
+            {
+              "round": 2,
+              "expected_improvement": 0.013416669893103972,
+              "actual_improvement": 0.0172279969833653,
+              "largest_step": 0.08202223035662412,
+              "radius": 1.35,
+              "accepted": true
+            },
+            {
+              "round": 3,
+              "expected_improvement": 1.1172687663929537e-08,
+              "actual_improvement": -1.7442835087422282e-07,
+              "largest_step": 9.645773917610374e-07,
+              "radius": 1.5,
+              "accepted": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "survey": "DES-Dovekie",
+      "draw_id": null,
+      "supernova_rows": 1820,
+      "initial_scores": [
+        793.5079808067305,
+        12.628964346195703,
+        1635.0514568989734,
+        20.375599316708595
+      ],
+      "fits": {
+        "without_lensing": {
+          "converged": true,
+          "fit_parameters": {
+            "H0": 68.32243401308716,
+            "ombh2": 0.022556924019794252,
+            "omch2": 0.1176455709703043,
+            "ln_1e9_As": 0.7527860503179683,
+            "ns": 0.974507491672959,
+            "tau": 0.061657692919627034
+          },
+          "evaluations": [
+            {
+              "accuracy": 1.0,
+              "lmax": 7300,
+              "lens_potential_accuracy": 4,
+              "CMB": 793.4466041191346,
+              "BAO": 12.635944015390344,
+              "SN": 1635.0523209534244,
+              "lensing": 20.3281336235,
+              "native_calibration": [
+                1.0012353235367,
+                1.0024781348540552
+              ]
+            },
+            {
+              "accuracy": 1.25,
+              "lmax": 8050,
+              "lens_potential_accuracy": 5,
+              "CMB": 793.5775092482138,
+              "BAO": 12.635948144970229,
+              "SN": 1635.0523209534244,
+              "lensing": 20.294688216545282,
+              "native_calibration": [
+                1.0013230519403533,
+                1.002458343447055
+              ]
+            }
+          ],
+          "final_smooth_scores": [
+            793.4845428533637,
+            12.635944015390344,
+            1635.0523209534244,
+            20.3281336235
+          ],
+          "trace": [
+            {
+              "round": 1,
+              "expected_improvement": 0.015826728241790988,
+              "actual_improvement": 0.015594185338613897,
+              "largest_step": 0.036883188297452164,
+              "radius": 1.0,
+              "accepted": true
+            },
+            {
+              "round": 2,
+              "expected_improvement": 2.397018761257641e-08,
+              "actual_improvement": 4.4382431951817125e-08,
+              "largest_step": 4.962208993346287e-07,
+              "radius": 1.35,
+              "accepted": true
+            }
+          ]
+        },
+        "with_lensing": {
+          "converged": true,
+          "fit_parameters": {
+            "H0": 68.3007028240151,
+            "ombh2": 0.022559109577219152,
+            "omch2": 0.11771412243958547,
+            "ln_1e9_As": 0.7575544156331289,
+            "ns": 0.9744763002076388,
+            "tau": 0.06294267187321988
+          },
+          "evaluations": [
+            {
+              "accuracy": 1.0,
+              "lmax": 7300,
+              "lens_potential_accuracy": 4,
+              "CMB": 793.4554176433925,
+              "BAO": 12.887069459830414,
+              "SN": 1634.9632040851811,
+              "lensing": 19.694987919321864,
+              "native_calibration": [
+                1.0021570352862998,
+                1.002484182165224
+              ]
+            },
+            {
+              "accuracy": 1.25,
+              "lmax": 8050,
+              "lens_potential_accuracy": 5,
+              "CMB": 793.6194446535923,
+              "BAO": 12.887178252017009,
+              "SN": 1634.9632040851811,
+              "lensing": 19.691580208702582,
+              "native_calibration": [
+                1.0022645586236203,
+                1.0024542210780276
+              ]
+            }
+          ],
+          "final_smooth_scores": [
+            793.504248534407,
+            12.887069459830414,
+            1634.9632040851811,
+            19.694987919321864
+          ],
+          "trace": [
+            {
+              "round": 1,
+              "expected_improvement": 0.4592909970315304,
+              "actual_improvement": 0.4487047058364624,
+              "largest_step": 0.35827129227373594,
+              "radius": 1.0,
+              "accepted": true
+            },
+            {
+              "round": 2,
+              "expected_improvement": 0.0031264113049473963,
+              "actual_improvement": 0.0027267411019238352,
+              "largest_step": 0.05123814515956814,
+              "radius": 1.35,
+              "accepted": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "survey": "DES-Dovekie",
+      "draw_id": 17751,
+      "supernova_rows": 1820,
+      "initial_scores": [
+        794.2654521193667,
+        12.397770904387446,
+        1633.947020650928,
+        20.745112994950567
+      ],
+      "fits": {
+        "without_lensing": {
+          "converged": true,
+          "fit_parameters": {
+            "H0": 68.1229374268914,
+            "ombh2": 0.02256885015481874,
+            "omch2": 0.11740886881944919,
+            "ln_1e9_As": 0.7531799452387433,
+            "ns": 0.9749997959583889,
+            "tau": 0.06207513177922103
+          },
+          "evaluations": [
+            {
+              "accuracy": 1.0,
+              "lmax": 7300,
+              "lens_potential_accuracy": 4,
+              "CMB": 794.2523117475264,
+              "BAO": 12.356554051633488,
+              "SN": 1633.9646655914796,
+              "lensing": 20.653376220257524,
+              "native_calibration": [
+                1.0012998695758215,
+                1.0025127003740506
+              ]
+            },
+            {
+              "accuracy": 1.25,
+              "lmax": 8050,
+              "lens_potential_accuracy": 5,
+              "CMB": 794.3599709448014,
+              "BAO": 12.356496550406707,
+              "SN": 1633.9646655709037,
+              "lensing": 20.61029274003269,
+              "native_calibration": [
+                1.0015040132585993,
+                1.002432104942307
+              ]
+            }
+          ],
+          "final_smooth_scores": [
+            794.2710663773876,
+            12.356554051633488,
+            1633.9646655914796,
+            20.653376220257524
+          ],
+          "trace": [
+            {
+              "round": 1,
+              "expected_improvement": 0.0169111308423453,
+              "actual_improvement": 0.01785545830080082,
+              "largest_step": 0.034744205963177476,
+              "radius": 1.0,
+              "accepted": true
+            },
+            {
+              "round": 2,
+              "expected_improvement": 0.00014939927768864436,
+              "actual_improvement": 0.00010219588102700072,
+              "largest_step": 0.005661134332975563,
+              "radius": 1.35,
+              "accepted": true
+            }
+          ]
+        },
+        "with_lensing": {
+          "converged": true,
+          "fit_parameters": {
+            "H0": 68.09222821033028,
+            "ombh2": 0.022570343731424296,
+            "omch2": 0.11750017514713915,
+            "ln_1e9_As": 0.7587866228462824,
+            "ns": 0.9749146868208174,
+            "tau": 0.06356053429900181
+          },
+          "evaluations": [
+            {
+              "accuracy": 1.0,
+              "lmax": 7300,
+              "lens_potential_accuracy": 4,
+              "CMB": 794.2386771487364,
+              "BAO": 12.7064639023123,
+              "SN": 1633.8626458137787,
+              "lensing": 19.756869589363212,
+              "native_calibration": [
+                1.0024167823856112,
+                1.0025078226389306
+              ]
+            },
+            {
+              "accuracy": 1.25,
+              "lmax": 8050,
+              "lens_potential_accuracy": 5,
+              "CMB": 794.3854346383055,
+              "BAO": 12.706377990133177,
+              "SN": 1633.8626457933792,
+              "lensing": 19.75105375438691,
+              "native_calibration": [
+                1.0024839090142847,
+                1.0024987841078508
+              ]
+            }
+          ],
+          "final_smooth_scores": [
+            794.2685730070369,
+            12.7064639023123,
+            1633.8626458137787,
+            19.756869589363212
+          ],
+          "trace": [
+            {
+              "round": 1,
+              "expected_improvement": 0.6503359012385772,
+              "actual_improvement": 0.6469250508212099,
+              "largest_step": 0.4267729340224601,
+              "radius": 1.0,
+              "accepted": true
+            },
+            {
+              "round": 2,
+              "expected_improvement": 0.005261389438601327,
+              "actual_improvement": 0.004184716312011005,
+              "largest_step": 0.0690771694907554,
+              "radius": 1.35,
+              "accepted": true
+            },
+            {
+              "round": 3,
+              "expected_improvement": 1.536500349175185e-08,
+              "actual_improvement": 1.6113381207105704e-07,
+              "largest_step": 3.202102723823854e-07,
+              "radius": 1.5,
+              "accepted": true
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
