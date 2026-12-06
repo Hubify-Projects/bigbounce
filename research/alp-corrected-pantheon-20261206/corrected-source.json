@@ -1,0 +1,9 @@
+{
+  "baseline_sha256": "1cb0fc379ef066afdc2ffd1857681cc478024570d8a3eba284fb645775198cf8",
+  "corrected_sha256": "9df8095e11d33541b95aebce2dfce9ddd95da970b7ed8bc403835cfce517128b",
+  "baseline_bytes_match_author": true,
+  "order_survey_and_redshifts_match": true,
+  "known_label_aliases": 3,
+  "altered_rows": 114,
+  "altered_rows_in_one_percent_cut": 113
+}

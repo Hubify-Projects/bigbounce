@@ -1,0 +1,143 @@
+{
+  "alternate_start": false,
+  "input_sha256": {
+    "draws.npz": "ecc891ec46e2d5122a3892a5f7fae3a79cc6dac5691c4a84db0e33422ea74ad1",
+    "joint-results.json": "74b0bba6a7cebee5345d30bfe5afd3d817efd9907fb25e34a0b4261a9b722b80",
+    "pantheon.dat": "9df8095e11d33541b95aebce2dfce9ddd95da970b7ed8bc403835cfce517128b",
+    "pantheon.cov": "abf806d966485e64afdb359c87bffc0ecc00d05eff0a31ced66f247385df0fdc"
+  },
+  "results": [
+    {
+      "survey": "Pantheon+",
+      "draw_id": null,
+      "supernova_rows": 1590,
+      "converged": true,
+      "initial_smooth_scores": [
+        792.6290359950866,
+        11.565777343241637,
+        1409.8238524535861
+      ],
+      "final_smooth_scores": [
+        791.7992895182499,
+        12.599201919439885,
+        1409.3858255735352
+      ],
+      "fit_parameters": {
+        "H0": 68.3232663891353,
+        "ombh2": 0.0225530133123555,
+        "omch2": 0.1176360046008471,
+        "ln_1e9_As": 0.7525952436057853,
+        "ns": 0.9742531918376652,
+        "tau": 0.061631739552012586
+      },
+      "evaluations": [
+        {
+          "accuracy": 1.0,
+          "lmax": 7300,
+          "CMB": 791.7522123009312,
+          "BAO": 12.599201919439885,
+          "SN": 1409.3858255735352,
+          "native_calibration": [
+            1.0012088425350838,
+            1.0024592306037308
+          ]
+        },
+        {
+          "accuracy": 1.25,
+          "lmax": 8050,
+          "CMB": 791.9961809437959,
+          "BAO": 12.599173380279066,
+          "SN": 1409.3858255735352,
+          "native_calibration": [
+            1.0012913221082063,
+            1.002443080222812
+          ]
+        }
+      ],
+      "trace": [
+        {
+          "round": 1,
+          "expected_improvement": 0.22435613927109443,
+          "measured_improvement": 0.23404077845452775,
+          "largest_step": 0.37332355642435094,
+          "radius": 2.0,
+          "accepted": true
+        },
+        {
+          "round": 2,
+          "expected_improvement": 0.0006073648260098707,
+          "measured_improvement": 0.0003080022347603517,
+          "largest_step": 0.009510067712797166,
+          "radius": 2.0,
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "survey": "Pantheon+",
+      "draw_id": 17751,
+      "supernova_rows": 1590,
+      "converged": true,
+      "initial_smooth_scores": [
+        793.3446373994685,
+        11.437832831778492,
+        1408.5781111045387
+      ],
+      "final_smooth_scores": [
+        792.5501993336136,
+        12.399263753313017,
+        1408.2370611560218
+      ],
+      "fit_parameters": {
+        "H0": 68.114025917917,
+        "ombh2": 0.022561802825309483,
+        "omch2": 0.11741733421238496,
+        "ln_1e9_As": 0.7527373811765244,
+        "ns": 0.9747301461159439,
+        "tau": 0.061919998011088884
+      },
+      "evaluations": [
+        {
+          "accuracy": 1.0,
+          "lmax": 7300,
+          "CMB": 792.4812758072533,
+          "BAO": 12.399263753313017,
+          "SN": 1408.2370611560218,
+          "native_calibration": [
+            1.0013561243303521,
+            1.0024503343910849
+          ]
+        },
+        {
+          "accuracy": 1.25,
+          "lmax": 8050,
+          "CMB": 792.6937076506183,
+          "BAO": 12.399249460148035,
+          "SN": 1408.2370609171821,
+          "native_calibration": [
+            1.0013468788882247,
+            1.0024815531118798
+          ]
+        }
+      ],
+      "trace": [
+        {
+          "round": 1,
+          "expected_improvement": 0.17984762623154893,
+          "measured_improvement": 0.17405707055013409,
+          "largest_step": 0.3219390528991827,
+          "radius": 2.0,
+          "accepted": true
+        },
+        {
+          "round": 2,
+          "expected_improvement": 8.821189112495631e-09,
+          "measured_improvement": 2.2287167666945606e-08,
+          "largest_step": 4.207475265200088e-07,
+          "radius": 2.0,
+          "accepted": true
+        }
+      ]
+    }
+  ]
+}
