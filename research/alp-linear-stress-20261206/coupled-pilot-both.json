@@ -1,0 +1,182 @@
+{
+  "draws": [
+    {
+      "draw_id": 78555,
+      "results": [
+        {
+          "accuracy": 1.0,
+          "vacuum_fraction": 0.9970382777402459,
+          "recovered_h0": 67.36000000000588,
+          "max_fractional_expansion_disagreement": 8.820975485601679e-07,
+          "ell_range": [
+            30,
+            1000
+          ],
+          "max_absolute_tt_ee_relative_change": [
+            0.014992116360424301,
+            0.025771171021235606
+          ],
+          "zero_amplitude_max_absolute_tt_ee_residual": [
+            9.640023335144576e-09,
+            1.9103951864885005e-08
+          ],
+          "matter_power_k_mpc_inverse": [
+            0.001,
+            0.003,
+            0.01,
+            0.03
+          ],
+          "matter_power_redshift": [
+            0.0,
+            7.7
+          ],
+          "relative_matter_power_change": [
+            [
+              -0.010965920027383391,
+              -0.020122379504230237,
+              -0.025218752828907287,
+              -0.025491469970362113
+            ],
+            [
+              -0.009288171656164024,
+              -0.011902299951538797,
+              -0.013707373503950682,
+              -0.013892157319071896
+            ]
+          ]
+        },
+        {
+          "accuracy": 1.35,
+          "vacuum_fraction": 0.9970382777254989,
+          "recovered_h0": 67.36000000000585,
+          "max_fractional_expansion_disagreement": 8.820975968548694e-07,
+          "ell_range": [
+            30,
+            1000
+          ],
+          "max_absolute_tt_ee_relative_change": [
+            0.014986347922124721,
+            0.025783578025144527
+          ],
+          "zero_amplitude_max_absolute_tt_ee_residual": [
+            8.874326828944845e-09,
+            1.765809243270411e-08
+          ],
+          "matter_power_k_mpc_inverse": [
+            0.001,
+            0.003,
+            0.01,
+            0.03
+          ],
+          "matter_power_redshift": [
+            0.0,
+            7.7
+          ],
+          "relative_matter_power_change": [
+            [
+              -0.010966456149905324,
+              -0.020122098853521342,
+              -0.025219674523210056,
+              -0.02549211457155387
+            ],
+            [
+              -0.009288213860517813,
+              -0.011902489971921337,
+              -0.01370795364255517,
+              -0.013892347822503925
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "draw_id": 91551,
+      "results": [
+        {
+          "accuracy": 1.0,
+          "vacuum_fraction": 0.9971655608130372,
+          "recovered_h0": 67.35999999999278,
+          "max_fractional_expansion_disagreement": 8.422814425923519e-07,
+          "ell_range": [
+            30,
+            1000
+          ],
+          "max_absolute_tt_ee_relative_change": [
+            0.01520269707323807,
+            0.02605920628206504
+          ],
+          "zero_amplitude_max_absolute_tt_ee_residual": [
+            9.640023335144576e-09,
+            1.9103951864885005e-08
+          ],
+          "matter_power_k_mpc_inverse": [
+            0.001,
+            0.003,
+            0.01,
+            0.03
+          ],
+          "matter_power_redshift": [
+            0.0,
+            7.7
+          ],
+          "relative_matter_power_change": [
+            [
+              -0.010073722457645373,
+              -0.017785662767247246,
+              -0.02802523890219477,
+              -0.028758406214164256
+            ],
+            [
+              -0.010504372466843548,
+              -0.013592610547988992,
+              -0.017263412042013315,
+              -0.017653336311772128
+            ]
+          ]
+        },
+        {
+          "accuracy": 1.35,
+          "vacuum_fraction": 0.9971655574163422,
+          "recovered_h0": 67.35999999999233,
+          "max_fractional_expansion_disagreement": 8.422814228303821e-07,
+          "ell_range": [
+            30,
+            1000
+          ],
+          "max_absolute_tt_ee_relative_change": [
+            0.015196622844145913,
+            0.02607039793036625
+          ],
+          "zero_amplitude_max_absolute_tt_ee_residual": [
+            8.874326828944845e-09,
+            1.765809243270411e-08
+          ],
+          "matter_power_k_mpc_inverse": [
+            0.001,
+            0.003,
+            0.01,
+            0.03
+          ],
+          "matter_power_redshift": [
+            0.0,
+            7.7
+          ],
+          "relative_matter_power_change": [
+            [
+              -0.010081011090398717,
+              -0.017786446874094253,
+              -0.02802716536116734,
+              -0.028759216730306125
+            ],
+            [
+              -0.010504290516393455,
+              -0.013592795603652674,
+              -0.017264667574405812,
+              -0.01765379316995297
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

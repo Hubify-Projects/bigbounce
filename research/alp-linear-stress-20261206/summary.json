@@ -1,0 +1,55 @@
+{
+  "draws": 58,
+  "wave_number_mpc_inverse": [
+    0.0001,
+    0.0003,
+    0.001,
+    0.003,
+    0.01,
+    0.03
+  ],
+  "epochs_redshift": [
+    1088.8,
+    30.0,
+    7.7,
+    1.0,
+    0.0
+  ],
+  "maximum_absolute_density_contrast_ratio_by_epoch": [
+    5.3896428870666184e-12,
+    0.003449387420641975,
+    0.006136503310038343,
+    0.00700713492476793,
+    0.0072394826647510626
+  ],
+  "maximum_absolute_pressure_to_cdm_density_by_epoch": [
+    8.403671095701362e-11,
+    0.004380508584611645,
+    0.00550558280399212,
+    0.006350417250529771,
+    0.006772972413397435
+  ],
+  "sampled_post_recombination_maximum_by_k": [
+    0.0072421720973658696,
+    0.007214747927784524,
+    0.006996586699745665,
+    0.005370868985154163,
+    0.0007640543268105255,
+    1.6396295291323095e-05
+  ],
+  "sampled_maximum_draw_id": 78555,
+  "largest_background_fraction": 0.010021655418035643,
+  "draw_ids_above_background_fraction_cap": [
+    78555
+  ],
+  "largest_density_ratio_in_draws_still_below_cap": 0.007125412979182162,
+  "largest_recombination_angle_shift_deg_vs_previous_coupled_background": 0.001069672515937481,
+  "maximum_absolute_replay_differences": {
+    "rho": 1.497625683882786e-08,
+    "pressure": 1.556005036927252e-08,
+    "max_rho": 1.3831023623068518e-05,
+    "fraction": 4.912051494720959e-11,
+    "beta": 3.757859084671522e-11,
+    "field": 2.7341486282458916e-06
+  }
+}
