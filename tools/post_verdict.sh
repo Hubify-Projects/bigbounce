@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# post_verdict.sh — record ONE EXT verdict to Convex + recompute the paper's
+# post_verdict.sh — record one external verdict and recompute the paper's
 # readiness cap from the EXT-reviewer formula.
 #
 #   1. externalReviews:upsertByLabelDate  (real verdict, raw-path in notes)
@@ -49,6 +49,15 @@ if [ -f "$RAW" ]; then
   VLINE="$(grep -iE 'VERDICT' "$RAW" | head -1 | tr -d '\r' || true)"
 fi
 NOTES="$(printf '%s | raw: %s' "${VLINE:-$REC}" "$RAW")"
+
+case "${BIGBOUNCE_REVIEW_WRITE_SOURCE:-convex}" in
+  supabase)
+    exec python3 "$SCRIPT_DIR/post_review_verdict.py" "$SLUG" "$RLABEL" "$TODAY_HUMAN" \
+      "$(date '+%Y-%m-%d')" "$REC" "$MAJ" "$MIN" "$NOTES" "$RAW"
+    ;;
+  convex) ;;
+  *) die "unknown review write source" ;;
+esac
 
 # Test the authorized read before the legacy writer can make a partial change.
 python3 "$SCRIPT_DIR/convex_review_reader.py" score "$SLUG" --require-registered >/dev/null || die "operator review read unavailable"

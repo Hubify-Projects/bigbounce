@@ -249,3 +249,19 @@ libpq credentials such as an owner-only password file. Run
 for a rolled-back rehearsal. After coordinating the operator window, add
 `--apply` to commit. An exact retry reports zero updates. Reconcile the source
 and target again before transferring the writer.
+
+### Staged external verdict writer
+
+The service-only Supabase verdict function records the review, recomputes
+the paper's readiness cap from the latest source times, and bootstraps an
+empty wave in one transaction. A same-identity retry preserves its source
+time. A populated adjudication stays intact. Read and write access to the
+authority setting are independently granted.
+
+For a disposable test, run `python3 supabase/tests/test_post_review_verdict.py`
+with PostgreSQL and PostgREST on PATH. The existing shell keeps its Convex
+default. `BIGBOUNCE_REVIEW_WRITE_SOURCE=supabase` selects the staged path
+with `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`; the database refuses it
+while Convex holds authority. Activating the database path requires
+coordinating the operators, fencing legacy review and readiness writes, and
+reconciling fresh review ordering first.
