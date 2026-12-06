@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# post_verdict.sh — record ONE EXT verdict to Convex + recompute the paper's
+# post_verdict.sh — record one external verdict and recompute the paper's
 # readiness cap from the EXT-reviewer formula.
 #
 #   1. externalReviews:upsertByLabelDate  (real verdict, raw-path in notes)
@@ -11,7 +11,7 @@
 # Usage:
 #   tools/post_verdict.sh <paper> <reviewer-label> <recommendation> \
 #                         <majorCount> <minorCount> <raw-path>
-#     <paper>          P1U|P2|P3|P4|P5  (or a canonical slug paper-1a..paper-5)
+#     <paper>          P1U|P2|P3|P4|P5  (or any registered canonical paper slug)
 #     <reviewer-label> free label, e.g. "H17H-Grok" (must contain grok|chatgpt|gemini)
 #     <recommendation> accept|minor-revisions|major-revisions|reject|pending
 #
@@ -20,7 +20,7 @@
 set -euo pipefail
 
 CONVEX_MUT="https://brilliant-panther-471.convex.cloud/api/mutation"
-CONVEX_QRY="https://brilliant-panther-471.convex.cloud/api/query"
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 
 die() { echo "FAIL: $*" >&2; exit 1; }
 
@@ -31,8 +31,7 @@ slug_for_paper() {
     P3)  echo "paper-3" ;;
     P4)  echo "paper-4" ;;
     P5)  echo "paper-5" ;;
-    paper-1a|paper-1b|paper-2|paper-3|paper-4|paper-5) echo "$1" ;;
-    *)   echo "" ;;
+    *)   if [[ "$1" =~ ^paper-[a-z0-9]+$ ]]; then printf '%s\n' "$1"; fi ;;
   esac
 }
 
@@ -50,6 +49,18 @@ if [ -f "$RAW" ]; then
   VLINE="$(grep -iE 'VERDICT' "$RAW" | head -1 | tr -d '\r' || true)"
 fi
 NOTES="$(printf '%s | raw: %s' "${VLINE:-$REC}" "$RAW")"
+
+case "${BIGBOUNCE_REVIEW_WRITE_SOURCE:-convex}" in
+  supabase)
+    exec python3 "$SCRIPT_DIR/post_review_verdict.py" "$SLUG" "$RLABEL" "$TODAY_HUMAN" \
+      "$(date '+%Y-%m-%d')" "$REC" "$MAJ" "$MIN" "$NOTES" "$RAW"
+    ;;
+  convex) ;;
+  *) die "unknown review write source" ;;
+esac
+
+# Test the authorized read before the legacy writer can make a partial change.
+python3 "$SCRIPT_DIR/convex_review_reader.py" score "$SLUG" --require-registered >/dev/null || die "operator review read unavailable"
 
 # ---- step 1: upsert the review row ----
 echo "=== post_verdict :: $SLUG / $RLABEL -> $REC (maj=$MAJ min=$MIN) ==="
@@ -80,59 +91,9 @@ echo "$UP_RESP" | python3 -c 'import sys,json;sys.exit(0 if json.load(sys.stdin)
   || die "externalReviews upsert did not succeed"
 
 # ---- step 2: query rows + compute latest-per-EXT-reviewer readiness ----
-LIST_PAYLOAD="$(python3 - "$SLUG" <<'PY'
-import json,sys
-print(json.dumps({"path":"externalReviews:list","args":{"paperSlug":sys.argv[1]},"format":"json"}))
-PY
-)"
-LIST_RESP="$(curl -sS -X POST "$CONVEX_QRY" -H 'Content-Type: application/json' -d "$LIST_PAYLOAD")"
-
-# Write the response to a temp file and pass its path as argv — a `<<'PY'`
-# heredoc consumes stdin, so we must NOT rely on a pipe into sys.stdin here.
-LIST_TMP="$(mktemp)"
-trap 'rm -f "$LIST_TMP"' EXIT
-printf '%s' "$LIST_RESP" > "$LIST_TMP"
-CAP="$(python3 - "$LIST_TMP" <<'PY'
-import sys, json
-d=json.load(open(sys.argv[1]))
-rows=d.get("value") or []
-# score map per reviewer recommendation
-SCORE={"accept":16.7,"minor-revisions":12.0,"major-revisions":6.0,"reject":0.0,"pending":0.0}
-def canon(label):
-    l=(label or "").lower()
-    if "chatgpt" in l or "gpt" in l: return "chatgpt"
-    if "grok" in l: return "grok"
-    if "gemini" in l: return "gemini"
-    return None
-# BUG-1 ROOT FIX (2026-07-13): latest-per-reviewer MUST be selected by
-# Convex `_creationTime` DESCENDING — never by list order and never by the
-# `receivedAt` datestamp string. The list handler is NOT reliably creationTime
-# sorted, and multiple rows for the same (paper,reviewer) frequently share a
-# datestamp, so "take first seen" / datestamp-string ties picked an OLDER
-# verdict and produced wrong caps (observed P5 80->74 x2, P1U 68->62, P4 80->74).
-# `_creationTime` is a float ms epoch returned on every Convex row and is the
-# only monotonic write-order signal — use it, tie-break nothing else.
-latest={}   # who -> (creationTime, recommendation)
-for r in rows:
-    who=canon(r.get("reviewerLabel"))
-    if not who:
-        continue
-    ct=r.get("_creationTime")
-    ct=float(ct) if ct is not None else -1.0
-    if who not in latest or ct > latest[who][0]:
-        latest[who]=(ct, r.get("recommendation","pending"))
-score=50.0
-for who in ("grok","chatgpt","gemini"):
-    if who in latest:
-        score+=SCORE.get(latest[who][1],0.0)
-cap=int(round(score))
-if cap>100: cap=100
-if cap<0: cap=0
-sys.stderr.write("    latest-per-reviewer (by _creationTime desc): %s\n"
-                 % json.dumps({k:v[1] for k,v in latest.items()}))
-print(cap)
-PY
-)"
+LIST_RESP="$(python3 "$SCRIPT_DIR/convex_review_reader.py" score "$SLUG")" \
+  || die "review posted, but readiness calculation needs an operator retry"
+CAP="$(printf '%s' "$LIST_RESP" | python3 "$SCRIPT_DIR/score_verdict_rows.py")"
 echo "    computed readiness cap: $CAP"
 
 # ---- step 3: setReadinessCap ----
@@ -164,7 +125,6 @@ esac
 WAVE_LABEL="$(printf '%s' "$RLABEL" | sed -E 's/[-_]?(chatgpt|gpt|grok|gemini)$//I')"
 [ -n "$WAVE_LABEL" ] || WAVE_LABEL="$RLABEL"
 TODAY_ISO="$(date '+%Y-%m-%d')"
-SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 
 # BUG-2 ROOT FIX (2026-07-13): the recordWave mutation is a FULL patch — it
 # replaces the whole row from its args. The auto-call below only knows ONE

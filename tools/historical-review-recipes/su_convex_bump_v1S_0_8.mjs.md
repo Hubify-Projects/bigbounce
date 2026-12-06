@@ -1,3 +1,8 @@
+# Historical research recipe
+
+Retained as a record of the original operation.
+
+~~~~js
 import { ConvexHttpClient } from "convex/browser";
 import { api } from "../convex/_generated/api.js";
 
@@ -27,3 +32,4 @@ console.log("activityFeed.add:", activity);
 
 const cap = await client.mutation(api.papers.setReadinessCap, { slug: "paper-su", cap: 70 });
 console.log("setReadinessCap:", cap);
+~~~~

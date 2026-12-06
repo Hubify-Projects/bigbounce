@@ -1,5 +1,6 @@
 import { mutation, query } from "./_generated/server";
 import { v } from "convex/values";
+import { requireConvexReviewWriter } from "./reviewWriteAuthority";
 
 /**
  * readinessMetrics — per-paper per-wave verdict rows. HISTORICAL RECORD.
@@ -58,6 +59,7 @@ export const recordWave = mutation({
     seq: v.optional(v.number()),
   },
   handler: async (ctx, args) => {
+    requireConvexReviewWriter();
     const seq = args.seq ?? seqFor(args.dateISO);
     const existing = await ctx.db
       .query("readinessMetrics")
