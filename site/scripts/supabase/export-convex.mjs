@@ -58,10 +58,8 @@ await table("paper_figures", () => q("figures:listAll"));
 // Public snapshots are separate from the private operator archive. Project
 // before writing, including when the older deployment still returns full rows.
 await table("papers_external_reviews", async () => {
-  const batches = await Promise.all([...new Set(slugs)].map((paperSlug) =>
-    q("externalReviews:list", { paperSlug })
-  ));
-  return batches.flat().filter(({ source }) => source === "internal-stage3").map((row) => ({
+  const rows = arr(await q("externalReviews:listAll"));
+  return rows.filter(({ source }) => source === "internal-stage3").map((row) => ({
     paperSlug: row.paperSlug,
     source: row.source,
     reviewerLabel: row.reviewerLabel,

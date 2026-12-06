@@ -11,7 +11,7 @@
 # Usage:
 #   tools/post_verdict.sh <paper> <reviewer-label> <recommendation> \
 #                         <majorCount> <minorCount> <raw-path>
-#     <paper>          P1U|P2|P3|P4|P5  (or a canonical slug paper-1a..paper-5)
+#     <paper>          P1U|P2|P3|P4|P5  (or any registered canonical paper slug)
 #     <reviewer-label> free label, e.g. "H17H-Grok" (must contain grok|chatgpt|gemini)
 #     <recommendation> accept|minor-revisions|major-revisions|reject|pending
 #
@@ -31,8 +31,7 @@ slug_for_paper() {
     P3)  echo "paper-3" ;;
     P4)  echo "paper-4" ;;
     P5)  echo "paper-5" ;;
-    paper-1a|paper-1b|paper-2|paper-3|paper-4|paper-5) echo "$1" ;;
-    *)   echo "" ;;
+    *)   if [[ "$1" =~ ^paper-[a-z0-9]+$ ]]; then printf '%s\n' "$1"; fi ;;
   esac
 }
 
@@ -52,7 +51,7 @@ fi
 NOTES="$(printf '%s | raw: %s' "${VLINE:-$REC}" "$RAW")"
 
 # Test the authorized read before the legacy writer can make a partial change.
-python3 "$SCRIPT_DIR/convex_review_reader.py" score "$SLUG" >/dev/null || die "operator review read unavailable"
+python3 "$SCRIPT_DIR/convex_review_reader.py" score "$SLUG" --require-registered >/dev/null || die "operator review read unavailable"
 
 # ---- step 1: upsert the review row ----
 echo "=== post_verdict :: $SLUG / $RLABEL -> $REC (maj=$MAJ min=$MIN) ==="

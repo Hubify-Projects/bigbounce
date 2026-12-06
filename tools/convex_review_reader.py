@@ -84,6 +84,7 @@ def main():
     cmd = parser.add_subparsers(dest="command", required=True)
     score = cmd.add_parser("score")
     score.add_argument("paper")
+    score.add_argument("--require-registered", action="store_true", help="reject an unknown paper before posting a verdict")
     backup = cmd.add_parser("archive")
     backup.add_argument("filename")
     args = parser.parse_args()
@@ -92,6 +93,10 @@ def main():
         return
     if not re.fullmatch(r"paper-[a-z0-9]+", args.paper):
         parser.error("Supply a canonical paper slug.")
+    if args.require_registered:
+        paper = call("papers:getBySlug", {"slug": args.paper})
+        if not isinstance(paper, dict) or paper.get("slug") != args.paper:
+            raise ValueError("The paper is not registered on the site-serving deployment.")
     rows = call("externalReviews:operatorScoreRows", {"paperSlug": args.paper})
     fields = {"reviewerLabel", "recommendation", "_creationTime"}
     if not isinstance(rows, list) or any(not isinstance(row, dict) or row.keys() != fields for row in rows):
