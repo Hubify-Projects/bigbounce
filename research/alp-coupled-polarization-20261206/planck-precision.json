@@ -1,0 +1,215 @@
+{
+  "likelihood": "Planck PR4 LoLLiPoP EE+BB+EB, ell 2\u201330",
+  "scope": "Both templates in each pair use the same native coupled background and perturbations. Constant matched at the coupled recombination visibility peak. Planck amplitude is profiled. Added detector angles are fixed stress cases. H0 fixed at 67.36 for all draws.",
+  "fixture_chi2": 101.32637922258971,
+  "fixture_published_chi2": 101.33,
+  "max_signed_rotation_check_error_muK2": 6.938893903907228e-17,
+  "data_archive_sha256": "115564f7acc239f1d47ecac264c93baa702f15f814497211bd24f7ebf9f19a3c",
+  "scores": [
+    {
+      "draw_id": 8244,
+      "cases": [
+        {
+          "angle_deg": -0.1,
+          "constant": {
+            "score": 100.7043144379626,
+            "amplitude_calibration": 0.9988191791321291
+          },
+          "evolving": {
+            "score": 100.40331889643976,
+            "amplitude_calibration": 0.9988206872137503
+          },
+          "evolving_minus_constant": -0.3009955415228376
+        },
+        {
+          "angle_deg": 0.0,
+          "constant": {
+            "score": 100.79737084268369,
+            "amplitude_calibration": 0.998818565022653
+          },
+          "evolving": {
+            "score": 100.48617813182459,
+            "amplitude_calibration": 0.9988200870339282
+          },
+          "evolving_minus_constant": -0.31119271085910327
+        },
+        {
+          "angle_deg": 0.1,
+          "constant": {
+            "score": 100.89592625608554,
+            "amplitude_calibration": 0.9988179412238497
+          },
+          "evolving": {
+            "score": 100.57454619286585,
+            "amplitude_calibration": 0.9988194770737425
+          },
+          "evolving_minus_constant": -0.32138006321969215
+        }
+      ]
+    },
+    {
+      "draw_id": 50571,
+      "cases": [
+        {
+          "angle_deg": -0.1,
+          "constant": {
+            "score": 100.64834322726007,
+            "amplitude_calibration": 0.9988197507059248
+          },
+          "evolving": {
+            "score": 100.37699517888764,
+            "amplitude_calibration": 0.998821119506569
+          },
+          "evolving_minus_constant": -0.2713480483724311
+        },
+        {
+          "angle_deg": 0.0,
+          "constant": {
+            "score": 100.74090857369272,
+            "amplitude_calibration": 0.9988191372203368
+          },
+          "evolving": {
+            "score": 100.46018606222654,
+            "amplitude_calibration": 0.9988205186132618
+          },
+          "evolving_minus_constant": -0.28072251146618044
+        },
+        {
+          "angle_deg": 0.1,
+          "constant": {
+            "score": 100.83898428397013,
+            "amplitude_calibration": 0.9988185140103866
+          },
+          "evolving": {
+            "score": 100.54889601303752,
+            "amplitude_calibration": 0.9988199079130735
+          },
+          "evolving_minus_constant": -0.290088270932614
+        }
+      ]
+    },
+    {
+      "draw_id": 54364,
+      "cases": [
+        {
+          "angle_deg": -0.1,
+          "constant": {
+            "score": 100.71383107084615,
+            "amplitude_calibration": 0.9988187860413038
+          },
+          "evolving": {
+            "score": 100.70882001534908,
+            "amplitude_calibration": 0.9988188187343167
+          },
+          "evolving_minus_constant": -0.005011055497078587
+        },
+        {
+          "angle_deg": 0.0,
+          "constant": {
+            "score": 100.8063084183057,
+            "amplitude_calibration": 0.9988181742430723
+          },
+          "evolving": {
+            "score": 100.80102920020194,
+            "amplitude_calibration": 0.9988182070254015
+          },
+          "evolving_minus_constant": -0.00527921810376597
+        },
+        {
+          "angle_deg": 0.1,
+          "constant": {
+            "score": 100.90429132577084,
+            "amplitude_calibration": 0.9988175527633704
+          },
+          "evolving": {
+            "score": 100.89874417178945,
+            "amplitude_calibration": 0.9988175856325946
+          },
+          "evolving_minus_constant": -0.005547153981396491
+        }
+      ]
+    },
+    {
+      "draw_id": 78555,
+      "cases": [
+        {
+          "angle_deg": -0.1,
+          "constant": {
+            "score": 100.65179887400986,
+            "amplitude_calibration": 0.9988196903188993
+          },
+          "evolving": {
+            "score": 100.38732316907016,
+            "amplitude_calibration": 0.9988210243267103
+          },
+          "evolving_minus_constant": -0.26447570493969863
+        },
+        {
+          "angle_deg": 0.0,
+          "constant": {
+            "score": 100.74410494710517,
+            "amplitude_calibration": 0.9988190772299426
+          },
+          "evolving": {
+            "score": 100.47050565661291,
+            "amplitude_calibration": 0.9988204234823855
+          },
+          "evolving_minus_constant": -0.27359929049225684
+        },
+        {
+          "angle_deg": 0.1,
+          "constant": {
+            "score": 100.84191502720778,
+            "amplitude_calibration": 0.9988184544246066
+          },
+          "evolving": {
+            "score": 100.55920063827473,
+            "amplitude_calibration": 0.9988198128412706
+          },
+          "evolving_minus_constant": -0.28271438893304435
+        }
+      ]
+    },
+    {
+      "draw_id": 91551,
+      "cases": [
+        {
+          "angle_deg": -0.1,
+          "constant": {
+            "score": 100.63867522175848,
+            "amplitude_calibration": 0.9988198382416481
+          },
+          "evolving": {
+            "score": 100.37050870460772,
+            "amplitude_calibration": 0.9988211911434022
+          },
+          "evolving_minus_constant": -0.26816651715076034
+        },
+        {
+          "angle_deg": 0.0,
+          "constant": {
+            "score": 100.7310908130426,
+            "amplitude_calibration": 0.9988192249166307
+          },
+          "evolving": {
+            "score": 100.45366197991031,
+            "amplitude_calibration": 0.9988205902569197
+          },
+          "evolving_minus_constant": -0.2774288331322907
+        },
+        {
+          "angle_deg": 0.1,
+          "constant": {
+            "score": 100.82901592249462,
+            "amplitude_calibration": 0.9988186018644797
+          },
+          "evolving": {
+            "score": 100.54233336599636,
+            "amplitude_calibration": 0.9988199795617797
+          },
+          "evolving_minus_constant": -0.28668255649826335
+        }
+      ]
+    }
+  ]
+}

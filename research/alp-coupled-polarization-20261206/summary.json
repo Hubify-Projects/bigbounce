@@ -1,0 +1,151 @@
+{
+  "draws": 58,
+  "planck_coupled_evolving_minus_constant_by_angle": {
+    "-0.1": [
+      -0.3009965641674768,
+      -0.005010559262174752
+    ],
+    "0.0": [
+      -0.3111953533626064,
+      -0.005278728613390626
+    ],
+    "0.1": [
+      -0.3213843294012406,
+      -0.005546671364896838
+    ]
+  },
+  "act_coupled_max_abs_evolving_minus_constant": {
+    "same_array_rho_0.90_free_beta": 4.598959731083596e-05,
+    "same_array_rho_0.90_physical_beta": 4.101093509234488e-05,
+    "independent_free_beta": 3.6431863918551244e-05,
+    "independent_physical_beta": 2.1676024971384322e-05
+  },
+  "max_fitted_act_angle_change_deg": 8.045254453470374e-07,
+  "high_accuracy_draw_ids": [
+    8244,
+    50571,
+    54364,
+    78555,
+    91551
+  ],
+  "max_act_score_change_with_precision": 2.143192205039668e-06,
+  "max_planck_score_change_with_precision": 5.219939737344248e-06,
+  "matched_peak_angle_range_deg": [
+    0.2204530856409969,
+    0.2843467696205988
+  ],
+  "even_unrotated_coupled_minus_lcdm_at_fixed_cosmology_with_calibration_profile": [
+    24.57450884461781,
+    123.01829308804037
+  ],
+  "even_evolving_minus_constant_with_calibration_profile": [
+    -5.0364250967049884e-05,
+    -2.6978295352364512e-05
+  ],
+  "unrotated_h0_profiles": [
+    {
+      "draw_id": null,
+      "h_at_minimum": 67.23153288305018,
+      "h_profile": {
+        "score": 404.1645748323234,
+        "a_act_planck": 1.000124919217467,
+        "p_act": 1.0022861874009952,
+        "components": {
+          "act_dr6_lite": 161.8548441653707,
+          "planck_cut_plik_lite": 218.86974832396152,
+          "planck_low_tt": 23.43824847511422,
+          "dipole_calibration_prior": 0.0017338678769532225
+        }
+      },
+      "h_fixed": {
+        "score": 406.5771053043624,
+        "a_act_planck": 0.999949518929619,
+        "p_act": 1.0024728516489394,
+        "components": {
+          "act_dr6_lite": 162.4292674633685,
+          "planck_cut_plik_lite": 220.6547302069949,
+          "planck_low_tt": 23.492824485280437,
+          "dipole_calibration_prior": 0.0002831487185342712
+        }
+      },
+      "coarse_h_at_minimum": 67.23215776210033,
+      "profile_objective_change_at_higher_lmax": 0.4167372042117563
+    },
+    {
+      "draw_id": 78555,
+      "h_at_minimum": 66.45301803346864,
+      "h_profile": {
+        "score": 405.97383985371175,
+        "a_act_planck": 1.0001499009947636,
+        "p_act": 1.002348093191137,
+        "components": {
+          "act_dr6_lite": 163.52752909905934,
+          "planck_cut_plik_lite": 219.07926425998465,
+          "planck_low_tt": 23.364549793753213,
+          "dipole_calibration_prior": 0.002496700914569901
+        }
+      },
+      "h_fixed": {
+        "score": 526.424990186035,
+        "a_act_planck": 0.9990085944247491,
+        "p_act": 1.0041775750149717,
+        "components": {
+          "act_dr6_lite": 246.73667613447589,
+          "planck_cut_plik_lite": 255.85160016995732,
+          "planck_low_tt": 23.72750443553082,
+          "dipole_calibration_prior": 0.10920944607095269
+        }
+      },
+      "coarse_h_at_minimum": 66.45381240132137,
+      "profile_objective_change_at_higher_lmax": 0.4022933337929544
+    },
+    {
+      "draw_id": 91551,
+      "h_at_minimum": 66.44338342901636,
+      "h_profile": {
+        "score": 406.3255723921232,
+        "a_act_planck": 1.0001587269622814,
+        "p_act": 1.0023592185713848,
+        "components": {
+          "act_dr6_lite": 163.88989068793302,
+          "planck_cut_plik_lite": 219.11424365290355,
+          "planck_low_tt": 23.31863869033606,
+          "dipole_calibration_prior": 0.0027993609505632703
+        }
+      },
+      "h_fixed": {
+        "score": 529.5953983924028,
+        "a_act_planck": 0.9990054884873459,
+        "p_act": 1.0042163814445553,
+        "components": {
+          "act_dr6_lite": 249.15345002352524,
+          "planck_cut_plik_lite": 256.6485710408966,
+          "planck_low_tt": 23.683482533669633,
+          "dipole_calibration_prior": 0.10989479431127441
+        }
+      },
+      "coarse_h_at_minimum": 66.44436391560761,
+      "profile_objective_change_at_higher_lmax": 0.4002535697285339
+    }
+  ],
+  "odd_scores_at_profiled_h0": [
+    {
+      "draw_id": 78555,
+      "act_max_abs_evolving_minus_constant": 6.267612434385228e-06,
+      "planck_evolving_minus_constant_by_angle": [
+        -0.2657302360002518,
+        -0.2748621612395965,
+        -0.2839855282523871
+      ]
+    },
+    {
+      "draw_id": 91551,
+      "act_max_abs_evolving_minus_constant": 2.8907155865454115e-05,
+      "planck_evolving_minus_constant_by_angle": [
+        -0.26953043394649967,
+        -0.278800310380916,
+        -0.28806150369084094
+      ]
+    }
+  ]
+}

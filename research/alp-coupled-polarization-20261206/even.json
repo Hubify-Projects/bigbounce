@@ -1,0 +1,2191 @@
+{
+  "scope": "ACT DR6 Lite, complementary Planck Plik Lite and low-TT, shared dipole calibration A and ACT P profiled. Parity-even likelihood only.",
+  "act_window_actual_support_max": 6325,
+  "lcdm_fixed": {
+    "score": 406.5771053043624,
+    "a_act_planck": 0.999949518929619,
+    "p_act": 1.0024728516489394,
+    "components": {
+      "act_dr6_lite": 162.4292674633685,
+      "planck_cut_plik_lite": 220.6547302069949,
+      "planck_low_tt": 23.492824485280437,
+      "dipole_calibration_prior": 0.0002831487185342712
+    }
+  },
+  "draws": [
+    {
+      "draw_id": 1752,
+      "constant": {
+        "score": 473.6302347729831,
+        "a_act_planck": 0.9992504473774054,
+        "p_act": 1.003556231700595,
+        "components": {
+          "act_dr6_lite": 208.368638986484,
+          "planck_cut_plik_lite": 241.52793065257285,
+          "planck_low_tt": 23.671239674588662,
+          "dipole_calibration_prior": 0.062425459337600374
+        }
+      },
+      "evolving": {
+        "score": 473.6302027473767,
+        "a_act_planck": 0.9992504463606544,
+        "p_act": 1.0035562310314896,
+        "components": {
+          "act_dr6_lite": 208.36864504181122,
+          "planck_cut_plik_lite": 241.5278922429246,
+          "planck_low_tt": 23.671239833945776,
+          "dipole_calibration_prior": 0.06242562869513548
+        }
+      },
+      "zero": {
+        "score": 473.6518305584372,
+        "a_act_planck": 0.999252305458246,
+        "p_act": 1.003586512522054,
+        "components": {
+          "act_dr6_lite": 208.37125708621832,
+          "planck_cut_plik_lite": 241.5475086641774,
+          "planck_low_tt": 23.670948460511624,
+          "dipole_calibration_prior": 0.06211634752986678
+        }
+      }
+    },
+    {
+      "draw_id": 2528,
+      "constant": {
+        "score": 480.5305641074293,
+        "a_act_planck": 0.9992080322447893,
+        "p_act": 1.0036217061272183,
+        "components": {
+          "act_dr6_lite": 213.25075440956033,
+          "planck_cut_plik_lite": 243.46787589717144,
+          "planck_low_tt": 23.742243475664907,
+          "dipole_calibration_prior": 0.06969032503261396
+        }
+      },
+      "evolving": {
+        "score": 480.53051933032646,
+        "a_act_planck": 0.9992080308799798,
+        "p_act": 1.003621705375995,
+        "components": {
+          "act_dr6_lite": 213.250761744852,
+          "planck_cut_plik_lite": 243.46782332822391,
+          "planck_low_tt": 23.74224369202102,
+          "dipole_calibration_prior": 0.0696905652295112
+        }
+      },
+      "zero": {
+        "score": 480.56007679571985,
+        "a_act_planck": 0.9992104750658977,
+        "p_act": 1.0036614810972433,
+        "components": {
+          "act_dr6_lite": 213.25423608435798,
+          "planck_cut_plik_lite": 243.49472340379327,
+          "planck_low_tt": 23.741856238505363,
+          "dipole_calibration_prior": 0.0692610690632555
+        }
+      }
+    },
+    {
+      "draw_id": 5469,
+      "constant": {
+        "score": 455.38632118998345,
+        "a_act_planck": 0.9993553856140237,
+        "p_act": 1.0033002722744881,
+        "components": {
+          "act_dr6_lite": 195.19156264726075,
+          "planck_cut_plik_lite": 236.4250195978193,
+          "planck_low_tt": 23.72356919972475,
+          "dipole_calibration_prior": 0.04616974517862165
+        }
+      },
+      "evolving": {
+        "score": 455.38627090014313,
+        "a_act_planck": 0.999355384063324,
+        "p_act": 1.0033002710722807,
+        "components": {
+          "act_dr6_lite": 195.1915643254512,
+          "planck_cut_plik_lite": 236.42496716220728,
+          "planck_low_tt": 23.723569445171677,
+          "dipole_calibration_prior": 0.04616996731296038
+        }
+      },
+      "zero": {
+        "score": 455.4160188999953,
+        "a_act_planck": 0.9993582553237477,
+        "p_act": 1.0033471370131801,
+        "components": {
+          "act_dr6_lite": 195.19551887926582,
+          "planck_cut_plik_lite": 236.45162544753958,
+          "planck_low_tt": 23.723114992134583,
+          "dipole_calibration_prior": 0.04575958105535665
+        }
+      }
+    },
+    {
+      "draw_id": 5829,
+      "constant": {
+        "score": 449.08648474679535,
+        "a_act_planck": 0.9994019158525913,
+        "p_act": 1.0032321015534653,
+        "components": {
+          "act_dr6_lite": 190.73747538734096,
+          "planck_cut_plik_lite": 234.60539584777194,
+          "planck_low_tt": 23.70386855086224,
+          "dipole_calibration_prior": 0.039744960820176194
+        }
+      },
+      "evolving": {
+        "score": 449.08645154298677,
+        "a_act_planck": 0.9994019147780975,
+        "p_act": 1.003232100673558,
+        "components": {
+          "act_dr6_lite": 190.73747583482492,
+          "planck_cut_plik_lite": 234.60536188409867,
+          "planck_low_tt": 23.703868720434514,
+          "dipole_calibration_prior": 0.03974510362868771
+        }
+      },
+      "zero": {
+        "score": 449.10589097555805,
+        "a_act_planck": 0.9994038833648881,
+        "p_act": 1.0032642605660667,
+        "components": {
+          "act_dr6_lite": 190.74015661812498,
+          "planck_cut_plik_lite": 234.6226924109178,
+          "planck_low_tt": 23.703558052886706,
+          "dipole_calibration_prior": 0.03948389362857614
+        }
+      }
+    },
+    {
+      "draw_id": 6317,
+      "constant": {
+        "score": 436.80502189438096,
+        "a_act_planck": 0.999503975692061,
+        "p_act": 1.0030587821497792,
+        "components": {
+          "act_dr6_lite": 182.15798164058606,
+          "planck_cut_plik_lite": 230.9541319929496,
+          "planck_low_tt": 23.665570470393448,
+          "dipole_calibration_prior": 0.027337790451823385
+        }
+      },
+      "evolving": {
+        "score": 436.8049906626665,
+        "a_act_planck": 0.9995039745722504,
+        "p_act": 1.0030587811909568,
+        "components": {
+          "act_dr6_lite": 182.15798090768652,
+          "planck_cut_plik_lite": 230.9541011949256,
+          "planck_low_tt": 23.665570646168362,
+          "dipole_calibration_prior": 0.027337913886022
+        }
+      },
+      "zero": {
+        "score": 436.82296707252885,
+        "a_act_planck": 0.9995060304498217,
+        "p_act": 1.003092428807271,
+        "components": {
+          "act_dr6_lite": 182.1607040181305,
+          "planck_cut_plik_lite": 230.96990334125252,
+          "planck_low_tt": 23.665247944645444,
+          "dipole_calibration_prior": 0.02711176850037578
+        }
+      }
+    },
+    {
+      "draw_id": 7209,
+      "constant": {
+        "score": 445.6682308605508,
+        "a_act_planck": 0.9994289724305536,
+        "p_act": 1.0031732301027472,
+        "components": {
+          "act_dr6_lite": 188.34847568269777,
+          "planck_cut_plik_lite": 233.58434796218404,
+          "planck_low_tt": 23.69917693955034,
+          "dipole_calibration_prior": 0.036230276118649006
+        }
+      },
+      "evolving": {
+        "score": 445.66818553526167,
+        "a_act_planck": 0.9994289708934495,
+        "p_act": 1.0031732288992146,
+        "components": {
+          "act_dr6_lite": 188.34847638471516,
+          "planck_cut_plik_lite": 233.58430149731385,
+          "planck_low_tt": 23.699177182062897,
+          "dipole_calibration_prior": 0.03623047116976137
+        }
+      },
+      "zero": {
+        "score": 445.6949162980782,
+        "a_act_planck": 0.9994317718538648,
+        "p_act": 1.0032190134645007,
+        "components": {
+          "act_dr6_lite": 188.35226047269845,
+          "planck_cut_plik_lite": 233.60804463004916,
+          "planck_low_tt": 23.698735281323934,
+          "dipole_calibration_prior": 0.035875914006696416
+        }
+      }
+    },
+    {
+      "draw_id": 8244,
+      "constant": {
+        "score": 485.9127143990035,
+        "a_act_planck": 0.9991868326840908,
+        "p_act": 1.0037000320066574,
+        "components": {
+          "act_dr6_lite": 217.26251923170568,
+          "planck_cut_plik_lite": 244.89843239579318,
+          "planck_low_tt": 23.678291539986503,
+          "dipole_calibration_prior": 0.07347123151810649
+        }
+      },
+      "evolving": {
+        "score": 485.91267753922114,
+        "a_act_planck": 0.9991868315234298,
+        "p_act": 1.0037000312560163,
+        "components": {
+          "act_dr6_lite": 217.26252870594652,
+          "planck_cut_plik_lite": 244.8983856705334,
+          "planck_low_tt": 23.678291721487028,
+          "dipole_calibration_prior": 0.0734714412541672
+        }
+      },
+      "zero": {
+        "score": 485.93878804851744,
+        "a_act_planck": 0.9991889396975316,
+        "p_act": 1.0037343281358768,
+        "components": {
+          "act_dr6_lite": 217.2655264221894,
+          "planck_cut_plik_lite": 244.9222085862782,
+          "planck_low_tt": 23.677962060689822,
+          "dipole_calibration_prior": 0.07309097936000719
+        }
+      }
+    },
+    {
+      "draw_id": 12017,
+      "constant": {
+        "score": 447.4391208909244,
+        "a_act_planck": 0.999416241849369,
+        "p_act": 1.003208170152303,
+        "components": {
+          "act_dr6_lite": 189.59171850067003,
+          "planck_cut_plik_lite": 234.1042486910353,
+          "planck_low_tt": 23.705289968282614,
+          "dipole_calibration_prior": 0.03786373093646524
+        }
+      },
+      "evolving": {
+        "score": 447.43908567993236,
+        "a_act_planck": 0.9994162406457022,
+        "p_act": 1.003208169164111,
+        "components": {
+          "act_dr6_lite": 189.5917193679121,
+          "planck_cut_plik_lite": 234.1042122665648,
+          "planck_low_tt": 23.70529015837434,
+          "dipole_calibration_prior": 0.037863887081128325
+        }
+      },
+      "zero": {
+        "score": 447.4600461709975,
+        "a_act_planck": 0.9994183987449979,
+        "p_act": 1.0032434349897448,
+        "components": {
+          "act_dr6_lite": 189.5946453714552,
+          "planck_cut_plik_lite": 234.12286700903775,
+          "planck_low_tt": 23.704949343857834,
+          "dipole_calibration_prior": 0.03758444664666375
+        }
+      }
+    },
+    {
+      "draw_id": 14097,
+      "constant": {
+        "score": 523.337304298764,
+        "a_act_planck": 0.9990272282043408,
+        "p_act": 1.0041216382006812,
+        "components": {
+          "act_dr6_lite": 244.58213940671857,
+          "planck_cut_plik_lite": 254.96209707486378,
+          "planck_low_tt": 23.687925043133873,
+          "dipole_calibration_prior": 0.10514277404779
+        }
+      },
+      "evolving": {
+        "score": 523.3372729652826,
+        "a_act_planck": 0.9990272272475647,
+        "p_act": 1.0041216377136326,
+        "components": {
+          "act_dr6_lite": 244.582154556611,
+          "planck_cut_plik_lite": 254.9620502354896,
+          "planck_low_tt": 23.68792519230641,
+          "dipole_calibration_prior": 0.10514298087562675
+        }
+      },
+      "zero": {
+        "score": 523.3636335075632,
+        "a_act_planck": 0.999029060380057,
+        "p_act": 1.004151345904415,
+        "components": {
+          "act_dr6_lite": 244.58483519246514,
+          "planck_cut_plik_lite": 254.9864118421758,
+          "planck_low_tt": 23.68763939008062,
+          "dipole_calibration_prior": 0.10474708284167085
+        }
+      }
+    },
+    {
+      "draw_id": 15262,
+      "constant": {
+        "score": 438.8146326028492,
+        "a_act_planck": 0.9994866982406966,
+        "p_act": 1.0030933442277703,
+        "components": {
+          "act_dr6_lite": 183.55381826470978,
+          "planck_cut_plik_lite": 231.55837138677018,
+          "planck_low_tt": 23.673167540691054,
+          "dipole_calibration_prior": 0.029275410678220617
+        }
+      },
+      "evolving": {
+        "score": 438.8146055950459,
+        "a_act_planck": 0.9994866972756449,
+        "p_act": 1.003093343469471,
+        "components": {
+          "act_dr6_lite": 183.55381790546554,
+          "planck_cut_plik_lite": 231.55834447647044,
+          "planck_low_tt": 23.673167692351058,
+          "dipole_calibration_prior": 0.029275520758932565
+        }
+      },
+      "zero": {
+        "score": 438.8302791646738,
+        "a_act_planck": 0.9994884487993204,
+        "p_act": 1.0031220050643135,
+        "components": {
+          "act_dr6_lite": 183.55614931868908,
+          "planck_cut_plik_lite": 231.57216133375528,
+          "planck_low_tt": 23.67289244212759,
+          "dipole_calibration_prior": 0.029076070101858115
+        }
+      }
+    },
+    {
+      "draw_id": 16856,
+      "constant": {
+        "score": 446.43519329209016,
+        "a_act_planck": 0.9994249604876903,
+        "p_act": 1.0031974847958793,
+        "components": {
+          "act_dr6_lite": 188.8959636703371,
+          "planck_cut_plik_lite": 233.80483851613255,
+          "planck_low_tt": 23.69764994554083,
+          "dipole_calibration_prior": 0.036741160079714966
+        }
+      },
+      "evolving": {
+        "score": 446.435160781964,
+        "a_act_planck": 0.9994249593650651,
+        "p_act": 1.0031974838968298,
+        "components": {
+          "act_dr6_lite": 188.8959646324285,
+          "planck_cut_plik_lite": 233.8048047233879,
+          "planck_low_tt": 23.69765012261138,
+          "dipole_calibration_prior": 0.03674130353625328
+        }
+      },
+      "zero": {
+        "score": 446.45465875265637,
+        "a_act_planck": 0.9994269855687414,
+        "p_act": 1.0032305997174364,
+        "components": {
+          "act_dr6_lite": 188.89870484014284,
+          "planck_cut_plik_lite": 233.82214053617787,
+          "planck_low_tt": 23.697330538732274,
+          "dipole_calibration_prior": 0.0364828376033977
+        }
+      }
+    },
+    {
+      "draw_id": 17751,
+      "constant": {
+        "score": 431.1363225912456,
+        "a_act_planck": 0.999556788929125,
+        "p_act": 1.0029744613319476,
+        "components": {
+          "act_dr6_lite": 178.23875485596005,
+          "planck_cut_plik_lite": 229.23646354854378,
+          "planck_low_tt": 23.639277958592174,
+          "dipole_calibration_prior": 0.021826228149571
+        }
+      },
+      "evolving": {
+        "score": 431.13629513396387,
+        "a_act_planck": 0.9995567879015886,
+        "p_act": 1.002974460455426,
+        "components": {
+          "act_dr6_lite": 178.2387531144784,
+          "planck_cut_plik_lite": 229.23643757088254,
+          "planck_low_tt": 23.639278119249752,
+          "dipole_calibration_prior": 0.02182632935313353
+        }
+      },
+      "zero": {
+        "score": 431.15161414898023,
+        "a_act_planck": 0.9995586623522981,
+        "p_act": 1.003005170264847,
+        "components": {
+          "act_dr6_lite": 178.24120010470313,
+          "planck_cut_plik_lite": 229.24978689223857,
+          "planck_low_tt": 23.638985049896405,
+          "dipole_calibration_prior": 0.021642102142119573
+        }
+      }
+    },
+    {
+      "draw_id": 18983,
+      "constant": {
+        "score": 440.4875338321782,
+        "a_act_planck": 0.9994722576088354,
+        "p_act": 1.0031109631541766,
+        "components": {
+          "act_dr6_lite": 184.72390904803933,
+          "planck_cut_plik_lite": 232.0528599557989,
+          "planck_low_tt": 23.679819047069714,
+          "dipole_calibration_prior": 0.030945781270236446
+        }
+      },
+      "evolving": {
+        "score": 440.4875000629711,
+        "a_act_planck": 0.9994722564145171,
+        "p_act": 1.0031109621809295,
+        "components": {
+          "act_dr6_lite": 184.72390896234523,
+          "planck_cut_plik_lite": 232.05282594432498,
+          "planck_low_tt": 23.67981923496552,
+          "dipole_calibration_prior": 0.03094592133537298
+        }
+      },
+      "zero": {
+        "score": 440.50724739034683,
+        "a_act_planck": 0.9994744285753674,
+        "p_act": 1.0031464967485684,
+        "components": {
+          "act_dr6_lite": 184.72681068976067,
+          "planck_cut_plik_lite": 232.07026748990484,
+          "planck_low_tt": 23.679477508193486,
+          "dipole_calibration_prior": 0.03069170248781673
+        }
+      }
+    },
+    {
+      "draw_id": 24677,
+      "constant": {
+        "score": 450.962050059205,
+        "a_act_planck": 0.9993928694552503,
+        "p_act": 1.0032635391708091,
+        "components": {
+          "act_dr6_lite": 192.10568820827746,
+          "planck_cut_plik_lite": 235.1121980486892,
+          "planck_low_tt": 23.703207413530777,
+          "dipole_calibration_prior": 0.04095638870756319
+        }
+      },
+      "evolving": {
+        "score": 450.9620202184086,
+        "a_act_planck": 0.9993928684547092,
+        "p_act": 1.0032635383867377,
+        "components": {
+          "act_dr6_lite": 192.10569015524894,
+          "planck_cut_plik_lite": 235.11216596801785,
+          "planck_low_tt": 23.703207571443272,
+          "dipole_calibration_prior": 0.04095652369857659
+        }
+      },
+      "zero": {
+        "score": 450.9804687134826,
+        "a_act_planck": 0.9993947142426425,
+        "p_act": 1.0032936865061601,
+        "components": {
+          "act_dr6_lite": 192.10820555738553,
+          "planck_cut_plik_lite": 235.12863902194965,
+          "planck_low_tt": 23.702916262140775,
+          "dipole_calibration_prior": 0.04070787200665197
+        }
+      }
+    },
+    {
+      "draw_id": 30507,
+      "constant": {
+        "score": 487.66931042749536,
+        "a_act_planck": 0.9991720991105135,
+        "p_act": 1.003711421381387,
+        "components": {
+          "act_dr6_lite": 218.44998508640265,
+          "planck_cut_plik_lite": 245.43221173409023,
+          "planck_low_tt": 23.71095584224554,
+          "dipole_calibration_prior": 0.07615776475694443
+        }
+      },
+      "evolving": {
+        "score": 487.6692700755018,
+        "a_act_planck": 0.9991720979088333,
+        "p_act": 1.0037114205643942,
+        "components": {
+          "act_dr6_lite": 218.44999328906633,
+          "planck_cut_plik_lite": 245.43216276883493,
+          "planck_low_tt": 23.710956031760702,
+          "dipole_calibration_prior": 0.07615798583979515
+        }
+      },
+      "zero": {
+        "score": 487.6966629838583,
+        "a_act_planck": 0.9991742837479981,
+        "p_act": 1.0037469646973884,
+        "components": {
+          "act_dr6_lite": 218.45311974060266,
+          "planck_cut_plik_lite": 245.4571755588621,
+          "planck_low_tt": 23.710611314524613,
+          "dipole_calibration_prior": 0.07575636986889535
+        }
+      }
+    },
+    {
+      "draw_id": 33236,
+      "constant": {
+        "score": 448.12072825045743,
+        "a_act_planck": 0.9994107144244094,
+        "p_act": 1.0032089561541089,
+        "components": {
+          "act_dr6_lite": 190.07645503679672,
+          "planck_cut_plik_lite": 234.29830132798259,
+          "planck_low_tt": 23.707387720167105,
+          "dipole_calibration_prior": 0.038584165511012174
+        }
+      },
+      "evolving": {
+        "score": 448.12068427180293,
+        "a_act_planck": 0.9994107129486474,
+        "p_act": 1.0032089550140737,
+        "components": {
+          "act_dr6_lite": 190.07645636494465,
+          "planck_cut_plik_lite": 234.29825559478522,
+          "planck_low_tt": 23.707387953307318,
+          "dipole_calibration_prior": 0.038584358765765214
+        }
+      },
+      "zero": {
+        "score": 448.1469450479004,
+        "a_act_planck": 0.9994134055737509,
+        "p_act": 1.0032529523600273,
+        "components": {
+          "act_dr6_lite": 190.08011091864023,
+          "planck_cut_plik_lite": 234.32163898524914,
+          "planck_low_tt": 23.706962586132533,
+          "dipole_calibration_prior": 0.038232557878499565
+        }
+      }
+    },
+    {
+      "draw_id": 34132,
+      "constant": {
+        "score": 499.31476951467795,
+        "a_act_planck": 0.9991160114379128,
+        "p_act": 1.0038436444036516,
+        "components": {
+          "act_dr6_lite": 226.93259439589932,
+          "planck_cut_plik_lite": 248.60354145258356,
+          "planck_low_tt": 23.691807468650552,
+          "dipole_calibration_prior": 0.08682619754454658
+        }
+      },
+      "evolving": {
+        "score": 499.31472632146796,
+        "a_act_planck": 0.9991160101833697,
+        "p_act": 1.0038436435020566,
+        "components": {
+          "act_dr6_lite": 226.93260525300715,
+          "planck_cut_plik_lite": 248.60348695883374,
+          "planck_low_tt": 23.691807665637498,
+          "dipole_calibration_prior": 0.0868264439895621
+        }
+      },
+      "zero": {
+        "score": 499.344960894418,
+        "a_act_planck": 0.9991183004280281,
+        "p_act": 1.003880843212024,
+        "components": {
+          "act_dr6_lite": 226.93591208194903,
+          "planck_cut_plik_lite": 248.63122362363785,
+          "planck_low_tt": 23.69144806269611,
+          "dipole_calibration_prior": 0.08637712613505341
+        }
+      }
+    },
+    {
+      "draw_id": 35296,
+      "constant": {
+        "score": 446.6970873947238,
+        "a_act_planck": 0.999419045989248,
+        "p_act": 1.0031955015317848,
+        "components": {
+          "act_dr6_lite": 189.05477841011958,
+          "planck_cut_plik_lite": 233.9138005831,
+          "planck_low_tt": 23.69100756121435,
+          "dipole_calibration_prior": 0.03750084028986761
+        }
+      },
+      "evolving": {
+        "score": 446.6970504846033,
+        "a_act_planck": 0.9994190447816867,
+        "p_act": 1.0031955004595574,
+        "components": {
+          "act_dr6_lite": 189.0547783439643,
+          "planck_cut_plik_lite": 233.91376339309653,
+          "planck_low_tt": 23.691007751355244,
+          "dipole_calibration_prior": 0.03750099618726628
+        }
+      },
+      "zero": {
+        "score": 446.7183630049566,
+        "a_act_planck": 0.9994212484647964,
+        "p_act": 1.0032315136896517,
+        "components": {
+          "act_dr6_lite": 189.05776605103216,
+          "planck_cut_plik_lite": 233.93271914548376,
+          "planck_low_tt": 23.69066077071841,
+          "dipole_calibration_prior": 0.03721703772227942
+        }
+      }
+    },
+    {
+      "draw_id": 36883,
+      "constant": {
+        "score": 484.2469357088897,
+        "a_act_planck": 0.9991953591002105,
+        "p_act": 1.0036834723642438,
+        "components": {
+          "act_dr6_lite": 216.0563801490107,
+          "planck_cut_plik_lite": 244.44401028944543,
+          "planck_low_tt": 23.67460671736535,
+          "dipole_calibration_prior": 0.07193855306822637
+        }
+      },
+      "evolving": {
+        "score": 484.24690199788955,
+        "a_act_planck": 0.9991953580339685,
+        "p_act": 1.0036834716216883,
+        "components": {
+          "act_dr6_lite": 216.0563885672247,
+          "planck_cut_plik_lite": 244.4439678028695,
+          "planck_low_tt": 23.674606884073228,
+          "dipole_calibration_prior": 0.07193874372211026
+        }
+      },
+      "zero": {
+        "score": 484.27065534088524,
+        "a_act_planck": 0.9991972906979808,
+        "p_act": 1.0037149184651486,
+        "components": {
+          "act_dr6_lite": 216.05913223405815,
+          "planck_cut_plik_lite": 244.46562480882187,
+          "planck_low_tt": 23.674304717610994,
+          "dipole_calibration_prior": 0.07159358039423902
+        }
+      }
+    },
+    {
+      "draw_id": 37433,
+      "constant": {
+        "score": 485.5745495697761,
+        "a_act_planck": 0.9991869266899176,
+        "p_act": 1.0036949155793269,
+        "components": {
+          "act_dr6_lite": 217.00762294926616,
+          "planck_cut_plik_lite": 244.81989569015775,
+          "planck_low_tt": 23.67357668506679,
+          "dipole_calibration_prior": 0.07345424528537259
+        }
+      },
+      "evolving": {
+        "score": 485.57451226985177,
+        "a_act_planck": 0.9991869255374549,
+        "p_act": 1.003694914858124,
+        "components": {
+          "act_dr6_lite": 217.00763199585828,
+          "planck_cut_plik_lite": 244.8198489550935,
+          "planck_low_tt": 23.67357686538412,
+          "dipole_calibration_prior": 0.07345445351588609
+        }
+      },
+      "zero": {
+        "score": 485.6005811339199,
+        "a_act_planck": 0.9991890318050158,
+        "p_act": 1.0037291797598917,
+        "components": {
+          "act_dr6_lite": 217.0106279156779,
+          "planck_cut_plik_lite": 244.84363151750998,
+          "planck_low_tt": 23.673247321479153,
+          "dipole_calibration_prior": 0.07307437925287459
+        }
+      }
+    },
+    {
+      "draw_id": 37542,
+      "constant": {
+        "score": 431.42113949948356,
+        "a_act_planck": 0.9995549927245996,
+        "p_act": 1.0029766600245766,
+        "components": {
+          "act_dr6_lite": 178.4414739309275,
+          "planck_cut_plik_lite": 229.31229354682984,
+          "planck_low_tt": 23.645368524486287,
+          "dipole_calibration_prior": 0.022003497239923002
+        }
+      },
+      "evolving": {
+        "score": 431.42110975831895,
+        "a_act_planck": 0.99955499161043,
+        "p_act": 1.0029766591180271,
+        "components": {
+          "act_dr6_lite": 178.4414724063145,
+          "planck_cut_plik_lite": 229.31226504568002,
+          "planck_low_tt": 23.645368698903553,
+          "dipole_calibration_prior": 0.02200360742084956
+        }
+      },
+      "zero": {
+        "score": 431.4379280770853,
+        "a_act_planck": 0.9995570457447341,
+        "p_act": 1.0030103116454177,
+        "components": {
+          "act_dr6_lite": 178.44415431569098,
+          "planck_cut_plik_lite": 229.32692567842633,
+          "planck_low_tt": 23.64504714160597,
+          "dipole_calibration_prior": 0.021800941362014686
+        }
+      }
+    },
+    {
+      "draw_id": 38190,
+      "constant": {
+        "score": 444.0118278061338,
+        "a_act_planck": 0.9994432840655416,
+        "p_act": 1.0031546867443346,
+        "components": {
+          "act_dr6_lite": 187.19362715494262,
+          "planck_cut_plik_lite": 233.09033740191165,
+          "planck_low_tt": 23.693426290203945,
+          "dipole_calibration_prior": 0.03443695907554142
+        }
+      },
+      "evolving": {
+        "score": 444.0117870348552,
+        "a_act_planck": 0.999443282660216,
+        "p_act": 1.0031546856427638,
+        "components": {
+          "act_dr6_lite": 187.19362788343528,
+          "planck_cut_plik_lite": 233.09029550673407,
+          "planck_low_tt": 23.693426511750715,
+          "dipole_calibration_prior": 0.03443713293513272
+        }
+      },
+      "zero": {
+        "score": 444.0359852891819,
+        "a_act_planck": 0.9994458580344098,
+        "p_act": 1.003196793613407,
+        "components": {
+          "act_dr6_lite": 187.19709346714103,
+          "planck_cut_plik_lite": 233.111752043784,
+          "planck_low_tt": 23.693020520698155,
+          "dipole_calibration_prior": 0.03411925755868891
+        }
+      }
+    },
+    {
+      "draw_id": 39148,
+      "constant": {
+        "score": 462.93652555074857,
+        "a_act_planck": 0.9993054359656602,
+        "p_act": 1.003410425593431,
+        "components": {
+          "act_dr6_lite": 200.544858521393,
+          "planck_cut_plik_lite": 238.59417105071714,
+          "planck_low_tt": 23.743893845549735,
+          "dipole_calibration_prior": 0.053602133088702875
+        }
+      },
+      "evolving": {
+        "score": 462.9364899592552,
+        "a_act_planck": 0.9993054348862855,
+        "p_act": 1.003410424750312,
+        "components": {
+          "act_dr6_lite": 200.5448602427141,
+          "planck_cut_plik_lite": 238.59413339998514,
+          "planck_low_tt": 23.743894016868296,
+          "dipole_calibration_prior": 0.05360229968768714
+        }
+      },
+      "zero": {
+        "score": 462.95775392381626,
+        "a_act_planck": 0.9993073743600657,
+        "p_act": 1.0034420448684966,
+        "components": {
+          "act_dr6_lite": 200.54756620077694,
+          "planck_cut_plik_lite": 238.6132981698245,
+          "planck_low_tt": 23.743586189093207,
+          "dipole_calibration_prior": 0.05330336412160446
+        }
+      }
+    },
+    {
+      "draw_id": 40316,
+      "constant": {
+        "score": 501.13307834359387,
+        "a_act_planck": 0.999113372518557,
+        "p_act": 1.0038718775484494,
+        "components": {
+          "act_dr6_lite": 228.29901648919946,
+          "planck_cut_plik_lite": 249.0448155389735,
+          "planck_low_tt": 23.70190094977096,
+          "dipole_calibration_prior": 0.08734536564998929
+        }
+      },
+      "evolving": {
+        "score": 501.13304025272754,
+        "a_act_planck": 0.9991133713639415,
+        "p_act": 1.0038718767927706,
+        "components": {
+          "act_dr6_lite": 228.29902813870365,
+          "planck_cut_plik_lite": 249.04476539031884,
+          "planck_low_tt": 23.70190113056293,
+          "dipole_calibration_prior": 0.08734559314210309
+        }
+      },
+      "zero": {
+        "score": 501.16095257589535,
+        "a_act_planck": 0.99911547497385,
+        "p_act": 1.0039060475243053,
+        "components": {
+          "act_dr6_lite": 228.3020622179145,
+          "planck_cut_plik_lite": 249.0703869925276,
+          "planck_low_tt": 23.70157175191042,
+          "dipole_calibration_prior": 0.08693161354285013
+        }
+      }
+    },
+    {
+      "draw_id": 44477,
+      "constant": {
+        "score": 500.33708121920665,
+        "a_act_planck": 0.9991206621610569,
+        "p_act": 1.0038714490149407,
+        "components": {
+          "act_dr6_lite": 227.752230878031,
+          "planck_cut_plik_lite": 248.8007542424235,
+          "planck_low_tt": 23.698181094863628,
+          "dipole_calibration_prior": 0.0859150038885724
+        }
+      },
+      "evolving": {
+        "score": 500.337050056316,
+        "a_act_planck": 0.9991206611981912,
+        "p_act": 1.0038714483038282,
+        "components": {
+          "act_dr6_lite": 227.75224143493557,
+          "planck_cut_plik_lite": 248.8007121840464,
+          "planck_low_tt": 23.698181245293313,
+          "dipole_calibration_prior": 0.08591519204072491
+        }
+      },
+      "zero": {
+        "score": 500.3605506007328,
+        "a_act_planck": 0.9991224404918088,
+        "p_act": 1.0039003525665768,
+        "components": {
+          "act_dr6_lite": 227.75480193475684,
+          "planck_cut_plik_lite": 248.82227754134306,
+          "planck_low_tt": 23.69790327014215,
+          "dipole_calibration_prior": 0.08556785449076106
+        }
+      }
+    },
+    {
+      "draw_id": 45690,
+      "constant": {
+        "score": 445.22279718733836,
+        "a_act_planck": 0.9994317253724843,
+        "p_act": 1.0031704763695206,
+        "components": {
+          "act_dr6_lite": 188.0284011346161,
+          "planck_cut_plik_lite": 233.4643071306545,
+          "planck_low_tt": 23.69420713848126,
+          "dipole_calibration_prior": 0.035881783586461616
+        }
+      },
+      "evolving": {
+        "score": 445.2227555561546,
+        "a_act_planck": 0.9994317239800551,
+        "p_act": 1.0031704752274004,
+        "components": {
+          "act_dr6_lite": 188.02840134717735,
+          "planck_cut_plik_lite": 233.46426489160214,
+          "planck_low_tt": 23.694207357947903,
+          "dipole_calibration_prior": 0.035881959427159056
+        }
+      },
+      "zero": {
+        "score": 445.2470394468494,
+        "a_act_planck": 0.9994342747354257,
+        "p_act": 1.0032121715575388,
+        "components": {
+          "act_dr6_lite": 188.03184633486384,
+          "planck_cut_plik_lite": 233.48582721413294,
+          "planck_low_tt": 23.693805333966225,
+          "dipole_calibration_prior": 0.03556056388640986
+        }
+      }
+    },
+    {
+      "draw_id": 50571,
+      "constant": {
+        "score": 515.8417702955878,
+        "a_act_planck": 0.9990641053801127,
+        "p_act": 1.0040429268268516,
+        "components": {
+          "act_dr6_lite": 239.1581083846919,
+          "planck_cut_plik_lite": 252.9346076056886,
+          "planck_low_tt": 23.651732223036902,
+          "dipole_calibration_prior": 0.09732208217044393
+        }
+      },
+      "evolving": {
+        "score": 515.841740042828,
+        "a_act_planck": 0.9990641043720194,
+        "p_act": 1.0040429263930164,
+        "components": {
+          "act_dr6_lite": 239.15812638566462,
+          "planck_cut_plik_lite": 252.93455898557258,
+          "planck_low_tt": 23.651732379760404,
+          "dipole_calibration_prior": 0.09732229183035082
+        }
+      },
+      "zero": {
+        "score": 515.8696119044006,
+        "a_act_planck": 0.999066101655782,
+        "p_act": 1.0040753217035923,
+        "components": {
+          "act_dr6_lite": 239.16102660040377,
+          "planck_cut_plik_lite": 252.96025608037257,
+          "planck_low_tt": 23.651421877253938,
+          "dipole_calibration_prior": 0.09690734637034193
+        }
+      }
+    },
+    {
+      "draw_id": 50767,
+      "constant": {
+        "score": 512.9665296874092,
+        "a_act_planck": 0.9990729922304734,
+        "p_act": 1.0040144714907964,
+        "components": {
+          "act_dr6_lite": 237.03200543317655,
+          "planck_cut_plik_lite": 252.16996769985806,
+          "planck_low_tt": 23.669073953845384,
+          "dipole_calibration_prior": 0.09548260052918457
+        }
+      },
+      "evolving": {
+        "score": 512.9665008834044,
+        "a_act_planck": 0.999072991294245,
+        "p_act": 1.0040144710334997,
+        "components": {
+          "act_dr6_lite": 237.03201977690398,
+          "planck_cut_plik_lite": 252.1699242134996,
+          "planck_low_tt": 23.669074099606917,
+          "dipole_calibration_prior": 0.0954827933939546
+        }
+      },
+      "zero": {
+        "score": 512.991151066214,
+        "a_act_planck": 0.9990747732956908,
+        "p_act": 1.0040433802487156,
+        "components": {
+          "act_dr6_lite": 237.03460387276905,
+          "planck_cut_plik_lite": 252.19263447895406,
+          "planck_low_tt": 23.668796664005697,
+          "dipole_calibration_prior": 0.09511605048520047
+        }
+      }
+    },
+    {
+      "draw_id": 54364,
+      "constant": {
+        "score": 435.72843691956587,
+        "a_act_planck": 0.999512262659492,
+        "p_act": 1.0030433543785904,
+        "components": {
+          "act_dr6_lite": 181.4036161833407,
+          "planck_cut_plik_lite": 230.64397840364558,
+          "planck_low_tt": 23.654410364432238,
+          "dipole_calibration_prior": 0.026431968147312843
+        }
+      },
+      "evolving": {
+        "score": 435.72840682618875,
+        "a_act_planck": 0.999512261581804,
+        "p_act": 1.003043353522812,
+        "components": {
+          "act_dr6_lite": 181.40361491364735,
+          "planck_cut_plik_lite": 230.6439492943214,
+          "planck_low_tt": 23.65441053326623,
+          "dipole_calibration_prior": 0.02643208495382041
+        }
+      },
+      "zero": {
+        "score": 435.7453943901343,
+        "a_act_planck": 0.999514224786204,
+        "p_act": 1.0030754897199556,
+        "components": {
+          "act_dr6_lite": 181.4062103721853,
+          "planck_cut_plik_lite": 230.65886131180528,
+          "planck_low_tt": 23.654102977439436,
+          "dipole_calibration_prior": 0.026219728704283553
+        }
+      }
+    },
+    {
+      "draw_id": 55824,
+      "constant": {
+        "score": 445.23420514609865,
+        "a_act_planck": 0.999433416515877,
+        "p_act": 1.0031743317819022,
+        "components": {
+          "act_dr6_lite": 188.0463476581931,
+          "planck_cut_plik_lite": 233.45402526982912,
+          "planck_low_tt": 23.698163679800757,
+          "dipole_calibration_prior": 0.035668538275658614
+        }
+      },
+      "evolving": {
+        "score": 445.23416678895234,
+        "a_act_planck": 0.9994334152035451,
+        "p_act": 1.003174330801299,
+        "components": {
+          "act_dr6_lite": 188.0463483950572,
+          "planck_cut_plik_lite": 233.45398580355166,
+          "planck_low_tt": 23.69816388683529,
+          "dipole_calibration_prior": 0.03566870350820237
+        }
+      },
+      "zero": {
+        "score": 445.25692533496874,
+        "a_act_planck": 0.9994358077095726,
+        "p_act": 1.0032134409183195,
+        "components": {
+          "act_dr6_lite": 188.04957705444843,
+          "planck_cut_plik_lite": 233.47419372282712,
+          "planck_low_tt": 23.697786453184563,
+          "dipole_calibration_prior": 0.03536810450863103
+        }
+      }
+    },
+    {
+      "draw_id": 60995,
+      "constant": {
+        "score": 454.09187848611225,
+        "a_act_planck": 0.999367155136416,
+        "p_act": 1.0032898154185288,
+        "components": {
+          "act_dr6_lite": 194.29069307877177,
+          "planck_cut_plik_lite": 236.03151184587495,
+          "planck_low_tt": 23.725174381313934,
+          "dipole_calibration_prior": 0.04449918015162062
+        }
+      },
+      "evolving": {
+        "score": 454.09183454384976,
+        "a_act_planck": 0.9993671537179795,
+        "p_act": 1.0032898142725177,
+        "components": {
+          "act_dr6_lite": 194.2906952992741,
+          "planck_cut_plik_lite": 236.0314652589636,
+          "planck_low_tt": 23.725174605982374,
+          "dipole_calibration_prior": 0.044499379629690965
+        }
+      },
+      "zero": {
+        "score": 454.1184164332166,
+        "a_act_planck": 0.9993697482262958,
+        "p_act": 1.0033321682551788,
+        "components": {
+          "act_dr6_lite": 194.2942561545893,
+          "planck_cut_plik_lite": 236.05526135487105,
+          "planck_low_tt": 23.724763668394303,
+          "dipole_calibration_prior": 0.04413525536192644
+        }
+      }
+    },
+    {
+      "draw_id": 61049,
+      "constant": {
+        "score": 502.3196286834412,
+        "a_act_planck": 0.999109775503422,
+        "p_act": 1.0038910989108702,
+        "components": {
+          "act_dr6_lite": 229.17517394264885,
+          "planck_cut_plik_lite": 249.35356244993974,
+          "planck_low_tt": 23.702836773707304,
+          "dipole_calibration_prior": 0.0880555171452939
+        }
+      },
+      "evolving": {
+        "score": 502.31959617055224,
+        "a_act_planck": 0.9991097745065662,
+        "p_act": 1.0038910982805225,
+        "components": {
+          "act_dr6_lite": 229.17518450225361,
+          "planck_cut_plik_lite": 249.35351902429392,
+          "planck_low_tt": 23.7028369296537,
+          "dipole_calibration_prior": 0.0880557143510425
+        }
+      },
+      "zero": {
+        "score": 502.34380834722293,
+        "a_act_planck": 0.9991115906283013,
+        "p_act": 1.0039205956680821,
+        "components": {
+          "act_dr6_lite": 229.1778046157347,
+          "planck_cut_plik_lite": 249.3757541049127,
+          "planck_low_tt": 23.702552825273074,
+          "dipole_calibration_prior": 0.08769680130244348
+        }
+      }
+    },
+    {
+      "draw_id": 63222,
+      "constant": {
+        "score": 441.25654633183717,
+        "a_act_planck": 0.9994666937264812,
+        "p_act": 1.0031287634068493,
+        "components": {
+          "act_dr6_lite": 185.26285778616193,
+          "planck_cut_plik_lite": 232.27985223040997,
+          "planck_low_tt": 23.682234584001435,
+          "dipole_calibration_prior": 0.031601731263831305
+        }
+      },
+      "evolving": {
+        "score": 441.2565186980174,
+        "a_act_planck": 0.9994666927507865,
+        "p_act": 1.0031287626011651,
+        "components": {
+          "act_dr6_lite": 185.2628579314906,
+          "planck_cut_plik_lite": 232.27982418206625,
+          "planck_low_tt": 23.682234737564556,
+          "dipole_calibration_prior": 0.031601846895965915
+        }
+      },
+      "zero": {
+        "score": 441.27281135699684,
+        "a_act_planck": 0.999468469439317,
+        "p_act": 1.0031578236938092,
+        "components": {
+          "act_dr6_lite": 185.26523514326843,
+          "planck_cut_plik_lite": 232.2942294637494,
+          "planck_low_tt": 23.68195511254129,
+          "dipole_calibration_prior": 0.03139163743777631
+        }
+      }
+    },
+    {
+      "draw_id": 65482,
+      "constant": {
+        "score": 507.7176359521937,
+        "a_act_planck": 0.9990836630000024,
+        "p_act": 1.003946115994511,
+        "components": {
+          "act_dr6_lite": 233.08828811719684,
+          "planck_cut_plik_lite": 250.8239183821183,
+          "planck_low_tt": 23.712132397593564,
+          "dipole_calibration_prior": 0.09329705528495619
+        }
+      },
+      "evolving": {
+        "score": 507.7175991816183,
+        "a_act_planck": 0.9990836619027281,
+        "p_act": 1.0039461153158786,
+        "components": {
+          "act_dr6_lite": 233.08830021029198,
+          "planck_cut_plik_lite": 250.82386912310938,
+          "planck_low_tt": 23.712132569493463,
+          "dipole_calibration_prior": 0.09329727872353755
+        }
+      },
+      "zero": {
+        "score": 507.7449960708414,
+        "a_act_planck": 0.9990856718025752,
+        "p_act": 1.003978743220681,
+        "components": {
+          "act_dr6_lite": 233.0912146108553,
+          "planck_cut_plik_lite": 250.84907530482937,
+          "planck_low_tt": 23.7118177048672,
+          "dipole_calibration_prior": 0.09288845028955738
+        }
+      }
+    },
+    {
+      "draw_id": 67121,
+      "constant": {
+        "score": 456.91471441945043,
+        "a_act_planck": 0.9993470591715217,
+        "p_act": 1.003320821227306,
+        "components": {
+          "act_dr6_lite": 196.29121013254252,
+          "planck_cut_plik_lite": 236.84254669357762,
+          "planck_low_tt": 23.73358740160876,
+          "dipole_calibration_prior": 0.04737019172155232
+        }
+      },
+      "evolving": {
+        "score": 456.91466405519947,
+        "a_act_planck": 0.9993470575501889,
+        "p_act": 1.003320820006777,
+        "components": {
+          "act_dr6_lite": 196.2912130104251,
+          "planck_cut_plik_lite": 236.84249295908674,
+          "planck_low_tt": 23.733587658713645,
+          "dipole_calibration_prior": 0.047370426973919744
+        }
+      },
+      "zero": {
+        "score": 456.9452283462298,
+        "a_act_planck": 0.9993499799453825,
+        "p_act": 1.0033685088216469,
+        "components": {
+          "act_dr6_lite": 196.2952434684026,
+          "planck_cut_plik_lite": 236.86991328696718,
+          "planck_low_tt": 23.733124249592834,
+          "dipole_calibration_prior": 0.04694734126720817
+        }
+      }
+    },
+    {
+      "draw_id": 67290,
+      "constant": {
+        "score": 454.0405366133243,
+        "a_act_planck": 0.9993717768889048,
+        "p_act": 1.0033042266458505,
+        "components": {
+          "act_dr6_lite": 194.3002131183017,
+          "planck_cut_plik_lite": 235.99410990510154,
+          "planck_low_tt": 23.70236200355282,
+          "dipole_calibration_prior": 0.043851586368240714
+        }
+      },
+      "evolving": {
+        "score": 454.0405052803754,
+        "a_act_planck": 0.9993717758296297,
+        "p_act": 1.003304225807885,
+        "components": {
+          "act_dr6_lite": 194.30021585289023,
+          "planck_cut_plik_lite": 235.99407552258384,
+          "planck_low_tt": 23.70236217065269,
+          "dipole_calibration_prior": 0.04385173424861127
+        }
+      },
+      "zero": {
+        "score": 454.06024178357904,
+        "a_act_planck": 0.9993737047165888,
+        "p_act": 1.0033357179854867,
+        "components": {
+          "act_dr6_lite": 194.3028569204638,
+          "planck_cut_plik_lite": 236.01174410187275,
+          "planck_low_tt": 23.70205789657325,
+          "dipole_calibration_prior": 0.043582864669232585
+        }
+      }
+    },
+    {
+      "draw_id": 67368,
+      "constant": {
+        "score": 444.88015119105063,
+        "a_act_planck": 0.9994352277278372,
+        "p_act": 1.0031783419805227,
+        "components": {
+          "act_dr6_lite": 187.78365609331703,
+          "planck_cut_plik_lite": 233.36836848011703,
+          "planck_low_tt": 23.692685759905032,
+          "dipole_calibration_prior": 0.035440857711545905
+        }
+      },
+      "evolving": {
+        "score": 444.8801222842794,
+        "a_act_planck": 0.9994352267445099,
+        "p_act": 1.0031783411979753,
+        "components": {
+          "act_dr6_lite": 187.78365617062605,
+          "planck_cut_plik_lite": 233.36833921767575,
+          "planck_low_tt": 23.692685914853485,
+          "dipole_calibration_prior": 0.03544098112409741
+        }
+      },
+      "zero": {
+        "score": 444.8969894428918,
+        "a_act_planck": 0.9994369997596347,
+        "p_act": 1.0032073242360704,
+        "components": {
+          "act_dr6_lite": 187.78604964783975,
+          "planck_cut_plik_lite": 233.38331445100152,
+          "planck_low_tt": 23.69240653620045,
+          "dipole_calibration_prior": 0.03521880785014937
+        }
+      }
+    },
+    {
+      "draw_id": 70065,
+      "constant": {
+        "score": 452.82258172685465,
+        "a_act_planck": 0.9993793831747131,
+        "p_act": 1.0032850300085896,
+        "components": {
+          "act_dr6_lite": 193.4275737097629,
+          "planck_cut_plik_lite": 235.64896062757418,
+          "planck_low_tt": 23.703251251314327,
+          "dipole_calibration_prior": 0.04279613820324514
+        }
+      },
+      "evolving": {
+        "score": 452.8225480640372,
+        "a_act_planck": 0.9993793820283554,
+        "p_act": 1.003285029095514,
+        "components": {
+          "act_dr6_lite": 193.42757618507045,
+          "planck_cut_plik_lite": 235.64892415046592,
+          "planck_low_tt": 23.703251432197703,
+          "dipole_calibration_prior": 0.04279629630313808
+        }
+      },
+      "zero": {
+        "score": 452.8434933808711,
+        "a_act_planck": 0.9993814480489969,
+        "p_act": 1.0033187657983378,
+        "components": {
+          "act_dr6_lite": 193.4304005029714,
+          "planck_cut_plik_lite": 235.66765559988417,
+          "planck_low_tt": 23.70292544289441,
+          "dipole_calibration_prior": 0.04251183512108682
+        }
+      }
+    },
+    {
+      "draw_id": 71190,
+      "constant": {
+        "score": 448.4149130141909,
+        "a_act_planck": 0.9994063559642044,
+        "p_act": 1.003210830322072,
+        "components": {
+          "act_dr6_lite": 190.26979023107867,
+          "planck_cut_plik_lite": 234.4031510921275,
+          "planck_low_tt": 23.702814664180778,
+          "dipole_calibration_prior": 0.03915702680397169
+        }
+      },
+      "evolving": {
+        "score": 448.41486727434597,
+        "a_act_planck": 0.9994063544693582,
+        "p_act": 1.0032108291316737,
+        "components": {
+          "act_dr6_lite": 190.26979081525513,
+          "planck_cut_plik_lite": 234.40310433501753,
+          "planck_low_tt": 23.702814900067665,
+          "dipole_calibration_prior": 0.03915722400566285
+        }
+      },
+      "zero": {
+        "score": 448.4416171760221,
+        "a_act_planck": 0.9994090856934722,
+        "p_act": 1.003255453688855,
+        "components": {
+          "act_dr6_lite": 190.27350404274145,
+          "planck_cut_plik_lite": 234.42693146129787,
+          "planck_low_tt": 23.702383925576157,
+          "dipole_calibration_prior": 0.03879774640658134
+        }
+      }
+    },
+    {
+      "draw_id": 71392,
+      "constant": {
+        "score": 497.96001285324587,
+        "a_act_planck": 0.9991301295517147,
+        "p_act": 1.0038400121587492,
+        "components": {
+          "act_dr6_lite": 226.01196527194458,
+          "planck_cut_plik_lite": 248.166487678438,
+          "planck_low_tt": 23.69748494766327,
+          "dipole_calibration_prior": 0.08407495520001694
+        }
+      },
+      "evolving": {
+        "score": 497.95997724441855,
+        "a_act_planck": 0.9991301284451803,
+        "p_act": 1.003840011522569,
+        "components": {
+          "act_dr6_lite": 226.01197651544135,
+          "planck_cut_plik_lite": 248.16644043920485,
+          "planck_low_tt": 23.697485120674116,
+          "dipole_calibration_prior": 0.08407516909826301
+        }
+      },
+      "zero": {
+        "score": 497.98634211638506,
+        "a_act_planck": 0.9991321442667167,
+        "p_act": 1.003872766345976,
+        "components": {
+          "act_dr6_lite": 226.01487300709434,
+          "planck_cut_plik_lite": 248.19061320934878,
+          "planck_low_tt": 23.697169947298278,
+          "dipole_calibration_prior": 0.08368595264363192
+        }
+      }
+    },
+    {
+      "draw_id": 71564,
+      "constant": {
+        "score": 491.6510358363771,
+        "a_act_planck": 0.999162425827172,
+        "p_act": 1.0037744889871623,
+        "components": {
+          "act_dr6_lite": 221.45021884718932,
+          "planck_cut_plik_lite": 246.43461898212303,
+          "planck_low_tt": 23.68825017428827,
+          "dipole_calibration_prior": 0.07794783277650787
+        }
+      },
+      "evolving": {
+        "score": 491.6510052935187,
+        "a_act_planck": 0.9991624248530193,
+        "p_act": 1.0037744883340856,
+        "components": {
+          "act_dr6_lite": 221.45022847001695,
+          "planck_cut_plik_lite": 246.43457848305462,
+          "planck_low_tt": 23.688250326353852,
+          "dipole_calibration_prior": 0.07794801409330172
+        }
+      },
+      "zero": {
+        "score": 491.67369346166424,
+        "a_act_planck": 0.9991642101668835,
+        "p_act": 1.0038035168224273,
+        "components": {
+          "act_dr6_lite": 221.45277678498422,
+          "planck_cut_plik_lite": 246.45532896049815,
+          "planck_low_tt": 23.687971644499555,
+          "dipole_calibration_prior": 0.07761607168232224
+        }
+      }
+    },
+    {
+      "draw_id": 74887,
+      "constant": {
+        "score": 484.062366276958,
+        "a_act_planck": 0.9991941880911025,
+        "p_act": 1.0036781563962964,
+        "components": {
+          "act_dr6_lite": 215.90889572499785,
+          "planck_cut_plik_lite": 244.41050390666055,
+          "planck_low_tt": 23.6708185527973,
+          "dipole_calibration_prior": 0.07214809250233743
+        }
+      },
+      "evolving": {
+        "score": 484.0623304311518,
+        "a_act_planck": 0.999194186974425,
+        "p_act": 1.0036781555499414,
+        "components": {
+          "act_dr6_lite": 215.9089040375924,
+          "planck_cut_plik_lite": 244.41045937353695,
+          "planck_low_tt": 23.670818727557275,
+          "dipole_calibration_prior": 0.07214829246515388
+        }
+      },
+      "zero": {
+        "score": 484.0871971617072,
+        "a_act_planck": 0.9991962101797557,
+        "p_act": 1.0037110726347929,
+        "components": {
+          "act_dr6_lite": 215.91177824334775,
+          "planck_cut_plik_lite": 244.43313036201795,
+          "planck_low_tt": 23.67050210354944,
+          "dipole_calibration_prior": 0.07178645279204335
+        }
+      }
+    },
+    {
+      "draw_id": 74984,
+      "constant": {
+        "score": 455.92116142203093,
+        "a_act_planck": 0.9993578677831745,
+        "p_act": 1.0033217444194362,
+        "components": {
+          "act_dr6_lite": 195.630508275543,
+          "planck_cut_plik_lite": 236.53581729602263,
+          "planck_low_tt": 23.709020985589177,
+          "dipole_calibration_prior": 0.045814864876139554
+        }
+      },
+      "evolving": {
+        "score": 455.92112301577095,
+        "a_act_planck": 0.9993578665085049,
+        "p_act": 1.0033217434284933,
+        "components": {
+          "act_dr6_lite": 195.63051171959444,
+          "planck_cut_plik_lite": 236.53577506253646,
+          "planck_low_tt": 23.70902118687343,
+          "dipole_calibration_prior": 0.04581504676663361
+        }
+      },
+      "zero": {
+        "score": 455.94528924783583,
+        "a_act_planck": 0.9993601965863222,
+        "p_act": 1.003359775488256,
+        "components": {
+          "act_dr6_lite": 195.63371293749606,
+          "planck_cut_plik_lite": 236.5574399026715,
+          "planck_low_tt": 23.708653251206783,
+          "dipole_calibration_prior": 0.045483156461522886
+        }
+      }
+    },
+    {
+      "draw_id": 75926,
+      "constant": {
+        "score": 494.11359532794563,
+        "a_act_planck": 0.9991429476294625,
+        "p_act": 1.003794972167766,
+        "components": {
+          "act_dr6_lite": 223.17286821173738,
+          "planck_cut_plik_lite": 247.17523628781947,
+          "planck_low_tt": 23.68387540996173,
+          "dipole_calibration_prior": 0.08161541842709752
+        }
+      },
+      "evolving": {
+        "score": 494.113561745105,
+        "a_act_planck": 0.9991429466166406,
+        "p_act": 1.0037949714708854,
+        "components": {
+          "act_dr6_lite": 223.17287668189755,
+          "planck_cut_plik_lite": 247.17519388316734,
+          "planck_low_tt": 23.683875568714768,
+          "dipole_calibration_prior": 0.08161561132530983
+        }
+      },
+      "zero": {
+        "score": 494.13714930755674,
+        "a_act_planck": 0.9991447743516721,
+        "p_act": 1.0038246767436276,
+        "components": {
+          "act_dr6_lite": 223.1755009698498,
+          "planck_cut_plik_lite": 247.19679136954454,
+          "planck_low_tt": 23.683589089322652,
+          "dipole_calibration_prior": 0.08126787883975475
+        }
+      }
+    },
+    {
+      "draw_id": 75962,
+      "constant": {
+        "score": 497.61330755585954,
+        "a_act_planck": 0.9991284385153176,
+        "p_act": 1.0038332361711584,
+        "components": {
+          "act_dr6_lite": 225.7285253527335,
+          "planck_cut_plik_lite": 248.10560696753157,
+          "planck_low_tt": 23.69477307764089,
+          "dipole_calibration_prior": 0.08440215795352644
+        }
+      },
+      "evolving": {
+        "score": 497.61327129186543,
+        "a_act_planck": 0.9991284374267438,
+        "p_act": 1.003833235393739,
+        "components": {
+          "act_dr6_lite": 225.72853558594167,
+          "planck_cut_plik_lite": 248.10556008895807,
+          "planck_low_tt": 23.694773248176716,
+          "dipole_calibration_prior": 0.08440236878898826
+        }
+      },
+      "zero": {
+        "score": 497.6393646832355,
+        "a_act_planck": 0.999130431607775,
+        "p_act": 1.0038656389288543,
+        "components": {
+          "act_dr6_lite": 225.73140524057285,
+          "planck_cut_plik_lite": 248.12948201825665,
+          "planck_low_tt": 23.69446084787745,
+          "dipole_calibration_prior": 0.08401657652852282
+        }
+      }
+    },
+    {
+      "draw_id": 77599,
+      "constant": {
+        "score": 488.5577382844977,
+        "a_act_planck": 0.999186688429111,
+        "p_act": 1.0037458705812592,
+        "components": {
+          "act_dr6_lite": 219.29750189817457,
+          "planck_cut_plik_lite": 245.53574805145917,
+          "planck_low_tt": 23.65099103360376,
+          "dipole_calibration_prior": 0.07349730126022225
+        }
+      },
+      "evolving": {
+        "score": 488.55771130620235,
+        "a_act_planck": 0.999186687491226,
+        "p_act": 1.0037458701158748,
+        "components": {
+          "act_dr6_lite": 219.29751326805444,
+          "planck_cut_plik_lite": 245.5357093880374,
+          "planck_low_tt": 23.65099117934068,
+          "dipole_calibration_prior": 0.07349747076981247
+        }
+      },
+      "zero": {
+        "score": 488.57971516651844,
+        "a_act_planck": 0.9991884530105231,
+        "p_act": 1.0037745857975024,
+        "components": {
+          "act_dr6_lite": 219.30001750424177,
+          "planck_cut_plik_lite": 245.5558020955052,
+          "planck_low_tt": 23.650716842757163,
+          "dipole_calibration_prior": 0.07317872401434294
+        }
+      }
+    },
+    {
+      "draw_id": 78555,
+      "constant": {
+        "score": 526.3970619323064,
+        "a_act_planck": 0.9990066783918475,
+        "p_act": 1.0041465145338708,
+        "components": {
+          "act_dr6_lite": 246.73384530471193,
+          "planck_cut_plik_lite": 255.82578009777313,
+          "planck_low_tt": 23.727804550129974,
+          "dipole_calibration_prior": 0.10963197969139976
+        }
+      },
+      "evolving": {
+        "score": 526.3970258708154,
+        "a_act_planck": 0.9990066773451387,
+        "p_act": 1.0041465138581096,
+        "components": {
+          "act_dr6_lite": 246.73385920442257,
+          "planck_cut_plik_lite": 255.82572974157029,
+          "planck_low_tt": 23.727804714082424,
+          "dipole_calibration_prior": 0.10963221074007681
+        }
+      },
+      "zero": {
+        "score": 526.4249901860351,
+        "a_act_planck": 0.9990085944094294,
+        "p_act": 1.0041775750790305,
+        "components": {
+          "act_dr6_lite": 246.73667611306385,
+          "planck_cut_plik_lite": 255.8516001855947,
+          "planck_low_tt": 23.727504437930406,
+          "dipole_calibration_prior": 0.10920944944608185
+        }
+      }
+    },
+    {
+      "draw_id": 81859,
+      "constant": {
+        "score": 452.53167220559334,
+        "a_act_planck": 0.9993771050641168,
+        "p_act": 1.0032803834946975,
+        "components": {
+          "act_dr6_lite": 193.1682987968225,
+          "planck_cut_plik_lite": 235.60385492238152,
+          "planck_low_tt": 23.716407586261653,
+          "dipole_calibration_prior": 0.043110900127658044
+        }
+      },
+      "evolving": {
+        "score": 452.53164089584897,
+        "a_act_planck": 0.9993771040588614,
+        "p_act": 1.0032803826310264,
+        "components": {
+          "act_dr6_lite": 193.16829965328927,
+          "planck_cut_plik_lite": 235.60382245805818,
+          "planck_low_tt": 23.716407745225183,
+          "dipole_calibration_prior": 0.04311103927633019
+        }
+      },
+      "zero": {
+        "score": 452.5501730261443,
+        "a_act_planck": 0.9993789280584021,
+        "p_act": 1.0033101653875562,
+        "components": {
+          "act_dr6_lite": 193.17079933628096,
+          "planck_cut_plik_lite": 235.6203954438884,
+          "planck_low_tt": 23.716119317459345,
+          "dipole_calibration_prior": 0.042858928515573914
+        }
+      }
+    },
+    {
+      "draw_id": 85410,
+      "constant": {
+        "score": 451.77128609512715,
+        "a_act_planck": 0.9993805354561555,
+        "p_act": 1.003253851430949,
+        "components": {
+          "act_dr6_lite": 192.6322892662608,
+          "planck_cut_plik_lite": 235.38769308038417,
+          "planck_low_tt": 23.708666379473186,
+          "dipole_calibration_prior": 0.042637369008946976
+        }
+      },
+      "evolving": {
+        "score": 451.7712376839591,
+        "a_act_planck": 0.9993805339037521,
+        "p_act": 1.0032538502742432,
+        "components": {
+          "act_dr6_lite": 192.6322900590726,
+          "planck_cut_plik_lite": 235.38764341758855,
+          "planck_low_tt": 23.708666624586783,
+          "dipole_calibration_prior": 0.04263758271117311
+        }
+      },
+      "zero": {
+        "score": 451.79951458255806,
+        "a_act_planck": 0.9993833396976032,
+        "p_act": 1.003299670318659,
+        "components": {
+          "act_dr6_lite": 192.63613065615303,
+          "planck_cut_plik_lite": 235.41290808919302,
+          "planck_low_tt": 23.70822362292847,
+          "dipole_calibration_prior": 0.04225221428357096
+        }
+      }
+    },
+    {
+      "draw_id": 85598,
+      "constant": {
+        "score": 505.7099202148778,
+        "a_act_planck": 0.9990878526600893,
+        "p_act": 1.0039166426356074,
+        "components": {
+          "act_dr6_lite": 231.58979594806263,
+          "planck_cut_plik_lite": 250.32778459758492,
+          "planck_low_tt": 23.699893805929605,
+          "dipole_calibration_prior": 0.09244586330069332
+        }
+      },
+      "evolving": {
+        "score": 505.70987876592744,
+        "a_act_planck": 0.9990878514688257,
+        "p_act": 1.0039166417996495,
+        "components": {
+          "act_dr6_lite": 231.58980740086693,
+          "planck_cut_plik_lite": 250.3277312673655,
+          "planck_low_tt": 23.69989399292581,
+          "dipole_calibration_prior": 0.0924461047692648
+        }
+      },
+      "zero": {
+        "score": 505.73940107799774,
+        "a_act_planck": 0.9990900297141375,
+        "p_act": 1.0039520044867436,
+        "components": {
+          "act_dr6_lite": 231.59296809534285,
+          "planck_cut_plik_lite": 250.35487580409608,
+          "planck_low_tt": 23.699552076208533,
+          "dipole_calibration_prior": 0.09200510235029424
+        }
+      }
+    },
+    {
+      "draw_id": 89192,
+      "constant": {
+        "score": 449.5845260692266,
+        "a_act_planck": 0.9993990132530338,
+        "p_act": 1.0032418067364604,
+        "components": {
+          "act_dr6_lite": 191.09090672785692,
+          "planck_cut_plik_lite": 234.74527634716503,
+          "planck_low_tt": 23.708211319757027,
+          "dipole_calibration_prior": 0.04013167444766585
+        }
+      },
+      "evolving": {
+        "score": 449.58449565055776,
+        "a_act_planck": 0.9993990122431845,
+        "p_act": 1.0032418059862087,
+        "components": {
+          "act_dr6_lite": 191.09090732608522,
+          "planck_cut_plik_lite": 234.7452450358959,
+          "planck_low_tt": 23.708211479260854,
+          "dipole_calibration_prior": 0.04013180931579137
+        }
+      },
+      "zero": {
+        "score": 449.6024424367588,
+        "a_act_planck": 0.9994008221777275,
+        "p_act": 1.0032713716926016,
+        "components": {
+          "act_dr6_lite": 191.0933737130921,
+          "planck_cut_plik_lite": 234.76125266314142,
+          "planck_low_tt": 23.70792560911383,
+          "dipole_calibration_prior": 0.03989045141146555
+        }
+      }
+    },
+    {
+      "draw_id": 89858,
+      "constant": {
+        "score": 502.1128395430378,
+        "a_act_planck": 0.9991151094279654,
+        "p_act": 1.0038890568217478,
+        "components": {
+          "act_dr6_lite": 229.07393212409625,
+          "planck_cut_plik_lite": 249.2599767768322,
+          "planck_low_tt": 23.691927161612114,
+          "dipole_calibration_prior": 0.08700348049729413
+        }
+      },
+      "evolving": {
+        "score": 502.1128047095408,
+        "a_act_planck": 0.9991151083177434,
+        "p_act": 1.003889056273728,
+        "components": {
+          "act_dr6_lite": 229.07394514594796,
+          "planck_cut_plik_lite": 249.25992852994457,
+          "planck_low_tt": 23.69192733483419,
+          "dipole_calibration_prior": 0.08700369881409843
+        }
+      },
+      "zero": {
+        "score": 502.1398493713116,
+        "a_act_planck": 0.9991171450369334,
+        "p_act": 1.003922133374919,
+        "components": {
+          "act_dr6_lite": 229.07687708007504,
+          "planck_cut_plik_lite": 249.284759074143,
+          "planck_low_tt": 23.691609563114525,
+          "dipole_calibration_prior": 0.08660365397903932
+        }
+      }
+    },
+    {
+      "draw_id": 91551,
+      "constant": {
+        "score": 529.5666582908099,
+        "a_act_planck": 0.9990035292833344,
+        "p_act": 1.004184630123378,
+        "components": {
+          "act_dr6_lite": 249.15055483815405,
+          "planck_cut_plik_lite": 256.6219873647474,
+          "planck_low_tt": 23.683787878000373,
+          "dipole_calibration_prior": 0.11032820990801553
+        }
+      },
+      "evolving": {
+        "score": 529.5666249963574,
+        "a_act_planck": 0.9990035282519805,
+        "p_act": 1.0041846297007444,
+        "components": {
+          "act_dr6_lite": 249.1505721454525,
+          "planck_cut_plik_lite": 256.6219363738752,
+          "planck_low_tt": 23.683788038740715,
+          "dipole_calibration_prior": 0.11032843828901172
+        }
+      },
+      "zero": {
+        "score": 529.5953983924028,
+        "a_act_planck": 0.9990054884895097,
+        "p_act": 1.0042163814133944,
+        "components": {
+          "act_dr6_lite": 249.15345002654573,
+          "planck_cut_plik_lite": 256.6485710386916,
+          "planck_low_tt": 23.683482533332324,
+          "dipole_calibration_prior": 0.10989479383308816
+        }
+      }
+    },
+    {
+      "draw_id": 91831,
+      "constant": {
+        "score": 432.4851817799938,
+        "a_act_planck": 0.9995456537755794,
+        "p_act": 1.0029950457523409,
+        "components": {
+          "act_dr6_lite": 179.1817798610715,
+          "planck_cut_plik_lite": 229.63091615371118,
+          "planck_low_tt": 23.649549043917204,
+          "dipole_calibration_prior": 0.022936721293921488
+        }
+      },
+      "evolving": {
+        "score": 432.4851529888977,
+        "a_act_planck": 0.9995456526783136,
+        "p_act": 1.002995044942868,
+        "components": {
+          "act_dr6_lite": 179.18177881504255,
+          "planck_cut_plik_lite": 229.6308881259813,
+          "planck_low_tt": 23.649549215793456,
+          "dipole_calibration_prior": 0.022936832080397106
+        }
+      },
+      "zero": {
+        "score": 432.5016955968892,
+        "a_act_planck": 0.9995476471757672,
+        "p_act": 1.0030277142192934,
+        "components": {
+          "act_dr6_lite": 179.1843891220852,
+          "planck_cut_plik_lite": 229.64533377454117,
+          "planck_low_tt": 23.649236802752682,
+          "dipole_calibration_prior": 0.022735897510158296
+        }
+      }
+    },
+    {
+      "draw_id": 94471,
+      "constant": {
+        "score": 466.8085006148847,
+        "a_act_planck": 0.9992885053954279,
+        "p_act": 1.003464392072879,
+        "components": {
+          "act_dr6_lite": 203.41104900756307,
+          "planck_cut_plik_lite": 239.6269228722181,
+          "planck_low_tt": 23.714281560399627,
+          "dipole_calibration_prior": 0.05624717470391112
+        }
+      },
+      "evolving": {
+        "score": 466.8084643206132,
+        "a_act_planck": 0.9992885042275412,
+        "p_act": 1.0034643912056493,
+        "components": {
+          "act_dr6_lite": 203.41105396770928,
+          "planck_cut_plik_lite": 239.626881248722,
+          "planck_low_tt": 23.714281744823438,
+          "dipole_calibration_prior": 0.056247359358522424
+        }
+      },
+      "zero": {
+        "score": 466.83208946520335,
+        "a_act_planck": 0.9992906184427259,
+        "p_act": 1.0034988489771182,
+        "components": {
+          "act_dr6_lite": 203.41400521138854,
+          "planck_cut_plik_lite": 239.64822278580198,
+          "planck_low_tt": 23.713947890923862,
+          "dipole_calibration_prior": 0.05591357708895371
+        }
+      }
+    },
+    {
+      "draw_id": 96755,
+      "constant": {
+        "score": 444.1575885355339,
+        "a_act_planck": 0.999441675783975,
+        "p_act": 1.0031598221824003,
+        "components": {
+          "act_dr6_lite": 187.28824059492496,
+          "planck_cut_plik_lite": 233.1402458457564,
+          "planck_low_tt": 23.69446588038585,
+          "dipole_calibration_prior": 0.03463621446665584
+        }
+      },
+      "evolving": {
+        "score": 444.1575509959432,
+        "a_act_planck": 0.9994416744813523,
+        "p_act": 1.0031598211515766,
+        "components": {
+          "act_dr6_lite": 187.28824101950687,
+          "planck_cut_plik_lite": 233.1402075145846,
+          "planck_low_tt": 23.694466085765782,
+          "dipole_calibration_prior": 0.03463637608590761
+        }
+      },
+      "zero": {
+        "score": 444.1796845435117,
+        "a_act_planck": 0.9994440237709713,
+        "p_act": 1.0031982308493381,
+        "components": {
+          "act_dr6_lite": 187.29140485022202,
+          "planck_cut_plik_lite": 233.15983849471138,
+          "planck_low_tt": 23.694095691106668,
+          "dipole_calibration_prior": 0.034345507471663525
+        }
+      }
+    },
+    {
+      "draw_id": 98699,
+      "constant": {
+        "score": 472.0284038673643,
+        "a_act_planck": 0.9992559551315384,
+        "p_act": 1.0035273784095946,
+        "components": {
+          "act_dr6_lite": 207.1188515653822,
+          "planck_cut_plik_lite": 241.10488184734362,
+          "planck_low_tt": 23.743159036162524,
+          "dipole_calibration_prior": 0.061511418476001035
+        }
+      },
+      "evolving": {
+        "score": 472.0283683242915,
+        "a_act_planck": 0.9992559540220167,
+        "p_act": 1.0035273776690603,
+        "components": {
+          "act_dr6_lite": 207.1188563397837,
+          "planck_cut_plik_lite": 241.10484117040795,
+          "planck_low_tt": 23.74315921217169,
+          "dipole_calibration_prior": 0.061511601928121135
+        }
+      },
+      "zero": {
+        "score": 472.05137143887384,
+        "a_act_planck": 0.9992579453176441,
+        "p_act": 1.0035598136320383,
+        "components": {
+          "act_dr6_lite": 207.12165940302833,
+          "planck_cut_plik_lite": 241.12568591162633,
+          "planck_low_tt": 23.742843329596212,
+          "dipole_calibration_prior": 0.06118279462292165
+        }
+      }
+    },
+    {
+      "draw_id": 98816,
+      "constant": {
+        "score": 444.53289974678603,
+        "a_act_planck": 0.9994363862370222,
+        "p_act": 1.0031639489842077,
+        "components": {
+          "act_dr6_lite": 187.53865571456348,
+          "planck_cut_plik_lite": 233.27269922447613,
+          "planck_low_tt": 23.686249199544477,
+          "dipole_calibration_prior": 0.03529560820199388
+        }
+      },
+      "evolving": {
+        "score": 444.53286148670867,
+        "a_act_planck": 0.999436384941876,
+        "p_act": 1.0031639479792989,
+        "components": {
+          "act_dr6_lite": 187.53865544314365,
+          "planck_cut_plik_lite": 233.27266086979006,
+          "planck_low_tt": 23.686249403359,
+          "dipole_calibration_prior": 0.03529577041600924
+        }
+      },
+      "zero": {
+        "score": 444.5549208548918,
+        "a_act_planck": 0.999438713124469,
+        "p_act": 1.0032020096680578,
+        "components": {
+          "act_dr6_lite": 187.54179711106454,
+          "planck_cut_plik_lite": 233.29223593918888,
+          "planck_low_tt": 23.68588303167803,
+          "dipole_calibration_prior": 0.03500477296037632
+        }
+      }
+    }
+  ],
+  "unrotated_h0_profiles": [
+    {
+      "draw_id": null,
+      "h_at_minimum": 67.23153288305018,
+      "h_profile": {
+        "score": 404.1645748323234,
+        "a_act_planck": 1.000124919217467,
+        "p_act": 1.0022861874009952,
+        "components": {
+          "act_dr6_lite": 161.8548441653707,
+          "planck_cut_plik_lite": 218.86974832396152,
+          "planck_low_tt": 23.43824847511422,
+          "dipole_calibration_prior": 0.0017338678769532225
+        }
+      },
+      "h_fixed": {
+        "score": 406.5771053043624,
+        "a_act_planck": 0.999949518929619,
+        "p_act": 1.0024728516489394,
+        "components": {
+          "act_dr6_lite": 162.4292674633685,
+          "planck_cut_plik_lite": 220.6547302069949,
+          "planck_low_tt": 23.492824485280437,
+          "dipole_calibration_prior": 0.0002831487185342712
+        }
+      },
+      "coarse_h_at_minimum": 67.23215776210033,
+      "profile_objective_change_at_higher_lmax": 0.4167372042117563
+    },
+    {
+      "draw_id": 78555,
+      "h_at_minimum": 66.45301803346864,
+      "h_profile": {
+        "score": 405.97383985371175,
+        "a_act_planck": 1.0001499009947636,
+        "p_act": 1.002348093191137,
+        "components": {
+          "act_dr6_lite": 163.52752909905934,
+          "planck_cut_plik_lite": 219.07926425998465,
+          "planck_low_tt": 23.364549793753213,
+          "dipole_calibration_prior": 0.002496700914569901
+        }
+      },
+      "h_fixed": {
+        "score": 526.424990186035,
+        "a_act_planck": 0.9990085944247491,
+        "p_act": 1.0041775750149717,
+        "components": {
+          "act_dr6_lite": 246.73667613447589,
+          "planck_cut_plik_lite": 255.85160016995732,
+          "planck_low_tt": 23.72750443553082,
+          "dipole_calibration_prior": 0.10920944607095269
+        }
+      },
+      "coarse_h_at_minimum": 66.45381240132137,
+      "profile_objective_change_at_higher_lmax": 0.4022933337929544
+    },
+    {
+      "draw_id": 91551,
+      "h_at_minimum": 66.44338342901636,
+      "h_profile": {
+        "score": 406.3255723921232,
+        "a_act_planck": 1.0001587269622814,
+        "p_act": 1.0023592185713848,
+        "components": {
+          "act_dr6_lite": 163.88989068793302,
+          "planck_cut_plik_lite": 219.11424365290355,
+          "planck_low_tt": 23.31863869033606,
+          "dipole_calibration_prior": 0.0027993609505632703
+        }
+      },
+      "h_fixed": {
+        "score": 529.5953983924028,
+        "a_act_planck": 0.9990054884873459,
+        "p_act": 1.0042163814445553,
+        "components": {
+          "act_dr6_lite": 249.15345002352524,
+          "planck_cut_plik_lite": 256.6485710408966,
+          "planck_low_tt": 23.683482533669633,
+          "dipole_calibration_prior": 0.10989479431127441
+        }
+      },
+      "coarse_h_at_minimum": 66.44436391560761,
+      "profile_objective_change_at_higher_lmax": 0.4002535697285339
+    }
+  ]
+}

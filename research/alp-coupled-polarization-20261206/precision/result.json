@@ -1,0 +1,67 @@
+{
+  "lmax": 8500,
+  "accuracy": 1.3,
+  "records": [
+    {
+      "draw_id": 8244,
+      "log10_mass_eV": -30.992412257102902,
+      "vacuum_fraction": 0.9975313758820818,
+      "visibility_peak_z": 1088.8,
+      "beta_at_fiducial_peak_deg": 0.24110862823208284,
+      "beta_at_fixed_z_1088_8_deg": 0.24110862823208284,
+      "beta_at_z_7_7_deg": -0.005735996580318716,
+      "native_field_nodes": 10605,
+      "common_angle_max_normalized_errors": {}
+    },
+    {
+      "draw_id": 50571,
+      "log10_mass_eV": -30.048257898879065,
+      "vacuum_fraction": 0.9973916144942666,
+      "visibility_peak_z": 1088.8,
+      "beta_at_fiducial_peak_deg": 0.2343023476076187,
+      "beta_at_fixed_z_1088_8_deg": 0.2343023476076187,
+      "beta_at_z_7_7_deg": -0.0031562227974582294,
+      "native_field_nodes": 10605,
+      "common_angle_max_normalized_errors": {}
+    },
+    {
+      "draw_id": 54364,
+      "log10_mass_eV": -32.32514187591697,
+      "vacuum_fraction": 0.9962424596561168,
+      "visibility_peak_z": 1088.8,
+      "beta_at_fiducial_peak_deg": 0.23343754970696762,
+      "beta_at_fixed_z_1088_8_deg": 0.23343754970696762,
+      "beta_at_z_7_7_deg": 0.23247642061424464,
+      "native_field_nodes": 10605,
+      "common_angle_max_normalized_errors": {}
+    },
+    {
+      "draw_id": 78555,
+      "log10_mass_eV": -30.577241589937692,
+      "vacuum_fraction": 0.9970382777252207,
+      "visibility_peak_z": 1088.8,
+      "beta_at_fiducial_peak_deg": 0.2294213324748339,
+      "beta_at_fixed_z_1088_8_deg": 0.2294213324748339,
+      "beta_at_z_7_7_deg": 0.023014013862089164,
+      "native_field_nodes": 10605,
+      "common_angle_max_normalized_errors": {}
+    },
+    {
+      "draw_id": 91551,
+      "log10_mass_eV": -30.179614700069386,
+      "vacuum_fraction": 0.9971655574180941,
+      "visibility_peak_z": 1088.8,
+      "beta_at_fiducial_peak_deg": 0.23195394887559453,
+      "beta_at_fixed_z_1088_8_deg": 0.23195394887559453,
+      "beta_at_z_7_7_deg": 0.00814791483377916,
+      "native_field_nodes": 10605,
+      "common_angle_max_normalized_errors": {
+        "native_-0.23195395": 1.1246047450280656e-13,
+        "table_-0.23195395": 2.9759019282985507e-08,
+        "native_+0.23195395": 1.1246047450280656e-13,
+        "table_+0.23195395": 2.9759019282985507e-08
+      }
+    }
+  ],
+  "comparison": "Evolving/constant rotations on identical per-draw coupled sources; constant matched at coupled visibility peak."
+}

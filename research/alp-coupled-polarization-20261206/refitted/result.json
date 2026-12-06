@@ -1,0 +1,31 @@
+{
+  "lmax": 8050,
+  "accuracy": 1.0,
+  "records": [
+    {
+      "draw_id": 78555,
+      "log10_mass_eV": -30.577241589937692,
+      "vacuum_fraction": 0.9969334627032046,
+      "hubble": 66.45301803346864,
+      "visibility_peak_z": 1088.8,
+      "beta_at_fiducial_peak_deg": 0.22856395999469115,
+      "beta_at_fixed_z_1088_8_deg": 0.22856395999469115,
+      "beta_at_z_7_7_deg": 0.022153686906386895,
+      "native_field_nodes": 8832,
+      "common_angle_max_normalized_errors": {}
+    },
+    {
+      "draw_id": 91551,
+      "log10_mass_eV": -30.179614700069386,
+      "vacuum_fraction": 0.9970401898255716,
+      "hubble": 66.44338342901636,
+      "visibility_peak_z": 1088.8,
+      "beta_at_fiducial_peak_deg": 0.2321205201595122,
+      "beta_at_fixed_z_1088_8_deg": 0.2321205201595122,
+      "beta_at_z_7_7_deg": 0.008311053787476515,
+      "native_field_nodes": 8832,
+      "common_angle_max_normalized_errors": {}
+    }
+  ],
+  "comparison": "Evolving/constant rotations on identical per-draw coupled sources; constant matched at coupled visibility peak."
+}

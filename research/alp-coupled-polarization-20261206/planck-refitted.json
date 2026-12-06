@@ -1,0 +1,92 @@
+{
+  "likelihood": "Planck PR4 LoLLiPoP EE+BB+EB, ell 2\u201330",
+  "scope": "Both templates in each pair use the same native coupled background and perturbations. Constant matched at the coupled recombination visibility peak. Planck amplitude is profiled. Added detector angles are fixed stress cases. H0 selected by the separate parity-even profile for each draw.",
+  "fixture_chi2": 101.32637922258971,
+  "fixture_published_chi2": 101.33,
+  "max_signed_rotation_check_error_muK2": 6.938893903907228e-17,
+  "data_archive_sha256": "115564f7acc239f1d47ecac264c93baa702f15f814497211bd24f7ebf9f19a3c",
+  "scores": [
+    {
+      "draw_id": 78555,
+      "cases": [
+        {
+          "angle_deg": -0.1,
+          "constant": {
+            "score": 100.84385888966528,
+            "amplitude_calibration": 0.99881825377624
+          },
+          "evolving": {
+            "score": 100.57812865366503,
+            "amplitude_calibration": 0.9988195899616152
+          },
+          "evolving_minus_constant": -0.2657302360002518
+        },
+        {
+          "angle_deg": 0.0,
+          "constant": {
+            "score": 100.93701693276525,
+            "amplitude_calibration": 0.998817639861341
+          },
+          "evolving": {
+            "score": 100.66215477152565,
+            "amplitude_calibration": 0.9988189883068205
+          },
+          "evolving_minus_constant": -0.2748621612395965
+        },
+        {
+          "angle_deg": 0.1,
+          "constant": {
+            "score": 101.03566946304043,
+            "amplitude_calibration": 0.9988170162681276
+          },
+          "evolving": {
+            "score": 100.75168393478805,
+            "amplitude_calibration": 0.9988183768933037
+          },
+          "evolving_minus_constant": -0.2839855282523871
+        }
+      ]
+    },
+    {
+      "draw_id": 91551,
+      "cases": [
+        {
+          "angle_deg": -0.1,
+          "constant": {
+            "score": 100.83385947315702,
+            "amplitude_calibration": 0.9988183782131987
+          },
+          "evolving": {
+            "score": 100.56432903921052,
+            "amplitude_calibration": 0.9988197334012766
+          },
+          "evolving_minus_constant": -0.26953043394649967
+        },
+        {
+          "angle_deg": 0.0,
+          "constant": {
+            "score": 100.92719590225714,
+            "amplitude_calibration": 0.998817763931336
+          },
+          "evolving": {
+            "score": 100.64839559187622,
+            "amplitude_calibration": 0.9988191315710543
+          },
+          "evolving_minus_constant": -0.278800310380916
+        },
+        {
+          "angle_deg": 0.1,
+          "constant": {
+            "score": 101.02603216729469,
+            "amplitude_calibration": 0.9988171399614687
+          },
+          "evolving": {
+            "score": 100.73797066360385,
+            "amplitude_calibration": 0.9988185199712775
+          },
+          "evolving_minus_constant": -0.28806150369084094
+        }
+      ]
+    }
+  ]
+}
