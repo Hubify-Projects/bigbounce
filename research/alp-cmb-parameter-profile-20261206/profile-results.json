@@ -1,0 +1,349 @@
+{
+  "lmax": 7300,
+  "accuracy": 1.0,
+  "results": [
+    {
+      "draw_id": null,
+      "starting_score_interpolated": 793.9071678416426,
+      "fit_parameters": {
+        "H0": 67.56158854202624,
+        "ombh2": 0.022482571026009684,
+        "omch2": 0.11945326916860115,
+        "ln_1e9_As": 0.7513301332715616,
+        "ns": 0.9703441146963314,
+        "tau": 0.05914426861317941
+      },
+      "calibration": {
+        "A_act_and_A_planck": 1.0008326596520534,
+        "P_act": 1.0021416954781623
+      },
+      "score_interpolated": 789.4335723404394,
+      "score_native": 789.4169892270528,
+      "native_components": {
+        "act_dr6_lite": 155.65695360983526,
+        "planck_cut_plik_lite": 220.8477777541779,
+        "planck_low_tt": 22.474682031563475,
+        "sroll2_low_ee": 390.3605400430142,
+        "dipole_calibration_prior": 0.07703578846195974
+      },
+      "trials": [
+        {
+          "round": 1,
+          "expected_reduction": 4.423670007491523,
+          "observed_reduction": 4.3257050092736336,
+          "largest_coordinate_step": 0.8600249432585957,
+          "trust_radius": 2.0
+        },
+        {
+          "round": 2,
+          "expected_reduction": 0.13166614324484271,
+          "observed_reduction": 0.1445266433111101,
+          "largest_coordinate_step": 0.2548820851986287,
+          "trust_radius": 2.0
+        },
+        {
+          "round": 3,
+          "expected_reduction": 0.004154425026285935,
+          "observed_reduction": 0.0033638486185054717,
+          "largest_coordinate_step": 0.06938338039470002,
+          "trust_radius": 2.0
+        }
+      ],
+      "100_theta_star": 1.0409386638997296,
+      "rdrag_mpc": 147.12202460956945,
+      "vacuum_fraction": 1.0,
+      "bao_dr2_at_cmb_fit": {
+        "score": 25.922073496520955,
+        "predictions_in_release_order": [
+          8.038084815179737,
+          13.471183723910904,
+          22.712498852721257,
+          17.667498185712315,
+          20.15573836405928,
+          21.959754453439402,
+          17.56548923331905,
+          28.047201757251955,
+          14.069520035005086,
+          30.242042434503755,
+          12.886234215259229,
+          8.623826512632098,
+          39.15539572069573
+        ]
+      },
+      "local_convergence": true
+    },
+    {
+      "draw_id": 78555,
+      "starting_score_interpolated": 795.7715899473502,
+      "fit_parameters": {
+        "H0": 66.6657641979465,
+        "ombh2": 0.02246421092532345,
+        "omch2": 0.11972593023580842,
+        "ln_1e9_As": 0.753435004832907,
+        "ns": 0.9697462780000564,
+        "tau": 0.059667079933144476
+      },
+      "calibration": {
+        "A_act_and_A_planck": 1.0010411207804966,
+        "P_act": 1.0021886767303063
+      },
+      "score_interpolated": 791.447218025845,
+      "score_native": 791.4070924640663,
+      "native_components": {
+        "act_dr6_lite": 157.04943856424552,
+        "planck_cut_plik_lite": 221.17193843793,
+        "planck_low_tt": 22.546676560398453,
+        "sroll2_low_ee": 390.5186019593166,
+        "dipole_calibration_prior": 0.12043694217575245
+      },
+      "trials": [
+        {
+          "round": 1,
+          "expected_reduction": 4.409097414006169,
+          "observed_reduction": 4.287959734029414,
+          "largest_coordinate_step": 0.9261766365123919,
+          "trust_radius": 2.0
+        },
+        {
+          "round": 2,
+          "expected_reduction": 0.040648633243449694,
+          "observed_reduction": 0.035688409831209356,
+          "largest_coordinate_step": 0.1785299477773886,
+          "trust_radius": 2.0
+        },
+        {
+          "round": 3,
+          "expected_reduction": 0.00038431810253314325,
+          "observed_reduction": 0.0007237776445663258,
+          "largest_coordinate_step": 0.005271407006753888,
+          "trust_radius": 2.0
+        }
+      ],
+      "100_theta_star": 1.0409193269367338,
+      "rdrag_mpc": 147.0703797447129,
+      "vacuum_fraction": 0.9969595763891235,
+      "bao_dr2_at_cmb_fit": {
+        "score": 49.92236739574569,
+        "predictions_in_release_order": [
+          8.123378234672414,
+          13.604774598388872,
+          22.85138855116989,
+          17.822179722617754,
+          20.236713262644447,
+          22.127442802012066,
+          17.602166789025812,
+          28.221079154402215,
+          14.070216578119913,
+          30.415266128085182,
+          12.879220432309014,
+          8.604505470279976,
+          39.31486939602357
+        ]
+      },
+      "local_convergence": true
+    },
+    {
+      "draw_id": 91551,
+      "starting_score_interpolated": 796.1047340069125,
+      "fit_parameters": {
+        "H0": 66.62285370819662,
+        "ombh2": 0.02245932623531182,
+        "omch2": 0.11980407660830557,
+        "ln_1e9_As": 0.754122094328123,
+        "ns": 0.9696239770228687,
+        "tau": 0.05986750487949447
+      },
+      "calibration": {
+        "A_act_and_A_planck": 1.0010988316013067,
+        "P_act": 1.0021939822806518
+      },
+      "score_interpolated": 791.7615094803282,
+      "score_native": 791.7564137358164,
+      "native_components": {
+        "act_dr6_lite": 157.24350098112077,
+        "planck_cut_plik_lite": 221.25153333282833,
+        "planck_low_tt": 22.53729276849981,
+        "sroll2_low_ee": 390.58992766580855,
+        "dipole_calibration_prior": 0.13415898755892824
+      },
+      "trials": [
+        {
+          "round": 1,
+          "expected_reduction": 4.4368637862141895,
+          "observed_reduction": 4.299395906007248,
+          "largest_coordinate_step": 0.954163032694505,
+          "trust_radius": 2.0
+        },
+        {
+          "round": 2,
+          "expected_reduction": 0.04734726409913037,
+          "observed_reduction": 0.04199145586051145,
+          "largest_coordinate_step": 0.19043043918567562,
+          "trust_radius": 2.0
+        },
+        {
+          "round": 3,
+          "expected_reduction": 0.0012397089117257565,
+          "observed_reduction": 0.0018371647165622562,
+          "largest_coordinate_step": 0.03267456668176638,
+          "trust_radius": 2.0
+        }
+      ],
+      "100_theta_star": 1.0409137588448354,
+      "rdrag_mpc": 147.05539473959337,
+      "vacuum_fraction": 0.9970651740113389,
+      "bao_dr2_at_cmb_fit": {
+        "score": 51.78616746328809,
+        "predictions_in_release_order": [
+          8.128318093244516,
+          13.612539759726555,
+          22.860133537943927,
+          17.831422319028334,
+          20.242554309896587,
+          22.1378109621653,
+          17.606410410659652,
+          28.232486616780996,
+          14.071289881725107,
+          30.426934909549477,
+          12.880184538345155,
+          8.604320382217582,
+          39.32706053580418
+        ]
+      },
+      "local_convergence": true
+    },
+    {
+      "draw_id": 8244,
+      "starting_score_interpolated": 796.0184686464045,
+      "fit_parameters": {
+        "H0": 66.87357493674925,
+        "ombh2": 0.022470788378789422,
+        "omch2": 0.11962507197151176,
+        "ln_1e9_As": 0.7526451849375485,
+        "ns": 0.9699652759448906,
+        "tau": 0.059434794693016636
+      },
+      "calibration": {
+        "A_act_and_A_planck": 1.0009936938035615,
+        "P_act": 1.0021737540922746
+      },
+      "score_interpolated": 790.7091685822672,
+      "score_native": 790.7023844674189,
+      "native_components": {
+        "act_dr6_lite": 156.53760930804253,
+        "planck_cut_plik_lite": 221.05824702216475,
+        "planck_low_tt": 22.503402799474145,
+        "sroll2_low_ee": 390.4934111849334,
+        "dipole_calibration_prior": 0.10971415280406072
+      },
+      "trials": [
+        {
+          "round": 1,
+          "expected_reduction": 5.383615685043765,
+          "observed_reduction": 5.284688941518766,
+          "largest_coordinate_step": 0.8632508549176381,
+          "trust_radius": 2.0
+        },
+        {
+          "round": 2,
+          "expected_reduction": 0.027465498313176795,
+          "observed_reduction": 0.024611122618466652,
+          "largest_coordinate_step": 0.1439944702009751,
+          "trust_radius": 2.0
+        }
+      ],
+      "100_theta_star": 1.0409265072747518,
+      "rdrag_mpc": 147.0897133399915,
+      "vacuum_fraction": 0.9974608648671144,
+      "bao_dr2_at_cmb_fit": {
+        "score": 42.99350961925316,
+        "predictions_in_release_order": [
+          8.10286790045446,
+          13.572459764836228,
+          22.81742158656018,
+          17.784464856122437,
+          20.216198467852394,
+          22.086113623283257,
+          17.591648917057597,
+          28.177411341692448,
+          14.068668796437663,
+          30.371412010811543,
+          12.87697971367507,
+          8.608186411057337,
+          39.27263307190884
+        ]
+      },
+      "local_convergence": true
+    },
+    {
+      "draw_id": 17751,
+      "starting_score_interpolated": 801.7830981023469,
+      "fit_parameters": {
+        "H0": 67.23929764556108,
+        "ombh2": 0.022478698471398606,
+        "omch2": 0.11949926150880905,
+        "ln_1e9_As": 0.7510559034949508,
+        "ns": 0.9702529320985306,
+        "tau": 0.058946527369131405
+      },
+      "calibration": {
+        "A_act_and_A_planck": 1.0008411247048283,
+        "P_act": 1.002145220657685
+      },
+      "score_interpolated": 789.5423716714713,
+      "score_native": 789.534027078355,
+      "native_components": {
+        "act_dr6_lite": 155.74055779838997,
+        "planck_cut_plik_lite": 220.8708113816199,
+        "planck_low_tt": 22.502596754880983,
+        "sroll2_low_ee": 390.34145105801167,
+        "dipole_calibration_prior": 0.07861008545250563
+      },
+      "trials": [
+        {
+          "round": 1,
+          "expected_reduction": 12.099269866136297,
+          "observed_reduction": 12.077971715972467,
+          "largest_coordinate_step": 1.3630374438158466,
+          "trust_radius": 2.0
+        },
+        {
+          "round": 2,
+          "expected_reduction": 0.1491705973083981,
+          "observed_reduction": 0.15955369565449473,
+          "largest_coordinate_step": 0.2725388172872207,
+          "trust_radius": 2.0
+        },
+        {
+          "round": 3,
+          "expected_reduction": 0.0030507899764415924,
+          "observed_reduction": 0.0032010192486495725,
+          "largest_coordinate_step": 0.018289786778315616,
+          "trust_radius": 2.0
+        }
+      ],
+      "100_theta_star": 1.040934762255671,
+      "rdrag_mpc": 147.11421430618293,
+      "vacuum_fraction": 0.9979110946155509,
+      "bao_dr2_at_cmb_fit": {
+        "score": 28.93892407499697,
+        "predictions_in_release_order": [
+          8.0616386902731,
+          13.505004912197153,
+          22.71831913600606,
+          17.70036093595357,
+          20.142857337844532,
+          21.988706093643355,
+          17.545907380212913,
+          28.068786300101852,
+          14.052366908163902,
+          30.261014181737583,
+          12.871340319388452,
+          8.617570349527343,
+          39.16590437160632
+        ]
+      },
+      "local_convergence": true
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "scope": "Six physical CMB parameters and two calibrations fit for each selected history. Native SRoll2 readback and recalibration. BAO distances evaluated only after fitting CMB.",
+  "models": [
+    {
+      "draw_id": null,
+      "fit_h0": 67.56158854202624,
+      "theta_star_100": 1.0409386638997296,
+      "r_drag_mpc": 147.12202460956945,
+      "cmb_delta_score_native_at_profiled_parameters": 0.0,
+      "cmb_delta_score_higher_resolution_at_same_cosmology": 0.0,
+      "bao_dr2_score_at_cmb_fit": 25.922073496520955,
+      "bao_dr2_delta_score_at_cmb_fit": 0.0,
+      "bao_dr2_score_change_at_higher_resolution": 4.03115185250158e-05,
+      "last_local_iteration": {
+        "round": 3,
+        "expected_reduction": 0.004154425026285935,
+        "observed_reduction": 0.0033638486185054717,
+        "largest_coordinate_step": 0.06938338039470002,
+        "trust_radius": 2.0
+      }
+    },
+    {
+      "draw_id": 78555,
+      "fit_h0": 66.6657641979465,
+      "theta_star_100": 1.0409193269367338,
+      "r_drag_mpc": 147.0703797447129,
+      "cmb_delta_score_native_at_profiled_parameters": 1.9758048855770767,
+      "cmb_delta_score_higher_resolution_at_same_cosmology": 1.986411864725028,
+      "bao_dr2_score_at_cmb_fit": 49.92236739574569,
+      "bao_dr2_delta_score_at_cmb_fit": 24.000293899224733,
+      "bao_dr2_score_change_at_higher_resolution": -0.0004919632545963282,
+      "last_local_iteration": {
+        "round": 3,
+        "expected_reduction": 0.00038431810253314325,
+        "observed_reduction": 0.0007237776445663258,
+        "largest_coordinate_step": 0.005271407006753888,
+        "trust_radius": 2.0
+      }
+    },
+    {
+      "draw_id": 91551,
+      "fit_h0": 66.62285370819662,
+      "theta_star_100": 1.0409137588448354,
+      "r_drag_mpc": 147.05539473959337,
+      "cmb_delta_score_native_at_profiled_parameters": 2.339426873725415,
+      "cmb_delta_score_higher_resolution_at_same_cosmology": 2.3333462259793123,
+      "bao_dr2_score_at_cmb_fit": 51.78616746328809,
+      "bao_dr2_delta_score_at_cmb_fit": 25.864093966767133,
+      "bao_dr2_score_change_at_higher_resolution": 0.00628715924170109,
+      "last_local_iteration": {
+        "round": 3,
+        "expected_reduction": 0.0012397089117257565,
+        "observed_reduction": 0.0018371647165622562,
+        "largest_coordinate_step": 0.03267456668176638,
+        "trust_radius": 2.0
+      }
+    },
+    {
+      "draw_id": 8244,
+      "fit_h0": 66.87357493674925,
+      "theta_star_100": 1.0409265072747518,
+      "r_drag_mpc": 147.0897133399915,
+      "cmb_delta_score_native_at_profiled_parameters": 1.2853964157093287,
+      "cmb_delta_score_higher_resolution_at_same_cosmology": 1.2917159271179344,
+      "bao_dr2_score_at_cmb_fit": 42.99350961925316,
+      "bao_dr2_delta_score_at_cmb_fit": 17.071436122732205,
+      "bao_dr2_score_change_at_higher_resolution": -0.0008451978399932614,
+      "last_local_iteration": {
+        "round": 2,
+        "expected_reduction": 0.027465498313176795,
+        "observed_reduction": 0.024611122618466652,
+        "largest_coordinate_step": 0.1439944702009751,
+        "trust_radius": 2.0
+      }
+    },
+    {
+      "draw_id": 17751,
+      "fit_h0": 67.23929764556108,
+      "theta_star_100": 1.040934762255671,
+      "r_drag_mpc": 147.11421430618293,
+      "cmb_delta_score_native_at_profiled_parameters": 0.11703729207818014,
+      "cmb_delta_score_higher_resolution_at_same_cosmology": 0.128933244370387,
+      "bao_dr2_score_at_cmb_fit": 28.93892407499697,
+      "bao_dr2_delta_score_at_cmb_fit": 3.0168505784760136,
+      "bao_dr2_score_change_at_higher_resolution": 0.0008697273655400295,
+      "last_local_iteration": {
+        "round": 3,
+        "expected_reduction": 0.0030507899764415924,
+        "observed_reduction": 0.0032010192486495725,
+        "largest_coordinate_step": 0.018289786778315616,
+        "trust_radius": 2.0
+      }
+    }
+  ],
+  "max_relative_cmb_score_shift_at_higher_resolution": 0.011895952292206857,
+  "max_absolute_bao_score_shift_at_higher_resolution": 0.00628715924170109
+}
