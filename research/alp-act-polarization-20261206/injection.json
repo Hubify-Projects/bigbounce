@@ -1,0 +1,14 @@
+[
+  {
+    "template": "constant",
+    "draw_id": 50571,
+    "injected_deg": 0.031,
+    "recovered_deg": 0.030999999999999975
+  },
+  {
+    "template": "evolving",
+    "draw_id": 50571,
+    "injected_deg": 0.031,
+    "recovered_deg": 0.031000000000000024
+  }
+]
