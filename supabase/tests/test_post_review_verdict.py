@@ -9,6 +9,7 @@ import json
 import os
 from pathlib import Path
 import secrets
+import select
 import shutil
 import socket
 import subprocess
@@ -259,7 +260,55 @@ def main():
                     conflict={**row,'reviewerLabel':'Bulk fixture (Fixture)','receivedAt':'2026-12-03','source':'houston-paste'}
                     assert request([*helper,'--replace-existing'],body=json.dumps([conflict])).returncode!=0
                     assert sql(before)==before_batch
-                    sql("update review_write_authority set backend='convex';")
+                    # Pause a real API verdict after it has acquired the authority row's
+                    # shared lock. Its rollback counterpart must wait for that write to drain.
+                    sql("""
+                        create function fixture_hold_new_verdict() returns trigger language plpgsql as $$
+                        begin
+                          if new.reviewer_label = 'Authority drain fixture' then
+                            perform pg_advisory_xact_lock(68125);
+                          end if;
+                          return new;
+                        end $$;
+                        create trigger fixture_hold_verdict before insert on papers_external_reviews
+                        for each row execute function fixture_hold_new_verdict();
+                    """)
+                    with subprocess.Popen(
+                        [str(PG / 'psql'), '-h', '127.0.0.1', '-p', str(db_port), '-U', 'postgres',
+                         '-XqAtv', 'ON_ERROR_STOP=1'],
+                        stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True,
+                    ) as blocker, ThreadPoolExecutor(max_workers=2) as workers:
+                        def wait_for_lock(predicate):
+                            end = time.monotonic() + 4
+                            while time.monotonic() < end:
+                                if sql(f"select exists(select from pg_stat_activity where {predicate});") == 't':
+                                    return
+                                time.sleep(.03)
+                            raise AssertionError(f"Expected database lock not observed: {predicate}")
+
+                        blocker.stdin.write("select 'held' from pg_advisory_lock(68125);\n")
+                        blocker.stdin.flush()
+                        assert select.select([blocker.stdout], [], [], 4)[0]
+                        assert blocker.stdout.readline().strip() == 'held'
+                        accepted = workers.submit(run, label='Authority drain fixture')
+                        try:
+                            wait_for_lock("wait_event_type = 'Lock' and wait_event = 'advisory'")
+                            revoke = workers.submit(sql, "/* fixture authority rollback */ "
+                                "update review_write_authority set backend='convex' where singleton;")
+                            wait_for_lock("wait_event_type = 'Lock' and cardinality(pg_blocking_pids(pid)) > 0 "
+                                          "and query like '/* fixture authority rollback */%'")
+                            assert not revoke.done()
+                        finally:
+                            blocker.stdin.close()  # Ending this session releases the fixture lock.
+                        blocker.wait(timeout=4)
+                        accepted_id = accepted.result(timeout=8)['review_id']
+                        revoke.result(timeout=8)
+                    assert sql("select backend from review_write_authority where singleton;") == 'convex'
+                    assert sql("select id from papers_external_reviews "
+                               "where reviewer_label='Authority drain fixture';") == str(accepted_id)
+                    run(label='Rejected after authority rollback', ok=False)
+                    assert sql("select count(*) from papers_external_reviews "
+                               "where reviewer_label='Rejected after authority rollback';") == '0'
                     assert request(seed).returncode != 0
                     assert request(explicit).returncode != 0
                     assert request(backfill).returncode != 0
@@ -271,6 +320,7 @@ def main():
                              'historic_backfill_retry_no_changes':True,'wave_operations_respect_authority':True,
                              'real_bulk_seeder_fixture':True,'bulk_batch_late_failure_rolled_back':True,
                              'bulk_replacement_preserved_review_provenance':True,'bulk_refused_source_conflict':True,
+                             'authority_rollback_waited_for_inflight_verdict':True,
                              'hosted_writes':0}
                     print(json.dumps(receipt))
                 finally:

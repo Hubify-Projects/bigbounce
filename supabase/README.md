@@ -290,8 +290,11 @@ During an approved operator window, stop legacy automation and confirm the
 transactional fence on the named serving deployment. Reconcile the frozen
 archive, readiness caps and wave history before granting Supabase authority.
 For rollback after Supabase has accepted a write, disable its writer first
-and reconcile those new records before reopening Convex. The fence epoch
-guards against stale operations. It does not attest to cross-provider
+and reconcile those new records before reopening Convex. Disabling the
+Supabase writer waits for accepted writes holding the authority row lock.
+The disposable verdict test holds an in-flight write through PostgREST,
+checks that disabling waits, then confirms that subsequent writes fail.
+The fence epoch guards against stale operations. It does not attest to cross-provider
 reconciliation or authorize a production transition.
 
 ### Staged wave adjudication and history import
