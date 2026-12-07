@@ -94,7 +94,12 @@ export default async function ActivityPage() {
         {events.length === 0 && (
           <p className="row-purpose">{live ? "No activity in the feed yet." : "The activity history is unavailable."}</p>
         )}
-        <p className="timeline-list-empty" style={{ marginTop: 16 }}>
+        <p
+          className="timeline-list-empty"
+          data-activity-source={source}
+          data-activity-fetched-at={new Date(fetchedAt).toISOString()}
+          style={{ marginTop: 16 }}
+        >
           Showing up to 300 events as of the latest site build. Older history in{" "}
           <Link href="https://github.com/Hubify-Projects/bigbounce">git log</Link> and SSOT/queue.md.
         </p>
