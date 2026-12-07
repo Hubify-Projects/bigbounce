@@ -418,5 +418,43 @@
     },
     "report": "https://github.com/houstongolden/bigbounce/blob/f293b97a8b12442080ac3082fe03af71ef0ccd8c/research/desi-cross-footprint-budget-20261206/RESULTS.md",
     "data": "https://raw.githubusercontent.com/houstongolden/bigbounce/f293b97a8b12442080ac3082fe03af71ef0ccd8c/research/desi-cross-footprint-budget-20261206/summary.json"
+  },
+  {
+    "id": "desi-paired-prefix-reliability",
+    "title": "Does the 48/24 DESI split hold up on fresh draws?",
+    "result": "The split passed the error and painting-time gates in the first four fresh pairs on public EZmock 1.",
+    "scope": "Each pair used new paint draws on the same two footprints of one mock. Certification requires 59 passing pairs. Keep 32/32 as the independent-mock reference.",
+    "figure": {
+      "src": "/images/desi-paired-prefix-first-four.png",
+      "width": 1715,
+      "height": 665,
+      "alt": "Both footprints are below the frozen error and painting-time limits in the first four trials."
+    },
+    "table": {
+      "caption": "48 QSO / 24 LRG compared with 32 QSO / 32 LRG across the first four fresh pairs.",
+      "columns": [
+        "Measure",
+        "North",
+        "South"
+      ],
+      "rows": [
+        [
+          "First-shell error reduction",
+          "9.83–22.76%",
+          "16.76–26.66%"
+        ],
+        [
+          "Passing footprint trials",
+          "4 of 4",
+          "4 of 4"
+        ]
+      ]
+    },
+    "report": "https://github.com/houstongolden/bigbounce/blob/bc618742aa3aaa294fc72f376393895c0f74116e/research/desi-cross-footprint-budget-20261206/paired-prefix-futility/checkpoint-03/REPORT.md",
+    "data": "https://raw.githubusercontent.com/houstongolden/bigbounce/bc618742aa3aaa294fc72f376393895c0f74116e/research/desi-cross-footprint-budget-20261206/paired-prefix-futility/checkpoint-03/summary.json",
+    "followUp": {
+      "url": "https://github.com/houstongolden/bigbounce/blob/bc618742aa3aaa294fc72f376393895c0f74116e/research/desi-cross-footprint-budget-20261206/paired-prefix-futility/paired-mean/RESULTS.md",
+      "label": "Read the paired-error derivation"
+    }
   }
 ]
