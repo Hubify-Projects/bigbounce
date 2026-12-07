@@ -461,5 +461,47 @@
       "url": "https://github.com/houstongolden/bigbounce/blob/bc618742aa3aaa294fc72f376393895c0f74116e/research/desi-cross-footprint-budget-20261206/paired-prefix-futility/paired-mean/RESULTS.md",
       "label": "Read the paired-error derivation"
     }
+  },
+  {
+    "id": "desi-repeat-paint-methods",
+    "title": "Heavy tails change the DESI repeat-paint forecast",
+    "result": "Under Gaussian assumptions, 615 independent North–South repeat pairs give a conservative 80% joint-power bound across 18 shell decisions. At the observed painting rate, that is 43.7 serial CPU hours before catalogue I/O and queueing.",
+    "scope": "The forecast used one public development mock. The Student t₅ stress test used synthetic repeats at the 615-pair planning point. Studentization brought false approvals close to the 5% target and lowered power below the 98.89% per-decision target used in the Gaussian forecast. The stopped 48/24 trial still leaves 32/32 as the reference.",
+    "figure": {
+      "src": "/images/desi-repeat-paint-stress.png",
+      "width": 1984,
+      "height": 768,
+      "alt": "Four synthetic error distributions compare false approval and power. For Student t₅ errors, studentization brings false approval near 5% and lowers power."
+    },
+    "table": {
+      "caption": "Synthetic Student t₅ errors in South shell 9. Rates use 32,768 simulations per setting.",
+      "columns": [
+        "Measure",
+        "Gaussian test",
+        "Studentized test"
+      ],
+      "rows": [
+        [
+          "False approval at 1.05",
+          "14.26%",
+          "5.01%"
+        ],
+        [
+          "Power at 0.96006",
+          "93.25%",
+          "84.16%"
+        ]
+      ]
+    },
+    "references": [
+      {
+        "url": "https://doi.org/10.1093/biomet/31.1-2.13",
+        "label": "Gaussian paired variance test"
+      },
+      {
+        "url": "https://doi.org/10.1080/01621459.2016.1202117",
+        "label": "Studentized correlation methods"
+      }
+    ]
   }
 ]

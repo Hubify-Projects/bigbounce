@@ -5,16 +5,18 @@ type Evidence = {
   scope: string;
   figure: { src: string; width: number; height: number; alt: string };
   table: { caption: string; columns: string[]; rows: string[][] };
-  report: string;
-  data: string;
-  followUp?: { url: string; label: string };
-};
+} & (
+  | { report: string; data: string; followUp?: Link; references?: never }
+  | { references: Link[]; report?: never; data?: never; followUp?: never }
+);
+
+type Link = { url: string; label: string };
 
 export function ResearchEvidence({ evidence, heading: Heading }: {
   evidence: Evidence;
   heading: "h4" | "h5";
 }) {
-  const { id, title, result, scope, figure, table, report, data, followUp } = evidence;
+  const { id, title, result, scope, figure, table, report, data, followUp, references } = evidence;
 
   return (
     <section id={id} aria-labelledby={`${id}-title`} style={{ scrollMarginTop: 88 }}>
@@ -38,7 +40,15 @@ export function ResearchEvidence({ evidence, heading: Heading }: {
           </tbody>
         </table>
       </div>
-      <p><a href={report}>Methods and replay</a>{" · "}<a href={data}>Download results</a>{followUp && <>{" · "}<a href={followUp.url}>{followUp.label}</a></>}</p>
+      {references ? (
+        <ul>
+          {references.map(({ url, label }) => (
+            <li key={url}><a href={url}>{label}</a></li>
+          ))}
+        </ul>
+      ) : (
+        <p><a href={report}>Methods and replay</a>{" · "}<a href={data}>Download results</a>{followUp && <>{" · "}<a href={followUp.url}>{followUp.label}</a></>}</p>
+      )}
     </section>
   );
 }
