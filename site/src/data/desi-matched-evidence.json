@@ -422,16 +422,16 @@
   {
     "id": "desi-paired-prefix-reliability",
     "title": "Does the 48/24 DESI split hold up on fresh draws?",
-    "result": "The split passed the error and painting-time gates in the first four fresh pairs on public EZmock 1.",
-    "scope": "Each pair used new paint draws on the same two footprints of one mock. Certification requires 59 passing pairs. Keep 32/32 as the independent-mock reference.",
+    "result": "The 48/24 split failed the all-shell gate in the seventh pair. Southern shell 8 reached 1.07978 against a ceiling of 1.05.",
+    "scope": "Each pair used fresh draws on two footprints of one mock. Certification required 59 passing pairs and stopped at the first valid failure. Keep 32/32 as the independent-mock reference.",
     "figure": {
-      "src": "/images/desi-paired-prefix-first-four.png",
-      "width": 1715,
+      "src": "/images/paired-prefix-stop.png",
+      "width": 1750,
       "height": 665,
-      "alt": "Both footprints are below the frozen error and painting-time limits in the first four trials."
+      "alt": "The seventh trial crosses the 1.05 ceiling in the South. Shell 8 is the only southern shell above the ceiling in that trial."
     },
     "table": {
-      "caption": "48 QSO / 24 LRG compared with 32 QSO / 32 LRG across the first four fresh pairs.",
+      "caption": "Standard-error ratios compare 48 QSO / 24 LRG with 32 QSO / 32 LRG on public DESI EZmock 1.",
       "columns": [
         "Measure",
         "North",
@@ -439,19 +439,24 @@
       ],
       "rows": [
         [
+          "Passing footprint trials",
+          "7 of 7",
+          "6 of 7"
+        ],
+        [
           "First-shell error reduction",
-          "9.83–22.76%",
+          "9.83–25.81%",
           "16.76–26.66%"
         ],
         [
-          "Passing footprint trials",
-          "4 of 4",
-          "4 of 4"
+          "Worst shell in trial 7",
+          "0.82117",
+          "1.07978"
         ]
       ]
     },
-    "report": "https://github.com/houstongolden/bigbounce/blob/bc618742aa3aaa294fc72f376393895c0f74116e/research/desi-cross-footprint-budget-20261206/paired-prefix-futility/checkpoint-03/REPORT.md",
-    "data": "https://raw.githubusercontent.com/houstongolden/bigbounce/bc618742aa3aaa294fc72f376393895c0f74116e/research/desi-cross-footprint-budget-20261206/paired-prefix-futility/checkpoint-03/summary.json",
+    "report": "https://github.com/houstongolden/bigbounce/blob/d5d0f4ebf6726fd1db9c0ac0aaa833e349bed4a6/research/desi-cross-footprint-budget-20261206/paired-prefix-futility/checkpoint-05/REPORT.md",
+    "data": "https://raw.githubusercontent.com/houstongolden/bigbounce/d5d0f4ebf6726fd1db9c0ac0aaa833e349bed4a6/research/desi-cross-footprint-budget-20261206/paired-prefix-futility/checkpoint-05/summary.json",
     "followUp": {
       "url": "https://github.com/houstongolden/bigbounce/blob/bc618742aa3aaa294fc72f376393895c0f74116e/research/desi-cross-footprint-budget-20261206/paired-prefix-futility/paired-mean/RESULTS.md",
       "label": "Read the paired-error derivation"
