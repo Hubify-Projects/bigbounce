@@ -1,5 +1,6 @@
 import scalarCutoffEvidence from "@/data/p1a-compact-cutoff-evidence.json";
 import vectorRoutingEvidence from "@/data/p1a-vector-routing-evidence.json";
+import axialAuxiliaryEvidence from "@/data/p1a-axial-auxiliary-evidence.json";
 import alpMassAngleScan from "@/data/alp-mass-angle-scan-evidence.json";
 import alpFittedRotation from "@/data/alp-fitted-rotation-evidence.json";
 import alpLensingJointEvidence from "@/data/alp-lensing-joint-refit-evidence.json";
@@ -430,6 +431,7 @@ export default async function ResearchPage() {
               <>
                 <ResearchEvidence evidence={scalarCutoffEvidence} heading="h4" />
                 <ResearchEvidence evidence={vectorRoutingEvidence} heading="h4" />
+                <ResearchEvidence evidence={axialAuxiliaryEvidence} heading="h4" />
               </>
             )}
             {track.slug === "track-b" && (
