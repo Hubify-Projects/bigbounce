@@ -5,6 +5,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 import os
 from pathlib import Path
 import secrets
+import shutil
 import socket
 import subprocess
 import sys
@@ -163,8 +164,7 @@ def test_write_authority(origin, key, env, review_args, original):
     assert send(origin, transition, fence_args, method="mutation")["status"] == "error"
     assert send(origin, read_fence, key=key)["value"] == initially_open
 
-    # In-flight review adds race a fence on the previously empty key range.
-    # Every successful write must already be visible when the fence responds.
+    # Read review IDs inside the fence transaction to pin its serialization point.
     with ThreadPoolExecutor(max_workers=12) as workers:
         barrier = threading.Barrier(12)
         def add_review(i):
@@ -174,8 +174,9 @@ def test_write_authority(origin, key, env, review_args, original):
 
         pending = [workers.submit(add_review, i) for i in range(11)]
         barrier.wait(timeout=8)
-        assert send(origin, transition, fence_args, key)["value"] == closed
-        fenced_archive = reader.call("externalReviews:operatorArchive", {})["rows"]
+        captured = send(origin, "fixtureReviewFence:closeWithSnapshot", fence_args, key)["value"]
+        assert captured["fence"] == closed
+        fenced_ids = set(captured["reviewIds"])
         status = [future.result(timeout=10) for future in pending]
         commits = sum(response["status"] == "success" for response in status)
         print(f"Fence race: {commits} committed before the fence; {len(status)-commits} denied.")
@@ -183,8 +184,8 @@ def test_write_authority(origin, key, env, review_args, original):
             if response["status"] == "error":
                 assert "does not own BigBounce review writes" in str(response)
             else:
-                assert any(row["_id"] == response["value"] for row in fenced_archive)
-        assert reader.call("externalReviews:operatorArchive", {})["rows"] == fenced_archive
+                assert response["value"] in fenced_ids
+        assert {row["_id"] for row in reader.call("externalReviews:operatorArchive", {})["rows"]} == fenced_ids
 
     assert send(origin, transition, fence_args, key)["value"] == closed
     assert send(origin, transition, {"expectedEpoch": 0, "state": "open"}, key)["status"] == "error"
@@ -208,13 +209,46 @@ def test_write_authority(origin, key, env, review_args, original):
     assert send(origin, transition, restore, key)["value"] == reopened
     assert send(origin, transition, fence_args, key)["status"] == "error"
     assert send(origin, "externalReviews:remove", {"id": original["_id"]}, key)["status"] == "success"
-    print("Transaction fence: private controls, initial-range race, stable fenced audit, exact retry, stale epoch rejection, and reopen passed.")
+    # A restore that omits the singleton must not quietly give Convex authority.
+    assert send(origin, "fixtureReviewFence:omitForRestore", key=key)["status"] == "success"
+    assert send(origin, read_fence, key=key)["value"] is None
+    assert_fenced("externalReviews:add", review_args)
+    assert send(origin, transition, restore, key)["status"] == "error"
+    assert send(origin, "reviewWriteAuthority:bootstrap", key=key)["status"] == "error"
+    print("Transaction fence: private controls, transaction-snapshot race, exact retry, stale epochs, reopen, and missing-row refusal passed.")
     print("Loopback Convex write fence: six mutations denied, cap clear denied, reads and unrelated writes preserved, rollback restored writes.")
 
 
 def run():
     with tempfile.TemporaryDirectory(prefix="review-fixture-", dir=ROOT) as folder:
         root = Path(folder)
+        project = root / "project"
+        shutil.copytree(ROOT / "convex", project / "convex")
+        shutil.copy2(ROOT / "package.json", project)
+        (project / "node_modules").symlink_to(ROOT / "node_modules", target_is_directory=True)
+        (project / "convex/fixtureReviewFence.ts").write_text("""
+import { v } from "convex/values";
+import { internalMutation } from "./_generated/server";
+import { transitionReviewWriteFence } from "./reviewWriteAuthority";
+
+export const omitForRestore = internalMutation({
+  args: {},
+  handler: async (ctx) => {
+    const fence = await ctx.db.query("reviewWriteFence").unique();
+    if (!fence) throw new Error("Fixture fence was already absent");
+    await ctx.db.delete(fence._id);
+  },
+});
+
+export const closeWithSnapshot = internalMutation({
+  args: { expectedEpoch: v.number(), state: v.literal("fenced") },
+  handler: async (ctx, args) => {
+    const fence = await transitionReviewWriteFence(ctx, args);
+    const reviews = await ctx.db.query("papers_externalReviews").collect();
+    return { fence, reviewIds: reviews.map((review) => review._id) };
+  },
+});
+""")
         server_port, proxy_port = free_port(), free_port()
         origin = f"http://127.0.0.1:{server_port}"
         instance = "bigbounce-review-fixture"
@@ -241,10 +275,22 @@ def run():
                 else:
                     raise RuntimeError("The loopback Convex fixture never became ready.")
                 subprocess.run([CLI, "deploy", "--yes", "--codegen", "disable", "--typecheck", "disable"],
-                               env=env, cwd=ROOT, check=True, timeout=60, capture_output=True)
+                               env=env, cwd=project, check=True, timeout=60, capture_output=True)
                 common = {"paperSlug": "paper-4p", "receivedAt": "December 5, 2026", "blockerCount": 0,
                           "majorCount": 0, "minorCount": 0, "notes": "fixture-only notes", "pdfUrl": "fixture-only URL"}
                 paper = {"paperSlug": common["paperSlug"]}
+                bootstrap = "reviewWriteAuthority:bootstrap"
+                assert send(origin, "reviewWriteAuthority:read", key=key)["value"] is None
+                assert send(origin, bootstrap, key=key)["status"] == "error"
+                first_review = {**common, "source": "internal-stage3",
+                                "reviewerLabel": "before bootstrap", "recommendation": "accept"}
+                assert send(origin, "externalReviews:add", first_review, key)["status"] == "error"
+                assert send(origin, bootstrap, method="mutation")["status"] == "error"
+                subprocess.run([CLI, "env", "set", WRITE_AUTHORITY, "convex"], env=env, cwd=project,
+                               check=True, timeout=30, capture_output=True)
+                initialized = {"state": "open", "epoch": 0}
+                assert send(origin, bootstrap, key=key)["value"] == initialized
+                assert send(origin, bootstrap, key=key)["value"] == initialized
                 for source, label, verdict in (("internal-stage3", "fixture Grok", "accept"),
                                                  ("colleague-private", "private ChatGPT", "reject")):
                     args = {**common, "source": source, "reviewerLabel": label, "recommendation": verdict}

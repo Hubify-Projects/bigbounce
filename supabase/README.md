@@ -270,8 +270,13 @@ reconciling fresh review ordering first.
 
 Review additions, updates and removals, readiness-cap changes, and wave
 adjudication read the same Convex fence within their write transaction. The
-fence starts open at epoch 0. A privileged internal transition to `fenced`
-advances the epoch. A review transaction that read the old fence can commit
+fence is closed to writes until it has a record. In a coordinated rollout,
+initialize the fence at epoch 0 while the operator has explicitly set legacy
+authority to Convex. An authorized re-initialization attempt returns the
+existing fence and preserves its state. A missing fence after restore
+blocks mutations and state transitions until an operator reconciles
+authority. A privileged transition to `fenced` advances the epoch. A review
+transaction that read the old fence can commit
 before the transition or retry against the closed fence. After the fence
 commits, it cannot commit a review write from the old state. Repeating an
 exact transition is safe. A stale epoch cannot change the current state.
