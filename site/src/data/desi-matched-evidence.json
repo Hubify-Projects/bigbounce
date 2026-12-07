@@ -503,5 +503,51 @@
         "label": "Studentized correlation methods"
       }
     ]
+  },
+  {
+    "id": "desi-south-public-tranche",
+    "title": "Forty repeat banks calibrate DESI’s public South benchmark",
+    "result": "All 40 paired paint banks were verified on one fixed public EZmock 1 in the high-latitude South Galactic Cap. The shell 9 paired correlation was 0.84008. The standard deviation ratio for 48/24 versus 32/32 was 0.89394.",
+    "scope": "The paired interval for the standard deviation ratio spans the prior 1.05 ceiling. The earlier stop decision keeps 32/32 as the operational reference. The intervals measure repeat variation within this one mock. Transfer to independent mocks remains open.",
+    "figure": {
+      "src": "/images/desi-south-repeat-calibration.png",
+      "width": 1800,
+      "height": 945,
+      "alt": "Paired correlation and standard deviation ratio by radial shell, with paired bootstrap intervals. The shell 9 standard deviation ratio interval crosses the prior 1.05 ceiling."
+    },
+    "table": {
+      "caption": "South shell 9 estimates and 95% paired bootstrap intervals.",
+      "columns": [
+        "Measure",
+        "Estimate",
+        "95% interval"
+      ],
+      "rows": [
+        [
+          "Paired correlation",
+          "0.84008",
+          "[0.74004, 0.90911]"
+        ],
+        [
+          "Standard deviation ratio",
+          "0.89394",
+          "[0.75988, 1.05981]"
+        ]
+      ]
+    },
+    "references": [
+      {
+        "url": "https://github.com/houstongolden/bigbounce/blob/3f8231d22a90fd574a18723f9c44b69eb0aab3be/research/desi-cross-footprint-budget-20261206/independent-repeat-power/correlation-calibration/public-tranche/REPORT.md",
+        "label": "South benchmark report"
+      },
+      {
+        "url": "https://github.com/houstongolden/bigbounce/blob/3f8231d22a90fd574a18723f9c44b69eb0aab3be/research/desi-cross-footprint-budget-20261206/independent-repeat-power/correlation-calibration/public-tranche/public-tranche-reduction.json",
+        "label": "Full reduction"
+      },
+      {
+        "url": "https://github.com/houstongolden/bigbounce/blob/3f8231d22a90fd574a18723f9c44b69eb0aab3be/research/desi-cross-footprint-budget-20261206/independent-repeat-power/correlation-calibration/public-tranche/public-tranche-banks.tar.gz",
+        "label": "Bank receipts and raw data"
+      }
+    ]
   }
 ]
