@@ -1,5 +1,6 @@
 """Exercise the review boundary against a disposable loopback Convex backend."""
 import json
+from concurrent.futures import ThreadPoolExecutor
 from http.server import BaseHTTPRequestHandler, HTTPServer
 import os
 from pathlib import Path
@@ -28,12 +29,12 @@ def free_port():
         return listener.getsockname()[1]
 
 
-def send(origin, path, args=None, key=None):
+def send(origin, path, args=None, key=None, method="query"):
     headers = {"Content-Type": "application/json"}
     if key:
         headers["Authorization"] = "Convex " + key
     try:
-        req = Request(origin + ("/api/function" if key else "/api/query"), headers=headers,
+        req = Request(origin + ("/api/function" if key else f"/api/{method}"), headers=headers,
                       data=json.dumps({"path": path, "args": args or {}, "format": "json"}).encode())
         with urlopen(req, timeout=8) as response:
             return json.load(response)
@@ -153,7 +154,61 @@ def test_write_authority(origin, key, env, review_args, original):
     assert send(origin, "readinessMetrics:recordWave", {**wave, "cleanWaveStreak": 4}, key)["status"] == "success"
     subprocess.run([CLI, "env", "remove", WRITE_AUTHORITY], env=env, cwd=ROOT,
                    check=True, timeout=30, capture_output=True)
+    transition = "reviewWriteAuthority:transition"
+    read_fence = "reviewWriteAuthority:read"
+    initially_open = {"state": "open", "epoch": 0}
+    closed = {"state": "fenced", "epoch": 1}
+    fence_args = {"expectedEpoch": 0, "state": "fenced"}
+    assert send(origin, read_fence)["status"] == "error"
+    assert send(origin, transition, fence_args, method="mutation")["status"] == "error"
+    assert send(origin, read_fence, key=key)["value"] == initially_open
+
+    # In-flight review adds race a fence on the previously empty key range.
+    # Every successful write must already be visible when the fence responds.
+    with ThreadPoolExecutor(max_workers=12) as workers:
+        barrier = threading.Barrier(12)
+        def add_review(i):
+            barrier.wait(timeout=8)
+            return send(origin, "externalReviews:add",
+                        {**review_args, "reviewerLabel": f"Fixture race {i}"}, key)
+
+        pending = [workers.submit(add_review, i) for i in range(11)]
+        barrier.wait(timeout=8)
+        assert send(origin, transition, fence_args, key)["value"] == closed
+        fenced_archive = reader.call("externalReviews:operatorArchive", {})["rows"]
+        status = [future.result(timeout=10) for future in pending]
+        commits = sum(response["status"] == "success" for response in status)
+        print(f"Fence race: {commits} committed before the fence; {len(status)-commits} denied.")
+        for response in status:
+            if response["status"] == "error":
+                assert "does not own BigBounce review writes" in str(response)
+            else:
+                assert any(row["_id"] == response["value"] for row in fenced_archive)
+        assert reader.call("externalReviews:operatorArchive", {})["rows"] == fenced_archive
+
+    assert send(origin, transition, fence_args, key)["value"] == closed
+    assert send(origin, transition, {"expectedEpoch": 0, "state": "open"}, key)["status"] == "error"
+    assert send(origin, transition, {"expectedEpoch": 1.5, "state": "open"}, key)["status"] == "error"
+    for path, args in (
+        ("externalReviews:add", review_args),
+        ("externalReviews:upsertByLabelDate", review_args),
+        ("externalReviews:remove", {"id": original["_id"]}),
+        ("papers:upsert", {**paper, "readinessCap": 85}),
+        ("papers:setReadinessCap", {"slug": slug, "cap": 85}),
+        ("papers:setReadinessCap", {"slug": slug, "cap": None}),
+        ("readinessMetrics:recordWave", wave),
+    ):
+        assert_fenced(path, args)
+    assert send(origin, "papers:upsert", metadata, key)["status"] == "success"
+
+    # Roll back only in this disposable backend, where Supabase never owned writes.
+    restore = {"expectedEpoch": 1, "state": "open"}
+    reopened = {"state": "open", "epoch": 2}
+    assert send(origin, transition, restore, key)["value"] == reopened
+    assert send(origin, transition, restore, key)["value"] == reopened
+    assert send(origin, transition, fence_args, key)["status"] == "error"
     assert send(origin, "externalReviews:remove", {"id": original["_id"]}, key)["status"] == "success"
+    print("Transaction fence: private controls, initial-range race, stable fenced audit, exact retry, stale epoch rejection, and reopen passed.")
     print("Loopback Convex write fence: six mutations denied, cap clear denied, reads and unrelated writes preserved, rollback restored writes.")
 
 

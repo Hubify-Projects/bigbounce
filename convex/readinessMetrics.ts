@@ -59,7 +59,7 @@ export const recordWave = mutation({
     seq: v.optional(v.number()),
   },
   handler: async (ctx, args) => {
-    requireConvexReviewWriter();
+    await requireConvexReviewWriter(ctx);
     const seq = args.seq ?? seqFor(args.dateISO);
     const existing = await ctx.db
       .query("readinessMetrics")

@@ -268,21 +268,26 @@ reconciling fresh review ordering first.
 
 ### Convex review write fence
 
-With its setting unset or set to `convex`, the named legacy deployment
-continues to accept review writes. Other values of
-`BIGBOUNCE_REVIEW_WRITE_AUTHORITY` close review additions, updates and
-removals, readiness-cap changes, and wave adjudication. Paper metadata
-updates without a readiness cap and rigor events remain available. The
-public metadata projection and authenticated archive have separate controls.
+Review additions, updates and removals, readiness-cap changes, and wave
+adjudication read the same Convex fence within their write transaction. The
+fence starts open at epoch 0. A privileged internal transition to `fenced`
+advances the epoch. A review transaction that read the old fence can commit
+before the transition or retry against the closed fence. After the fence
+commits, it cannot commit a review write from the old state. Repeating an
+exact transition is safe. A stale epoch cannot change the current state.
 
-Before transferring authority, reconcile any direct review importer and wave
-adjudication caller, including scheduled workflows and operator scripts.
-Stop new legacy operations and let in-flight operations finish. Set the
-legacy fence first, then reconcile the frozen archive, readiness caps and
-wave history. Enable Supabase only after the remaining operator entry
-points are ready and the legacy fence has been verified. After Supabase has
-accepted a write, restoring Convex requires reconciling the changed records
-before reopening it.
+The environment flag `BIGBOUNCE_REVIEW_WRITE_AUTHORITY` remains a separate
+stop control. Unset or `convex` permits a write only when the transactional
+fence is also open. Other flag values deny writes. Paper metadata updates
+without a cap and rigor events remain available.
+
+During an approved operator window, stop legacy automation and confirm the
+transactional fence on the named serving deployment. Reconcile the frozen
+archive, readiness caps and wave history before granting Supabase authority.
+For rollback after Supabase has accepted a write, disable its writer first
+and reconcile those new records before reopening Convex. The fence epoch
+guards against stale operations. It does not attest to cross-provider
+reconciliation or authorize a production transition.
 
 ### Staged wave adjudication and history import
 
