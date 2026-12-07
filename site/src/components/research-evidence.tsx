@@ -7,13 +7,14 @@ type Evidence = {
   table: { caption: string; columns: string[]; rows: string[][] };
   report: string;
   data: string;
+  followUp?: { url: string; label: string };
 };
 
 export function ResearchEvidence({ evidence, heading: Heading }: {
   evidence: Evidence;
   heading: "h4" | "h5";
 }) {
-  const { id, title, result, scope, figure, table, report, data } = evidence;
+  const { id, title, result, scope, figure, table, report, data, followUp } = evidence;
 
   return (
     <section id={id} aria-labelledby={`${id}-title`} style={{ scrollMarginTop: 88 }}>
@@ -37,7 +38,7 @@ export function ResearchEvidence({ evidence, heading: Heading }: {
           </tbody>
         </table>
       </div>
-      <p><a href={report}>Methods and replay</a>{" · "}<a href={data}>Download results</a></p>
+      <p><a href={report}>Methods and replay</a>{" · "}<a href={data}>Download results</a>{followUp && <>{" · "}<a href={followUp.url}>{followUp.label}</a></>}</p>
     </section>
   );
 }
