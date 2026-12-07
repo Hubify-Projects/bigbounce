@@ -1,4 +1,5 @@
 import scalarCutoffEvidence from "@/data/p1a-compact-cutoff-evidence.json";
+import vectorRoutingEvidence from "@/data/p1a-vector-routing-evidence.json";
 import alpMassAngleScan from "@/data/alp-mass-angle-scan-evidence.json";
 import alpFittedRotation from "@/data/alp-fitted-rotation-evidence.json";
 import alpLensingJointEvidence from "@/data/alp-lensing-joint-refit-evidence.json";
@@ -426,7 +427,10 @@ export default async function ResearchPage() {
               </>
             )}
             {track.slug === "track-b" && (
-              <ResearchEvidence evidence={scalarCutoffEvidence} heading="h4" />
+              <>
+                <ResearchEvidence evidence={scalarCutoffEvidence} heading="h4" />
+                <ResearchEvidence evidence={vectorRoutingEvidence} heading="h4" />
+              </>
             )}
             {track.slug === "track-b" && (
               <section id="bianchi-curvature-envelope" aria-labelledby="bianchi-curvature-envelope-title"
