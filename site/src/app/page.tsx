@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
+import desiMatchedEvidence from "@/data/desi-matched-evidence.json";
 import { works, activeWorks, programSummary, ROLE_LABEL } from "@/data/lineup";
 import { ScrollFx } from "@/components/bb/ScrollFx";
 import { FnlExplorer } from "@/components/bb/FnlExplorer";
@@ -13,6 +15,8 @@ export const metadata: Metadata = {
 };
 
 const HERO_LINES = ["Did the universe", "begin with a bang,", "or shrink first", "and bounce back?"];
+
+const desiFeature = desiMatchedEvidence.find((evidence) => evidence.id === "desi-north-south-calibration");
 
 export default function Home() {
   const ranked = activeWorks.filter((w) => w.rank).sort((a, b) => (a.rank ?? 9) - (b.rank ?? 9));
@@ -94,6 +98,35 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {desiFeature && (
+        <section className="bb-tint bb-section" id="featured-result" aria-labelledby="featured-result-title">
+          <div className="bb-wrap bb-instrument">
+            <div>
+              <p className="bb-eyebrow">DESI development mock</p>
+              <h2 className="bb-h2" id="featured-result-title" style={{ marginTop: 16 }}>{desiFeature.title}</h2>
+              <p className="bb-body" style={{ marginTop: 20 }}>{desiFeature.result}</p>
+              <p className="bb-small">{desiFeature.scope}</p>
+              <Link className="bb-btn" data-variant="ghost" href={"/research#" + desiFeature.id}>
+                Open evidence and methods
+              </Link>
+            </div>
+            <figure className="bb-figure">
+              <a className="bb-plate" href={desiFeature.figure.src} aria-label="Open the full-size DESI North and South comparison">
+                <Image
+                  src={desiFeature.figure.src}
+                  width={desiFeature.figure.width}
+                  height={desiFeature.figure.height}
+                  alt={desiFeature.figure.alt}
+                  sizes="(max-width: 900px) 90vw, 40vw"
+                  unoptimized
+                />
+              </a>
+              <figcaption>{desiFeature.table.caption}</figcaption>
+            </figure>
+          </div>
+        </section>
+      )}
 
       {/* Interactive f_NL */}
       <section className="bb-night bb-section">

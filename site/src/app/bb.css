@@ -178,6 +178,7 @@
 .bb-instrument { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 32px; align-items: center; }
 @media (max-width: 900px) { .bb-instrument { grid-template-columns: 1fr; } }
 .bb-range { width: 100%; accent-color: #d6a756; }
+.bb-range--bounce { margin-top: 8px; }
 .bb-svg text { font-family: var(--font-mono-stack); }
 .bb-seg { display: inline-flex; padding: 4px; border-radius: 999px; background: rgba(255,255,255,0.07); gap: 4px; flex-wrap: wrap; }
 .bb-seg button { border: 0; background: transparent; color: inherit; font-size: 13px; padding: 8px 14px; border-radius: 999px; cursor: pointer; opacity: .7; }
