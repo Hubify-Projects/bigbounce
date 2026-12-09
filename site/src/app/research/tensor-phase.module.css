@@ -1,0 +1,86 @@
+.explorer {
+  display: grid;
+  gap: .9rem;
+  padding: 1rem;
+  margin-block: .9rem;
+  background: var(--surface-2);
+  border-radius: .6rem;
+}
+
+.controls,
+.presets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: .6rem 1rem;
+}
+
+.controls label {
+  display: grid;
+  gap: .35rem;
+  min-width: 0;
+  color: var(--text-secondary);
+  font-size: .85rem;
+}
+
+.controls label:first-child {
+  flex: 1 1 12rem;
+  grid-template-columns: 1fr auto;
+}
+
+.controls output,
+.readout dd {
+  font-variant-numeric: tabular-nums;
+}
+
+.controls input {
+  grid-column: 1 / -1;
+  width: 100%;
+  accent-color: var(--accent-ink);
+}
+
+.controls select,
+.presets button {
+  padding: .3rem .65rem;
+  border-radius: .35rem;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+.presets button {
+  font-size: .82rem;
+}
+
+.presets button[aria-pressed="true"] {
+  background: var(--accent-ink);
+  color: var(--surface);
+}
+
+.waveform {
+  margin: 0;
+}
+
+.waveform canvas {
+  display: block;
+  width: 100%;
+  height: 10rem;
+}
+
+.waveform figcaption,
+.readout dt {
+  color: var(--text-secondary);
+  font-size: .8rem;
+}
+
+.readout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr));
+  gap: .55rem;
+  margin: 0;
+}
+
+.readout dd {
+  margin: 0;
+  font-weight: 600;
+}

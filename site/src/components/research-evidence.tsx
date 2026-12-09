@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 type Evidence = {
   id: string;
   title: string;
@@ -12,9 +14,10 @@ type Evidence = {
 
 type Link = { url: string; label: string };
 
-export function ResearchEvidence({ evidence, heading: Heading }: {
+export function ResearchEvidence({ evidence, heading: Heading, children }: {
   evidence: Evidence;
   heading: "h4" | "h5";
+  children?: ReactNode;
 }) {
   const { id, title, result, scope, figure, table, report, data, followUp, references } = evidence;
 
@@ -22,10 +25,10 @@ export function ResearchEvidence({ evidence, heading: Heading }: {
     <section id={id} aria-labelledby={`${id}-title`} style={{ scrollMarginTop: 88 }}>
       <Heading id={`${id}-title`}>{title}</Heading>
       <p>{result}</p>
-      <a href={figure.src} aria-label={`Open the full-size figure for ${title}`}>
+      {children ?? <a href={figure.src} aria-label={`Open the full-size figure for ${title}`}>
         <img src={figure.src} width={figure.width} height={figure.height} alt={figure.alt}
           loading="lazy" style={{ display: "block", width: "100%", height: "auto" }} />
-      </a>
+      </a>}
       <p>{scope}</p>
       <div style={{ overflowX: "auto", maxWidth: "100%" }}>
         <table style={{ width: "100%", fontVariantNumeric: "tabular-nums" }}>
