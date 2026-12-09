@@ -560,6 +560,52 @@
     ]
   },
   {
+    "id": "desi-empirical-paint-noise",
+    "title": "How closely does Gaussian noise match the DESI paint banks?",
+    "result": "At ten banks per batch, resampling gave 16.6% less paint variance than predicted in North and 0.6% more in South. Both comparisons used the Gaussian model matched to the observed correlation.",
+    "scope": "Shell 9 of one released EZmock realization. Each cap uses 40 archived paired banks. The bars show how the estimate shifts when one bank is omitted and both estimates are recomputed. The eight-mock pilot still requires approved inputs.",
+    "figure": {
+      "src": "/images/desi-empirical-paint-noise.png",
+      "alt": "At ten and twenty banks per batch, North resampled variance is below the Gaussian prediction and South is close to it. Lines show the range after deleting a single bank and recomputing both estimates.",
+      "width": 1440,
+      "height": 792
+    },
+    "table": {
+      "caption": "Resampled variance relative to the matched Gaussian variance. A ratio of 1 means the two estimates agree.",
+      "columns": [
+        "Footprint",
+        "10 banks",
+        "20 banks"
+      ],
+      "rows": [
+        [
+          "North",
+          "0.834",
+          "0.851"
+        ],
+        [
+          "South",
+          "1.006",
+          "0.949"
+        ]
+      ]
+    },
+    "references": [
+      {
+        "url": "https://github.com/houstongolden/bigbounce/blob/3be89bb0a0bce1a8af1d774c62da5ea827837239/research/desi-cross-footprint-budget-20261206/independent-repeat-power/correlation-calibration/blind-intake/EMPIRICAL-PAINT-NOISE.md",
+        "label": "Methods and sensitivity checks"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/houstongolden/bigbounce/3be89bb0a0bce1a8af1d774c62da5ea827837239/research/desi-cross-footprint-budget-20261206/independent-repeat-power/correlation-calibration/blind-intake/empirical-paint-noise.json",
+        "label": "Numerical results"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/houstongolden/bigbounce/3be89bb0a0bce1a8af1d774c62da5ea827837239/research/desi-cross-footprint-budget-20261206/independent-repeat-power/correlation-calibration/blind-intake/empirical_paint_noise.py",
+        "label": "Replay code"
+      }
+    ]
+  },
+  {
     "id": "desi-south-public-tranche",
     "title": "Forty repeat banks calibrate DESI’s public South benchmark",
     "result": "All 40 paired paint banks were verified on one fixed public EZmock 1 in the high-latitude South Galactic Cap. The shell 9 paired correlation was 0.84008. The standard deviation ratio for 48/24 versus 32/32 was 0.89394.",
