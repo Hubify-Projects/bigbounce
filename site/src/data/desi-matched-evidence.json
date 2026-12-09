@@ -505,6 +505,61 @@
     ]
   },
   {
+    "id": "desi-north-south-calibration",
+    "title": "DESI repeat paints leave 32/32 as the reference",
+    "result": "In shell 9, the 48/24-to-32/32 standard deviation ratio was 1.010 in the North and 0.894 in the South. Both 95% intervals cross the 1.05 planning benchmark.",
+    "scope": "Each cap uses 40 verified paint banks on fixed public EZmock 1. The exploratory North/South ratio of ratios includes equality. Independent mock transfer remains open.",
+    "figure": {
+      "src": "/images/desi-cap-comparison.png",
+      "width": 1800,
+      "height": 1200,
+      "alt": "Shell 9 interval plot. Both caps cross the 1.05 planning benchmark, and the exploratory North/South ratio-of-ratios interval crosses 1.00."
+    },
+    "table": {
+      "caption": "Shell 9 estimates and 95% percentile intervals on one mock.",
+      "columns": [
+        "Measure",
+        "Estimate",
+        "95% interval"
+      ],
+      "rows": [
+        [
+          "North SD ratio",
+          "1.010",
+          "[0.850, 1.180]"
+        ],
+        [
+          "South SD ratio",
+          "0.894",
+          "[0.760, 1.060]"
+        ],
+        [
+          "North/South ratio of ratios",
+          "1.130",
+          "[0.890, 1.421]"
+        ]
+      ]
+    },
+    "references": [
+      {
+        "url": "https://github.com/houstongolden/bigbounce/blob/15b0ace8708e6e92eab806bfa21f848c46a2352d/research/desi-cross-footprint-budget-20261206/independent-repeat-power/correlation-calibration/north-tranche/REPORT.md",
+        "label": "Verified North report"
+      },
+      {
+        "url": "https://github.com/houstongolden/bigbounce/blob/15b0ace8708e6e92eab806bfa21f848c46a2352d/research/desi-cross-footprint-budget-20261206/independent-repeat-power/correlation-calibration/north-tranche/CAP-CONTRAST.md",
+        "label": "Exploratory cap contrast"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/houstongolden/bigbounce/15b0ace8708e6e92eab806bfa21f848c46a2352d/research/desi-cross-footprint-budget-20261206/independent-repeat-power/correlation-calibration/north-tranche/cap-comparison.png",
+        "label": "Download the figure"
+      },
+      {
+        "url": "https://github.com/houstongolden/bigbounce/blob/15b0ace8708e6e92eab806bfa21f848c46a2352d/research/desi-cross-footprint-budget-20261206/independent-repeat-power/correlation-calibration/north-tranche/plot-cap-comparison.py",
+        "label": "Plotting code"
+      }
+    ]
+  },
+  {
     "id": "desi-south-public-tranche",
     "title": "Forty repeat banks calibrate DESI’s public South benchmark",
     "result": "All 40 paired paint banks were verified on one fixed public EZmock 1 in the high-latitude South Galactic Cap. The shell 9 paired correlation was 0.84008. The standard deviation ratio for 48/24 versus 32/32 was 0.89394.",
