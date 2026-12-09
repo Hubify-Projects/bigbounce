@@ -11,6 +11,8 @@ import alpRadiationEvidence from "@/data/alp-radiation-evidence.json";
 import cmbWeightEvidence from "@/data/cmb-weight-evidence.json";
 import { ResearchEvidence } from "@/components/research-evidence";
 import desiMatchedEvidence from "@/data/desi-matched-evidence.json";
+import dhostStabilityEvidence from "@/data/dhost-stability-evidence.json";
+import dhostStyles from "./dhost-exhibits.module.css";
 import type { Metadata } from "next";
 import { Band, PageHeader, EvidenceChip, RowList } from "@/components/primitives";
 import { MathText } from "@/components/MathText";
@@ -81,6 +83,13 @@ export default async function ResearchPage() {
                 }))}
               />
             </div>
+            {track.slug === "track-a" && (
+              <div className={dhostStyles.exhibits}>
+                {dhostStabilityEvidence.map((evidence) => (
+                  <ResearchEvidence key={evidence.id} evidence={evidence} heading="h4" />
+                ))}
+              </div>
+            )}
             {track.slug === "track-a" && (
               <figure id="curvaton-decay" style={{ margin: "24px 0", maxWidth: "70ch" }}>
                 <h4>When does curvaton decay change the predicted sign?</h4>
