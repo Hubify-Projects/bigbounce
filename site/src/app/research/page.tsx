@@ -17,6 +17,7 @@ import tensorPhase from "@/data/dhost-tensor-phase.json";
 import { TensorPhaseExplorer } from "./tensor-phase-explorer";
 import { retardedEvidence, retardedWindows } from "./retarded-evidence";
 import { RetardedWindowExplorer } from "./retarded-window-explorer";
+import { entrySliceEvidence } from "./entry-slice-evidence";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Band, PageHeader, EvidenceChip, RowList } from "@/components/primitives";
@@ -132,6 +133,12 @@ export default async function ResearchPage() {
                   <RetardedWindowExplorer windows={retardedWindows} />
                   <a href={retardedEvidence.figure.src} aria-label="Open the full-size curvature source figure">
                     <Image {...retardedEvidence.figure} unoptimized loading="lazy"
+                      style={{ display: "block", width: "100%", height: "auto" }} />
+                  </a>
+                </ResearchEvidence>
+                <ResearchEvidence evidence={entrySliceEvidence} heading="h4">
+                  <a href={entrySliceEvidence.figure.src} aria-label="Open the full-size preparation figure">
+                    <Image {...entrySliceEvidence.figure} unoptimized loading="lazy"
                       style={{ display: "block", width: "100%", height: "auto" }} />
                   </a>
                 </ResearchEvidence>

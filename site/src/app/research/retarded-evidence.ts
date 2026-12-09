@@ -40,5 +40,6 @@ export const retardedEvidence = {
     { url: pinned + "TENSOR-RETARDED-BUDGET.md", label: "Derivation and checks" },
     { url: pinned + "tensor-retarded-budget.json", label: "Exact numerical records" },
     { url: pinned + "tensor_retarded_budget.py", label: "Replay code" },
+    { url: "#dhost-preparation-slice", label: "How the preparation slice changes the result" },
   ],
 };
