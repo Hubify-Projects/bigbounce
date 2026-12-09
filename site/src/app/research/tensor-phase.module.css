@@ -84,3 +84,16 @@
   margin: 0;
   font-weight: 600;
 }
+
+.controls .windowLabel:first-child {
+  flex: 0 1 auto;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.windowReadout {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.windowName {
+  text-transform: capitalize;
+}
