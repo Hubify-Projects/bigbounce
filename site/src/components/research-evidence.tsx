@@ -35,8 +35,8 @@ export function ResearchEvidence({ evidence, heading: Heading, children }: {
           <caption>{table.caption}</caption>
           <thead><tr>{table.columns.map((column) => <th key={column} scope="col">{column}</th>)}</tr></thead>
           <tbody>
-            {table.rows.map(([label, ...values]) => (
-              <tr key={label}><th scope="row">{label}</th>
+            {table.rows.map(([label, ...values], index) => (
+              <tr key={`${label}:${index}`}><th scope="row">{label}</th>
                 {values.map((value, index) => <td key={table.columns[index + 1]}>{value}</td>)}
               </tr>
             ))}
