@@ -21,6 +21,7 @@ import { entrySliceEvidence } from "./entry-slice-evidence";
 import { stateTransportEvidence } from "./state-transport-evidence";
 import { smoothBridgeEvidence } from "./smooth-bridge-evidence";
 import { cubicPreparationEvidence } from "./cubic-preparation-evidence";
+import { cubicBoundaryEvidence } from "./cubic-boundary-evidence";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Band, PageHeader, EvidenceChip, RowList } from "@/components/primitives";
@@ -163,6 +164,7 @@ export default async function ResearchPage() {
                       style={{ display: "block", width: "100%", height: "auto" }} />
                   </a>
                 </ResearchEvidence>
+                <ResearchEvidence evidence={cubicBoundaryEvidence} heading="h4" />
               </div>
             )}
             {track.slug === "track-a" && (
