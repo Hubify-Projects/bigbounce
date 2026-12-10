@@ -20,6 +20,7 @@ import { RetardedWindowExplorer } from "./retarded-window-explorer";
 import { entrySliceEvidence } from "./entry-slice-evidence";
 import { stateTransportEvidence } from "./state-transport-evidence";
 import { smoothBridgeEvidence } from "./smooth-bridge-evidence";
+import { cubicPreparationEvidence } from "./cubic-preparation-evidence";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Band, PageHeader, EvidenceChip, RowList } from "@/components/primitives";
@@ -153,6 +154,12 @@ export default async function ResearchPage() {
                 <ResearchEvidence evidence={smoothBridgeEvidence} heading="h4">
                   <a href={smoothBridgeEvidence.figure.src} aria-label="Open the full-size smooth exterior figure">
                     <Image {...smoothBridgeEvidence.figure} unoptimized loading="lazy"
+                      style={{ display: "block", width: "100%", height: "auto" }} />
+                  </a>
+                </ResearchEvidence>
+                <ResearchEvidence evidence={cubicPreparationEvidence} heading="h4">
+                  <a href={cubicPreparationEvidence.figure.src} aria-label="Open the full-size cubic preparation figure">
+                    <Image {...cubicPreparationEvidence.figure} unoptimized loading="lazy"
                       style={{ display: "block", width: "100%", height: "auto" }} />
                   </a>
                 </ResearchEvidence>
