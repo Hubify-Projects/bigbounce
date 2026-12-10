@@ -27,7 +27,7 @@ export default function DressedPhasePage() {
         </header>
         <figure style={{ margin: 0 }}>
           <a href={picture} aria-label="Open the full-size phase comparison figure">
-            <Image src={picture} alt="Phase curves at wavelength ratios 0.80 and 0.82. The dressed curves nearly overlap at the two start clocks. Lower panels resolve their signed differences."
+            <Image src={picture} alt="Phase curves at wavenumber ratios 0.80 and 0.82. The dressed curves nearly overlap at the two start clocks. Lower panels resolve their signed differences."
               width={1836} height={1020} priority unoptimized style={{ display: "block", width: "100%", height: "auto", borderRadius: 12 }} />
           </a>
           <figcaption className="bb-small" style={{ marginTop: ".75rem" }}>Diamonds mark held-out integrations. Solid points mark the fitted zero at the earlier start.</figcaption>
