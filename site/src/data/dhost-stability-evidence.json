@@ -1,0 +1,94 @@
+[
+  {
+    "id": "dhost-oblique-stability",
+    "title": "A correction that passed along the axis fails at an angle",
+    "result": "With 1% incoming shear, the mixed DHOST correction first develops a negative squared characteristic speed at an incoming angle near 63.1°. Perpendicular to the shear axis its minimum is −0.00801. The cubic correction remains positive across the sampled angles.",
+    "scope": "These are directional tests on one reconstructed Case 1 background. The 80 finite-wavelength transfers cross the constraint zero regularly. The strength of any growth below the effective-theory cutoff remains open.",
+    "figure": {
+      "src": "/images/oblique-stability.png",
+      "width": 1760,
+      "height": 752,
+      "alt": "Mixed correction crosses zero near 63.1 degrees. The cubic correction stays positive at the sampled angles.",
+      "sha256": "3cff3733c49ae399c677fd642dffd0615f11392215c734b112ce1adc0094f921"
+    },
+    "table": {
+      "caption": "Perpendicular propagation with 1% incoming shear.",
+      "columns": [
+        "Correction",
+        "Minimum squared characteristic speed"
+      ],
+      "rows": [
+        [
+          "Mixed",
+          "−0.00801"
+        ],
+        [
+          "Cubic",
+          "+0.36012"
+        ]
+      ]
+    },
+    "references": [
+      {
+        "url": "https://github.com/houstongolden/bigbounce/blob/c29689b8145e7dc892ce9c5d78cb344b91f7f450/research/stewards_validation/bianchi-dhost-axial/OBLIQUE-STABILITY.md",
+        "label": "Derivation and reproduction commands"
+      },
+      {
+        "url": "https://github.com/houstongolden/bigbounce/blob/c29689b8145e7dc892ce9c5d78cb344b91f7f450/research/stewards_validation/bianchi-dhost-axial/directional-boundary.json",
+        "label": "Directional numerical results"
+      },
+      {
+        "url": "https://github.com/houstongolden/bigbounce/blob/c29689b8145e7dc892ce9c5d78cb344b91f7f450/research/stewards_validation/bianchi-dhost-axial/oblique-results.json",
+        "label": "Finite-wavelength transfer matrices"
+      }
+    ]
+  },
+  {
+    "id": "dhost-cutoff-matching",
+    "title": "The cubic branch has only a brief contraction",
+    "result": "Following the same reconstructed trajectory backward gives only 0.01518 e-folds of contraction before the bounce. The largest tested mode fails the local adiabatic frequency check at the internal contracting entry.",
+    "scope": "The short contraction applies to this trajectory. The estimated scattering threshold belongs to a fixed-metric scalar truncation. A physical cutoff and a matched observable spectrum for the full theory remain open.",
+    "figure": {
+      "src": "/images/cutoff-branch-audit.png",
+      "width": 1840,
+      "height": 784,
+      "alt": "The mean expansion rate reverses sign at an earlier turnaround. The entry frequency drift is large at the largest tested wavenumber.",
+      "sha256": "2fbffbca74aad78e5c1b1cff2e5d073cc5910a30b16adaf368a7a55d56f1660d"
+    },
+    "table": {
+      "caption": "Cubic reconstruction with 1% incoming shear.",
+      "columns": [
+        "Diagnostic",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Turnaround field value",
+          "-0.356000"
+        ],
+        [
+          "Connected contraction (e-folds)",
+          "0.01518"
+        ],
+        [
+          "Axial entry frequency drift at the largest tested wavenumber",
+          "723,000"
+        ]
+      ]
+    },
+    "references": [
+      {
+        "url": "https://github.com/houstongolden/bigbounce/blob/6f74aa8d4a353edbe6aa898328ec0c9a56229d73/research/stewards_validation/bianchi-dhost-axial/CUTOFF-AND-MATCHING.md",
+        "label": "Cutoff and initial-state analysis"
+      },
+      {
+        "url": "https://github.com/houstongolden/bigbounce/blob/6f74aa8d4a353edbe6aa898328ec0c9a56229d73/research/stewards_validation/bianchi-dhost-axial/branch-extension-results.json",
+        "label": "Backward extension and solver checks"
+      },
+      {
+        "url": "https://github.com/houstongolden/bigbounce/blob/6f74aa8d4a353edbe6aa898328ec0c9a56229d73/research/stewards_validation/bianchi-dhost-axial/cutoff-audit-results.json",
+        "label": "Frequency and scattering diagnostics"
+      }
+    ]
+  }
+]
