@@ -19,6 +19,7 @@ import { retardedEvidence, retardedWindows } from "./retarded-evidence";
 import { RetardedWindowExplorer } from "./retarded-window-explorer";
 import { entrySliceEvidence } from "./entry-slice-evidence";
 import { stateTransportEvidence } from "./state-transport-evidence";
+import { smoothBridgeEvidence } from "./smooth-bridge-evidence";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Band, PageHeader, EvidenceChip, RowList } from "@/components/primitives";
@@ -146,6 +147,12 @@ export default async function ResearchPage() {
                 <ResearchEvidence evidence={stateTransportEvidence} heading="h4">
                   <a href={stateTransportEvidence.figure.src} aria-label="Open the full-size state transport figure">
                     <Image {...stateTransportEvidence.figure} unoptimized loading="lazy"
+                      style={{ display: "block", width: "100%", height: "auto" }} />
+                  </a>
+                </ResearchEvidence>
+                <ResearchEvidence evidence={smoothBridgeEvidence} heading="h4">
+                  <a href={smoothBridgeEvidence.figure.src} aria-label="Open the full-size smooth exterior figure">
+                    <Image {...smoothBridgeEvidence.figure} unoptimized loading="lazy"
                       style={{ display: "block", width: "100%", height: "auto" }} />
                   </a>
                 </ResearchEvidence>
