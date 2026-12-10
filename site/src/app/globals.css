@@ -3326,6 +3326,37 @@ code {
   color: var(--ink) !important;
   text-decoration: none !important;
   flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+}
+
+.topbar-bounce-mark {
+  width: 1.55rem;
+  height: 1.55rem;
+  position: relative;
+  flex: none;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+
+.topbar-bounce-mark::before,
+.topbar-bounce-mark::after {
+  content: "";
+  position: absolute;
+  inset-inline: .22rem;
+  height: .33rem;
+  border-radius: 50%;
+}
+
+.topbar-bounce-mark::before {
+  top: .31rem;
+  border-bottom: 1.5px solid currentColor;
+}
+
+.topbar-bounce-mark::after {
+  bottom: .31rem;
+  border-top: 1.5px solid currentColor;
 }
 
 .topbar-nav {
