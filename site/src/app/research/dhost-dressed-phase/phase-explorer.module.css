@@ -9,7 +9,7 @@
 }
 
 .controls, .readings { display: grid; gap: .75rem 1rem; }
-.controls { grid-template-columns: minmax(8rem, auto) minmax(0, 1fr); }
+.controls { grid-template-columns: minmax(8rem, auto) minmax(8rem, auto) minmax(0, 1fr); }
 .field { display: grid; gap: .4rem; align-content: center; font-size: .9rem; }
 .field label { display: flex; justify-content: space-between; gap: .5rem; }
 .field select, .field input { width: 100%; min-height: 2rem; color: var(--text); accent-color: var(--accent); }
@@ -34,9 +34,16 @@
 .heading::after { display: none; }
 .measurements { width: 100%; font-variant-numeric: tabular-nums; margin-top: .75rem; }
 .measurements th:not(:first-child), .measurements td { text-align: right; }
+.exactSection { display: grid; gap: 1rem; scroll-margin-top: 6rem; }
+.exactSection > p { max-width: 72ch; margin: 0; }
+.tensorFigure { display: block; max-width: 100%; height: auto; border-radius: 12px; }
+.artifactLinks { display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; }
 
 @media (max-width: 540px) {
-  .controls { grid-template-columns: 1fr; }
+  .controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .phaseField { grid-column: 1 / -1; }
   .readings { grid-template-columns: 1fr; }
   .readings div { display: flex; justify-content: space-between; align-items: baseline; gap: .6rem; }
+  .measurements { font-size: .82rem; table-layout: fixed; }
+  .measurements th, .measurements td { padding-inline: .35rem; }
 }
