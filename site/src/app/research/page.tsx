@@ -11,13 +11,49 @@ import alpRadiationEvidence from "@/data/alp-radiation-evidence.json";
 import cmbWeightEvidence from "@/data/cmb-weight-evidence.json";
 import { ResearchEvidence } from "@/components/research-evidence";
 import desiMatchedEvidence from "@/data/desi-matched-evidence.json";
+import dhostStabilityEvidence from "@/data/dhost-stability-evidence.json";
+import dhostStyles from "./dhost-exhibits.module.css";
+import tensorPhase from "@/data/dhost-tensor-phase.json";
+import { TensorPhaseExplorer } from "./tensor-phase-explorer";
+import { retardedEvidence, retardedWindows } from "./retarded-evidence";
+import { RetardedWindowExplorer } from "./retarded-window-explorer";
+import { entrySliceEvidence } from "./entry-slice-evidence";
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Band, PageHeader, EvidenceChip, RowList } from "@/components/primitives";
 import { MathText } from "@/components/MathText";
 import { tracks, contributions } from "@/data/tracks";
 import { getPaperBySlug } from "@/data/papers";
 import { getLivePapers, displayVersion } from "@/lib/livePapers";
 import { CONTRIBUTION_TYPE_LABEL, CONTRIBUTION_TYPE_HINT } from "@/lib/contributionTypes";
+
+const phaseSource =
+  "https://github.com/houstongolden/bigbounce/blob/b530c2fde79dc01bdbb6f9babc484b80b4a7dc8b/research/stewards_validation/bianchi-dhost-axial/";
+const phaseEvidence = {
+  id: "dhost-tensor-phase",
+  title: "When does the tensor correction cancel at an antinode?",
+  result: "On the cubic DHOST branch with 1% incoming shear, the outgoing fundamental and third harmonic nearly cancel at an antinode for displacement-only input. For velocity-only input they reinforce, even at the same initial quadratic energy.",
+  scope: "At incoming K / |H| = 0.50, velocity-only input gives an antinode correction of +1.6747e−10 per cubed reference amplitude with zero incoming cubic canonical momentum. Setting the incoming cubic coordinate velocity to zero instead gives −1.0874e−8. These are finite-time standing-wave responses on this background. A physical scattering cutoff remains open.",
+  figure: {
+    src: "/images/dhost-tensor-phase.png",
+    width: 1440,
+    height: 1584,
+    alt: "The two outgoing harmonics nearly cancel over much of the phase range. The remaining antinode correction peaks away from zero phase.",
+  },
+  table: {
+    caption: "Largest outgoing antinode correction across incoming phases at fixed quadratic energy.",
+    columns: ["Incoming K / |H|", "Phase θ / π", "Absolute correction"],
+    rows: tensorPhase.cases.map(({entry_ratio, outgoing_antinode_maximum: best}) => [
+      entry_ratio.toFixed(2), best.theta_over_pi.toFixed(5), Math.abs(best.coefficient).toExponential(4),
+    ]),
+  },
+  references: [
+    { url: "/images/dhost-tensor-phase.png", label: "Full phase-scan figure" },
+    { url: phaseSource + "TENSOR-PHASE-SCAN.md", label: "Derivation and boundary conditions" },
+    { url: phaseSource + "tensor-phase-scan.json", label: "Numerical records" },
+    { url: phaseSource + "tensor_phase_scan.py", label: "Replay code" },
+  ],
+};
 
 export const metadata: Metadata = {
   title: "Research",
@@ -81,6 +117,33 @@ export default async function ResearchPage() {
                 }))}
               />
             </div>
+            {track.slug === "track-a" && (
+              <div className={dhostStyles.exhibits}>
+                {dhostStabilityEvidence.map((evidence) => (
+                  <ResearchEvidence key={evidence.id} evidence={evidence} heading="h4" />
+                ))}
+                <ResearchEvidence evidence={phaseEvidence} heading="h4">
+                  <TensorPhaseExplorer cases={tensorPhase.cases.map(({ entry_ratio, coefficients, max_interpolation_error }) => ({
+                    entry_ratio,
+                    antinodeDisplayFloor: max_interpolation_error[0] + max_interpolation_error[1],
+                    coefficients: coefficients.map(row => row.slice(0, 2)),
+                  }))} />
+                </ResearchEvidence>
+                <ResearchEvidence evidence={retardedEvidence} heading="h4">
+                  <RetardedWindowExplorer windows={retardedWindows} />
+                  <a href={retardedEvidence.figure.src} aria-label="Open the full-size curvature source figure">
+                    <Image {...retardedEvidence.figure} unoptimized loading="lazy"
+                      style={{ display: "block", width: "100%", height: "auto" }} />
+                  </a>
+                </ResearchEvidence>
+                <ResearchEvidence evidence={entrySliceEvidence} heading="h4">
+                  <a href={entrySliceEvidence.figure.src} aria-label="Open the full-size preparation figure">
+                    <Image {...entrySliceEvidence.figure} unoptimized loading="lazy"
+                      style={{ display: "block", width: "100%", height: "auto" }} />
+                  </a>
+                </ResearchEvidence>
+              </div>
+            )}
             {track.slug === "track-a" && (
               <figure id="curvaton-decay" style={{ margin: "24px 0", maxWidth: "70ch" }}>
                 <h4>When does curvaton decay change the predicted sign?</h4>
