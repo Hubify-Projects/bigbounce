@@ -5,7 +5,7 @@ import { useState } from "react";
 import { bridgeScaleFigures } from "./bridge-scale-evidence";
 import styles from "./dhost-exhibits.module.css";
 
-const views = ["bounce", "crossings"] as const;
+const views = ["bounce", "crossings", "shear"] as const;
 
 export function BridgeScaleFigure() {
   const [view, setView] = useState<(typeof views)[number]>("bounce");

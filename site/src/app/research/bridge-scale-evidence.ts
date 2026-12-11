@@ -28,6 +28,7 @@ export const bridgeScaleEvidence = {
 };
 
 const coupledRevision = "1a6fc3d7ccf0065e92c34f8d4b080b0d9263cffe";
+const shearRevision = "df45099ccd74a2c7c1643be994245e4d928d62ec";
 export const bridgeScaleFigures = {
   bounce: {
     label: "Full bounce",
@@ -44,5 +45,17 @@ export const bridgeScaleFigures = {
     caption: "The fastest sampled coupled mode at the third harmonic stayed below 0.336 times the curvature scale in both scans. This comparison uses the principal frequencies, which come from the gradient terms.",
     report: `https://github.com/houstongolden/bigbounce/blob/${coupledRevision}/${archive}/COUPLED.md`,
     data: `https://raw.githubusercontent.com/houstongolden/bigbounce/${coupledRevision}/${archive}/local-scattering-window-receipt.json`,
+  },
+  shear: {
+    label: "Shear",
+    figure: {
+      src: "/images/dhost-bridge-crossing-shear.png",
+      width: 1280,
+      height: 1152,
+      alt: "The shear term dominates the local scalar response near both roots. The lapse partly offsets the shear near the outgoing root.",
+    },
+    caption: "At the two roots of the isolated scalar gradient, the measured field-clock response is dominated by shear. The lapse contribution partially offsets it. The full coupled cutoff remains open.",
+    report: `https://github.com/houstongolden/bigbounce/blob/${shearRevision}/${archive}/COUPLED.md`,
+    data: `https://raw.githubusercontent.com/houstongolden/bigbounce/${shearRevision}/${archive}/crossing-shear-receipt.json`,
   },
 };
