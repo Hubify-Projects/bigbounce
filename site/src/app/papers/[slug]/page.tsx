@@ -31,6 +31,9 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 const P2_CALIBRATION_SOURCE =
   "https://github.com/Hubify-Projects/bigbounce/blob/398923bfea8f1a472851dde0db3817b73774b3a0/project-context/peer-reviews/pre-review-checks/paper-2_response_calibration";
 const P2_CALIBRATION_FIGURE = "/research/paper-2/response-calibration.png";
+const P2_CAMELS_SOURCE =
+  "https://github.com/Hubify-Projects/bigbounce/blob/17181f915bc7a1d36b67b562c664e938a757ab48/project-context/peer-reviews/pre-review-checks/camels-abundance-control/README.md";
+const P2_CAMELS_FIGURE = "/research/paper-2/camels-step-sensitivity.png";
 
 const SOURCE_LABEL = { supabase: "Supabase", convex: "Convex (legacy)", snapshot: "Snapshot" } as const;
 
@@ -244,6 +247,50 @@ export default async function PaperReader({ params }: { params: Params }) {
                 </a>
                 <a className="bb-btn" data-variant="ghost" href={`${P2_CALIBRATION_SOURCE}.json`}>
                   Figure data
+                </a>
+              </div>
+              <h3 id="camels" className="bb-h3" style={{ marginTop: 36 }}>
+                Galaxy response changes with the simulation and the step
+              </h3>
+              <p className="bb-body">
+                In a fixed-seed CAMELS comparison at redshift zero, widening the amplitude step
+                raised the IllustrisTNG response by 81% and 56% at the two usable stellar-mass cuts.
+                SIMBA rose by 13% and 57%. Each estimate uses one simulation box per amplitude and
+                model.
+              </p>
+              <figure className="bb-figure" style={{ marginTop: 20 }}>
+                <a className="bb-plate" href={P2_CAMELS_FIGURE} target="_blank" rel="noreferrer"
+                   aria-label="Open full-size CAMELS response chart">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={P2_CAMELS_FIGURE}
+                    alt="Galaxy counts across five amplitudes and the narrow-to-wide response at two stellar-mass cuts, comparing IllustrisTNG with SIMBA."
+                    width={1980}
+                    height={810}
+                    loading="lazy"
+                  />
+                </a>
+                <figcaption>
+                  Left, counts relative to the σ<sub>8</sub> = 0.8 catalog. Right, response
+                  b<sub>φ</sub> from the 0.7–0.9 amplitude pair (open) and the 0.6–1.0 pair (filled).
+                  The 10<sup>11</sup> M<sub>☉</sub>/h selection had fewer than 20 objects at the
+                  endpoints in both suites and is excluded.
+                </figcaption>
+              </figure>
+              <dl className="bb-dl" aria-label="CAMELS response from narrow to wide amplitude step"
+                  style={{ marginTop: 20 }}>
+                <dt>IllustrisTNG · 10<sup>9</sup> M<sub>☉</sub>/h</dt><dd>0.713 → 1.288</dd>
+                <dt>SIMBA · 10<sup>9</sup> M<sub>☉</sub>/h</dt><dd>0.816 → 0.926</dd>
+                <dt>IllustrisTNG · 10<sup>10</sup> M<sub>☉</sub>/h</dt><dd>1.847 → 2.884</dd>
+                <dt>SIMBA · 10<sup>10</sup> M<sub>☉</sub>/h</dt><dd>0.955 → 1.500</dd>
+              </dl>
+              <p className="bb-body" style={{ marginTop: 16 }}>
+                Independent seeds, survey-matched galaxy selections and a covariance estimate are
+                still needed to calibrate the Paper 2 forecast.
+              </p>
+              <div className="bb-row" style={{ marginTop: 16 }}>
+                <a className="bb-btn" data-variant="ghost" href={P2_CAMELS_SOURCE}>
+                  CAMELS methods, counts and replay
                 </a>
               </div>
             </section>
