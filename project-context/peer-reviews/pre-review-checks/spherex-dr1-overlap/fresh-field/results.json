@@ -1,0 +1,170 @@
+{
+  "requested": 4,
+  "tables_available": 4,
+  "results": [
+    {
+      "tile": 20714,
+      "targetid": "39627887954888877",
+      "path": "tile-20714-39627887954888877.tbl",
+      "bytes": 87402,
+      "sha256": "663533ac1fb556ad8ac28fc01660bc75c37d7cbb7ecab5e0a363478fdc947d2a",
+      "rows": 337,
+      "by_collection": {
+        "dr1": 226,
+        "qr3": 111
+      },
+      "dr1_rows": 226,
+      "usable_rows": 161,
+      "usable_detectors": 6,
+      "detectors": {
+        "1": {
+          "rows": 38,
+          "usable": 33
+        },
+        "2": {
+          "rows": 39,
+          "usable": 32
+        },
+        "3": {
+          "rows": 36,
+          "usable": 24
+        },
+        "4": {
+          "rows": 38,
+          "usable": 34
+        },
+        "5": {
+          "rows": 39,
+          "usable": 20
+        },
+        "6": {
+          "rows": 36,
+          "usable": 18
+        }
+      }
+    },
+    {
+      "tile": 20714,
+      "targetid": "39627875892073681",
+      "path": "tile-20714-39627875892073681.tbl",
+      "bytes": 90827,
+      "sha256": "12351b029117353ee8546b1d0578b80f6fb7def8e8128a8faa713142f54546e8",
+      "rows": 349,
+      "by_collection": {
+        "dr1": 230,
+        "qr3": 119
+      },
+      "dr1_rows": 230,
+      "usable_rows": 174,
+      "usable_detectors": 6,
+      "detectors": {
+        "1": {
+          "rows": 39,
+          "usable": 29
+        },
+        "2": {
+          "rows": 39,
+          "usable": 29
+        },
+        "3": {
+          "rows": 37,
+          "usable": 27
+        },
+        "4": {
+          "rows": 39,
+          "usable": 30
+        },
+        "5": {
+          "rows": 39,
+          "usable": 35
+        },
+        "6": {
+          "rows": 37,
+          "usable": 24
+        }
+      }
+    },
+    {
+      "tile": 24634,
+      "targetid": "39627811417230604",
+      "path": "tile-24634-39627811417230604.tbl",
+      "bytes": 62266,
+      "sha256": "0e61f4d5a526dfecf5beabac1cd2c99a1ef590513ab137aa1e2d04d24db602b8",
+      "rows": 236,
+      "by_collection": {
+        "dr1": 228,
+        "qr3": 8
+      },
+      "dr1_rows": 228,
+      "usable_rows": 182,
+      "usable_detectors": 6,
+      "detectors": {
+        "1": {
+          "rows": 34,
+          "usable": 30
+        },
+        "2": {
+          "rows": 37,
+          "usable": 30
+        },
+        "3": {
+          "rows": 42,
+          "usable": 36
+        },
+        "4": {
+          "rows": 36,
+          "usable": 29
+        },
+        "5": {
+          "rows": 37,
+          "usable": 25
+        },
+        "6": {
+          "rows": 42,
+          "usable": 32
+        }
+      }
+    },
+    {
+      "tile": 24634,
+      "targetid": "39627817469608474",
+      "path": "tile-24634-39627817469608474.tbl",
+      "bytes": 58414,
+      "sha256": "4c657bcd5a06d81c1da564e473bc89558930737749bc29163d47144d9bae9eeb",
+      "rows": 222,
+      "by_collection": {
+        "dr1": 210,
+        "qr3": 12
+      },
+      "dr1_rows": 210,
+      "usable_rows": 75,
+      "usable_detectors": 6,
+      "detectors": {
+        "1": {
+          "rows": 29,
+          "usable": 25
+        },
+        "2": {
+          "rows": 35,
+          "usable": 6
+        },
+        "3": {
+          "rows": 41,
+          "usable": 5
+        },
+        "4": {
+          "rows": 29,
+          "usable": 10
+        },
+        "5": {
+          "rows": 35,
+          "usable": 13
+        },
+        "6": {
+          "rows": 41,
+          "usable": 16
+        }
+      }
+    }
+  ]
+}

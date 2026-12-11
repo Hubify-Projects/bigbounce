@@ -1,0 +1,4790 @@
+[
+  {
+    "detector": 1,
+    "targetid": "39627887954888877",
+    "position_deg": [
+      "34.87840457786842",
+      "4.146366606041503"
+    ],
+    "wavelength_um": 0.909478,
+    "median_um": 0.90594142,
+    "publisher_did": "ivo://irsa.ipac/spherex_dr1?2025W30_1B_0477_4/D1",
+    "filename": "fresh-field-detector-1.fits",
+    "url": "https://irsa.ipac.caltech.edu/ibe/data/spherex/dr1/level2/2025W30_1B/l2b-v27-2026-220/1/level2_2025W30_1B_0477_4D1_spx_l2b-v27-2026-220.fits?center=34.87840457786842%2C4.146366606041503&size=0.02",
+    "fits_sha256": "dd7d7c7d9ede34e72d99ab4d9b4996cb4e54c6f4c5135571aed554293559d41d",
+    "bytes": 3954240,
+    "usable_pixels": 140,
+    "summary": {
+      "constant": [
+        {
+          "radius": 0,
+          "passes": 0,
+          "directions": 1,
+          "max_abs_fraction": 1.0
+        },
+        {
+          "radius": 0.5,
+          "passes": 0,
+          "directions": 8,
+          "max_abs_fraction": 1.0438996486705903
+        },
+        {
+          "radius": 1,
+          "passes": 0,
+          "directions": 8,
+          "max_abs_fraction": 0.49395799771667354
+        },
+        {
+          "radius": 1.5,
+          "passes": 0,
+          "directions": 8,
+          "max_abs_fraction": 0.1262368168307286
+        },
+        {
+          "radius": 2,
+          "passes": 8,
+          "directions": 8,
+          "max_abs_fraction": 0.015951251508741753
+        },
+        {
+          "radius": 2.5,
+          "passes": 8,
+          "directions": 8,
+          "max_abs_fraction": 0.016024300546137685
+        },
+        {
+          "radius": 3,
+          "passes": 8,
+          "directions": 8,
+          "max_abs_fraction": 0.022360270304518533
+        }
+      ],
+      "plane": [
+        {
+          "radius": 0,
+          "passes": 0,
+          "directions": 1,
+          "max_abs_fraction": 1.0000000000000002
+        },
+        {
+          "radius": 0.5,
+          "passes": 0,
+          "directions": 8,
+          "max_abs_fraction": 1.0437695654291679
+        },
+        {
+          "radius": 1,
+          "passes": 0,
+          "directions": 8,
+          "max_abs_fraction": 0.4932670457339598
+        },
+        {
+          "radius": 1.5,
+          "passes": 0,
+          "directions": 8,
+          "max_abs_fraction": 0.12741902618419393
+        },
+        {
+          "radius": 2,
+          "passes": 8,
+          "directions": 8,
+          "max_abs_fraction": 0.014197110577589184
+        },
+        {
+          "radius": 2.5,
+          "passes": 8,
+          "directions": 8,
+          "max_abs_fraction": 0.01981777000598009
+        },
+        {
+          "radius": 3,
+          "passes": 7,
+          "directions": 8,
+          "max_abs_fraction": 0.026664765925499715
+        }
+      ]
+    },
+    "response": {
+      "constant": [
+        {
+          "radius": 0,
+          "angle_deg": 0,
+          "fraction": 1.0,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.1102230246251565e-15
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 0,
+          "fraction": 0.70312182259582,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.3322676295501878e-15
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 45,
+          "fraction": 0.756536584597773,
+          "cutout_fraction": 1.0,
+          "direct_error": 9.992007221626409e-16
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 90,
+          "fraction": 0.8603429064266445,
+          "cutout_fraction": 1.0000000000000002,
+          "direct_error": 8.881784197001252e-16
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 135,
+          "fraction": 0.7189773318770364,
+          "cutout_fraction": 1.0,
+          "direct_error": 8.881784197001252e-16
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 180,
+          "fraction": 0.6920112826480324,
+          "cutout_fraction": 1.0000000000000002,
+          "direct_error": 5.551115123125783e-16
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 225,
+          "fraction": 0.8697596852291598,
+          "cutout_fraction": 1.0,
+          "direct_error": 3.3306690738754696e-16
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 270,
+          "fraction": 1.0438996486705903,
+          "cutout_fraction": 1.0000000000000002,
+          "direct_error": 6.661338147750939e-16
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 315,
+          "fraction": 0.8610043445420617,
+          "cutout_fraction": 1.0,
+          "direct_error": 3.3306690738754696e-16
+        },
+        {
+          "radius": 1,
+          "angle_deg": 0,
+          "fraction": 0.2688784043653804,
+          "cutout_fraction": 1.0,
+          "direct_error": 2.220446049250313e-16
+        },
+        {
+          "radius": 1,
+          "angle_deg": 45,
+          "fraction": 0.37973499375628794,
+          "cutout_fraction": 1.0000000000000002,
+          "direct_error": 8.326672684688674e-16
+        },
+        {
+          "radius": 1,
+          "angle_deg": 90,
+          "fraction": 0.49306749667761546,
+          "cutout_fraction": 1.0,
+          "direct_error": 6.106226635438361e-16
+        },
+        {
+          "radius": 1,
+          "angle_deg": 135,
+          "fraction": 0.36505464871768684,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 1.609823385706477e-15
+        },
+        {
+          "radius": 1,
+          "angle_deg": 180,
+          "fraction": 0.2920653071756729,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.7763568394002505e-15
+        },
+        {
+          "radius": 1,
+          "angle_deg": 225,
+          "fraction": 0.4356326093916853,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.1102230246251565e-15
+        },
+        {
+          "radius": 1,
+          "angle_deg": 270,
+          "fraction": 0.49395799771667354,
+          "cutout_fraction": 1.0,
+          "direct_error": 7.216449660063518e-16
+        },
+        {
+          "radius": 1,
+          "angle_deg": 315,
+          "fraction": 0.3826611747805896,
+          "cutout_fraction": 1.0000000000000002,
+          "direct_error": 1.1102230246251565e-16
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 0,
+          "fraction": 0.07730525205140507,
+          "cutout_fraction": 1.0,
+          "direct_error": 6.106226635438361e-16
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 45,
+          "fraction": 0.11476521567520538,
+          "cutout_fraction": 1.0,
+          "direct_error": 8.743006318923108e-16
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 90,
+          "fraction": 0.07212610411417061,
+          "cutout_fraction": 1.0000000000000002,
+          "direct_error": 1.4988010832439613e-15
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 135,
+          "fraction": 0.09910519300149744,
+          "cutout_fraction": 1.0,
+          "direct_error": 4.163336342344337e-16
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 180,
+          "fraction": 0.1262368168307286,
+          "cutout_fraction": 1.0,
+          "direct_error": 9.71445146547012e-16
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 225,
+          "fraction": 0.12170912137538437,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.3183898417423734e-15
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 270,
+          "fraction": 0.0644691163691224,
+          "cutout_fraction": 1.0000000000000002,
+          "direct_error": 1.249000902703301e-16
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 315,
+          "fraction": 0.08719883713755858,
+          "cutout_fraction": 1.0000000000000002,
+          "direct_error": 1.1102230246251565e-16
+        },
+        {
+          "radius": 2,
+          "angle_deg": 0,
+          "fraction": 0.006036027767172857,
+          "cutout_fraction": 1.0,
+          "direct_error": 2.914335439641036e-16
+        },
+        {
+          "radius": 2,
+          "angle_deg": 45,
+          "fraction": 0.015951251508741753,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 1.2836953722228372e-16
+        },
+        {
+          "radius": 2,
+          "angle_deg": 90,
+          "fraction": 0.0011718410745434316,
+          "cutout_fraction": 1.0,
+          "direct_error": 4.399692415946177e-16
+        },
+        {
+          "radius": 2,
+          "angle_deg": 135,
+          "fraction": 0.009430450573217716,
+          "cutout_fraction": 1.0,
+          "direct_error": 6.938893903907228e-17
+        },
+        {
+          "radius": 2,
+          "angle_deg": 180,
+          "fraction": 0.0078171421632275,
+          "cutout_fraction": 1.0,
+          "direct_error": 4.388850394221322e-16
+        },
+        {
+          "radius": 2,
+          "angle_deg": 225,
+          "fraction": 0.006298905955257384,
+          "cutout_fraction": 1.0000000000000002,
+          "direct_error": 3.3393426912553537e-16
+        },
+        {
+          "radius": 2,
+          "angle_deg": 270,
+          "fraction": 0.0023358671733502844,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 4.2544093248331194e-16
+        },
+        {
+          "radius": 2,
+          "angle_deg": 315,
+          "fraction": 0.0001390692462437468,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 2.58229852431735e-16
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 0,
+          "fraction": -0.016021483542340453,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.033895191682177e-15
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 45,
+          "fraction": -0.011738547399515489,
+          "cutout_fraction": 1.0000000000000002,
+          "direct_error": 1.0443035325380379e-15
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 90,
+          "fraction": -0.015132502205945387,
+          "cutout_fraction": 1.0000000000000002,
+          "direct_error": 1.6688039838896884e-15
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 135,
+          "fraction": -0.013227128745062797,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 5.707240235963695e-16
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 180,
+          "fraction": -0.013434501997132654,
+          "cutout_fraction": 1.0,
+          "direct_error": 2.6194324487249787e-16
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 225,
+          "fraction": -0.011534324102639614,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 5.93275428784068e-16
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 270,
+          "fraction": -0.015228141230348177,
+          "cutout_fraction": 1.0000000000000002,
+          "direct_error": 2.931682674400804e-16
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 315,
+          "fraction": -0.016024300546137685,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 4.926614671774132e-16
+        },
+        {
+          "radius": 3,
+          "angle_deg": 0,
+          "fraction": -0.0222899049532881,
+          "cutout_fraction": 0.9970861180769248,
+          "direct_error": 9.402201239794294e-16
+        },
+        {
+          "radius": 3,
+          "angle_deg": 45,
+          "fraction": -0.01938181683283232,
+          "cutout_fraction": 1.0000000000000002,
+          "direct_error": 8.326672684688674e-16
+        },
+        {
+          "radius": 3,
+          "angle_deg": 90,
+          "fraction": -0.02167953804991359,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.994931997373328e-15
+        },
+        {
+          "radius": 3,
+          "angle_deg": 135,
+          "fraction": -0.018067558226617698,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 4.683753385137379e-16
+        },
+        {
+          "radius": 3,
+          "angle_deg": 180,
+          "fraction": -0.020562772383280033,
+          "cutout_fraction": 1.0,
+          "direct_error": 2.5326962749261384e-16
+        },
+        {
+          "radius": 3,
+          "angle_deg": 225,
+          "fraction": -0.018593065754956,
+          "cutout_fraction": 1.0,
+          "direct_error": 3.469446951953614e-18
+        },
+        {
+          "radius": 3,
+          "angle_deg": 270,
+          "fraction": -0.022360270304518533,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 3.122502256758253e-17
+        },
+        {
+          "radius": 3,
+          "angle_deg": 315,
+          "fraction": -0.02082543261055533,
+          "cutout_fraction": 0.9999999999999998,
+          "direct_error": 1.0755285551056204e-15
+        }
+      ],
+      "plane": [
+        {
+          "radius": 0,
+          "angle_deg": 0,
+          "fraction": 1.0000000000000002,
+          "cutout_fraction": 1.0,
+          "direct_error": 5.551115123125783e-16
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 0,
+          "fraction": 0.7023489101189251,
+          "cutout_fraction": 1.0,
+          "direct_error": 7.771561172376096e-16
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 45,
+          "fraction": 0.7561112418277711,
+          "cutout_fraction": 1.0,
+          "direct_error": 3.3306690738754696e-16
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 90,
+          "fraction": 0.8604436200149571,
+          "cutout_fraction": 1.0000000000000002,
+          "direct_error": 8.881784197001252e-16
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 135,
+          "fraction": 0.7193075283229885,
+          "cutout_fraction": 1.0,
+          "direct_error": 3.3306690738754696e-16
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 180,
+          "fraction": 0.6923475612669552,
+          "cutout_fraction": 1.0000000000000002,
+          "direct_error": 1.887379141862766e-15
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 225,
+          "fraction": 0.8699112190701861,
+          "cutout_fraction": 1.0,
+          "direct_error": 9.992007221626409e-16
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 270,
+          "fraction": 1.0437695654291679,
+          "cutout_fraction": 1.0000000000000002,
+          "direct_error": 0.0
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 315,
+          "fraction": 0.8603795123152478,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.5543122344752192e-15
+        },
+        {
+          "radius": 1,
+          "angle_deg": 0,
+          "fraction": 0.2673065555136389,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.3322676295501878e-15
+        },
+        {
+          "radius": 1,
+          "angle_deg": 45,
+          "fraction": 0.3787525296189024,
+          "cutout_fraction": 1.0000000000000002,
+          "direct_error": 1.2212453270876722e-15
+        },
+        {
+          "radius": 1,
+          "angle_deg": 90,
+          "fraction": 0.49308336238278877,
+          "cutout_fraction": 1.0,
+          "direct_error": 3.885780586188048e-16
+        },
+        {
+          "radius": 1,
+          "angle_deg": 135,
+          "fraction": 0.36567125419678487,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 3.885780586188048e-16
+        },
+        {
+          "radius": 1,
+          "angle_deg": 180,
+          "fraction": 0.2927688767512186,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.0547118733938987e-15
+        },
+        {
+          "radius": 1,
+          "angle_deg": 225,
+          "fraction": 0.4358301408060606,
+          "cutout_fraction": 1.0,
+          "direct_error": 4.996003610813204e-16
+        },
+        {
+          "radius": 1,
+          "angle_deg": 270,
+          "fraction": 0.4932670457339598,
+          "cutout_fraction": 1.0,
+          "direct_error": 2.55351295663786e-15
+        },
+        {
+          "radius": 1,
+          "angle_deg": 315,
+          "fraction": 0.38121265931989645,
+          "cutout_fraction": 1.0000000000000002,
+          "direct_error": 1.3877787807814457e-15
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 0,
+          "fraction": 0.0749172830547241,
+          "cutout_fraction": 1.0,
+          "direct_error": 4.163336342344337e-16
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 45,
+          "fraction": 0.11336369518276676,
+          "cutout_fraction": 1.0,
+          "direct_error": 7.355227538141662e-16
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 90,
+          "fraction": 0.0720605619212078,
+          "cutout_fraction": 1.0000000000000002,
+          "direct_error": 9.43689570931383e-16
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 135,
+          "fraction": 0.10005239853956834,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.582067810090848e-15
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 180,
+          "fraction": 0.12741902618419393,
+          "cutout_fraction": 1.0,
+          "direct_error": 8.604228440844963e-16
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 225,
+          "fraction": 0.12196886936075706,
+          "cutout_fraction": 1.0,
+          "direct_error": 9.575673587391975e-16
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 270,
+          "fraction": 0.06333939183862712,
+          "cutout_fraction": 1.0000000000000002,
+          "direct_error": 1.27675647831893e-15
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 315,
+          "fraction": 0.0849849007675243,
+          "cutout_fraction": 1.0000000000000002,
+          "direct_error": 2.498001805406602e-16
+        },
+        {
+          "radius": 2,
+          "angle_deg": 0,
+          "fraction": 0.0029774130240652493,
+          "cutout_fraction": 1.0,
+          "direct_error": 2.177077962350893e-16
+        },
+        {
+          "radius": 2,
+          "angle_deg": 45,
+          "fraction": 0.014197110577589184,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 1.2698175844150228e-15
+        },
+        {
+          "radius": 2,
+          "angle_deg": 90,
+          "fraction": 0.0012160617720395615,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.1462185367516753e-15
+        },
+        {
+          "radius": 2,
+          "angle_deg": 135,
+          "fraction": 0.010769456479317418,
+          "cutout_fraction": 1.0,
+          "direct_error": 9.454242944073599e-16
+        },
+        {
+          "radius": 2,
+          "angle_deg": 180,
+          "fraction": 0.009560963822170237,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.096345236817342e-15
+        },
+        {
+          "radius": 2,
+          "angle_deg": 225,
+          "fraction": 0.006735187244599215,
+          "cutout_fraction": 1.0000000000000002,
+          "direct_error": 1.0625181290357943e-15
+        },
+        {
+          "radius": 2,
+          "angle_deg": 270,
+          "fraction": 0.0010263822772538145,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 7.118871464539822e-16
+        },
+        {
+          "radius": 2,
+          "angle_deg": 315,
+          "fraction": -0.002872437604091419,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 7.151397529714387e-16
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 0,
+          "fraction": -0.01981777000598009,
+          "cutout_fraction": 1.0,
+          "direct_error": 9.71445146547012e-17
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 45,
+          "fraction": -0.01378497688932003,
+          "cutout_fraction": 1.0000000000000002,
+          "direct_error": 8.89913143176102e-16
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 90,
+          "fraction": -0.014897942881111416,
+          "cutout_fraction": 1.0000000000000002,
+          "direct_error": 1.9029916531465574e-15
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 135,
+          "fraction": -0.011442526721350293,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 1.0928757898653885e-15
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 180,
+          "fraction": -0.011210230233593495,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.3877787807814457e-17
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 225,
+          "fraction": -0.01080250630309119,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 1.1223660889569942e-15
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 270,
+          "fraction": -0.01667748939174067,
+          "cutout_fraction": 1.0000000000000002,
+          "direct_error": 4.5102810375396984e-17
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 315,
+          "fraction": -0.0196694058461624,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 3.469446951953614e-18
+        },
+        {
+          "radius": 3,
+          "angle_deg": 0,
+          "fraction": -0.026664765925499715,
+          "cutout_fraction": 0.9970861180769248,
+          "direct_error": 2.185751579730777e-16
+        },
+        {
+          "radius": 3,
+          "angle_deg": 45,
+          "fraction": -0.021669731682788247,
+          "cutout_fraction": 1.0000000000000002,
+          "direct_error": 1.2836953722228372e-16
+        },
+        {
+          "radius": 3,
+          "angle_deg": 90,
+          "fraction": -0.021278600613520268,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.1518563880486e-15
+        },
+        {
+          "radius": 3,
+          "angle_deg": 135,
+          "fraction": -0.015735606367365058,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 7.979727989493313e-16
+        },
+        {
+          "radius": 3,
+          "angle_deg": 180,
+          "fraction": -0.017771265415236374,
+          "cutout_fraction": 1.0,
+          "direct_error": 6.140921104957897e-16
+        },
+        {
+          "radius": 3,
+          "angle_deg": 225,
+          "fraction": -0.017650734899042644,
+          "cutout_fraction": 1.0,
+          "direct_error": 2.740863092043355e-16
+        },
+        {
+          "radius": 3,
+          "angle_deg": 270,
+          "fraction": -0.024127916938176168,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 1.3530843112619095e-16
+        },
+        {
+          "radius": 3,
+          "angle_deg": 315,
+          "fraction": -0.02486670507745293,
+          "cutout_fraction": 0.9999999999999998,
+          "direct_error": 1.6653345369377348e-15
+        }
+      ]
+    }
+  },
+  {
+    "detector": 2,
+    "targetid": "39627887954888877",
+    "position_deg": [
+      "34.87840457786842",
+      "4.146366606041503"
+    ],
+    "wavelength_um": 1.365987,
+    "median_um": 1.365987,
+    "publisher_did": "ivo://irsa.ipac/spherex_dr1?2026W03_2A_0007_4/D2",
+    "filename": "fresh-field-detector-2.fits",
+    "url": "https://irsa.ipac.caltech.edu/ibe/data/spherex/dr1/level2/2026W03_2A/l2b-v27-2026-216/2/level2_2026W03_2A_0007_4D2_spx_l2b-v27-2026-216.fits?center=34.87840457786842%2C4.146366606041503&size=0.02",
+    "fits_sha256": "99f1713e5ee5b554fd0cf2c0f74efe0c36fa30ec9cb43258f77f9c8358f1658d",
+    "bytes": 3954240,
+    "usable_pixels": 142,
+    "summary": {
+      "constant": [
+        {
+          "radius": 0,
+          "passes": 0,
+          "directions": 1,
+          "max_abs_fraction": 1.0
+        },
+        {
+          "radius": 0.5,
+          "passes": 0,
+          "directions": 8,
+          "max_abs_fraction": 0.9511233481855447
+        },
+        {
+          "radius": 1,
+          "passes": 0,
+          "directions": 8,
+          "max_abs_fraction": 0.5126302127907708
+        },
+        {
+          "radius": 1.5,
+          "passes": 0,
+          "directions": 8,
+          "max_abs_fraction": 0.12222889252433695
+        },
+        {
+          "radius": 2,
+          "passes": 8,
+          "directions": 8,
+          "max_abs_fraction": 0.006922008121213032
+        },
+        {
+          "radius": 2.5,
+          "passes": 8,
+          "directions": 8,
+          "max_abs_fraction": 0.014141239709671391
+        },
+        {
+          "radius": 3,
+          "passes": 8,
+          "directions": 8,
+          "max_abs_fraction": 0.02139771499110591
+        }
+      ],
+      "plane": [
+        {
+          "radius": 0,
+          "passes": 0,
+          "directions": 1,
+          "max_abs_fraction": 1.0
+        },
+        {
+          "radius": 0.5,
+          "passes": 0,
+          "directions": 8,
+          "max_abs_fraction": 0.9509425962207367
+        },
+        {
+          "radius": 1,
+          "passes": 0,
+          "directions": 8,
+          "max_abs_fraction": 0.5127912471969187
+        },
+        {
+          "radius": 1.5,
+          "passes": 0,
+          "directions": 8,
+          "max_abs_fraction": 0.12245131489469337
+        },
+        {
+          "radius": 2,
+          "passes": 8,
+          "directions": 8,
+          "max_abs_fraction": 0.005987841061369513
+        },
+        {
+          "radius": 2.5,
+          "passes": 8,
+          "directions": 8,
+          "max_abs_fraction": 0.015223478256780634
+        },
+        {
+          "radius": 3,
+          "passes": 8,
+          "directions": 8,
+          "max_abs_fraction": 0.020575126177442084
+        }
+      ]
+    },
+    "response": {
+      "constant": [
+        {
+          "radius": 0,
+          "angle_deg": 0,
+          "fraction": 1.0,
+          "cutout_fraction": 1.0000000000000002,
+          "direct_error": 7.771561172376096e-16
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 0,
+          "fraction": 0.8587306611280328,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 1.6653345369377348e-15
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 45,
+          "fraction": 0.7623869231935353,
+          "cutout_fraction": 1.0,
+          "direct_error": 7.771561172376096e-16
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 90,
+          "fraction": 0.643293475157185,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 2.220446049250313e-16
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 135,
+          "fraction": 0.8396309660675564,
+          "cutout_fraction": 1.0,
+          "direct_error": 2.220446049250313e-16
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 180,
+          "fraction": 0.9511233481855447,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 6.661338147750939e-16
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 225,
+          "fraction": 0.7502825886293067,
+          "cutout_fraction": 0.9999999999999998,
+          "direct_error": 8.881784197001252e-16
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 270,
+          "fraction": 0.553165465199958,
+          "cutout_fraction": 1.0,
+          "direct_error": 7.771561172376096e-16
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 315,
+          "fraction": 0.6516017895242157,
+          "cutout_fraction": 0.9999999999999998,
+          "direct_error": 1.6653345369377348e-15
+        },
+        {
+          "radius": 1,
+          "angle_deg": 0,
+          "fraction": 0.5126302127907708,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.1102230246251565e-16
+        },
+        {
+          "radius": 1,
+          "angle_deg": 45,
+          "fraction": 0.2965353075337864,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 9.43689570931383e-16
+        },
+        {
+          "radius": 1,
+          "angle_deg": 90,
+          "fraction": 0.1588401654437035,
+          "cutout_fraction": 1.0,
+          "direct_error": 8.881784197001252e-16
+        },
+        {
+          "radius": 1,
+          "angle_deg": 135,
+          "fraction": 0.29563338090499686,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.4432899320127035e-15
+        },
+        {
+          "radius": 1,
+          "angle_deg": 180,
+          "fraction": 0.4719843492784422,
+          "cutout_fraction": 1.0,
+          "direct_error": 8.326672684688674e-16
+        },
+        {
+          "radius": 1,
+          "angle_deg": 225,
+          "fraction": 0.23989569030265348,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.1102230246251565e-16
+        },
+        {
+          "radius": 1,
+          "angle_deg": 270,
+          "fraction": 0.1568519597697336,
+          "cutout_fraction": 1.0000000000000002,
+          "direct_error": 2.7755575615628914e-17
+        },
+        {
+          "radius": 1,
+          "angle_deg": 315,
+          "fraction": 0.2294784805509731,
+          "cutout_fraction": 1.0,
+          "direct_error": 2.220446049250313e-16
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 0,
+          "fraction": 0.12222889252433695,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 1.6653345369377348e-16
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 45,
+          "fraction": 0.06617516465506076,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 7.91033905045424e-16
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 90,
+          "fraction": 0.06054379361395978,
+          "cutout_fraction": 1.0,
+          "direct_error": 7.771561172376096e-16
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 135,
+          "fraction": 0.05204892556910196,
+          "cutout_fraction": 1.0,
+          "direct_error": 6.38378239159465e-16
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 180,
+          "fraction": 0.06226881826058507,
+          "cutout_fraction": 1.0,
+          "direct_error": 4.718447854656915e-16
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 225,
+          "fraction": 0.06237417465729472,
+          "cutout_fraction": 1.0,
+          "direct_error": 4.163336342344337e-16
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 270,
+          "fraction": 0.04870022656782766,
+          "cutout_fraction": 1.0,
+          "direct_error": 5.759281940243e-16
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 315,
+          "fraction": 0.05565856492077734,
+          "cutout_fraction": 1.0,
+          "direct_error": 4.85722573273506e-16
+        },
+        {
+          "radius": 2,
+          "angle_deg": 0,
+          "fraction": 0.0024947203682636186,
+          "cutout_fraction": 1.0000000000000002,
+          "direct_error": 6.245004513516506e-16
+        },
+        {
+          "radius": 2,
+          "angle_deg": 45,
+          "fraction": 0.006922008121213032,
+          "cutout_fraction": 1.0,
+          "direct_error": 9.948639134726989e-16
+        },
+        {
+          "radius": 2,
+          "angle_deg": 90,
+          "fraction": 0.0007497561071338769,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.1616142076009695e-15
+        },
+        {
+          "radius": 2,
+          "angle_deg": 135,
+          "fraction": 0.0003437165507867977,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 1.1068077877818272e-15
+        },
+        {
+          "radius": 2,
+          "angle_deg": 180,
+          "fraction": 0.0038872403240633353,
+          "cutout_fraction": 1.0000000000000002,
+          "direct_error": 7.810592450585574e-16
+        },
+        {
+          "radius": 2,
+          "angle_deg": 225,
+          "fraction": 0.0030154434290175732,
+          "cutout_fraction": 0.9999999999999998,
+          "direct_error": 7.203439233993691e-16
+        },
+        {
+          "radius": 2,
+          "angle_deg": 270,
+          "fraction": 0.0027907709811253885,
+          "cutout_fraction": 1.0,
+          "direct_error": 3.1181654480683108e-16
+        },
+        {
+          "radius": 2,
+          "angle_deg": 315,
+          "fraction": 0.0036217209288916656,
+          "cutout_fraction": 0.9999999999999998,
+          "direct_error": 7.346553920761778e-16
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 0,
+          "fraction": -0.014141239709671391,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.5525775109992423e-15
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 45,
+          "fraction": -0.011774212943329343,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 8.378714388967978e-16
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 90,
+          "fraction": -0.010743562619277645,
+          "cutout_fraction": 1.0,
+          "direct_error": 5.30825383648903e-16
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 135,
+          "fraction": -0.01275876215640268,
+          "cutout_fraction": 1.0000000000000002,
+          "direct_error": 1.4693107841523556e-15
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 180,
+          "fraction": -0.013580561079173934,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 2.6194324487249787e-16
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 225,
+          "fraction": -0.010447300304801028,
+          "cutout_fraction": 1.0,
+          "direct_error": 7.927686285214008e-16
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 270,
+          "fraction": -0.008798362245197254,
+          "cutout_fraction": 1.0000000000000002,
+          "direct_error": 9.939965517347105e-16
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 315,
+          "fraction": -0.012188592905031664,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 5.342948306008566e-16
+        },
+        {
+          "radius": 3,
+          "angle_deg": 0,
+          "fraction": -0.02139771499110591,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.4953316362920077e-15
+        },
+        {
+          "radius": 3,
+          "angle_deg": 45,
+          "fraction": -0.01628242196559304,
+          "cutout_fraction": 1.0,
+          "direct_error": 3.157196726277789e-16
+        },
+        {
+          "radius": 3,
+          "angle_deg": 90,
+          "fraction": -0.016636629576803615,
+          "cutout_fraction": 0.997240588315253,
+          "direct_error": 6.938893903907228e-17
+        },
+        {
+          "radius": 3,
+          "angle_deg": 135,
+          "fraction": -0.01652331787895012,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.5439038936193583e-15
+        },
+        {
+          "radius": 3,
+          "angle_deg": 180,
+          "fraction": -0.01769866153066046,
+          "cutout_fraction": 1.0,
+          "direct_error": 8.743006318923108e-16
+        },
+        {
+          "radius": 3,
+          "angle_deg": 225,
+          "fraction": -0.014050289266143838,
+          "cutout_fraction": 1.0,
+          "direct_error": 6.245004513516506e-16
+        },
+        {
+          "radius": 3,
+          "angle_deg": 270,
+          "fraction": -0.014691316993218984,
+          "cutout_fraction": 1.0,
+          "direct_error": 7.389922007661198e-16
+        },
+        {
+          "radius": 3,
+          "angle_deg": 315,
+          "fraction": -0.015080260457338207,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 2.7755575615628914e-16
+        }
+      ],
+      "plane": [
+        {
+          "radius": 0,
+          "angle_deg": 0,
+          "fraction": 1.0,
+          "cutout_fraction": 1.0000000000000002,
+          "direct_error": 1.2212453270876722e-15
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 0,
+          "fraction": 0.8588587238274935,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 4.440892098500626e-16
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 45,
+          "fraction": 0.7622127194832578,
+          "cutout_fraction": 1.0,
+          "direct_error": 7.771561172376096e-16
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 90,
+          "fraction": 0.6427915619491457,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 1.1102230246251565e-15
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 135,
+          "fraction": 0.8392153286051347,
+          "cutout_fraction": 1.0,
+          "direct_error": 2.6645352591003757e-15
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 180,
+          "fraction": 0.9509425962207367,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 2.220446049250313e-16
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 225,
+          "fraction": 0.7503138490360323,
+          "cutout_fraction": 0.9999999999999998,
+          "direct_error": 4.440892098500626e-16
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 270,
+          "fraction": 0.5533844438347467,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.2212453270876722e-15
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 315,
+          "fraction": 0.6518591564090627,
+          "cutout_fraction": 0.9999999999999998,
+          "direct_error": 2.220446049250313e-16
+        },
+        {
+          "radius": 1,
+          "angle_deg": 0,
+          "fraction": 0.5127912471969187,
+          "cutout_fraction": 1.0,
+          "direct_error": 5.551115123125783e-16
+        },
+        {
+          "radius": 1,
+          "angle_deg": 45,
+          "fraction": 0.29593284016255167,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 2.220446049250313e-16
+        },
+        {
+          "radius": 1,
+          "angle_deg": 90,
+          "fraction": 0.1577144476875308,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.5543122344752192e-15
+        },
+        {
+          "radius": 1,
+          "angle_deg": 135,
+          "fraction": 0.2945288868222424,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.609823385706477e-15
+        },
+        {
+          "radius": 1,
+          "angle_deg": 180,
+          "fraction": 0.4713809551520748,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.609823385706477e-15
+        },
+        {
+          "radius": 1,
+          "angle_deg": 225,
+          "fraction": 0.23993242822950264,
+          "cutout_fraction": 1.0,
+          "direct_error": 3.885780586188048e-16
+        },
+        {
+          "radius": 1,
+          "angle_deg": 270,
+          "fraction": 0.15724905179209117,
+          "cutout_fraction": 1.0000000000000002,
+          "direct_error": 6.661338147750939e-16
+        },
+        {
+          "radius": 1,
+          "angle_deg": 315,
+          "fraction": 0.22997954888765326,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.1379786002407855e-15
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 0,
+          "fraction": 0.12245131489469337,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 8.604228440844963e-16
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 45,
+          "fraction": 0.0653713568628276,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 3.7470027081099033e-16
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 90,
+          "fraction": 0.05898133268999676,
+          "cutout_fraction": 1.0,
+          "direct_error": 6.522560269672795e-16
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 135,
+          "fraction": 0.05045554329312142,
+          "cutout_fraction": 1.0,
+          "direct_error": 2.220446049250313e-16
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 180,
+          "fraction": 0.06131206638516808,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.8596235662471372e-15
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 225,
+          "fraction": 0.06237649856634159,
+          "cutout_fraction": 1.0,
+          "direct_error": 4.163336342344337e-16
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 270,
+          "fraction": 0.04942624968730932,
+          "cutout_fraction": 1.0,
+          "direct_error": 2.706168622523819e-16
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 315,
+          "fraction": 0.0564290898059767,
+          "cutout_fraction": 1.0,
+          "direct_error": 9.71445146547012e-16
+        },
+        {
+          "radius": 2,
+          "angle_deg": 0,
+          "fraction": 0.002878726316180991,
+          "cutout_fraction": 1.0000000000000002,
+          "direct_error": 2.357489203852481e-15
+        },
+        {
+          "radius": 2,
+          "angle_deg": 45,
+          "fraction": 0.005987841061369513,
+          "cutout_fraction": 1.0,
+          "direct_error": 9.298117831235686e-16
+        },
+        {
+          "radius": 2,
+          "angle_deg": 90,
+          "fraction": -0.0013099065990018043,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.657094600426845e-15
+        },
+        {
+          "radius": 2,
+          "angle_deg": 135,
+          "fraction": -0.0016240571234389762,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 1.4662750180693962e-15
+        },
+        {
+          "radius": 2,
+          "angle_deg": 180,
+          "fraction": 0.0027079663994416113,
+          "cutout_fraction": 1.0000000000000002,
+          "direct_error": 6.938893903907228e-16
+        },
+        {
+          "radius": 2,
+          "angle_deg": 225,
+          "fraction": 0.003137731904950656,
+          "cutout_fraction": 0.9999999999999998,
+          "direct_error": 3.5041414214731503e-16
+        },
+        {
+          "radius": 2,
+          "angle_deg": 270,
+          "fraction": 0.003824653114637107,
+          "cutout_fraction": 1.0,
+          "direct_error": 9.11163505756818e-16
+        },
+        {
+          "radius": 2,
+          "angle_deg": 315,
+          "fraction": 0.004779310172863361,
+          "cutout_fraction": 0.9999999999999998,
+          "direct_error": 1.817990202823694e-15
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 0,
+          "fraction": -0.013511346414248294,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.7034984534092246e-15
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 45,
+          "fraction": -0.012926493585555155,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 1.8943180357666733e-15
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 90,
+          "fraction": -0.013214852556364547,
+          "cutout_fraction": 1.0,
+          "direct_error": 9.246076126956382e-16
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 135,
+          "fraction": -0.015223478256780634,
+          "cutout_fraction": 1.0000000000000002,
+          "direct_error": 4.909267437014364e-16
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 180,
+          "fraction": -0.014917048224937597,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 4.631711680858075e-16
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 225,
+          "fraction": -0.010140676405377249,
+          "cutout_fraction": 1.0,
+          "direct_error": 4.2674197509029455e-16
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 270,
+          "fraction": -0.007318897543018455,
+          "cutout_fraction": 1.0000000000000002,
+          "direct_error": 1.8214596497756474e-16
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 315,
+          "fraction": -0.010627014037563574,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 4.2500725161431774e-16
+        },
+        {
+          "radius": 3,
+          "angle_deg": 0,
+          "fraction": -0.020575126177442084,
+          "cutout_fraction": 1.0,
+          "direct_error": 8.708311849403572e-16
+        },
+        {
+          "radius": 3,
+          "angle_deg": 45,
+          "fraction": -0.017503570235272027,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.6028844918025698e-15
+        },
+        {
+          "radius": 3,
+          "angle_deg": 90,
+          "fraction": -0.019570142723928943,
+          "cutout_fraction": 0.997240588315253,
+          "direct_error": 1.1345091532888318e-15
+        },
+        {
+          "radius": 3,
+          "angle_deg": 135,
+          "fraction": -0.019436859261342646,
+          "cutout_fraction": 1.0,
+          "direct_error": 2.914335439641036e-16
+        },
+        {
+          "radius": 3,
+          "angle_deg": 180,
+          "fraction": -0.019194061600101776,
+          "cutout_fraction": 1.0,
+          "direct_error": 6.83481049534862e-16
+        },
+        {
+          "radius": 3,
+          "angle_deg": 225,
+          "fraction": -0.013699718464089492,
+          "cutout_fraction": 1.0,
+          "direct_error": 9.731798700229888e-16
+        },
+        {
+          "radius": 3,
+          "angle_deg": 270,
+          "fraction": -0.012811803392156675,
+          "cutout_fraction": 1.0,
+          "direct_error": 6.435824095873954e-16
+        },
+        {
+          "radius": 3,
+          "angle_deg": 315,
+          "fraction": -0.01309651310421097,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 1.087671619437458e-15
+        }
+      ]
+    }
+  },
+  {
+    "detector": 3,
+    "targetid": "39627887954888877",
+    "position_deg": [
+      "34.87840457786842",
+      "4.146366606041503"
+    ],
+    "wavelength_um": 1.9953119,
+    "median_um": 1.98439545,
+    "publisher_did": "ivo://irsa.ipac/spherex_dr1?2026W03_1A_0516_2/D3",
+    "filename": "fresh-field-detector-3.fits",
+    "url": "https://irsa.ipac.caltech.edu/ibe/data/spherex/dr1/level2/2026W03_1A/l2b-v27-2026-214/3/level2_2026W03_1A_0516_2D3_spx_l2b-v27-2026-214.fits?center=34.87840457786842%2C4.146366606041503&size=0.02",
+    "fits_sha256": "9b854a6e155656dbd26b440db1a4051483805b38c7390d28434e5ba3a904d9f6",
+    "bytes": 4037760,
+    "usable_pixels": 143,
+    "summary": {
+      "constant": [
+        {
+          "radius": 0,
+          "passes": 0,
+          "directions": 1,
+          "max_abs_fraction": 1.0000000000000002
+        },
+        {
+          "radius": 0.5,
+          "passes": 0,
+          "directions": 8,
+          "max_abs_fraction": 1.0523371974586904
+        },
+        {
+          "radius": 1,
+          "passes": 0,
+          "directions": 8,
+          "max_abs_fraction": 0.4867204770400392
+        },
+        {
+          "radius": 1.5,
+          "passes": 0,
+          "directions": 8,
+          "max_abs_fraction": 0.15026209950440347
+        },
+        {
+          "radius": 2,
+          "passes": 8,
+          "directions": 8,
+          "max_abs_fraction": 0.023805806069207285
+        },
+        {
+          "radius": 2.5,
+          "passes": 8,
+          "directions": 8,
+          "max_abs_fraction": 0.012639804921501994
+        },
+        {
+          "radius": 3,
+          "passes": 8,
+          "directions": 8,
+          "max_abs_fraction": 0.01959467092666772
+        }
+      ],
+      "plane": [
+        {
+          "radius": 0,
+          "passes": 0,
+          "directions": 1,
+          "max_abs_fraction": 0.9999999999999998
+        },
+        {
+          "radius": 0.5,
+          "passes": 0,
+          "directions": 8,
+          "max_abs_fraction": 1.052256478931756
+        },
+        {
+          "radius": 1,
+          "passes": 0,
+          "directions": 8,
+          "max_abs_fraction": 0.48676075506614513
+        },
+        {
+          "radius": 1.5,
+          "passes": 0,
+          "directions": 8,
+          "max_abs_fraction": 0.15097869410200207
+        },
+        {
+          "radius": 2,
+          "passes": 8,
+          "directions": 8,
+          "max_abs_fraction": 0.024862615949900583
+        },
+        {
+          "radius": 2.5,
+          "passes": 8,
+          "directions": 8,
+          "max_abs_fraction": 0.013488573748858054
+        },
+        {
+          "radius": 3,
+          "passes": 8,
+          "directions": 8,
+          "max_abs_fraction": 0.02012813628443382
+        }
+      ]
+    },
+    "response": {
+      "constant": [
+        {
+          "radius": 0,
+          "angle_deg": 0,
+          "fraction": 1.0000000000000002,
+          "cutout_fraction": 1.0,
+          "direct_error": 2.220446049250313e-16
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 0,
+          "fraction": 0.8138721483014258,
+          "cutout_fraction": 1.0,
+          "direct_error": 5.551115123125783e-16
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 45,
+          "fraction": 1.0299817609772937,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 6.661338147750939e-16
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 90,
+          "fraction": 1.0523371974586904,
+          "cutout_fraction": 1.0000000000000002,
+          "direct_error": 2.220446049250313e-16
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 135,
+          "fraction": 0.8026349890274768,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 6.661338147750939e-16
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 180,
+          "fraction": 0.5728151988304432,
+          "cutout_fraction": 1.0,
+          "direct_error": 0.0
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 225,
+          "fraction": 0.6364972408008571,
+          "cutout_fraction": 1.0,
+          "direct_error": 6.661338147750939e-16
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 270,
+          "fraction": 0.7697353027807928,
+          "cutout_fraction": 1.0,
+          "direct_error": 2.220446049250313e-16
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 315,
+          "fraction": 0.7748574717437873,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 3.3306690738754696e-16
+        },
+        {
+          "radius": 1,
+          "angle_deg": 0,
+          "fraction": 0.254631464219808,
+          "cutout_fraction": 0.9999999999999998,
+          "direct_error": 1.1102230246251565e-16
+        },
+        {
+          "radius": 1,
+          "angle_deg": 45,
+          "fraction": 0.43447820238969126,
+          "cutout_fraction": 1.0000000000000002,
+          "direct_error": 6.661338147750939e-16
+        },
+        {
+          "radius": 1,
+          "angle_deg": 90,
+          "fraction": 0.43848452094428614,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.6653345369377348e-15
+        },
+        {
+          "radius": 1,
+          "angle_deg": 135,
+          "fraction": 0.3259859498145069,
+          "cutout_fraction": 1.0,
+          "direct_error": 3.885780586188048e-16
+        },
+        {
+          "radius": 1,
+          "angle_deg": 180,
+          "fraction": 0.2988335247575448,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 8.326672684688674e-16
+        },
+        {
+          "radius": 1,
+          "angle_deg": 225,
+          "fraction": 0.3244928376870115,
+          "cutout_fraction": 0.9999999999999998,
+          "direct_error": 2.220446049250313e-16
+        },
+        {
+          "radius": 1,
+          "angle_deg": 270,
+          "fraction": 0.4867204770400392,
+          "cutout_fraction": 1.0,
+          "direct_error": 2.220446049250313e-16
+        },
+        {
+          "radius": 1,
+          "angle_deg": 315,
+          "fraction": 0.36097810468384156,
+          "cutout_fraction": 0.9999999999999998,
+          "direct_error": 4.440892098500626e-16
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 0,
+          "fraction": 0.08642957296846146,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 1.6653345369377348e-16
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 45,
+          "fraction": 0.09581766277729459,
+          "cutout_fraction": 1.0,
+          "direct_error": 2.7755575615628914e-16
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 90,
+          "fraction": 0.06962439033043352,
+          "cutout_fraction": 1.0,
+          "direct_error": 2.498001805406602e-16
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 135,
+          "fraction": 0.10327203381834647,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 2.3592239273284576e-16
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 180,
+          "fraction": 0.1045619472929868,
+          "cutout_fraction": 1.0,
+          "direct_error": 6.661338147750939e-16
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 225,
+          "fraction": 0.15026209950440347,
+          "cutout_fraction": 1.0,
+          "direct_error": 2.7755575615628914e-17
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 270,
+          "fraction": 0.10224169732718488,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.3877787807814457e-17
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 315,
+          "fraction": 0.10310625684917758,
+          "cutout_fraction": 0.9999999999999998,
+          "direct_error": 2.636779683484747e-16
+        },
+        {
+          "radius": 2,
+          "angle_deg": 0,
+          "fraction": 0.010543368507564684,
+          "cutout_fraction": 0.9999999999999998,
+          "direct_error": 2.0469737016526324e-16
+        },
+        {
+          "radius": 2,
+          "angle_deg": 45,
+          "fraction": 0.011724435599111151,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 8.257283745649602e-16
+        },
+        {
+          "radius": 2,
+          "angle_deg": 90,
+          "fraction": 0.014257832621867576,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 7.788908407135864e-16
+        },
+        {
+          "radius": 2,
+          "angle_deg": 135,
+          "fraction": 0.017803612996998095,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 4.2327252813834093e-16
+        },
+        {
+          "radius": 2,
+          "angle_deg": 180,
+          "fraction": 0.011803355519774142,
+          "cutout_fraction": 0.9999999999999998,
+          "direct_error": 5.551115123125783e-17
+        },
+        {
+          "radius": 2,
+          "angle_deg": 225,
+          "fraction": 0.023805806069207285,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 3.2612801348363973e-16
+        },
+        {
+          "radius": 2,
+          "angle_deg": 270,
+          "fraction": 0.016848890431293128,
+          "cutout_fraction": 0.9999999999999998,
+          "direct_error": 4.753142324176451e-16
+        },
+        {
+          "radius": 2,
+          "angle_deg": 315,
+          "fraction": 0.018027351659296708,
+          "cutout_fraction": 1.0,
+          "direct_error": 5.273559366969494e-16
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 0,
+          "fraction": -0.010698326927083892,
+          "cutout_fraction": 1.0000000000000002,
+          "direct_error": 3.95516952522712e-16
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 45,
+          "fraction": -0.010934636367929055,
+          "cutout_fraction": 1.0,
+          "direct_error": 8.326672684688674e-17
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 90,
+          "fraction": -0.012639804921501994,
+          "cutout_fraction": 1.0,
+          "direct_error": 9.159339953157541e-16
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 135,
+          "fraction": -0.00848797409287769,
+          "cutout_fraction": 1.0,
+          "direct_error": 5.741934705483231e-16
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 180,
+          "fraction": -0.009092055405729573,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 4.163336342344337e-16
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 225,
+          "fraction": -0.009364813367756767,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 1.2073675392798577e-15
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 270,
+          "fraction": -0.009756085712177258,
+          "cutout_fraction": 0.9999999999999998,
+          "direct_error": 1.2663481374630692e-16
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 315,
+          "fraction": -0.00736248019364145,
+          "cutout_fraction": 1.0,
+          "direct_error": 3.4867941867133823e-16
+        },
+        {
+          "radius": 3,
+          "angle_deg": 0,
+          "fraction": -0.017033020186924878,
+          "cutout_fraction": 0.9961452728919278,
+          "direct_error": 1.2455314557513475e-15
+        },
+        {
+          "radius": 3,
+          "angle_deg": 45,
+          "fraction": -0.017764756691253356,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 6.591949208711867e-17
+        },
+        {
+          "radius": 3,
+          "angle_deg": 90,
+          "fraction": -0.01913730785996265,
+          "cutout_fraction": 0.9999999999999998,
+          "direct_error": 5.620504062164855e-16
+        },
+        {
+          "radius": 3,
+          "angle_deg": 135,
+          "fraction": -0.018691529379367692,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.734723475976807e-16
+        },
+        {
+          "radius": 3,
+          "angle_deg": 180,
+          "fraction": -0.017263670273809845,
+          "cutout_fraction": 0.9999999999999998,
+          "direct_error": 2.2898349882893854e-16
+        },
+        {
+          "radius": 3,
+          "angle_deg": 225,
+          "fraction": -0.017620793383778192,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 1.9081958235744878e-16
+        },
+        {
+          "radius": 3,
+          "angle_deg": 270,
+          "fraction": -0.01959467092666772,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 2.8102520310824275e-16
+        },
+        {
+          "radius": 3,
+          "angle_deg": 315,
+          "fraction": -0.017550532277111272,
+          "cutout_fraction": 1.0000000000000002,
+          "direct_error": 2.185751579730777e-16
+        }
+      ],
+      "plane": [
+        {
+          "radius": 0,
+          "angle_deg": 0,
+          "fraction": 0.9999999999999998,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.7763568394002505e-15
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 0,
+          "fraction": 0.8135233141499929,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.4432899320127035e-15
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 45,
+          "fraction": 1.0297283628740321,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 8.881784197001252e-16
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 90,
+          "fraction": 1.052256478931756,
+          "cutout_fraction": 1.0000000000000002,
+          "direct_error": 4.440892098500626e-16
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 135,
+          "fraction": 0.8027585003961717,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 1.3322676295501878e-15
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 180,
+          "fraction": 0.5730834313270565,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.1102230246251565e-15
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 225,
+          "fraction": 0.6367150233679486,
+          "cutout_fraction": 1.0,
+          "direct_error": 8.881784197001252e-16
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 270,
+          "fraction": 0.7697569963017612,
+          "cutout_fraction": 1.0,
+          "direct_error": 3.3306690738754696e-16
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 315,
+          "fraction": 0.7746588748077594,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 1.3322676295501878e-15
+        },
+        {
+          "radius": 1,
+          "angle_deg": 0,
+          "fraction": 0.25372388072907337,
+          "cutout_fraction": 0.9999999999999998,
+          "direct_error": 1.1102230246251565e-16
+        },
+        {
+          "radius": 1,
+          "angle_deg": 45,
+          "fraction": 0.4336712624109588,
+          "cutout_fraction": 1.0000000000000002,
+          "direct_error": 5.551115123125783e-16
+        },
+        {
+          "radius": 1,
+          "angle_deg": 90,
+          "fraction": 0.4380550484294788,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.6653345369377348e-16
+        },
+        {
+          "radius": 1,
+          "angle_deg": 135,
+          "fraction": 0.3261975056961359,
+          "cutout_fraction": 1.0,
+          "direct_error": 5.551115123125783e-17
+        },
+        {
+          "radius": 1,
+          "angle_deg": 180,
+          "fraction": 0.29931882120154607,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 6.106226635438361e-16
+        },
+        {
+          "radius": 1,
+          "angle_deg": 225,
+          "fraction": 0.3249878973990272,
+          "cutout_fraction": 0.9999999999999998,
+          "direct_error": 2.220446049250313e-16
+        },
+        {
+          "radius": 1,
+          "angle_deg": 270,
+          "fraction": 0.48676075506614513,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.7208456881689926e-15
+        },
+        {
+          "radius": 1,
+          "angle_deg": 315,
+          "fraction": 0.3604209377716928,
+          "cutout_fraction": 0.9999999999999998,
+          "direct_error": 5.551115123125783e-17
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 0,
+          "fraction": 0.08519247950003626,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 6.106226635438361e-16
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 45,
+          "fraction": 0.09454356136787254,
+          "cutout_fraction": 1.0,
+          "direct_error": 9.71445146547012e-17
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 90,
+          "fraction": 0.06895315658838269,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.942890293094024e-16
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 135,
+          "fraction": 0.1035557913955576,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 1.249000902703301e-16
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 180,
+          "fraction": 0.10541376743754705,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.8041124150158794e-16
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 225,
+          "fraction": 0.15097869410200207,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.4432899320127035e-15
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 270,
+          "fraction": 0.10227986558424615,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.5543122344752192e-15
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 315,
+          "fraction": 0.10234754641900129,
+          "cutout_fraction": 0.9999999999999998,
+          "direct_error": 2.3592239273284576e-16
+        },
+        {
+          "radius": 2,
+          "angle_deg": 0,
+          "fraction": 0.008908688525184321,
+          "cutout_fraction": 0.9999999999999998,
+          "direct_error": 1.986258379993444e-15
+        },
+        {
+          "radius": 2,
+          "angle_deg": 45,
+          "fraction": 0.010112418855270398,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 1.0928757898653885e-16
+        },
+        {
+          "radius": 2,
+          "angle_deg": 90,
+          "fraction": 0.013486596677251203,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 5.134781488891349e-16
+        },
+        {
+          "radius": 2,
+          "angle_deg": 135,
+          "fraction": 0.01829914497041284,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 1.0408340855860843e-17
+        },
+        {
+          "radius": 2,
+          "angle_deg": 180,
+          "fraction": 0.012953540080844098,
+          "cutout_fraction": 0.9999999999999998,
+          "direct_error": 2.3592239273284576e-16
+        },
+        {
+          "radius": 2,
+          "angle_deg": 225,
+          "fraction": 0.024862615949900583,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 1.2663481374630692e-15
+        },
+        {
+          "radius": 2,
+          "angle_deg": 270,
+          "fraction": 0.016968501505912798,
+          "cutout_fraction": 0.9999999999999998,
+          "direct_error": 4.5102810375396984e-17
+        },
+        {
+          "radius": 2,
+          "angle_deg": 315,
+          "fraction": 0.017148301501265645,
+          "cutout_fraction": 1.0,
+          "direct_error": 2.42861286636753e-16
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 0,
+          "fraction": -0.01267489866244485,
+          "cutout_fraction": 1.0000000000000002,
+          "direct_error": 1.042568809062061e-15
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 45,
+          "fraction": -0.012958924476452412,
+          "cutout_fraction": 1.0,
+          "direct_error": 6.539907504432563e-16
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 90,
+          "fraction": -0.013488573748858054,
+          "cutout_fraction": 1.0,
+          "direct_error": 4.0766001685454967e-16
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 135,
+          "fraction": -0.007758883314399082,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.3877787807814457e-17
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 180,
+          "fraction": -0.007488172525361849,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 4.2413988987632933e-16
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 225,
+          "fraction": -0.007945113325036815,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 2.411265631607762e-16
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 270,
+          "fraction": -0.009540030411244956,
+          "cutout_fraction": 0.9999999999999998,
+          "direct_error": 5.950101522600448e-16
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 315,
+          "fraction": -0.008535150480311653,
+          "cutout_fraction": 1.0,
+          "direct_error": 2.671474153004283e-16
+        },
+        {
+          "radius": 3,
+          "angle_deg": 0,
+          "fraction": -0.019464966464695747,
+          "cutout_fraction": 0.9961452728919278,
+          "direct_error": 6.938893903907228e-17
+        },
+        {
+          "radius": 3,
+          "angle_deg": 45,
+          "fraction": -0.02012813628443382,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 5.273559366969494e-16
+        },
+        {
+          "radius": 3,
+          "angle_deg": 90,
+          "fraction": -0.01999715224297259,
+          "cutout_fraction": 0.9999999999999998,
+          "direct_error": 3.7816971776294395e-16
+        },
+        {
+          "radius": 3,
+          "angle_deg": 135,
+          "fraction": -0.017791028073337913,
+          "cutout_fraction": 1.0,
+          "direct_error": 6.557254739192331e-16
+        },
+        {
+          "radius": 3,
+          "angle_deg": 180,
+          "fraction": -0.015349488862032655,
+          "cutout_fraction": 0.9999999999999998,
+          "direct_error": 3.660266534311063e-16
+        },
+        {
+          "radius": 3,
+          "angle_deg": 225,
+          "fraction": -0.015849001788927976,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 1.4814538484841933e-15
+        },
+        {
+          "radius": 3,
+          "angle_deg": 270,
+          "fraction": -0.019287550332919904,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 4.128641872824801e-16
+        },
+        {
+          "radius": 3,
+          "angle_deg": 315,
+          "fraction": -0.018975764280808098,
+          "cutout_fraction": 1.0000000000000002,
+          "direct_error": 2.255140518769849e-16
+        }
+      ]
+    }
+  },
+  {
+    "detector": 4,
+    "targetid": "39627887954888877",
+    "position_deg": [
+      "34.87840457786842",
+      "4.146366606041503"
+    ],
+    "wavelength_um": 3.0370784,
+    "median_um": 3.0232717,
+    "publisher_did": "ivo://irsa.ipac/spherex_dr1?2025W30_1B_0477_4/D4",
+    "filename": "fresh-field-detector-4.fits",
+    "url": "https://irsa.ipac.caltech.edu/ibe/data/spherex/dr1/level2/2025W30_1B/l2b-v27-2026-220/4/level2_2025W30_1B_0477_4D4_spx_l2b-v27-2026-220.fits?center=34.87840457786842%2C4.146366606041503&size=0.02",
+    "fits_sha256": "65d0cc3a9581839bdc1de736246ba19f4e3a4ff1ed04fde60ad830ff3a3f28e5",
+    "bytes": 3951360,
+    "usable_pixels": 131,
+    "summary": {
+      "constant": [
+        {
+          "radius": 0,
+          "passes": 0,
+          "directions": 1,
+          "max_abs_fraction": 1.0
+        },
+        {
+          "radius": 0.5,
+          "passes": 0,
+          "directions": 8,
+          "max_abs_fraction": 0.7875577455526876
+        },
+        {
+          "radius": 1,
+          "passes": 0,
+          "directions": 8,
+          "max_abs_fraction": 0.3590861796037788
+        },
+        {
+          "radius": 1.5,
+          "passes": 0,
+          "directions": 8,
+          "max_abs_fraction": 0.13612350378386945
+        },
+        {
+          "radius": 2,
+          "passes": 3,
+          "directions": 8,
+          "max_abs_fraction": 0.03952820084337295
+        },
+        {
+          "radius": 2.5,
+          "passes": 8,
+          "directions": 8,
+          "max_abs_fraction": 0.011396151959230275
+        },
+        {
+          "radius": 3,
+          "passes": 8,
+          "directions": 8,
+          "max_abs_fraction": 0.022065405628963707
+        }
+      ],
+      "plane": [
+        {
+          "radius": 0,
+          "passes": 0,
+          "directions": 1,
+          "max_abs_fraction": 0.9999999999999998
+        },
+        {
+          "radius": 0.5,
+          "passes": 0,
+          "directions": 8,
+          "max_abs_fraction": 0.7872040103139127
+        },
+        {
+          "radius": 1,
+          "passes": 0,
+          "directions": 8,
+          "max_abs_fraction": 0.35834141755131244
+        },
+        {
+          "radius": 1.5,
+          "passes": 0,
+          "directions": 8,
+          "max_abs_fraction": 0.13646193390509237
+        },
+        {
+          "radius": 2,
+          "passes": 3,
+          "directions": 8,
+          "max_abs_fraction": 0.04056367079077096
+        },
+        {
+          "radius": 2.5,
+          "passes": 8,
+          "directions": 8,
+          "max_abs_fraction": 0.012943885622519915
+        },
+        {
+          "radius": 3,
+          "passes": 8,
+          "directions": 8,
+          "max_abs_fraction": 0.023872108188847628
+        }
+      ]
+    },
+    "response": {
+      "constant": [
+        {
+          "radius": 0,
+          "angle_deg": 0,
+          "fraction": 1.0,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.7763568394002505e-15
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 0,
+          "fraction": 0.7634105602487016,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 1.6653345369377348e-15
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 45,
+          "fraction": 0.6787592368689778,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 1.887379141862766e-15
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 90,
+          "fraction": 0.6526596405128098,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.1102230246251565e-16
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 135,
+          "fraction": 0.6184727488770373,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 1.1102230246251565e-15
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 180,
+          "fraction": 0.6582990002592093,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 1.5543122344752192e-15
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 225,
+          "fraction": 0.692228202195742,
+          "cutout_fraction": 1.0,
+          "direct_error": 4.440892098500626e-16
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 270,
+          "fraction": 0.7499025044684816,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 5.551115123125783e-16
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 315,
+          "fraction": 0.7875577455526876,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.4432899320127035e-15
+        },
+        {
+          "radius": 1,
+          "angle_deg": 0,
+          "fraction": 0.3385595922711772,
+          "cutout_fraction": 1.0000000000000002,
+          "direct_error": 2.220446049250313e-16
+        },
+        {
+          "radius": 1,
+          "angle_deg": 45,
+          "fraction": 0.3147591917098707,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.1102230246251565e-16
+        },
+        {
+          "radius": 1,
+          "angle_deg": 90,
+          "fraction": 0.3253389812269884,
+          "cutout_fraction": 1.0,
+          "direct_error": 3.3306690738754696e-16
+        },
+        {
+          "radius": 1,
+          "angle_deg": 135,
+          "fraction": 0.31268025662871785,
+          "cutout_fraction": 1.0,
+          "direct_error": 4.440892098500626e-16
+        },
+        {
+          "radius": 1,
+          "angle_deg": 180,
+          "fraction": 0.3208609355005066,
+          "cutout_fraction": 1.0,
+          "direct_error": 6.661338147750939e-16
+        },
+        {
+          "radius": 1,
+          "angle_deg": 225,
+          "fraction": 0.30818539043226795,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.3322676295501878e-15
+        },
+        {
+          "radius": 1,
+          "angle_deg": 270,
+          "fraction": 0.295690395043199,
+          "cutout_fraction": 1.0000000000000002,
+          "direct_error": 1.3322676295501878e-15
+        },
+        {
+          "radius": 1,
+          "angle_deg": 315,
+          "fraction": 0.3590861796037788,
+          "cutout_fraction": 0.9999999999999998,
+          "direct_error": 1.27675647831893e-15
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 0,
+          "fraction": 0.13276610477461237,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 3.0531133177191805e-16
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 45,
+          "fraction": 0.10789047303680853,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.6653345369377348e-16
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 90,
+          "fraction": 0.13445425775486497,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 1.5543122344752192e-15
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 135,
+          "fraction": 0.13490616155741597,
+          "cutout_fraction": 0.9999999999999998,
+          "direct_error": 4.718447854656915e-16
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 180,
+          "fraction": 0.13612350378386945,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 4.440892098500626e-16
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 225,
+          "fraction": 0.10057775410559543,
+          "cutout_fraction": 0.9999999999999998,
+          "direct_error": 7.632783294297951e-16
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 270,
+          "fraction": 0.11224819831941711,
+          "cutout_fraction": 1.0,
+          "direct_error": 9.020562075079397e-16
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 315,
+          "fraction": 0.10862665834024704,
+          "cutout_fraction": 1.0000000000000002,
+          "direct_error": 1.2490009027033011e-15
+        },
+        {
+          "radius": 2,
+          "angle_deg": 0,
+          "fraction": 0.03029813556556132,
+          "cutout_fraction": 1.0,
+          "direct_error": 2.338407245616736e-15
+        },
+        {
+          "radius": 2,
+          "angle_deg": 45,
+          "fraction": 0.02858924782165917,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 8.604228440844963e-16
+        },
+        {
+          "radius": 2,
+          "angle_deg": 90,
+          "fraction": 0.023169219626840036,
+          "cutout_fraction": 1.0,
+          "direct_error": 6.071532165918825e-16
+        },
+        {
+          "radius": 2,
+          "angle_deg": 135,
+          "fraction": 0.03952820084337295,
+          "cutout_fraction": 0.9999999999999998,
+          "direct_error": 7.077671781985373e-16
+        },
+        {
+          "radius": 2,
+          "angle_deg": 180,
+          "fraction": 0.027956129699074808,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.0477729794899915e-15
+        },
+        {
+          "radius": 2,
+          "angle_deg": 225,
+          "fraction": 0.03301212826746875,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 1.5890067039947553e-15
+        },
+        {
+          "radius": 2,
+          "angle_deg": 270,
+          "fraction": 0.018990997125851148,
+          "cutout_fraction": 1.0000000000000002,
+          "direct_error": 1.096345236817342e-15
+        },
+        {
+          "radius": 2,
+          "angle_deg": 315,
+          "fraction": 0.022429998203202225,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 3.8163916471489756e-16
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 0,
+          "fraction": -0.005942375002845616,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 7.8236028766554e-16
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 45,
+          "fraction": -0.004415585012317167,
+          "cutout_fraction": 1.0,
+          "direct_error": 8.699638232023688e-16
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 90,
+          "fraction": -0.006522467143526685,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 1.3617579286417936e-15
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 135,
+          "fraction": -0.0013312918649974156,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.0243542125643046e-15
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 180,
+          "fraction": -0.005704351090672749,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 1.4944642745540193e-15
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 225,
+          "fraction": -0.004563794753298573,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.2463988174893359e-15
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 270,
+          "fraction": -0.011396151959230275,
+          "cutout_fraction": 0.9999999999999998,
+          "direct_error": 1.231653667943533e-15
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 315,
+          "fraction": -0.0082609548441963,
+          "cutout_fraction": 1.0,
+          "direct_error": 2.393918396847994e-16
+        },
+        {
+          "radius": 3,
+          "angle_deg": 0,
+          "fraction": -0.018225966600311738,
+          "cutout_fraction": 0.9999153760409947,
+          "direct_error": 9.298117831235686e-16
+        },
+        {
+          "radius": 3,
+          "angle_deg": 45,
+          "fraction": -0.018296767850136595,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.745131816832668e-15
+        },
+        {
+          "radius": 3,
+          "angle_deg": 90,
+          "fraction": -0.016460206722497955,
+          "cutout_fraction": 1.0,
+          "direct_error": 8.569533971325427e-16
+        },
+        {
+          "radius": 3,
+          "angle_deg": 135,
+          "fraction": -0.01687965992276837,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 2.5326962749261384e-16
+        },
+        {
+          "radius": 3,
+          "angle_deg": 180,
+          "fraction": -0.019267529285577827,
+          "cutout_fraction": 1.0000000000000002,
+          "direct_error": 6.938893903907228e-17
+        },
+        {
+          "radius": 3,
+          "angle_deg": 225,
+          "fraction": -0.01901496711306439,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.4710455076283324e-15
+        },
+        {
+          "radius": 3,
+          "angle_deg": 270,
+          "fraction": -0.022065405628963707,
+          "cutout_fraction": 0.9986369759180453,
+          "direct_error": 6.071532165918825e-16
+        },
+        {
+          "radius": 3,
+          "angle_deg": 315,
+          "fraction": -0.018720499479985463,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 1.5265566588595902e-16
+        }
+      ],
+      "plane": [
+        {
+          "radius": 0,
+          "angle_deg": 0,
+          "fraction": 0.9999999999999998,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.1102230246251565e-15
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 0,
+          "fraction": 0.7632094110913579,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 5.551115123125783e-16
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 45,
+          "fraction": 0.6787744975593013,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 6.661338147750939e-16
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 90,
+          "fraction": 0.65286568215304,
+          "cutout_fraction": 1.0,
+          "direct_error": 7.771561172376096e-16
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 135,
+          "fraction": 0.6187140435809395,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 3.3306690738754696e-16
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 180,
+          "fraction": 0.6584054952535613,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 4.440892098500626e-16
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 225,
+          "fraction": 0.6921032202267804,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.887379141862766e-15
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 270,
+          "fraction": 0.7495899718462309,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 5.551115123125783e-16
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 315,
+          "fraction": 0.7872040103139127,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.1102230246251565e-16
+        },
+        {
+          "radius": 1,
+          "angle_deg": 0,
+          "fraction": 0.33811130408072376,
+          "cutout_fraction": 1.0000000000000002,
+          "direct_error": 9.992007221626409e-16
+        },
+        {
+          "radius": 1,
+          "angle_deg": 45,
+          "fraction": 0.3147959841549867,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.2212453270876722e-15
+        },
+        {
+          "radius": 1,
+          "angle_deg": 90,
+          "fraction": 0.32576447453934404,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.9984014443252818e-15
+        },
+        {
+          "radius": 1,
+          "angle_deg": 135,
+          "fraction": 0.31316765440096905,
+          "cutout_fraction": 1.0,
+          "direct_error": 5.551115123125783e-16
+        },
+        {
+          "radius": 1,
+          "angle_deg": 180,
+          "fraction": 0.32106192112143933,
+          "cutout_fraction": 1.0,
+          "direct_error": 8.881784197001252e-16
+        },
+        {
+          "radius": 1,
+          "angle_deg": 225,
+          "fraction": 0.30791905617875825,
+          "cutout_fraction": 1.0,
+          "direct_error": 3.3306690738754696e-16
+        },
+        {
+          "radius": 1,
+          "angle_deg": 270,
+          "fraction": 0.29503773568775565,
+          "cutout_fraction": 1.0000000000000002,
+          "direct_error": 2.7755575615628914e-16
+        },
+        {
+          "radius": 1,
+          "angle_deg": 315,
+          "fraction": 0.35834141755131244,
+          "cutout_fraction": 0.9999999999999998,
+          "direct_error": 7.771561172376096e-16
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 0,
+          "fraction": 0.13211980831921324,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 4.440892098500626e-16
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 45,
+          "fraction": 0.10796382959879725,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.0824674490095276e-15
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 90,
+          "fraction": 0.13511513184609333,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 2.7755575615628914e-17
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 135,
+          "fraction": 0.13567020871172988,
+          "cutout_fraction": 0.9999999999999998,
+          "direct_error": 6.38378239159465e-16
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 180,
+          "fraction": 0.13646193390509237,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 3.608224830031759e-16
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 225,
+          "fraction": 0.10021129278984055,
+          "cutout_fraction": 0.9999999999999998,
+          "direct_error": 1.5265566588595902e-16
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 270,
+          "fraction": 0.11128129285760181,
+          "cutout_fraction": 1.0,
+          "direct_error": 2.3592239273284576e-16
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 315,
+          "fraction": 0.10750849594609092,
+          "cutout_fraction": 1.0000000000000002,
+          "direct_error": 4.163336342344337e-17
+        },
+        {
+          "radius": 2,
+          "angle_deg": 0,
+          "fraction": 0.029465054593876012,
+          "cutout_fraction": 1.0,
+          "direct_error": 2.636779683484747e-16
+        },
+        {
+          "radius": 2,
+          "angle_deg": 45,
+          "fraction": 0.028725826768872934,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 3.5735303605122226e-16
+        },
+        {
+          "radius": 2,
+          "angle_deg": 90,
+          "fraction": 0.02405144123413365,
+          "cutout_fraction": 1.0,
+          "direct_error": 9.645062526431047e-16
+        },
+        {
+          "radius": 2,
+          "angle_deg": 135,
+          "fraction": 0.04056367079077096,
+          "cutout_fraction": 0.9999999999999998,
+          "direct_error": 4.926614671774132e-16
+        },
+        {
+          "radius": 2,
+          "angle_deg": 180,
+          "fraction": 0.028428707082697017,
+          "cutout_fraction": 1.0,
+          "direct_error": 9.055256544598933e-16
+        },
+        {
+          "radius": 2,
+          "angle_deg": 225,
+          "fraction": 0.032534601221831404,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 2.2898349882893854e-16
+        },
+        {
+          "radius": 2,
+          "angle_deg": 270,
+          "fraction": 0.017727953472531085,
+          "cutout_fraction": 1.0000000000000002,
+          "direct_error": 1.0685896612017132e-15
+        },
+        {
+          "radius": 2,
+          "angle_deg": 315,
+          "fraction": 0.020983121644068615,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 4.85722573273506e-16
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 0,
+          "fraction": -0.006904368785543708,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 1.001802807376606e-15
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 45,
+          "fraction": -0.004215758412085416,
+          "cutout_fraction": 1.0,
+          "direct_error": 7.684824998577255e-16
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 90,
+          "fraction": -0.005533051917815909,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 5.412337245047638e-16
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 135,
+          "fraction": -5.666711042205333e-05,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.1585987703087441e-15
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 180,
+          "fraction": -0.005066035369419461,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 1.7694179454963432e-16
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 225,
+          "fraction": -0.005174319424420386,
+          "cutout_fraction": 1.0,
+          "direct_error": 9.723125082850004e-16
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 270,
+          "fraction": -0.012943885622519915,
+          "cutout_fraction": 0.9999999999999998,
+          "direct_error": 1.1483869410966463e-15
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 315,
+          "fraction": -0.009953351129224844,
+          "cutout_fraction": 1.0,
+          "direct_error": 3.174543961037557e-16
+        },
+        {
+          "radius": 3,
+          "angle_deg": 0,
+          "fraction": -0.019302435214785547,
+          "cutout_fraction": 0.9999153760409947,
+          "direct_error": 7.771561172376096e-16
+        },
+        {
+          "radius": 3,
+          "angle_deg": 45,
+          "fraction": -0.018013386163665674,
+          "cutout_fraction": 1.0,
+          "direct_error": 6.591949208711867e-17
+        },
+        {
+          "radius": 3,
+          "angle_deg": 90,
+          "fraction": -0.015281624379298593,
+          "cutout_fraction": 1.0,
+          "direct_error": 8.309325449928906e-16
+        },
+        {
+          "radius": 3,
+          "angle_deg": 135,
+          "fraction": -0.015458918293511517,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 1.231653667943533e-15
+        },
+        {
+          "radius": 3,
+          "angle_deg": 180,
+          "fraction": -0.01847726862753934,
+          "cutout_fraction": 1.0000000000000002,
+          "direct_error": 1.1345091532888318e-15
+        },
+        {
+          "radius": 3,
+          "angle_deg": 225,
+          "fraction": -0.01968846688498569,
+          "cutout_fraction": 1.0,
+          "direct_error": 7.771561172376096e-16
+        },
+        {
+          "radius": 3,
+          "angle_deg": 270,
+          "fraction": -0.023872108188847628,
+          "cutout_fraction": 0.9986369759180453,
+          "direct_error": 1.0234868508263162e-15
+        },
+        {
+          "radius": 3,
+          "angle_deg": 315,
+          "fraction": -0.020493256031712797,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 1.061650767297806e-15
+        }
+      ]
+    }
+  },
+  {
+    "detector": 5,
+    "targetid": "39627887954888877",
+    "position_deg": [
+      "34.87840457786842",
+      "4.146366606041503"
+    ],
+    "wavelength_um": 4.1117415,
+    "median_um": 4.1117415,
+    "publisher_did": "ivo://irsa.ipac/spherex_dr1?2025W30_2B_0086_4/D5",
+    "filename": "fresh-field-detector-5.fits",
+    "url": "https://irsa.ipac.caltech.edu/ibe/data/spherex/dr1/level2/2025W30_2B/l2b-v27-2026-221/5/level2_2025W30_2B_0086_4D5_spx_l2b-v27-2026-221.fits?center=34.87840457786842%2C4.146366606041503&size=0.02",
+    "fits_sha256": "4c2d2e3aabe5ed6b1939d59ed3886fd21d043585004e28ac2ecc70c246fc868f",
+    "bytes": 3951360,
+    "usable_pixels": 141,
+    "summary": {
+      "constant": [
+        {
+          "radius": 0,
+          "passes": 0,
+          "directions": 1,
+          "max_abs_fraction": 1.0
+        },
+        {
+          "radius": 0.5,
+          "passes": 0,
+          "directions": 8,
+          "max_abs_fraction": 1.047415503351782
+        },
+        {
+          "radius": 1,
+          "passes": 0,
+          "directions": 8,
+          "max_abs_fraction": 0.6804229413182109
+        },
+        {
+          "radius": 1.5,
+          "passes": 0,
+          "directions": 8,
+          "max_abs_fraction": 0.25087552065977037
+        },
+        {
+          "radius": 2,
+          "passes": 0,
+          "directions": 8,
+          "max_abs_fraction": 0.05168040694854628
+        },
+        {
+          "radius": 2.5,
+          "passes": 8,
+          "directions": 8,
+          "max_abs_fraction": 0.011096200845961008
+        },
+        {
+          "radius": 3,
+          "passes": 2,
+          "directions": 8,
+          "max_abs_fraction": 0.02904159049254369
+        }
+      ],
+      "plane": [
+        {
+          "radius": 0,
+          "passes": 0,
+          "directions": 1,
+          "max_abs_fraction": 1.0
+        },
+        {
+          "radius": 0.5,
+          "passes": 0,
+          "directions": 8,
+          "max_abs_fraction": 1.0472893794023292
+        },
+        {
+          "radius": 1,
+          "passes": 0,
+          "directions": 8,
+          "max_abs_fraction": 0.6801895761335696
+        },
+        {
+          "radius": 1.5,
+          "passes": 0,
+          "directions": 8,
+          "max_abs_fraction": 0.25096999399595854
+        },
+        {
+          "radius": 2,
+          "passes": 0,
+          "directions": 8,
+          "max_abs_fraction": 0.051377773240767845
+        },
+        {
+          "radius": 2.5,
+          "passes": 8,
+          "directions": 8,
+          "max_abs_fraction": 0.010518310062827604
+        },
+        {
+          "radius": 3,
+          "passes": 3,
+          "directions": 8,
+          "max_abs_fraction": 0.02958416027428217
+        }
+      ]
+    },
+    "response": {
+      "constant": [
+        {
+          "radius": 0,
+          "angle_deg": 0,
+          "fraction": 1.0,
+          "cutout_fraction": 1.0,
+          "direct_error": 0.0
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 0,
+          "fraction": 0.9597216748281441,
+          "cutout_fraction": 1.0,
+          "direct_error": 2.220446049250313e-16
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 45,
+          "fraction": 0.9157262639298066,
+          "cutout_fraction": 1.0,
+          "direct_error": 3.3306690738754696e-16
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 90,
+          "fraction": 0.8420789058987014,
+          "cutout_fraction": 1.0,
+          "direct_error": 0.0
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 135,
+          "fraction": 0.7886941830309993,
+          "cutout_fraction": 1.0,
+          "direct_error": 7.771561172376096e-16
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 180,
+          "fraction": 0.833138617436844,
+          "cutout_fraction": 1.0,
+          "direct_error": 3.3306690738754696e-16
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 225,
+          "fraction": 0.9165071964236797,
+          "cutout_fraction": 1.0,
+          "direct_error": 8.881784197001252e-16
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 270,
+          "fraction": 0.9697874355791742,
+          "cutout_fraction": 1.0,
+          "direct_error": 2.220446049250313e-16
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 315,
+          "fraction": 1.047415503351782,
+          "cutout_fraction": 0.9999999999999998,
+          "direct_error": 6.661338147750939e-16
+        },
+        {
+          "radius": 1,
+          "angle_deg": 0,
+          "fraction": 0.5632227978666128,
+          "cutout_fraction": 1.0,
+          "direct_error": 6.661338147750939e-16
+        },
+        {
+          "radius": 1,
+          "angle_deg": 45,
+          "fraction": 0.6103123137565325,
+          "cutout_fraction": 1.0,
+          "direct_error": 5.551115123125783e-16
+        },
+        {
+          "radius": 1,
+          "angle_deg": 90,
+          "fraction": 0.532504281516689,
+          "cutout_fraction": 1.0,
+          "direct_error": 7.771561172376096e-16
+        },
+        {
+          "radius": 1,
+          "angle_deg": 135,
+          "fraction": 0.5358236301064534,
+          "cutout_fraction": 1.0,
+          "direct_error": 0.0
+        },
+        {
+          "radius": 1,
+          "angle_deg": 180,
+          "fraction": 0.5226028112686568,
+          "cutout_fraction": 1.0,
+          "direct_error": 5.551115123125783e-16
+        },
+        {
+          "radius": 1,
+          "angle_deg": 225,
+          "fraction": 0.608847620478902,
+          "cutout_fraction": 1.0000000000000002,
+          "direct_error": 4.440892098500626e-16
+        },
+        {
+          "radius": 1,
+          "angle_deg": 270,
+          "fraction": 0.5150431743838888,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 4.440892098500626e-16
+        },
+        {
+          "radius": 1,
+          "angle_deg": 315,
+          "fraction": 0.6804229413182109,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.1102230246251565e-16
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 0,
+          "fraction": 0.18185589290808876,
+          "cutout_fraction": 1.0,
+          "direct_error": 8.881784197001252e-16
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 45,
+          "fraction": 0.25087552065977037,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.6653345369377348e-16
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 90,
+          "fraction": 0.17117578100102265,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 3.0531133177191805e-16
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 135,
+          "fraction": 0.2243157934063498,
+          "cutout_fraction": 1.0,
+          "direct_error": 3.885780586188048e-16
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 180,
+          "fraction": 0.19760431025042707,
+          "cutout_fraction": 1.0,
+          "direct_error": 3.3306690738754696e-16
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 225,
+          "fraction": 0.22868990410059334,
+          "cutout_fraction": 1.0,
+          "direct_error": 4.163336342344337e-16
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 270,
+          "fraction": 0.15154589883819755,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 1.27675647831893e-15
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 315,
+          "fraction": 0.22751528889609285,
+          "cutout_fraction": 1.0000000000000002,
+          "direct_error": 3.0531133177191805e-16
+        },
+        {
+          "radius": 2,
+          "angle_deg": 0,
+          "fraction": 0.05168040694854628,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 9.71445146547012e-17
+        },
+        {
+          "radius": 2,
+          "angle_deg": 45,
+          "fraction": 0.042317052261265954,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 9.298117831235686e-16
+        },
+        {
+          "radius": 2,
+          "angle_deg": 90,
+          "fraction": 0.04053699197011642,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 1.0408340855860843e-16
+        },
+        {
+          "radius": 2,
+          "angle_deg": 135,
+          "fraction": 0.04857135440091446,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 8.604228440844963e-16
+        },
+        {
+          "radius": 2,
+          "angle_deg": 180,
+          "fraction": 0.05072512815730399,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 5.551115123125783e-16
+        },
+        {
+          "radius": 2,
+          "angle_deg": 225,
+          "fraction": 0.04995206059819515,
+          "cutout_fraction": 1.0,
+          "direct_error": 6.591949208711867e-16
+        },
+        {
+          "radius": 2,
+          "angle_deg": 270,
+          "fraction": 0.035809551797023706,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 8.951173136040325e-16
+        },
+        {
+          "radius": 2,
+          "angle_deg": 315,
+          "fraction": 0.04345189610755749,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.1726730697603216e-15
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 0,
+          "fraction": -0.003544670897228768,
+          "cutout_fraction": 1.0,
+          "direct_error": 6.210310043996969e-16
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 45,
+          "fraction": -0.010715020069159531,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 2.463307335887066e-16
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 90,
+          "fraction": -0.0066052096906882955,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 3.8424124992886277e-16
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 135,
+          "fraction": -0.011096200845961008,
+          "cutout_fraction": 1.0,
+          "direct_error": 5.238864897449957e-16
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 180,
+          "fraction": -0.008609813864749035,
+          "cutout_fraction": 1.0,
+          "direct_error": 8.153200337090993e-17
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 225,
+          "fraction": -0.003542162928299521,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 4.371503159461554e-16
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 270,
+          "fraction": -0.008872265871484424,
+          "cutout_fraction": 1.0,
+          "direct_error": 6.522560269672795e-16
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 315,
+          "fraction": -0.002834113882134,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 2.1250362580715887e-16
+        },
+        {
+          "radius": 3,
+          "angle_deg": 0,
+          "fraction": -0.02620372776939052,
+          "cutout_fraction": 1.0,
+          "direct_error": 2.0122792321330962e-16
+        },
+        {
+          "radius": 3,
+          "angle_deg": 45,
+          "fraction": -0.02883055719067453,
+          "cutout_fraction": 1.0,
+          "direct_error": 6.487865800153259e-16
+        },
+        {
+          "radius": 3,
+          "angle_deg": 90,
+          "fraction": -0.026364595795842282,
+          "cutout_fraction": 1.0,
+          "direct_error": 3.9898639947466563e-16
+        },
+        {
+          "radius": 3,
+          "angle_deg": 135,
+          "fraction": -0.025321976427231007,
+          "cutout_fraction": 1.0,
+          "direct_error": 6.245004513516506e-17
+        },
+        {
+          "radius": 3,
+          "angle_deg": 180,
+          "fraction": -0.02904159049254369,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.5959455978986625e-16
+        },
+        {
+          "radius": 3,
+          "angle_deg": 225,
+          "fraction": -0.024589782788939165,
+          "cutout_fraction": 1.0,
+          "direct_error": 2.255140518769849e-16
+        },
+        {
+          "radius": 3,
+          "angle_deg": 270,
+          "fraction": -0.02877589219075621,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 2.0816681711721685e-17
+        },
+        {
+          "radius": 3,
+          "angle_deg": 315,
+          "fraction": -0.018423101709236327,
+          "cutout_fraction": 1.0,
+          "direct_error": 7.840950111415168e-16
+        }
+      ],
+      "plane": [
+        {
+          "radius": 0,
+          "angle_deg": 0,
+          "fraction": 1.0,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.1102230246251565e-16
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 0,
+          "fraction": 0.9596520203301647,
+          "cutout_fraction": 1.0,
+          "direct_error": 2.220446049250313e-16
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 45,
+          "fraction": 0.9157657042277716,
+          "cutout_fraction": 1.0,
+          "direct_error": 3.3306690738754696e-16
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 90,
+          "fraction": 0.842201591480937,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.1102230246251565e-15
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 135,
+          "fraction": 0.7888390121842482,
+          "cutout_fraction": 1.0,
+          "direct_error": 5.551115123125783e-16
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 180,
+          "fraction": 0.8332099422629938,
+          "cutout_fraction": 1.0,
+          "direct_error": 9.992007221626409e-16
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 225,
+          "fraction": 0.916484147210465,
+          "cutout_fraction": 1.0,
+          "direct_error": 2.220446049250313e-16
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 270,
+          "fraction": 0.9696761124334511,
+          "cutout_fraction": 1.0,
+          "direct_error": 9.992007221626409e-16
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 315,
+          "fraction": 1.0472893794023292,
+          "cutout_fraction": 0.9999999999999998,
+          "direct_error": 0.0
+        },
+        {
+          "radius": 1,
+          "angle_deg": 0,
+          "fraction": 0.5630692142898522,
+          "cutout_fraction": 1.0,
+          "direct_error": 4.440892098500626e-16
+        },
+        {
+          "radius": 1,
+          "angle_deg": 45,
+          "fraction": 0.6103901022090237,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.1102230246251565e-16
+        },
+        {
+          "radius": 1,
+          "angle_deg": 90,
+          "fraction": 0.5327359377290561,
+          "cutout_fraction": 1.0,
+          "direct_error": 7.771561172376096e-16
+        },
+        {
+          "radius": 1,
+          "angle_deg": 135,
+          "fraction": 0.5360880848054399,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.1102230246251565e-15
+        },
+        {
+          "radius": 1,
+          "angle_deg": 180,
+          "fraction": 0.5227394814454898,
+          "cutout_fraction": 1.0,
+          "direct_error": 8.881784197001252e-16
+        },
+        {
+          "radius": 1,
+          "angle_deg": 225,
+          "fraction": 0.6087698320494898,
+          "cutout_fraction": 1.0000000000000002,
+          "direct_error": 0.0
+        },
+        {
+          "radius": 1,
+          "angle_deg": 270,
+          "fraction": 0.5148257715981954,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 0.0
+        },
+        {
+          "radius": 1,
+          "angle_deg": 315,
+          "fraction": 0.6801895761335696,
+          "cutout_fraction": 1.0,
+          "direct_error": 2.220446049250313e-16
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 0,
+          "fraction": 0.18162621052498001,
+          "cutout_fraction": 1.0,
+          "direct_error": 5.828670879282072e-16
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 45,
+          "fraction": 0.25096999399595854,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.1102230246251565e-15
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 90,
+          "fraction": 0.17151963977095386,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 1.27675647831893e-15
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 135,
+          "fraction": 0.22470765975918894,
+          "cutout_fraction": 1.0,
+          "direct_error": 4.718447854656915e-16
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 180,
+          "fraction": 0.19781473907008174,
+          "cutout_fraction": 1.0,
+          "direct_error": 4.996003610813204e-16
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 225,
+          "fraction": 0.22855355865013155,
+          "cutout_fraction": 1.0,
+          "direct_error": 5.551115123125783e-17
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 270,
+          "fraction": 0.1512169166498808,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 2.7755575615628914e-16
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 315,
+          "fraction": 0.22712524155900252,
+          "cutout_fraction": 1.0000000000000002,
+          "direct_error": 3.885780586188048e-16
+        },
+        {
+          "radius": 2,
+          "angle_deg": 0,
+          "fraction": 0.051377773240767845,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 4.85722573273506e-16
+        },
+        {
+          "radius": 2,
+          "angle_deg": 45,
+          "fraction": 0.04245774351958795,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 9.575673587391975e-16
+        },
+        {
+          "radius": 2,
+          "angle_deg": 90,
+          "fraction": 0.04096749236913691,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 5.273559366969494e-16
+        },
+        {
+          "radius": 2,
+          "angle_deg": 135,
+          "fraction": 0.049120140390648444,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 1.4432899320127035e-15
+        },
+        {
+          "radius": 2,
+          "angle_deg": 180,
+          "fraction": 0.051005154661694696,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 2.42861286636753e-16
+        },
+        {
+          "radius": 2,
+          "angle_deg": 225,
+          "fraction": 0.049785651773298245,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.249000902703301e-16
+        },
+        {
+          "radius": 2,
+          "angle_deg": 270,
+          "fraction": 0.03529758004625429,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 6.036837696399289e-16
+        },
+        {
+          "radius": 2,
+          "angle_deg": 315,
+          "fraction": 0.04288735268172691,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.3877787807814457e-16
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 0,
+          "fraction": -0.003917094795066713,
+          "cutout_fraction": 1.0,
+          "direct_error": 2.0383000842727483e-16
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 45,
+          "fraction": -0.010518310062827604,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 0.0
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 90,
+          "fraction": -0.0060722592825617604,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 2.1423834928313568e-16
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 135,
+          "fraction": -0.010388663690764305,
+          "cutout_fraction": 1.0,
+          "direct_error": 6.83481049534862e-16
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 180,
+          "fraction": -0.008251672331393907,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.2663481374630692e-16
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 225,
+          "fraction": -0.00374371338772293,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 5.43835809718729e-16
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 270,
+          "fraction": -0.009545329175147183,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.700029006457271e-16
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 315,
+          "fraction": -0.003549807735049111,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 1.1128251098391218e-15
+        },
+        {
+          "radius": 3,
+          "angle_deg": 0,
+          "fraction": -0.02666032791978247,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.5855372570428017e-15
+        },
+        {
+          "radius": 3,
+          "angle_deg": 45,
+          "fraction": -0.02859597406245745,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.106753577673203e-15
+        },
+        {
+          "radius": 3,
+          "angle_deg": 90,
+          "fraction": -0.025654737343058648,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.0061396160665481e-16
+        },
+        {
+          "radius": 3,
+          "angle_deg": 135,
+          "fraction": -0.024455807655497375,
+          "cutout_fraction": 1.0,
+          "direct_error": 4.787836793695988e-16
+        },
+        {
+          "radius": 3,
+          "angle_deg": 180,
+          "fraction": -0.028606110290203678,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.3877787807814457e-16
+        },
+        {
+          "radius": 3,
+          "angle_deg": 225,
+          "fraction": -0.02483530599856887,
+          "cutout_fraction": 1.0,
+          "direct_error": 6.938893903907228e-17
+        },
+        {
+          "radius": 3,
+          "angle_deg": 270,
+          "fraction": -0.02958416027428217,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 1.0200174038743626e-15
+        },
+        {
+          "radius": 3,
+          "angle_deg": 315,
+          "fraction": -0.019298071335000833,
+          "cutout_fraction": 1.0,
+          "direct_error": 8.951173136040325e-16
+        }
+      ]
+    }
+  },
+  {
+    "detector": 6,
+    "targetid": "39627887954888877",
+    "position_deg": [
+      "34.87840457786842",
+      "4.146366606041503"
+    ],
+    "wavelength_um": 4.7083683,
+    "median_um": 4.700067150000001,
+    "publisher_did": "ivo://irsa.ipac/spherex_dr1?2026W03_1A_0516_2/D6",
+    "filename": "fresh-field-detector-6.fits",
+    "url": "https://irsa.ipac.caltech.edu/ibe/data/spherex/dr1/level2/2026W03_1A/l2b-v27-2026-214/6/level2_2026W03_1A_0516_2D6_spx_l2b-v27-2026-214.fits?center=34.87840457786842%2C4.146366606041503&size=0.02",
+    "fits_sha256": "1c7f43726c78111be9fb394e45b3a5bba6c4a10a59a2a99f30ae8cc7c7aba1d7",
+    "bytes": 3951360,
+    "usable_pixels": 131,
+    "summary": {
+      "constant": [
+        {
+          "radius": 0,
+          "passes": 0,
+          "directions": 1,
+          "max_abs_fraction": 0.9999999999999999
+        },
+        {
+          "radius": 0.5,
+          "passes": 0,
+          "directions": 8,
+          "max_abs_fraction": 0.8792861964901543
+        },
+        {
+          "radius": 1,
+          "passes": 0,
+          "directions": 8,
+          "max_abs_fraction": 0.45420188233828873
+        },
+        {
+          "radius": 1.5,
+          "passes": 0,
+          "directions": 8,
+          "max_abs_fraction": 0.16884817076375075
+        },
+        {
+          "radius": 2,
+          "passes": 1,
+          "directions": 8,
+          "max_abs_fraction": 0.049268004716992546
+        },
+        {
+          "radius": 2.5,
+          "passes": 8,
+          "directions": 8,
+          "max_abs_fraction": 0.007271149036542199
+        },
+        {
+          "radius": 3,
+          "passes": 8,
+          "directions": 8,
+          "max_abs_fraction": 0.02193248980748079
+        }
+      ],
+      "plane": [
+        {
+          "radius": 0,
+          "passes": 0,
+          "directions": 1,
+          "max_abs_fraction": 1.0
+        },
+        {
+          "radius": 0.5,
+          "passes": 0,
+          "directions": 8,
+          "max_abs_fraction": 0.8785619070341408
+        },
+        {
+          "radius": 1,
+          "passes": 0,
+          "directions": 8,
+          "max_abs_fraction": 0.45237418838187227
+        },
+        {
+          "radius": 1.5,
+          "passes": 0,
+          "directions": 8,
+          "max_abs_fraction": 0.16726446808705203
+        },
+        {
+          "radius": 2,
+          "passes": 1,
+          "directions": 8,
+          "max_abs_fraction": 0.04561747110808013
+        },
+        {
+          "radius": 2.5,
+          "passes": 8,
+          "directions": 8,
+          "max_abs_fraction": 0.0070942346736619305
+        },
+        {
+          "radius": 3,
+          "passes": 7,
+          "directions": 8,
+          "max_abs_fraction": 0.02612912401009912
+        }
+      ]
+    },
+    "response": {
+      "constant": [
+        {
+          "radius": 0,
+          "angle_deg": 0,
+          "fraction": 0.9999999999999999,
+          "cutout_fraction": 1.0,
+          "direct_error": 3.3306690738754696e-16
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 0,
+          "fraction": 0.69780567410001,
+          "cutout_fraction": 1.0,
+          "direct_error": 4.440892098500626e-16
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 45,
+          "fraction": 0.6308385503059235,
+          "cutout_fraction": 1.0,
+          "direct_error": 5.551115123125783e-16
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 90,
+          "fraction": 0.6907504667324451,
+          "cutout_fraction": 1.0,
+          "direct_error": 3.3306690738754696e-16
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 135,
+          "fraction": 0.7372071246381727,
+          "cutout_fraction": 1.0,
+          "direct_error": 2.220446049250313e-16
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 180,
+          "fraction": 0.8526124730035146,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 6.661338147750939e-16
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 225,
+          "fraction": 0.8792861964901543,
+          "cutout_fraction": 1.0000000000000002,
+          "direct_error": 7.771561172376096e-16
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 270,
+          "fraction": 0.808282683690119,
+          "cutout_fraction": 1.0,
+          "direct_error": 2.220446049250313e-16
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 315,
+          "fraction": 0.7568917429500356,
+          "cutout_fraction": 0.9999999999999998,
+          "direct_error": 5.551115123125783e-16
+        },
+        {
+          "radius": 1,
+          "angle_deg": 0,
+          "fraction": 0.39328795465651706,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 1.1102230246251565e-16
+        },
+        {
+          "radius": 1,
+          "angle_deg": 45,
+          "fraction": 0.2726630652158216,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 3.3306690738754696e-16
+        },
+        {
+          "radius": 1,
+          "angle_deg": 90,
+          "fraction": 0.39507696206798776,
+          "cutout_fraction": 1.0,
+          "direct_error": 3.885780586188048e-16
+        },
+        {
+          "radius": 1,
+          "angle_deg": 135,
+          "fraction": 0.3781390892564282,
+          "cutout_fraction": 1.0,
+          "direct_error": 2.220446049250313e-16
+        },
+        {
+          "radius": 1,
+          "angle_deg": 180,
+          "fraction": 0.41254449553682215,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 1.6653345369377348e-16
+        },
+        {
+          "radius": 1,
+          "angle_deg": 225,
+          "fraction": 0.45420188233828873,
+          "cutout_fraction": 1.0000000000000002,
+          "direct_error": 1.1102230246251565e-16
+        },
+        {
+          "radius": 1,
+          "angle_deg": 270,
+          "fraction": 0.3790727876470856,
+          "cutout_fraction": 1.0,
+          "direct_error": 5.551115123125783e-17
+        },
+        {
+          "radius": 1,
+          "angle_deg": 315,
+          "fraction": 0.37668974585669796,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.1102230246251565e-16
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 0,
+          "fraction": 0.16672981381316712,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.1102230246251565e-16
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 45,
+          "fraction": 0.08739661334954685,
+          "cutout_fraction": 1.0,
+          "direct_error": 6.938893903907228e-16
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 90,
+          "fraction": 0.1669774875108096,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 2.7755575615628914e-17
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 135,
+          "fraction": 0.11396711207649064,
+          "cutout_fraction": 1.0,
+          "direct_error": 2.0816681711721685e-16
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 180,
+          "fraction": 0.15564114802326087,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 1.942890293094024e-16
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 225,
+          "fraction": 0.16884817076375075,
+          "cutout_fraction": 1.0,
+          "direct_error": 6.661338147750939e-16
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 270,
+          "fraction": 0.1373966811427971,
+          "cutout_fraction": 1.0,
+          "direct_error": 2.7755575615628914e-16
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 315,
+          "fraction": 0.12079967148594449,
+          "cutout_fraction": 1.0,
+          "direct_error": 9.71445146547012e-17
+        },
+        {
+          "radius": 2,
+          "angle_deg": 0,
+          "fraction": 0.03866330065345998,
+          "cutout_fraction": 1.0,
+          "direct_error": 4.0245584642661925e-16
+        },
+        {
+          "radius": 2,
+          "angle_deg": 45,
+          "fraction": 0.03074092837700018,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.700029006457271e-16
+        },
+        {
+          "radius": 2,
+          "angle_deg": 90,
+          "fraction": 0.03145577752249663,
+          "cutout_fraction": 1.0,
+          "direct_error": 2.983724378680108e-16
+        },
+        {
+          "radius": 2,
+          "angle_deg": 135,
+          "fraction": 0.015928422748506303,
+          "cutout_fraction": 1.0,
+          "direct_error": 5.030698080332741e-16
+        },
+        {
+          "radius": 2,
+          "angle_deg": 180,
+          "fraction": 0.04500647030690876,
+          "cutout_fraction": 1.0,
+          "direct_error": 6.938893903907228e-18
+        },
+        {
+          "radius": 2,
+          "angle_deg": 225,
+          "fraction": 0.049268004716992546,
+          "cutout_fraction": 1.0,
+          "direct_error": 5.551115123125783e-17
+        },
+        {
+          "radius": 2,
+          "angle_deg": 270,
+          "fraction": 0.040244824113308146,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 1.5265566588595902e-16
+        },
+        {
+          "radius": 2,
+          "angle_deg": 315,
+          "fraction": 0.035600364072618525,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 2.5673907444456745e-16
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 0,
+          "fraction": -0.0032371759792372504,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 4.865899350114944e-16
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 45,
+          "fraction": 0.003928345821850819,
+          "cutout_fraction": 0.9999999999999998,
+          "direct_error": 3.7470027081099033e-16
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 90,
+          "fraction": -0.0031373388068621846,
+          "cutout_fraction": 1.0,
+          "direct_error": 2.1510571102112408e-16
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 135,
+          "fraction": -0.005605748543944043,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 6.678685382510707e-17
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 180,
+          "fraction": 0.0033800463945965263,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.2706849461530112e-16
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 225,
+          "fraction": 0.003990140224041368,
+          "cutout_fraction": 1.0000000000000002,
+          "direct_error": 5.516420653606247e-16
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 270,
+          "fraction": -0.003642183761437098,
+          "cutout_fraction": 1.0,
+          "direct_error": 5.251875323519783e-16
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 315,
+          "fraction": 0.007271149036542199,
+          "cutout_fraction": 1.0000000000000002,
+          "direct_error": 3.400058012914542e-16
+        },
+        {
+          "radius": 3,
+          "angle_deg": 0,
+          "fraction": -0.018978495107046082,
+          "cutout_fraction": 1.0,
+          "direct_error": 2.8102520310824275e-16
+        },
+        {
+          "radius": 3,
+          "angle_deg": 45,
+          "fraction": -0.01403280405987612,
+          "cutout_fraction": 1.0,
+          "direct_error": 4.0072112295064244e-16
+        },
+        {
+          "radius": 3,
+          "angle_deg": 90,
+          "fraction": -0.016426345820011012,
+          "cutout_fraction": 1.0,
+          "direct_error": 4.85722573273506e-17
+        },
+        {
+          "radius": 3,
+          "angle_deg": 135,
+          "fraction": -0.02193248980748079,
+          "cutout_fraction": 1.0,
+          "direct_error": 6.730727086790012e-16
+        },
+        {
+          "radius": 3,
+          "angle_deg": 180,
+          "fraction": -0.007463149306952164,
+          "cutout_fraction": 0.9982413027013528,
+          "direct_error": 4.0679265511656126e-16
+        },
+        {
+          "radius": 3,
+          "angle_deg": 225,
+          "fraction": -0.021142337254621144,
+          "cutout_fraction": 1.0,
+          "direct_error": 7.979727989493313e-17
+        },
+        {
+          "radius": 3,
+          "angle_deg": 270,
+          "fraction": -0.018426597952286138,
+          "cutout_fraction": 0.9962871285210975,
+          "direct_error": 2.220446049250313e-16
+        },
+        {
+          "radius": 3,
+          "angle_deg": 315,
+          "fraction": -0.007296540710367323,
+          "cutout_fraction": 1.0000000000000002,
+          "direct_error": 2.3678975447083417e-16
+        }
+      ],
+      "plane": [
+        {
+          "radius": 0,
+          "angle_deg": 0,
+          "fraction": 1.0,
+          "cutout_fraction": 1.0,
+          "direct_error": 6.661338147750939e-16
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 0,
+          "fraction": 0.6980306827520428,
+          "cutout_fraction": 1.0,
+          "direct_error": 3.3306690738754696e-16
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 45,
+          "fraction": 0.6310100567315778,
+          "cutout_fraction": 1.0,
+          "direct_error": 3.3306690738754696e-16
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 90,
+          "fraction": 0.6908210271345263,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.1102230246251565e-16
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 135,
+          "fraction": 0.7370144571324989,
+          "cutout_fraction": 1.0,
+          "direct_error": 3.3306690738754696e-16
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 180,
+          "fraction": 0.8520637758008267,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 8.881784197001252e-16
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 225,
+          "fraction": 0.8785619070341408,
+          "cutout_fraction": 1.0000000000000002,
+          "direct_error": 8.881784197001252e-16
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 270,
+          "fraction": 0.8077380665624998,
+          "cutout_fraction": 1.0,
+          "direct_error": 2.220446049250313e-16
+        },
+        {
+          "radius": 0.5,
+          "angle_deg": 315,
+          "fraction": 0.7568203989764428,
+          "cutout_fraction": 0.9999999999999998,
+          "direct_error": 1.1102230246251565e-16
+        },
+        {
+          "radius": 1,
+          "angle_deg": 0,
+          "fraction": 0.3936597083330279,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 7.771561172376096e-16
+        },
+        {
+          "radius": 1,
+          "angle_deg": 45,
+          "fraction": 0.2729396325249066,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 1.2212453270876722e-15
+        },
+        {
+          "radius": 1,
+          "angle_deg": 90,
+          "fraction": 0.395176173587886,
+          "cutout_fraction": 1.0,
+          "direct_error": 4.440892098500626e-16
+        },
+        {
+          "radius": 1,
+          "angle_deg": 135,
+          "fraction": 0.3778161190690745,
+          "cutout_fraction": 1.0,
+          "direct_error": 4.996003610813204e-16
+        },
+        {
+          "radius": 1,
+          "angle_deg": 180,
+          "fraction": 0.4111729301652107,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 2.220446049250313e-16
+        },
+        {
+          "radius": 1,
+          "angle_deg": 225,
+          "fraction": 0.45237418838187227,
+          "cutout_fraction": 1.0000000000000002,
+          "direct_error": 2.220446049250313e-16
+        },
+        {
+          "radius": 1,
+          "angle_deg": 270,
+          "fraction": 0.3777931050825498,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.1102230246251565e-16
+        },
+        {
+          "radius": 1,
+          "angle_deg": 315,
+          "fraction": 0.3765716152488328,
+          "cutout_fraction": 1.0,
+          "direct_error": 5.551115123125783e-16
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 0,
+          "fraction": 0.16726446808705203,
+          "cutout_fraction": 1.0,
+          "direct_error": 2.220446049250313e-16
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 45,
+          "fraction": 0.0879010074247667,
+          "cutout_fraction": 1.0,
+          "direct_error": 0.0
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 90,
+          "fraction": 0.16705689857140368,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 1.3877787807814457e-16
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 135,
+          "fraction": 0.11352476169253803,
+          "cutout_fraction": 1.0,
+          "direct_error": 9.71445146547012e-17
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 180,
+          "fraction": 0.15348387442792666,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 1.2212453270876722e-15
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 225,
+          "fraction": 0.16604894879873405,
+          "cutout_fraction": 1.0,
+          "direct_error": 3.3306690738754696e-16
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 270,
+          "fraction": 0.135492715067425,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.304512053934559e-15
+        },
+        {
+          "radius": 1.5,
+          "angle_deg": 315,
+          "fraction": 0.1206235557665484,
+          "cutout_fraction": 1.0,
+          "direct_error": 0.0
+        },
+        {
+          "radius": 2,
+          "angle_deg": 0,
+          "fraction": 0.03964092136574945,
+          "cutout_fraction": 1.0,
+          "direct_error": 3.469446951953614e-16
+        },
+        {
+          "radius": 2,
+          "angle_deg": 45,
+          "fraction": 0.03142759813823982,
+          "cutout_fraction": 1.0,
+          "direct_error": 2.498001805406602e-16
+        },
+        {
+          "radius": 2,
+          "angle_deg": 90,
+          "fraction": 0.03169278709275578,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.942890293094024e-16
+        },
+        {
+          "radius": 2,
+          "angle_deg": 135,
+          "fraction": 0.014993374291464308,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.3183898417423734e-16
+        },
+        {
+          "radius": 2,
+          "angle_deg": 180,
+          "fraction": 0.04218595975678083,
+          "cutout_fraction": 1.0,
+          "direct_error": 6.036837696399289e-16
+        },
+        {
+          "radius": 2,
+          "angle_deg": 225,
+          "fraction": 0.04561747110808013,
+          "cutout_fraction": 1.0,
+          "direct_error": 5.273559366969494e-16
+        },
+        {
+          "radius": 2,
+          "angle_deg": 270,
+          "fraction": 0.03786513331060791,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 1.1102230246251565e-16
+        },
+        {
+          "radius": 2,
+          "angle_deg": 315,
+          "fraction": 0.03529142825429142,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 3.2612801348363973e-16
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 0,
+          "fraction": -0.0013387435203959792,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 5.950101522600448e-16
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 45,
+          "fraction": 0.004987329038055885,
+          "cutout_fraction": 0.9999999999999998,
+          "direct_error": 3.8424124992886277e-16
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 90,
+          "fraction": -0.0024211493517815505,
+          "cutout_fraction": 1.0,
+          "direct_error": 2.7625471354930653e-16
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 135,
+          "fraction": -0.006863435400562596,
+          "cutout_fraction": 0.9999999999999999,
+          "direct_error": 2.3418766925686896e-16
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 180,
+          "fraction": 0.0005959708961904241,
+          "cutout_fraction": 1.0,
+          "direct_error": 5.618335657819884e-16
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 225,
+          "fraction": -0.00032663382887405576,
+          "cutout_fraction": 1.0000000000000002,
+          "direct_error": 8.757100947165419e-16
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 270,
+          "fraction": -0.006518720832995509,
+          "cutout_fraction": 1.0,
+          "direct_error": 5.741934705483231e-16
+        },
+        {
+          "radius": 2.5,
+          "angle_deg": 315,
+          "fraction": 0.0070942346736619305,
+          "cutout_fraction": 1.0000000000000002,
+          "direct_error": 3.0097452308197603e-16
+        },
+        {
+          "radius": 3,
+          "angle_deg": 0,
+          "fraction": -0.016273508571020927,
+          "cutout_fraction": 1.0,
+          "direct_error": 4.440892098500626e-16
+        },
+        {
+          "radius": 3,
+          "angle_deg": 45,
+          "fraction": -0.01184168563315207,
+          "cutout_fraction": 1.0,
+          "direct_error": 1.0928757898653885e-16
+        },
+        {
+          "radius": 3,
+          "angle_deg": 90,
+          "fraction": -0.01507382995222395,
+          "cutout_fraction": 1.0,
+          "direct_error": 9.020562075079397e-17
+        },
+        {
+          "radius": 3,
+          "angle_deg": 135,
+          "fraction": -0.02337463289711415,
+          "cutout_fraction": 1.0,
+          "direct_error": 8.118505867571457e-16
+        },
+        {
+          "radius": 3,
+          "angle_deg": 180,
+          "fraction": -0.0099089644191672,
+          "cutout_fraction": 0.9982413027013528,
+          "direct_error": 4.163336342344337e-17
+        },
+        {
+          "radius": 3,
+          "angle_deg": 225,
+          "fraction": -0.02612912401009912,
+          "cutout_fraction": 1.0,
+          "direct_error": 7.008282842946301e-16
+        },
+        {
+          "radius": 3,
+          "angle_deg": 270,
+          "fraction": -0.02176842596167182,
+          "cutout_fraction": 0.9962871285210975,
+          "direct_error": 1.6653345369377348e-16
+        },
+        {
+          "radius": 3,
+          "angle_deg": 315,
+          "fraction": -0.007278267669491207,
+          "cutout_fraction": 1.0000000000000002,
+          "direct_error": 5.473052566706826e-16
+        }
+      ]
+    }
+  }
+]

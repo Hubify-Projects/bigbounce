@@ -1,0 +1,23 @@
+[
+  {
+    "file": "parameters.txt",
+    "url": "https://users.flatironinstitute.org/~camels/Parameters/IllustrisTNG/CosmoAstroSeed_IllustrisTNG_L25n256_1P.txt",
+    "bytes": 26199,
+    "sha256": "ae868e16b03422e39a9c497dfddd4d313d24fe8c279a0bf711f259bd41e0be1b",
+    "seconds": 0.6649026660015807
+  },
+  {
+    "file": "1P_p2_n1.hdf5",
+    "url": "https://users.flatironinstitute.org/~camels/FOF_Subfind/IllustrisTNG/L25n256/1P/1P_p2_n1/groups_090.hdf5",
+    "bytes": 17989920,
+    "sha256": "c8509c4732fb9fedb8d60921042427ff6c5a4674d13093df2cdd2ada33ec4f65",
+    "seconds": 1.6718916250101756
+  },
+  {
+    "file": "1P_p2_1.hdf5",
+    "url": "https://users.flatironinstitute.org/~camels/FOF_Subfind/IllustrisTNG/L25n256/1P/1P_p2_1/groups_090.hdf5",
+    "bytes": 16610600,
+    "sha256": "739ad47f703bae201241f3f054ff8a767034e0c9eb7f208f585559c466712d42",
+    "seconds": 1.3349539999908302
+  }
+]

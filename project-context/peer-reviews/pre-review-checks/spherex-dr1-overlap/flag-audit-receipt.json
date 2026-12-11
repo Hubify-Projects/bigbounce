@@ -1,0 +1,410 @@
+{
+  "aperture_radius_pixels": 2.5,
+  "cutouts": [
+    {
+      "file": "first-cutout.fits",
+      "fits_sha256": "6b41a5e64847d0425f9f2503988ac78d4d495aeb084480aad498d9ac5ae8866b",
+      "target_x_y": [
+        5.585788937481109,
+        5.11750894560188
+      ],
+      "target_pixel_flag": 2097152,
+      "cutout": {
+        "pixels": 144,
+        "source_only": 43,
+        "non_source_flag": 3,
+        "flag_bits": {
+          "19": 3,
+          "21": 43
+        },
+        "invalid_image_or_variance": 0,
+        "fit_eligible": 141
+      },
+      "aperture": {
+        "pixels": 19,
+        "source_only": 19,
+        "non_source_flag": 0,
+        "flag_bits": {
+          "21": 19
+        },
+        "invalid_image_or_variance": 0,
+        "fit_eligible": 19
+      }
+    },
+    {
+      "file": "matched-39627568986458862-0-0.fits",
+      "fits_sha256": "689a26e80d9811a32b00443682f4dfcf8f59f3e4021695a84c7af177d4e0de82",
+      "target_x_y": [
+        5.37671867826687,
+        5.62046013500282
+      ],
+      "target_pixel_flag": 2097152,
+      "cutout": {
+        "pixels": 144,
+        "source_only": 40,
+        "non_source_flag": 4,
+        "flag_bits": {
+          "19": 4,
+          "21": 40
+        },
+        "invalid_image_or_variance": 0,
+        "fit_eligible": 140
+      },
+      "aperture": {
+        "pixels": 20,
+        "source_only": 18,
+        "non_source_flag": 0,
+        "flag_bits": {
+          "21": 18
+        },
+        "invalid_image_or_variance": 0,
+        "fit_eligible": 20
+      }
+    },
+    {
+      "file": "matched-39627568986458862-0-1.fits",
+      "fits_sha256": "9069e271aefbbeb3d5d6a578a60fe449481e96c0e7e7f9c655f8c6600a9ad4ce",
+      "target_x_y": [
+        5.8316409037919055,
+        5.616215644127547
+      ],
+      "target_pixel_flag": 2097152,
+      "cutout": {
+        "pixels": 144,
+        "source_only": 39,
+        "non_source_flag": 9,
+        "flag_bits": {
+          "0": 1,
+          "19": 4,
+          "21": 39,
+          "28": 5
+        },
+        "invalid_image_or_variance": 0,
+        "fit_eligible": 135
+      },
+      "aperture": {
+        "pixels": 19,
+        "source_only": 19,
+        "non_source_flag": 0,
+        "flag_bits": {
+          "21": 19
+        },
+        "invalid_image_or_variance": 0,
+        "fit_eligible": 19
+      }
+    },
+    {
+      "file": "matched-39627568986458862-1-0.fits",
+      "fits_sha256": "7d41b39fd3a2f860d4893e9cbcbb98cfd5cff85f9bc8f3b9711116fbfa7c66b4",
+      "target_x_y": [
+        5.747823861965338,
+        5.6160093532535225
+      ],
+      "target_pixel_flag": 2097152,
+      "cutout": {
+        "pixels": 144,
+        "source_only": 39,
+        "non_source_flag": 6,
+        "flag_bits": {
+          "19": 5,
+          "21": 39,
+          "28": 1
+        },
+        "invalid_image_or_variance": 0,
+        "fit_eligible": 138
+      },
+      "aperture": {
+        "pixels": 20,
+        "source_only": 19,
+        "non_source_flag": 0,
+        "flag_bits": {
+          "21": 19
+        },
+        "invalid_image_or_variance": 0,
+        "fit_eligible": 20
+      }
+    },
+    {
+      "file": "39627568986458862-2.fits",
+      "fits_sha256": "1fd597bf7c7290eb6ae344da8eb6c73b01196f8b7b710140d32c79769800267a",
+      "target_x_y": [
+        5.5360054041000115,
+        5.7398812599045534
+      ],
+      "target_pixel_flag": 2097152,
+      "cutout": {
+        "pixels": 144,
+        "source_only": 34,
+        "non_source_flag": 12,
+        "flag_bits": {
+          "0": 2,
+          "19": 2,
+          "21": 39,
+          "28": 10
+        },
+        "invalid_image_or_variance": 0,
+        "fit_eligible": 132
+      },
+      "aperture": {
+        "pixels": 19,
+        "source_only": 15,
+        "non_source_flag": 4,
+        "flag_bits": {
+          "0": 1,
+          "21": 19,
+          "28": 4
+        },
+        "invalid_image_or_variance": 0,
+        "fit_eligible": 15
+      }
+    },
+    {
+      "file": "matched-39627568986459672-0-0.fits",
+      "fits_sha256": "f1e9d4b614e982324af8f747124a75ce0950fe0e563831dbc2776f9bd6ee5e44",
+      "target_x_y": [
+        5.582995613106302,
+        5.963950872625948
+      ],
+      "target_pixel_flag": 0,
+      "cutout": {
+        "pixels": 144,
+        "source_only": 17,
+        "non_source_flag": 2,
+        "flag_bits": {
+          "19": 2,
+          "21": 17
+        },
+        "invalid_image_or_variance": 0,
+        "fit_eligible": 142
+      },
+      "aperture": {
+        "pixels": 19,
+        "source_only": 0,
+        "non_source_flag": 0,
+        "flag_bits": {},
+        "invalid_image_or_variance": 0,
+        "fit_eligible": 19
+      }
+    },
+    {
+      "file": "matched-39627568986459672-0-1.fits",
+      "fits_sha256": "3167dce02174a9e5240067657a9273ae4a85ba6b8949ee356840811bc02b424f",
+      "target_x_y": [
+        5.039017244755443,
+        5.959202957560483
+      ],
+      "target_pixel_flag": 0,
+      "cutout": {
+        "pixels": 144,
+        "source_only": 13,
+        "non_source_flag": 7,
+        "flag_bits": {
+          "0": 1,
+          "2": 1,
+          "19": 3,
+          "21": 17,
+          "28": 4
+        },
+        "invalid_image_or_variance": 0,
+        "fit_eligible": 137
+      },
+      "aperture": {
+        "pixels": 21,
+        "source_only": 0,
+        "non_source_flag": 0,
+        "flag_bits": {},
+        "invalid_image_or_variance": 0,
+        "fit_eligible": 21
+      }
+    },
+    {
+      "file": "matched-39627568986459672-1-0.fits",
+      "fits_sha256": "1b6df522ca01a8e8cc912e6d2234ee5333b943630ab165a9614d46dd9cc50f0d",
+      "target_x_y": [
+        5.957700760021006,
+        5.975430623535357
+      ],
+      "target_pixel_flag": 0,
+      "cutout": {
+        "pixels": 144,
+        "source_only": 16,
+        "non_source_flag": 2,
+        "flag_bits": {
+          "19": 2,
+          "21": 16
+        },
+        "invalid_image_or_variance": 0,
+        "fit_eligible": 142
+      },
+      "aperture": {
+        "pixels": 21,
+        "source_only": 0,
+        "non_source_flag": 0,
+        "flag_bits": {},
+        "invalid_image_or_variance": 0,
+        "fit_eligible": 21
+      }
+    },
+    {
+      "file": "39627568986459672-2.fits",
+      "fits_sha256": "905f0717a5e812d913242e4f61c96cd0c9fa5cbcd239a763d1212c727f0becf5",
+      "target_x_y": [
+        5.745657366065961,
+        5.099114691702542
+      ],
+      "target_pixel_flag": 0,
+      "cutout": {
+        "pixels": 144,
+        "source_only": 6,
+        "non_source_flag": 9,
+        "flag_bits": {
+          "0": 2,
+          "2": 2,
+          "6": 1,
+          "19": 4,
+          "21": 8,
+          "28": 4
+        },
+        "invalid_image_or_variance": 0,
+        "fit_eligible": 135
+      },
+      "aperture": {
+        "pixels": 20,
+        "source_only": 0,
+        "non_source_flag": 1,
+        "flag_bits": {
+          "19": 1
+        },
+        "invalid_image_or_variance": 0,
+        "fit_eligible": 19
+      }
+    },
+    {
+      "file": "matched-39627568986458540-0-0.fits",
+      "fits_sha256": "7a74c725270090052988a83c7f13d8edaf386e6d49657201a10724db515f2405",
+      "target_x_y": [
+        5.289437497627861,
+        5.0432669854818455
+      ],
+      "target_pixel_flag": 2097152,
+      "cutout": {
+        "pixels": 144,
+        "source_only": 67,
+        "non_source_flag": 2,
+        "flag_bits": {
+          "19": 2,
+          "21": 67
+        },
+        "invalid_image_or_variance": 0,
+        "fit_eligible": 142
+      },
+      "aperture": {
+        "pixels": 20,
+        "source_only": 19,
+        "non_source_flag": 0,
+        "flag_bits": {
+          "21": 19
+        },
+        "invalid_image_or_variance": 0,
+        "fit_eligible": 20
+      }
+    },
+    {
+      "file": "matched-39627568986458540-0-1.fits",
+      "fits_sha256": "011031d871a4efbb142a03408b1853ca06da1d338e9b019ffef6313cdc80e636",
+      "target_x_y": [
+        5.744292473212076,
+        5.039800113459523
+      ],
+      "target_pixel_flag": 2097152,
+      "cutout": {
+        "pixels": 144,
+        "source_only": 63,
+        "non_source_flag": 6,
+        "flag_bits": {
+          "0": 1,
+          "19": 1,
+          "21": 68,
+          "28": 5
+        },
+        "invalid_image_or_variance": 0,
+        "fit_eligible": 138
+      },
+      "aperture": {
+        "pixels": 21,
+        "source_only": 17,
+        "non_source_flag": 4,
+        "flag_bits": {
+          "0": 1,
+          "21": 21,
+          "28": 4
+        },
+        "invalid_image_or_variance": 0,
+        "fit_eligible": 17
+      }
+    },
+    {
+      "file": "matched-39627568986458540-1-0.fits",
+      "fits_sha256": "27f6defc69ede19926deb00ca2055fdd5588df9b447b6c54f00907704f7fad30",
+      "target_x_y": [
+        5.65619462104687,
+        5.04399448721849
+      ],
+      "target_pixel_flag": 2097152,
+      "cutout": {
+        "pixels": 144,
+        "source_only": 61,
+        "non_source_flag": 13,
+        "flag_bits": {
+          "0": 1,
+          "2": 1,
+          "17": 7,
+          "19": 2,
+          "21": 68,
+          "28": 4
+        },
+        "invalid_image_or_variance": 0,
+        "fit_eligible": 131
+      },
+      "aperture": {
+        "pixels": 19,
+        "source_only": 19,
+        "non_source_flag": 0,
+        "flag_bits": {
+          "21": 19
+        },
+        "invalid_image_or_variance": 0,
+        "fit_eligible": 19
+      }
+    },
+    {
+      "file": "39627568986458540-2.fits",
+      "fits_sha256": "4434bf7535288832e1517d3bce51adfcac1d501f6bcc5728a046323b3c5a2d34",
+      "target_x_y": [
+        5.44410485249943,
+        5.168921446070132
+      ],
+      "target_pixel_flag": 2097152,
+      "cutout": {
+        "pixels": 144,
+        "source_only": 68,
+        "non_source_flag": 0,
+        "flag_bits": {
+          "21": 68
+        },
+        "invalid_image_or_variance": 0,
+        "fit_eligible": 144
+      },
+      "aperture": {
+        "pixels": 19,
+        "source_only": 18,
+        "non_source_flag": 0,
+        "flag_bits": {
+          "21": 18
+        },
+        "invalid_image_or_variance": 0,
+        "fit_eligible": 19
+      }
+    }
+  ]
+}

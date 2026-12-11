@@ -1,0 +1,37 @@
+{
+  "targetid": "39627568986458862",
+  "exposure": "https://irsa.ipac.caltech.edu/ibe/data/spherex/dr1/level2/2025W32_1A/l2b-v27-2026-226/1/level2_2025W32_1A_0051_1D1_spx_l2b-v27-2026-226.fits",
+  "center_deg": [
+    55.97391707935291,
+    -8.980595831413059
+  ],
+  "requested_size_deg": 0.02,
+  "bytes": 3954240,
+  "fits_sha256": "6b41a5e64847d0425f9f2503988ac78d4d495aeb084480aad498d9ac5ae8866b",
+  "extensions": [
+    "PRIMARY",
+    "IMAGE",
+    "FLAGS",
+    "VARIANCE",
+    "ZODI",
+    "EPSF",
+    "WCS-WAVE"
+  ],
+  "image_shape": [
+    12,
+    12
+  ],
+  "target_xy_zero_indexed": [
+    5.585788937481109,
+    5.11750894560188
+  ],
+  "nearest_xy_zero_indexed": [
+    6,
+    5
+  ],
+  "central_flag": 2097152,
+  "positive_finite_central_variance": true,
+  "image_unit": "MJy / sr",
+  "variance_unit": "MJy2 / sr2",
+  "wcs_warnings": []
+}

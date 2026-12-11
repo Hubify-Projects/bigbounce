@@ -1,0 +1,2963 @@
+{
+  "protocol_sha256": "941be1dd8bb1d66500050502a6ae1fd4344515cdb177bcc8a1325a1227910937",
+  "fields": [
+    {
+      "tile": 20714,
+      "ra": 34.987,
+      "dec": 3.954,
+      "role": "development",
+      "anchor": [
+        35,
+        5
+      ],
+      "responses": [
+        {
+          "sha256": "cf38c3fd5f0e4a4db93ddf53bef6ecf034a4cd53b7cbcb666fbebac829411fbb",
+          "bytes": 1051
+        },
+        {
+          "sha256": "3544e75061f3a4b89dbf90250ac2d59cdea2587f68076c68aa03293a60c9b4aa",
+          "bytes": 12706
+        }
+      ],
+      "catalog_eligible": 89,
+      "examined": [
+        {
+          "targetid": "39627887954888877",
+          "ra": "34.87840457786842",
+          "dec": "4.146366606041503",
+          "flux_r": "25.517164",
+          "flux_ivar_g": "364.5095",
+          "flux_ivar_r": "230.63191",
+          "flux_ivar_z": "46.918846",
+          "footprint_counts": {
+            "SPHEREx-D1": 38,
+            "SPHEREx-D2": 39,
+            "SPHEREx-D3": 36,
+            "SPHEREx-D4": 38,
+            "SPHEREx-D5": 39,
+            "SPHEREx-D6": 37
+          },
+          "coverage_passed": true,
+          "sia_bytes": 475245,
+          "sia_sha256": "f7241a3d677d437f6befc0fcb69e34c23a1a588921f0b26944d78c6ef5900414"
+        },
+        {
+          "targetid": "39627875892073681",
+          "ra": "34.96887401624869",
+          "dec": "3.721910252921955",
+          "flux_r": "20.913294",
+          "flux_ivar_g": "369.35605",
+          "flux_ivar_r": "174.50177",
+          "flux_ivar_z": "29.308887",
+          "footprint_counts": {
+            "SPHEREx-D1": 40,
+            "SPHEREx-D2": 39,
+            "SPHEREx-D3": 37,
+            "SPHEREx-D4": 38,
+            "SPHEREx-D5": 39,
+            "SPHEREx-D6": 37
+          },
+          "coverage_passed": true,
+          "sia_bytes": 481585,
+          "sia_sha256": "bfda29ed3be53fcc0516a473d2d460bd3482501ba89e9403437799a54da6d1f1"
+        },
+        {
+          "targetid": "39627875887874918",
+          "ra": "34.57520114921243",
+          "dec": "3.870328691877334",
+          "flux_r": "22.12616",
+          "flux_ivar_g": "769.0798",
+          "flux_ivar_r": "386.88947",
+          "flux_ivar_z": "79.628876",
+          "footprint_counts": {
+            "SPHEREx-D1": 36,
+            "SPHEREx-D2": 38,
+            "SPHEREx-D3": 38,
+            "SPHEREx-D4": 37,
+            "SPHEREx-D5": 38,
+            "SPHEREx-D6": 37
+          },
+          "coverage_passed": true,
+          "sia_bytes": 468991,
+          "sia_sha256": "128d9531de18c23cc504d619b3f7d7ff62471062515066f4dbf3fa92d88d68af"
+        },
+        {
+          "targetid": "39627881919285242",
+          "ra": "34.61329455980421",
+          "dec": "3.966760211119428",
+          "flux_r": "52.14984",
+          "flux_ivar_g": "412.14212",
+          "flux_ivar_r": "219.52956",
+          "flux_ivar_z": "52.06608",
+          "footprint_counts": {
+            "SPHEREx-D1": 36,
+            "SPHEREx-D2": 39,
+            "SPHEREx-D3": 36,
+            "SPHEREx-D4": 36,
+            "SPHEREx-D5": 39,
+            "SPHEREx-D6": 37
+          },
+          "coverage_passed": true,
+          "sia_bytes": 466902,
+          "sia_sha256": "4efe69c6052127168a241a64e20f4ee94bb05ff379c5311dadddece608113389"
+        },
+        {
+          "targetid": "39627887954888464",
+          "ra": "34.86584379151896",
+          "dec": "4.234406644047515",
+          "flux_r": "131.53879",
+          "flux_ivar_g": "173.20822",
+          "flux_ivar_r": "82.119316",
+          "flux_ivar_z": "22.289812",
+          "footprint_counts": {
+            "SPHEREx-D1": 36,
+            "SPHEREx-D2": 38,
+            "SPHEREx-D3": 38,
+            "SPHEREx-D4": 36,
+            "SPHEREx-D5": 39,
+            "SPHEREx-D6": 37
+          },
+          "coverage_passed": true,
+          "sia_bytes": 468975,
+          "sia_sha256": "b742399b901c8009115aaebe71c58b3018778f8625fd0f6196c5da64617853a1"
+        },
+        {
+          "targetid": "39627887950697482",
+          "ra": "34.7363824660229",
+          "dec": "4.185165990519655",
+          "flux_r": "48.386555",
+          "flux_ivar_g": "401.07758",
+          "flux_ivar_r": "190.60089",
+          "flux_ivar_z": "50.706844",
+          "footprint_counts": {
+            "SPHEREx-D1": 36,
+            "SPHEREx-D2": 38,
+            "SPHEREx-D3": 38,
+            "SPHEREx-D4": 36,
+            "SPHEREx-D5": 38,
+            "SPHEREx-D6": 38
+          },
+          "coverage_passed": true,
+          "sia_bytes": 468977,
+          "sia_sha256": "4d0c277a5b007309504408a997184dc8ad4b63bf2ec48e093b01359eabb63871"
+        },
+        {
+          "targetid": "39636678020698145",
+          "ra": "35.17928878457597",
+          "dec": "4.050505510540539",
+          "flux_r": "16.085987",
+          "flux_ivar_g": "318.10913",
+          "flux_ivar_r": "197.55043",
+          "flux_ivar_z": "24.686834",
+          "footprint_counts": {
+            "SPHEREx-D1": 38,
+            "SPHEREx-D2": 38,
+            "SPHEREx-D3": 38,
+            "SPHEREx-D4": 38,
+            "SPHEREx-D5": 39,
+            "SPHEREx-D6": 37
+          },
+          "coverage_passed": true,
+          "sia_bytes": 477329,
+          "sia_sha256": "7c9a8d4c0b8dc6cbbe2abbe2a79edbbd607c025e0cd6902f109bcd5d03167667"
+        },
+        {
+          "targetid": "39627881931869725",
+          "ra": "35.4049796995544",
+          "dec": "3.929885769217403",
+          "flux_r": "45.126884",
+          "flux_ivar_g": "353.83514",
+          "flux_ivar_r": "160.86089",
+          "flux_ivar_z": "27.838345",
+          "footprint_counts": {
+            "SPHEREx-D1": 57,
+            "SPHEREx-D2": 37,
+            "SPHEREx-D3": 57,
+            "SPHEREx-D4": 56,
+            "SPHEREx-D5": 37,
+            "SPHEREx-D6": 57
+          },
+          "coverage_passed": true,
+          "sia_bytes": 629434,
+          "sia_sha256": "df44f4579bb1ce154a2b024e75da5f2e98726df213dbf2640f9d62e7b4e5be18"
+        },
+        {
+          "targetid": "39627881931867191",
+          "ra": "35.33412654749007",
+          "dec": "4.090070146034587",
+          "flux_r": "18.00426",
+          "flux_ivar_g": "439.64105",
+          "flux_ivar_r": "214.22102",
+          "flux_ivar_z": "35.357292",
+          "footprint_counts": {
+            "SPHEREx-D1": 57,
+            "SPHEREx-D2": 39,
+            "SPHEREx-D3": 56,
+            "SPHEREx-D4": 57,
+            "SPHEREx-D5": 39,
+            "SPHEREx-D6": 56
+          },
+          "coverage_passed": true,
+          "sia_bytes": 635616,
+          "sia_sha256": "d498920dad950a8c7331f41cf8bdbfe9f8457c52ebd8fb32c7d3dfa53d035a5a"
+        },
+        {
+          "targetid": "39627875900459532",
+          "ra": "35.36431523217674",
+          "dec": "3.860778047815498",
+          "flux_r": "24.47382",
+          "flux_ivar_g": "564.46796",
+          "flux_ivar_r": "308.023",
+          "flux_ivar_z": "65.395546",
+          "footprint_counts": {
+            "SPHEREx-D1": 55,
+            "SPHEREx-D2": 39,
+            "SPHEREx-D3": 54,
+            "SPHEREx-D4": 54,
+            "SPHEREx-D5": 39,
+            "SPHEREx-D6": 54
+          },
+          "coverage_passed": true,
+          "sia_bytes": 616957,
+          "sia_sha256": "c0bd2949b56e7ea03ff631ba5d3f0c147d9d6ce7a3985267da85a2ab766cca44"
+        },
+        {
+          "targetid": "39627869856471177",
+          "ra": "34.74571667907688",
+          "dec": "3.590522048259646",
+          "flux_r": "227.47333",
+          "flux_ivar_g": "163.94278",
+          "flux_ivar_r": "68.3641",
+          "flux_ivar_z": "19.66438",
+          "footprint_counts": {
+            "SPHEREx-D1": 38,
+            "SPHEREx-D2": 38,
+            "SPHEREx-D3": 38,
+            "SPHEREx-D4": 38,
+            "SPHEREx-D5": 39,
+            "SPHEREx-D6": 37
+          },
+          "coverage_passed": true,
+          "sia_bytes": 477454,
+          "sia_sha256": "11df4c60e0feef804f29658f8c7d89e587714b239a889feffbc98de96edf9daf"
+        },
+        {
+          "targetid": "39627887959082917",
+          "ra": "35.12449455798819",
+          "dec": "4.24386721575709",
+          "flux_r": "15.127671",
+          "flux_ivar_g": "703.3155",
+          "flux_ivar_r": "409.3684",
+          "flux_ivar_z": "72.31325",
+          "footprint_counts": {
+            "SPHEREx-D1": 38,
+            "SPHEREx-D2": 38,
+            "SPHEREx-D3": 44,
+            "SPHEREx-D4": 38,
+            "SPHEREx-D5": 39,
+            "SPHEREx-D6": 51
+          },
+          "coverage_passed": true,
+          "sia_bytes": 518980,
+          "sia_sha256": "bdb256ac0d5c3b594115efadd2d9b324d0190386b365c8260870c2b57381e4d1"
+        },
+        {
+          "targetid": "39627869856470415",
+          "ra": "34.72119782116972",
+          "dec": "3.593325179946604",
+          "flux_r": "14.152433",
+          "flux_ivar_g": "1269.5039",
+          "flux_ivar_r": "629.5916",
+          "flux_ivar_z": "109.53915",
+          "footprint_counts": {
+            "SPHEREx-D1": 38,
+            "SPHEREx-D2": 39,
+            "SPHEREx-D3": 37,
+            "SPHEREx-D4": 38,
+            "SPHEREx-D5": 38,
+            "SPHEREx-D6": 37
+          },
+          "coverage_passed": true,
+          "sia_bytes": 475364,
+          "sia_sha256": "494599e3f19e72e6150187f4d093be76d26809cdfb96b122f92e931c5894e201"
+        },
+        {
+          "targetid": "39627887954891213",
+          "ra": "34.96270440888289",
+          "dec": "4.269353956586672",
+          "flux_r": "26.036276",
+          "flux_ivar_g": "371.9839",
+          "flux_ivar_r": "248.71475",
+          "flux_ivar_z": "59.882442",
+          "footprint_counts": {
+            "SPHEREx-D1": 36,
+            "SPHEREx-D2": 38,
+            "SPHEREx-D3": 37,
+            "SPHEREx-D4": 36,
+            "SPHEREx-D5": 39,
+            "SPHEREx-D6": 37
+          },
+          "coverage_passed": true,
+          "sia_bytes": 466887,
+          "sia_sha256": "fbef3d3238067dfed733202cdb2b2a81ec15c801b38aa7769b2fc5d03c363056"
+        },
+        {
+          "targetid": "39627887950698362",
+          "ra": "34.76883061149304",
+          "dec": "4.316686376472514",
+          "flux_r": "13.613593",
+          "flux_ivar_g": "481.0985",
+          "flux_ivar_r": "284.80075",
+          "flux_ivar_z": "51.983215",
+          "footprint_counts": {
+            "SPHEREx-D1": 38,
+            "SPHEREx-D2": 39,
+            "SPHEREx-D3": 36,
+            "SPHEREx-D4": 38,
+            "SPHEREx-D5": 39,
+            "SPHEREx-D6": 37
+          },
+          "coverage_passed": true,
+          "sia_bytes": 475207,
+          "sia_sha256": "203eeb3506926b0495c5070fb7504452851c9a469729da94b8c05bd019ee55dc"
+        },
+        {
+          "targetid": "39627887954890146",
+          "ra": "34.92098218920002",
+          "dec": "4.230478087174681",
+          "flux_r": "28.456408",
+          "flux_ivar_g": "241.21481",
+          "flux_ivar_r": "123.70606",
+          "flux_ivar_z": "25.747736",
+          "footprint_counts": {
+            "SPHEREx-D1": 36,
+            "SPHEREx-D2": 38,
+            "SPHEREx-D3": 38,
+            "SPHEREx-D4": 36,
+            "SPHEREx-D5": 38,
+            "SPHEREx-D6": 38
+          },
+          "coverage_passed": true,
+          "sia_bytes": 468977,
+          "sia_sha256": "4d0c277a5b007309504408a997184dc8ad4b63bf2ec48e093b01359eabb63871"
+        },
+        {
+          "targetid": "39627881919285181",
+          "ra": "34.61134694065652",
+          "dec": "4.048591345044724",
+          "flux_r": "19.949524",
+          "flux_ivar_g": "217.27972",
+          "flux_ivar_r": "142.46414",
+          "flux_ivar_z": "18.911072",
+          "footprint_counts": {
+            "SPHEREx-D1": 38,
+            "SPHEREx-D2": 39,
+            "SPHEREx-D3": 36,
+            "SPHEREx-D4": 38,
+            "SPHEREx-D5": 39,
+            "SPHEREx-D6": 36
+          },
+          "coverage_passed": true,
+          "sia_bytes": 473161,
+          "sia_sha256": "542ff9bf69eb6cb550aec4849191711a78e4252555c78942a03c0abe215ab93e"
+        },
+        {
+          "targetid": "39627881923477699",
+          "ra": "34.80374958589227",
+          "dec": "4.094287069038302",
+          "flux_r": "14.659382",
+          "flux_ivar_g": "698.471",
+          "flux_ivar_r": "384.1566",
+          "flux_ivar_z": "74.20556",
+          "footprint_counts": {
+            "SPHEREx-D1": 38,
+            "SPHEREx-D2": 40,
+            "SPHEREx-D3": 36,
+            "SPHEREx-D4": 38,
+            "SPHEREx-D5": 39,
+            "SPHEREx-D6": 36
+          },
+          "coverage_passed": true,
+          "sia_bytes": 475245,
+          "sia_sha256": "8050ba4d75c652e2cc8725eee9dc51b66f1990289d01b9b405e4f1a5f0b869d4"
+        },
+        {
+          "targetid": "39627875896263830",
+          "ra": "35.09016767247024",
+          "dec": "3.793407048622069",
+          "flux_r": "67.10401",
+          "flux_ivar_g": "289.8803",
+          "flux_ivar_r": "132.9141",
+          "flux_ivar_z": "26.66848",
+          "footprint_counts": {
+            "SPHEREx-D1": 38,
+            "SPHEREx-D2": 39,
+            "SPHEREx-D3": 37,
+            "SPHEREx-D4": 38,
+            "SPHEREx-D5": 38,
+            "SPHEREx-D6": 38
+          },
+          "coverage_passed": true,
+          "sia_bytes": 477409,
+          "sia_sha256": "eaec911ca050ccbeb4b6aff6a6dba007f9ce930a85860fb51c9ce506a2e709f2"
+        },
+        {
+          "targetid": "39636678020694360",
+          "ra": "35.05946888139007",
+          "dec": "4.124637716421609",
+          "flux_r": "14.891231",
+          "flux_ivar_g": "331.4618",
+          "flux_ivar_r": "215.74432",
+          "flux_ivar_z": "33.071964",
+          "footprint_counts": {
+            "SPHEREx-D1": 36,
+            "SPHEREx-D2": 39,
+            "SPHEREx-D3": 36,
+            "SPHEREx-D4": 36,
+            "SPHEREx-D5": 39,
+            "SPHEREx-D6": 36
+          },
+          "coverage_passed": true,
+          "sia_bytes": 464813,
+          "sia_sha256": "f96172d86d272eb3508cd1adc6cafa0831d237e5d26576ea7880f31d372835ff"
+        },
+        {
+          "targetid": "39627875896264862",
+          "ra": "35.12605830540036",
+          "dec": "3.842078882004837",
+          "flux_r": "16.44523",
+          "flux_ivar_g": "419.63974",
+          "flux_ivar_r": "253.77347",
+          "flux_ivar_z": "39.87807",
+          "footprint_counts": {
+            "SPHEREx-D1": 38,
+            "SPHEREx-D2": 37,
+            "SPHEREx-D3": 39,
+            "SPHEREx-D4": 37,
+            "SPHEREx-D5": 37,
+            "SPHEREx-D6": 39
+          },
+          "coverage_passed": true,
+          "sia_bytes": 475313,
+          "sia_sha256": "97b25f6620b92ecac5e2b4c8a4114b060bca567da6c143300cb96e72217d5fd4"
+        },
+        {
+          "targetid": "39636678020698339",
+          "ra": "35.18599385928346",
+          "dec": "3.875441357801808",
+          "flux_r": "37.77263",
+          "flux_ivar_g": "571.7168",
+          "flux_ivar_r": "306.54102",
+          "flux_ivar_z": "58.584064",
+          "footprint_counts": {
+            "SPHEREx-D1": 37,
+            "SPHEREx-D2": 37,
+            "SPHEREx-D3": 38,
+            "SPHEREx-D4": 37,
+            "SPHEREx-D5": 37,
+            "SPHEREx-D6": 39
+          },
+          "coverage_passed": true,
+          "sia_bytes": 471139,
+          "sia_sha256": "cb571087ad3f264b801d145e6e6546c55e149544d0e01a9ce8b1cec94d2f0378"
+        },
+        {
+          "targetid": "39627875900457053",
+          "ra": "35.30022200509907",
+          "dec": "3.829489548229981",
+          "flux_r": "214.25204",
+          "flux_ivar_g": "130.58206",
+          "flux_ivar_r": "62.708534",
+          "flux_ivar_z": "17.047588",
+          "footprint_counts": {
+            "SPHEREx-D1": 41,
+            "SPHEREx-D2": 39,
+            "SPHEREx-D3": 54,
+            "SPHEREx-D4": 42,
+            "SPHEREx-D5": 40,
+            "SPHEREx-D6": 54
+          },
+          "coverage_passed": true,
+          "sia_bytes": 564900,
+          "sia_sha256": "f1403c7420144988f0bc6993318c7c04bfd50744d133b5636697dcaf4721cb65"
+        },
+        {
+          "targetid": "39627869864859482",
+          "ra": "35.23836829549212",
+          "dec": "3.581487276983228",
+          "flux_r": "13.664009",
+          "flux_ivar_g": "1207.5338",
+          "flux_ivar_r": "572.3492",
+          "flux_ivar_z": "105.67428",
+          "footprint_counts": {
+            "SPHEREx-D1": 38,
+            "SPHEREx-D2": 39,
+            "SPHEREx-D3": 38,
+            "SPHEREx-D4": 39,
+            "SPHEREx-D5": 39,
+            "SPHEREx-D6": 37
+          },
+          "coverage_passed": true,
+          "sia_bytes": 481669,
+          "sia_sha256": "b40515e4494a1e89c5897657fc89215dd6e9ec6d5a31120a106f10f1d3af829a"
+        }
+      ],
+      "roster": [
+        {
+          "targetid": "39627887954888877",
+          "ra": "34.87840457786842",
+          "dec": "4.146366606041503",
+          "flux_r": "25.517164",
+          "flux_ivar_g": "364.5095",
+          "flux_ivar_r": "230.63191",
+          "flux_ivar_z": "46.918846",
+          "footprint_counts": {
+            "SPHEREx-D1": 38,
+            "SPHEREx-D2": 39,
+            "SPHEREx-D3": 36,
+            "SPHEREx-D4": 38,
+            "SPHEREx-D5": 39,
+            "SPHEREx-D6": 37
+          },
+          "coverage_passed": true,
+          "sia_bytes": 475245,
+          "sia_sha256": "f7241a3d677d437f6befc0fcb69e34c23a1a588921f0b26944d78c6ef5900414"
+        },
+        {
+          "targetid": "39627875892073681",
+          "ra": "34.96887401624869",
+          "dec": "3.721910252921955",
+          "flux_r": "20.913294",
+          "flux_ivar_g": "369.35605",
+          "flux_ivar_r": "174.50177",
+          "flux_ivar_z": "29.308887",
+          "footprint_counts": {
+            "SPHEREx-D1": 40,
+            "SPHEREx-D2": 39,
+            "SPHEREx-D3": 37,
+            "SPHEREx-D4": 38,
+            "SPHEREx-D5": 39,
+            "SPHEREx-D6": 37
+          },
+          "coverage_passed": true,
+          "sia_bytes": 481585,
+          "sia_sha256": "bfda29ed3be53fcc0516a473d2d460bd3482501ba89e9403437799a54da6d1f1"
+        },
+        {
+          "targetid": "39627875887874918",
+          "ra": "34.57520114921243",
+          "dec": "3.870328691877334",
+          "flux_r": "22.12616",
+          "flux_ivar_g": "769.0798",
+          "flux_ivar_r": "386.88947",
+          "flux_ivar_z": "79.628876",
+          "footprint_counts": {
+            "SPHEREx-D1": 36,
+            "SPHEREx-D2": 38,
+            "SPHEREx-D3": 38,
+            "SPHEREx-D4": 37,
+            "SPHEREx-D5": 38,
+            "SPHEREx-D6": 37
+          },
+          "coverage_passed": true,
+          "sia_bytes": 468991,
+          "sia_sha256": "128d9531de18c23cc504d619b3f7d7ff62471062515066f4dbf3fa92d88d68af"
+        },
+        {
+          "targetid": "39627881919285242",
+          "ra": "34.61329455980421",
+          "dec": "3.966760211119428",
+          "flux_r": "52.14984",
+          "flux_ivar_g": "412.14212",
+          "flux_ivar_r": "219.52956",
+          "flux_ivar_z": "52.06608",
+          "footprint_counts": {
+            "SPHEREx-D1": 36,
+            "SPHEREx-D2": 39,
+            "SPHEREx-D3": 36,
+            "SPHEREx-D4": 36,
+            "SPHEREx-D5": 39,
+            "SPHEREx-D6": 37
+          },
+          "coverage_passed": true,
+          "sia_bytes": 466902,
+          "sia_sha256": "4efe69c6052127168a241a64e20f4ee94bb05ff379c5311dadddece608113389"
+        },
+        {
+          "targetid": "39627887954888464",
+          "ra": "34.86584379151896",
+          "dec": "4.234406644047515",
+          "flux_r": "131.53879",
+          "flux_ivar_g": "173.20822",
+          "flux_ivar_r": "82.119316",
+          "flux_ivar_z": "22.289812",
+          "footprint_counts": {
+            "SPHEREx-D1": 36,
+            "SPHEREx-D2": 38,
+            "SPHEREx-D3": 38,
+            "SPHEREx-D4": 36,
+            "SPHEREx-D5": 39,
+            "SPHEREx-D6": 37
+          },
+          "coverage_passed": true,
+          "sia_bytes": 468975,
+          "sia_sha256": "b742399b901c8009115aaebe71c58b3018778f8625fd0f6196c5da64617853a1"
+        },
+        {
+          "targetid": "39627887950697482",
+          "ra": "34.7363824660229",
+          "dec": "4.185165990519655",
+          "flux_r": "48.386555",
+          "flux_ivar_g": "401.07758",
+          "flux_ivar_r": "190.60089",
+          "flux_ivar_z": "50.706844",
+          "footprint_counts": {
+            "SPHEREx-D1": 36,
+            "SPHEREx-D2": 38,
+            "SPHEREx-D3": 38,
+            "SPHEREx-D4": 36,
+            "SPHEREx-D5": 38,
+            "SPHEREx-D6": 38
+          },
+          "coverage_passed": true,
+          "sia_bytes": 468977,
+          "sia_sha256": "4d0c277a5b007309504408a997184dc8ad4b63bf2ec48e093b01359eabb63871"
+        },
+        {
+          "targetid": "39636678020698145",
+          "ra": "35.17928878457597",
+          "dec": "4.050505510540539",
+          "flux_r": "16.085987",
+          "flux_ivar_g": "318.10913",
+          "flux_ivar_r": "197.55043",
+          "flux_ivar_z": "24.686834",
+          "footprint_counts": {
+            "SPHEREx-D1": 38,
+            "SPHEREx-D2": 38,
+            "SPHEREx-D3": 38,
+            "SPHEREx-D4": 38,
+            "SPHEREx-D5": 39,
+            "SPHEREx-D6": 37
+          },
+          "coverage_passed": true,
+          "sia_bytes": 477329,
+          "sia_sha256": "7c9a8d4c0b8dc6cbbe2abbe2a79edbbd607c025e0cd6902f109bcd5d03167667"
+        },
+        {
+          "targetid": "39627881931869725",
+          "ra": "35.4049796995544",
+          "dec": "3.929885769217403",
+          "flux_r": "45.126884",
+          "flux_ivar_g": "353.83514",
+          "flux_ivar_r": "160.86089",
+          "flux_ivar_z": "27.838345",
+          "footprint_counts": {
+            "SPHEREx-D1": 57,
+            "SPHEREx-D2": 37,
+            "SPHEREx-D3": 57,
+            "SPHEREx-D4": 56,
+            "SPHEREx-D5": 37,
+            "SPHEREx-D6": 57
+          },
+          "coverage_passed": true,
+          "sia_bytes": 629434,
+          "sia_sha256": "df44f4579bb1ce154a2b024e75da5f2e98726df213dbf2640f9d62e7b4e5be18"
+        },
+        {
+          "targetid": "39627881931867191",
+          "ra": "35.33412654749007",
+          "dec": "4.090070146034587",
+          "flux_r": "18.00426",
+          "flux_ivar_g": "439.64105",
+          "flux_ivar_r": "214.22102",
+          "flux_ivar_z": "35.357292",
+          "footprint_counts": {
+            "SPHEREx-D1": 57,
+            "SPHEREx-D2": 39,
+            "SPHEREx-D3": 56,
+            "SPHEREx-D4": 57,
+            "SPHEREx-D5": 39,
+            "SPHEREx-D6": 56
+          },
+          "coverage_passed": true,
+          "sia_bytes": 635616,
+          "sia_sha256": "d498920dad950a8c7331f41cf8bdbfe9f8457c52ebd8fb32c7d3dfa53d035a5a"
+        },
+        {
+          "targetid": "39627875900459532",
+          "ra": "35.36431523217674",
+          "dec": "3.860778047815498",
+          "flux_r": "24.47382",
+          "flux_ivar_g": "564.46796",
+          "flux_ivar_r": "308.023",
+          "flux_ivar_z": "65.395546",
+          "footprint_counts": {
+            "SPHEREx-D1": 55,
+            "SPHEREx-D2": 39,
+            "SPHEREx-D3": 54,
+            "SPHEREx-D4": 54,
+            "SPHEREx-D5": 39,
+            "SPHEREx-D6": 54
+          },
+          "coverage_passed": true,
+          "sia_bytes": 616957,
+          "sia_sha256": "c0bd2949b56e7ea03ff631ba5d3f0c147d9d6ce7a3985267da85a2ab766cca44"
+        },
+        {
+          "targetid": "39627869856471177",
+          "ra": "34.74571667907688",
+          "dec": "3.590522048259646",
+          "flux_r": "227.47333",
+          "flux_ivar_g": "163.94278",
+          "flux_ivar_r": "68.3641",
+          "flux_ivar_z": "19.66438",
+          "footprint_counts": {
+            "SPHEREx-D1": 38,
+            "SPHEREx-D2": 38,
+            "SPHEREx-D3": 38,
+            "SPHEREx-D4": 38,
+            "SPHEREx-D5": 39,
+            "SPHEREx-D6": 37
+          },
+          "coverage_passed": true,
+          "sia_bytes": 477454,
+          "sia_sha256": "11df4c60e0feef804f29658f8c7d89e587714b239a889feffbc98de96edf9daf"
+        },
+        {
+          "targetid": "39627887959082917",
+          "ra": "35.12449455798819",
+          "dec": "4.24386721575709",
+          "flux_r": "15.127671",
+          "flux_ivar_g": "703.3155",
+          "flux_ivar_r": "409.3684",
+          "flux_ivar_z": "72.31325",
+          "footprint_counts": {
+            "SPHEREx-D1": 38,
+            "SPHEREx-D2": 38,
+            "SPHEREx-D3": 44,
+            "SPHEREx-D4": 38,
+            "SPHEREx-D5": 39,
+            "SPHEREx-D6": 51
+          },
+          "coverage_passed": true,
+          "sia_bytes": 518980,
+          "sia_sha256": "bdb256ac0d5c3b594115efadd2d9b324d0190386b365c8260870c2b57381e4d1"
+        },
+        {
+          "targetid": "39627869856470415",
+          "ra": "34.72119782116972",
+          "dec": "3.593325179946604",
+          "flux_r": "14.152433",
+          "flux_ivar_g": "1269.5039",
+          "flux_ivar_r": "629.5916",
+          "flux_ivar_z": "109.53915",
+          "footprint_counts": {
+            "SPHEREx-D1": 38,
+            "SPHEREx-D2": 39,
+            "SPHEREx-D3": 37,
+            "SPHEREx-D4": 38,
+            "SPHEREx-D5": 38,
+            "SPHEREx-D6": 37
+          },
+          "coverage_passed": true,
+          "sia_bytes": 475364,
+          "sia_sha256": "494599e3f19e72e6150187f4d093be76d26809cdfb96b122f92e931c5894e201"
+        },
+        {
+          "targetid": "39627887954891213",
+          "ra": "34.96270440888289",
+          "dec": "4.269353956586672",
+          "flux_r": "26.036276",
+          "flux_ivar_g": "371.9839",
+          "flux_ivar_r": "248.71475",
+          "flux_ivar_z": "59.882442",
+          "footprint_counts": {
+            "SPHEREx-D1": 36,
+            "SPHEREx-D2": 38,
+            "SPHEREx-D3": 37,
+            "SPHEREx-D4": 36,
+            "SPHEREx-D5": 39,
+            "SPHEREx-D6": 37
+          },
+          "coverage_passed": true,
+          "sia_bytes": 466887,
+          "sia_sha256": "fbef3d3238067dfed733202cdb2b2a81ec15c801b38aa7769b2fc5d03c363056"
+        },
+        {
+          "targetid": "39627887950698362",
+          "ra": "34.76883061149304",
+          "dec": "4.316686376472514",
+          "flux_r": "13.613593",
+          "flux_ivar_g": "481.0985",
+          "flux_ivar_r": "284.80075",
+          "flux_ivar_z": "51.983215",
+          "footprint_counts": {
+            "SPHEREx-D1": 38,
+            "SPHEREx-D2": 39,
+            "SPHEREx-D3": 36,
+            "SPHEREx-D4": 38,
+            "SPHEREx-D5": 39,
+            "SPHEREx-D6": 37
+          },
+          "coverage_passed": true,
+          "sia_bytes": 475207,
+          "sia_sha256": "203eeb3506926b0495c5070fb7504452851c9a469729da94b8c05bd019ee55dc"
+        },
+        {
+          "targetid": "39627887954890146",
+          "ra": "34.92098218920002",
+          "dec": "4.230478087174681",
+          "flux_r": "28.456408",
+          "flux_ivar_g": "241.21481",
+          "flux_ivar_r": "123.70606",
+          "flux_ivar_z": "25.747736",
+          "footprint_counts": {
+            "SPHEREx-D1": 36,
+            "SPHEREx-D2": 38,
+            "SPHEREx-D3": 38,
+            "SPHEREx-D4": 36,
+            "SPHEREx-D5": 38,
+            "SPHEREx-D6": 38
+          },
+          "coverage_passed": true,
+          "sia_bytes": 468977,
+          "sia_sha256": "4d0c277a5b007309504408a997184dc8ad4b63bf2ec48e093b01359eabb63871"
+        },
+        {
+          "targetid": "39627881919285181",
+          "ra": "34.61134694065652",
+          "dec": "4.048591345044724",
+          "flux_r": "19.949524",
+          "flux_ivar_g": "217.27972",
+          "flux_ivar_r": "142.46414",
+          "flux_ivar_z": "18.911072",
+          "footprint_counts": {
+            "SPHEREx-D1": 38,
+            "SPHEREx-D2": 39,
+            "SPHEREx-D3": 36,
+            "SPHEREx-D4": 38,
+            "SPHEREx-D5": 39,
+            "SPHEREx-D6": 36
+          },
+          "coverage_passed": true,
+          "sia_bytes": 473161,
+          "sia_sha256": "542ff9bf69eb6cb550aec4849191711a78e4252555c78942a03c0abe215ab93e"
+        },
+        {
+          "targetid": "39627881923477699",
+          "ra": "34.80374958589227",
+          "dec": "4.094287069038302",
+          "flux_r": "14.659382",
+          "flux_ivar_g": "698.471",
+          "flux_ivar_r": "384.1566",
+          "flux_ivar_z": "74.20556",
+          "footprint_counts": {
+            "SPHEREx-D1": 38,
+            "SPHEREx-D2": 40,
+            "SPHEREx-D3": 36,
+            "SPHEREx-D4": 38,
+            "SPHEREx-D5": 39,
+            "SPHEREx-D6": 36
+          },
+          "coverage_passed": true,
+          "sia_bytes": 475245,
+          "sia_sha256": "8050ba4d75c652e2cc8725eee9dc51b66f1990289d01b9b405e4f1a5f0b869d4"
+        },
+        {
+          "targetid": "39627875896263830",
+          "ra": "35.09016767247024",
+          "dec": "3.793407048622069",
+          "flux_r": "67.10401",
+          "flux_ivar_g": "289.8803",
+          "flux_ivar_r": "132.9141",
+          "flux_ivar_z": "26.66848",
+          "footprint_counts": {
+            "SPHEREx-D1": 38,
+            "SPHEREx-D2": 39,
+            "SPHEREx-D3": 37,
+            "SPHEREx-D4": 38,
+            "SPHEREx-D5": 38,
+            "SPHEREx-D6": 38
+          },
+          "coverage_passed": true,
+          "sia_bytes": 477409,
+          "sia_sha256": "eaec911ca050ccbeb4b6aff6a6dba007f9ce930a85860fb51c9ce506a2e709f2"
+        },
+        {
+          "targetid": "39636678020694360",
+          "ra": "35.05946888139007",
+          "dec": "4.124637716421609",
+          "flux_r": "14.891231",
+          "flux_ivar_g": "331.4618",
+          "flux_ivar_r": "215.74432",
+          "flux_ivar_z": "33.071964",
+          "footprint_counts": {
+            "SPHEREx-D1": 36,
+            "SPHEREx-D2": 39,
+            "SPHEREx-D3": 36,
+            "SPHEREx-D4": 36,
+            "SPHEREx-D5": 39,
+            "SPHEREx-D6": 36
+          },
+          "coverage_passed": true,
+          "sia_bytes": 464813,
+          "sia_sha256": "f96172d86d272eb3508cd1adc6cafa0831d237e5d26576ea7880f31d372835ff"
+        },
+        {
+          "targetid": "39627875896264862",
+          "ra": "35.12605830540036",
+          "dec": "3.842078882004837",
+          "flux_r": "16.44523",
+          "flux_ivar_g": "419.63974",
+          "flux_ivar_r": "253.77347",
+          "flux_ivar_z": "39.87807",
+          "footprint_counts": {
+            "SPHEREx-D1": 38,
+            "SPHEREx-D2": 37,
+            "SPHEREx-D3": 39,
+            "SPHEREx-D4": 37,
+            "SPHEREx-D5": 37,
+            "SPHEREx-D6": 39
+          },
+          "coverage_passed": true,
+          "sia_bytes": 475313,
+          "sia_sha256": "97b25f6620b92ecac5e2b4c8a4114b060bca567da6c143300cb96e72217d5fd4"
+        },
+        {
+          "targetid": "39636678020698339",
+          "ra": "35.18599385928346",
+          "dec": "3.875441357801808",
+          "flux_r": "37.77263",
+          "flux_ivar_g": "571.7168",
+          "flux_ivar_r": "306.54102",
+          "flux_ivar_z": "58.584064",
+          "footprint_counts": {
+            "SPHEREx-D1": 37,
+            "SPHEREx-D2": 37,
+            "SPHEREx-D3": 38,
+            "SPHEREx-D4": 37,
+            "SPHEREx-D5": 37,
+            "SPHEREx-D6": 39
+          },
+          "coverage_passed": true,
+          "sia_bytes": 471139,
+          "sia_sha256": "cb571087ad3f264b801d145e6e6546c55e149544d0e01a9ce8b1cec94d2f0378"
+        },
+        {
+          "targetid": "39627875900457053",
+          "ra": "35.30022200509907",
+          "dec": "3.829489548229981",
+          "flux_r": "214.25204",
+          "flux_ivar_g": "130.58206",
+          "flux_ivar_r": "62.708534",
+          "flux_ivar_z": "17.047588",
+          "footprint_counts": {
+            "SPHEREx-D1": 41,
+            "SPHEREx-D2": 39,
+            "SPHEREx-D3": 54,
+            "SPHEREx-D4": 42,
+            "SPHEREx-D5": 40,
+            "SPHEREx-D6": 54
+          },
+          "coverage_passed": true,
+          "sia_bytes": 564900,
+          "sia_sha256": "f1403c7420144988f0bc6993318c7c04bfd50744d133b5636697dcaf4721cb65"
+        },
+        {
+          "targetid": "39627869864859482",
+          "ra": "35.23836829549212",
+          "dec": "3.581487276983228",
+          "flux_r": "13.664009",
+          "flux_ivar_g": "1207.5338",
+          "flux_ivar_r": "572.3492",
+          "flux_ivar_z": "105.67428",
+          "footprint_counts": {
+            "SPHEREx-D1": 38,
+            "SPHEREx-D2": 39,
+            "SPHEREx-D3": 38,
+            "SPHEREx-D4": 39,
+            "SPHEREx-D5": 39,
+            "SPHEREx-D6": 37
+          },
+          "coverage_passed": true,
+          "sia_bytes": 481669,
+          "sia_sha256": "b40515e4494a1e89c5897657fc89215dd6e9ec6d5a31120a106f10f1d3af829a"
+        }
+      ]
+    },
+    {
+      "tile": 24634,
+      "ra": 151.112,
+      "dec": 1.448,
+      "role": "development",
+      "anchor": [
+        150,
+        2
+      ],
+      "responses": [
+        {
+          "sha256": "e4e7161a355e31ec830a4f6197af8fd9b1327a81fba0d1d9f32398cb4f92be96",
+          "bytes": 1839
+        },
+        {
+          "sha256": "ee43f61a14624afa030722c9e270bc6df2fbb0ee27c6f4cd0fad29cf389ccd84",
+          "bytes": 19009
+        }
+      ],
+      "catalog_eligible": 137,
+      "examined": [
+        {
+          "targetid": "39627811417230604",
+          "ra": "150.9225515062109",
+          "dec": "1.086325934842685",
+          "flux_r": "29.89271",
+          "flux_ivar_g": "124.4899",
+          "flux_ivar_r": "34.615753",
+          "flux_ivar_z": "6.913831",
+          "footprint_counts": {
+            "SPHEREx-D1": 36,
+            "SPHEREx-D2": 37,
+            "SPHEREx-D3": 42,
+            "SPHEREx-D4": 36,
+            "SPHEREx-D5": 36,
+            "SPHEREx-D6": 42
+          },
+          "coverage_passed": true,
+          "sia_bytes": 481021,
+          "sia_sha256": "8d0cf88abdcf43c5d31b2ff560d96b8775d7a38309a90ea1dd6f01fd5e5e9c2c"
+        },
+        {
+          "targetid": "39627817469608474",
+          "ra": "151.5289276510103",
+          "dec": "1.347866047608391",
+          "flux_r": "18.48053",
+          "flux_ivar_g": "169.02219",
+          "flux_ivar_r": "53.92365",
+          "flux_ivar_z": "17.758036",
+          "footprint_counts": {
+            "SPHEREx-D1": 29,
+            "SPHEREx-D2": 35,
+            "SPHEREx-D3": 41,
+            "SPHEREx-D4": 28,
+            "SPHEREx-D5": 35,
+            "SPHEREx-D6": 41
+          },
+          "coverage_passed": true,
+          "sia_bytes": 439063,
+          "sia_sha256": "d80b8c3ed460ea70341f965bad0c9ff061889ac6492baafb511a31acb76002ad"
+        },
+        {
+          "targetid": "39627823505214747",
+          "ra": "151.4297013957679",
+          "dec": "1.615108893474799",
+          "flux_r": "61.63585",
+          "flux_ivar_g": "10.132038",
+          "flux_ivar_r": "3.051367",
+          "flux_ivar_z": "0.87797976",
+          "footprint_counts": {
+            "SPHEREx-D1": 27,
+            "SPHEREx-D2": 35,
+            "SPHEREx-D3": 40,
+            "SPHEREx-D4": 27,
+            "SPHEREx-D5": 35,
+            "SPHEREx-D6": 40
+          },
+          "coverage_passed": true,
+          "sia_bytes": 428558,
+          "sia_sha256": "d08e6019a44316b47a552f63d59ed35b026c2c2db9603e6246c4eba2c9187bbd"
+        },
+        {
+          "targetid": "39627817461222792",
+          "ra": "151.1766309988305",
+          "dec": "1.199536208645498",
+          "flux_r": "230.31004",
+          "flux_ivar_g": "87.95186",
+          "flux_ivar_r": "25.390236",
+          "flux_ivar_z": "12.305972",
+          "footprint_counts": {
+            "SPHEREx-D1": 30,
+            "SPHEREx-D2": 38,
+            "SPHEREx-D3": 41,
+            "SPHEREx-D4": 30,
+            "SPHEREx-D5": 37,
+            "SPHEREx-D6": 41
+          },
+          "coverage_passed": true,
+          "sia_bytes": 455851,
+          "sia_sha256": "aee097d20c5f7abdf09cda8412e28f23964a52fc44be62dda9f97470563a608f"
+        },
+        {
+          "targetid": "39627817457030220",
+          "ra": "150.990845612712",
+          "dec": "1.186582265731709",
+          "flux_r": "35.569572",
+          "flux_ivar_g": "316.5567",
+          "flux_ivar_r": "80.42127",
+          "flux_ivar_z": "20.923925",
+          "footprint_counts": {
+            "SPHEREx-D1": 31,
+            "SPHEREx-D2": 35,
+            "SPHEREx-D3": 40,
+            "SPHEREx-D4": 31,
+            "SPHEREx-D5": 35,
+            "SPHEREx-D6": 40
+          },
+          "coverage_passed": true,
+          "sia_bytes": 445454,
+          "sia_sha256": "6a747a96a333d745625ba314d87bb6f0543361a67e90ce07e440246eb7e6522e"
+        },
+        {
+          "targetid": "39627829536625457",
+          "ra": "150.9933672383969",
+          "dec": "1.702833663428746",
+          "flux_r": "18.974218",
+          "flux_ivar_g": "457.3214",
+          "flux_ivar_r": "140.61888",
+          "flux_ivar_z": "33.703735",
+          "footprint_counts": {
+            "SPHEREx-D1": 26,
+            "SPHEREx-D2": 33,
+            "SPHEREx-D3": 42,
+            "SPHEREx-D4": 26,
+            "SPHEREx-D5": 33,
+            "SPHEREx-D6": 41
+          },
+          "coverage_passed": true,
+          "sia_bytes": 422312,
+          "sia_sha256": "b6ac6515cf3abcc49aba3dfc5756086bb708a3f7db4d8ac1e7c4143acecab8c8"
+        },
+        {
+          "targetid": "39627823505214038",
+          "ra": "151.3863547860375",
+          "dec": "1.388862271354067",
+          "flux_r": "32.849174",
+          "flux_ivar_g": "132.07675",
+          "flux_ivar_r": "58.64524",
+          "flux_ivar_z": "28.504816",
+          "footprint_counts": {
+            "SPHEREx-D1": 29,
+            "SPHEREx-D2": 34,
+            "SPHEREx-D3": 41,
+            "SPHEREx-D4": 29,
+            "SPHEREx-D5": 33,
+            "SPHEREx-D6": 41
+          },
+          "coverage_passed": true,
+          "sia_bytes": 434879,
+          "sia_sha256": "de4784f6248ada39c3f8530f644de0906f49de84b9ce21c12e5028ef354cf14b"
+        },
+        {
+          "targetid": "39627811417228763",
+          "ra": "150.8183332399424",
+          "dec": "1.111546912921156",
+          "flux_r": "45.091152",
+          "flux_ivar_g": "44.99953",
+          "flux_ivar_r": "14.094785",
+          "flux_ivar_z": "2.908679",
+          "footprint_counts": {
+            "SPHEREx-D1": 31,
+            "SPHEREx-D2": 36,
+            "SPHEREx-D3": 42,
+            "SPHEREx-D4": 31,
+            "SPHEREx-D5": 36,
+            "SPHEREx-D6": 42
+          },
+          "coverage_passed": true,
+          "sia_bytes": 458017,
+          "sia_sha256": "fbcb39f8b6eb4deb3891baf72a6792498182b1d1c827aa144d2b61519354d09f"
+        },
+        {
+          "targetid": "39627817465413848",
+          "ra": "151.2591402959342",
+          "dec": "1.151736013145446",
+          "flux_r": "26.798723",
+          "flux_ivar_g": "179.71791",
+          "flux_ivar_r": "64.888855",
+          "flux_ivar_z": "21.987995",
+          "footprint_counts": {
+            "SPHEREx-D1": 28,
+            "SPHEREx-D2": 38,
+            "SPHEREx-D3": 41,
+            "SPHEREx-D4": 29,
+            "SPHEREx-D5": 37,
+            "SPHEREx-D6": 41
+          },
+          "coverage_passed": true,
+          "sia_bytes": 449593,
+          "sia_sha256": "333a795198c66840f6536aa103a881d94daf5c7116699a8e165745744933345e"
+        },
+        {
+          "targetid": "39627829540819168",
+          "ra": "151.2125311353475",
+          "dec": "1.627120950100668",
+          "flux_r": "27.845709",
+          "flux_ivar_g": "292.88385",
+          "flux_ivar_r": "71.549385",
+          "flux_ivar_z": "27.565878",
+          "footprint_counts": {
+            "SPHEREx-D1": 26,
+            "SPHEREx-D2": 33,
+            "SPHEREx-D3": 42,
+            "SPHEREx-D4": 26,
+            "SPHEREx-D5": 33,
+            "SPHEREx-D6": 42
+          },
+          "coverage_passed": true,
+          "sia_bytes": 424400,
+          "sia_sha256": "040ffeff1e4b4204059e9d15ed91ad25d0b8dc6d5c5f362dad3126787641743a"
+        },
+        {
+          "targetid": "39627823505214536",
+          "ra": "151.4186787750921",
+          "dec": "1.49928514460693",
+          "flux_r": "16.511124",
+          "flux_ivar_g": "280.1938",
+          "flux_ivar_r": "71.032906",
+          "flux_ivar_z": "24.193617",
+          "footprint_counts": {
+            "SPHEREx-D1": 26,
+            "SPHEREx-D2": 33,
+            "SPHEREx-D3": 42,
+            "SPHEREx-D4": 26,
+            "SPHEREx-D5": 33,
+            "SPHEREx-D6": 41
+          },
+          "coverage_passed": true,
+          "sia_bytes": 422312,
+          "sia_sha256": "b6ac6515cf3abcc49aba3dfc5756086bb708a3f7db4d8ac1e7c4143acecab8c8"
+        },
+        {
+          "targetid": "39627823496823094",
+          "ra": "150.7606975765344",
+          "dec": "1.53255574150619",
+          "flux_r": "33.683586",
+          "flux_ivar_g": "333.33624",
+          "flux_ivar_r": "102.41339",
+          "flux_ivar_z": "26.036175",
+          "footprint_counts": {
+            "SPHEREx-D1": 47,
+            "SPHEREx-D2": 36,
+            "SPHEREx-D3": 58,
+            "SPHEREx-D4": 47,
+            "SPHEREx-D5": 36,
+            "SPHEREx-D6": 57
+          },
+          "coverage_passed": true,
+          "sia_bytes": 589359,
+          "sia_sha256": "1b7bf8b0e81db8166f97f0cc388c37448b5990febd0d0ba3a0856c06b7c6419b"
+        },
+        {
+          "targetid": "39627829532430618",
+          "ra": "150.7160361843788",
+          "dec": "1.652088309943285",
+          "flux_r": "15.586429",
+          "flux_ivar_g": "114.88133",
+          "flux_ivar_r": "25.036358",
+          "flux_ivar_z": "6.0532274",
+          "footprint_counts": {
+            "SPHEREx-D1": 48,
+            "SPHEREx-D2": 34,
+            "SPHEREx-D3": 42,
+            "SPHEREx-D4": 46,
+            "SPHEREx-D5": 33,
+            "SPHEREx-D6": 45
+          },
+          "coverage_passed": true,
+          "sia_bytes": 520386,
+          "sia_sha256": "2df6b2a1944d0ea5a2110a67ad2969dbc92db8a11592cad5155d511e6a9a3154"
+        },
+        {
+          "targetid": "39627823496826944",
+          "ra": "150.9404111894581",
+          "dec": "1.598012228449748",
+          "flux_r": "14.28218",
+          "flux_ivar_g": "712.00665",
+          "flux_ivar_r": "222.71376",
+          "flux_ivar_z": "54.676323",
+          "footprint_counts": {
+            "SPHEREx-D1": 27,
+            "SPHEREx-D2": 34,
+            "SPHEREx-D3": 42,
+            "SPHEREx-D4": 28,
+            "SPHEREx-D5": 34,
+            "SPHEREx-D6": 42
+          },
+          "coverage_passed": true,
+          "sia_bytes": 434871,
+          "sia_sha256": "3748eee1ca5373513bf3b7980f329bd99a05693d6edce90b1113acf07d755567"
+        },
+        {
+          "targetid": "39627817457025921",
+          "ra": "150.7858091965327",
+          "dec": "1.237058273502204",
+          "flux_r": "16.190113",
+          "flux_ivar_g": "331.81964",
+          "flux_ivar_r": "93.48108",
+          "flux_ivar_z": "20.563635",
+          "footprint_counts": {
+            "SPHEREx-D1": 28,
+            "SPHEREx-D2": 35,
+            "SPHEREx-D3": 60,
+            "SPHEREx-D4": 29,
+            "SPHEREx-D5": 35,
+            "SPHEREx-D6": 60
+          },
+          "coverage_passed": true,
+          "sia_bytes": 518508,
+          "sia_sha256": "edbbcb34b4f76e826489afc1f189bebf755e9deb603757e9889ca56f2751fcf7"
+        },
+        {
+          "targetid": "39627823496824128",
+          "ra": "150.8093212712398",
+          "dec": "1.46772752227091",
+          "flux_r": "21.153563",
+          "flux_ivar_g": "124.292145",
+          "flux_ivar_r": "39.25953",
+          "flux_ivar_z": "8.478785",
+          "footprint_counts": {
+            "SPHEREx-D1": 35,
+            "SPHEREx-D2": 36,
+            "SPHEREx-D3": 59,
+            "SPHEREx-D4": 37,
+            "SPHEREx-D5": 36,
+            "SPHEREx-D6": 59
+          },
+          "coverage_passed": true,
+          "sia_bytes": 549733,
+          "sia_sha256": "ebef02ff2536bd1d068494ed836f5ec9f00c0664dfd8b7ee0a874f988c758cba"
+        },
+        {
+          "targetid": "39627811421425250",
+          "ra": "151.1929891042728",
+          "dec": "1.070448323686518",
+          "flux_r": "61.832607",
+          "flux_ivar_g": "95.91795",
+          "flux_ivar_r": "41.21315",
+          "flux_ivar_z": "17.291523",
+          "footprint_counts": {
+            "SPHEREx-D1": 28,
+            "SPHEREx-D2": 35,
+            "SPHEREx-D3": 39,
+            "SPHEREx-D4": 28,
+            "SPHEREx-D5": 35,
+            "SPHEREx-D6": 41
+          },
+          "coverage_passed": true,
+          "sia_bytes": 432930,
+          "sia_sha256": "7c20fd39ef5cf66386806898db8a3e650700b8562af718a5978a037cd5bf2821"
+        },
+        {
+          "targetid": "39627829540818998",
+          "ra": "151.201983624777",
+          "dec": "1.842371442054826",
+          "flux_r": "21.187658",
+          "flux_ivar_g": "253.23984",
+          "flux_ivar_r": "69.01144",
+          "flux_ivar_z": "23.336384",
+          "footprint_counts": {
+            "SPHEREx-D1": 26,
+            "SPHEREx-D2": 34,
+            "SPHEREx-D3": 41,
+            "SPHEREx-D4": 26,
+            "SPHEREx-D5": 34,
+            "SPHEREx-D6": 41
+          },
+          "coverage_passed": true,
+          "sia_bytes": 424347,
+          "sia_sha256": "30125d704d7b9e841229b4479163e63d718c9eb9bbf8f9454a48c97437401317"
+        },
+        {
+          "targetid": "39627829545010714",
+          "ra": "151.3285364366333",
+          "dec": "1.703530462663904",
+          "flux_r": "20.258852",
+          "flux_ivar_g": "316.36752",
+          "flux_ivar_r": "70.572784",
+          "flux_ivar_z": "30.304287",
+          "footprint_counts": {
+            "SPHEREx-D1": 26,
+            "SPHEREx-D2": 34,
+            "SPHEREx-D3": 39,
+            "SPHEREx-D4": 27,
+            "SPHEREx-D5": 35,
+            "SPHEREx-D6": 39
+          },
+          "coverage_passed": true,
+          "sia_bytes": 420187,
+          "sia_sha256": "af6fafc13a6c00dd02be0e32cb69e758926642cedfe11c4cbdcdcbf72fbeac90"
+        },
+        {
+          "targetid": "39627823496826655",
+          "ra": "150.927581846022",
+          "dec": "1.475241738793004",
+          "flux_r": "13.520673",
+          "flux_ivar_g": "384.99164",
+          "flux_ivar_r": "121.2271",
+          "flux_ivar_z": "31.360918",
+          "footprint_counts": {
+            "SPHEREx-D1": 29,
+            "SPHEREx-D2": 36,
+            "SPHEREx-D3": 41,
+            "SPHEREx-D4": 29,
+            "SPHEREx-D5": 36,
+            "SPHEREx-D6": 42
+          },
+          "coverage_passed": true,
+          "sia_bytes": 447433,
+          "sia_sha256": "e6ba5d8f80095f67c515669e522f8110f680729b55cd6ee42ba1b525c9f80849"
+        },
+        {
+          "targetid": "39627823496827463",
+          "ra": "150.9653244683676",
+          "dec": "1.565301437457147",
+          "flux_r": "53.989223",
+          "flux_ivar_g": "139.84703",
+          "flux_ivar_r": "44.782513",
+          "flux_ivar_z": "13.29308",
+          "footprint_counts": {
+            "SPHEREx-D1": 30,
+            "SPHEREx-D2": 34,
+            "SPHEREx-D3": 42,
+            "SPHEREx-D4": 28,
+            "SPHEREx-D5": 33,
+            "SPHEREx-D6": 42
+          },
+          "coverage_passed": true,
+          "sia_bytes": 439056,
+          "sia_sha256": "530fc26e3c8a6bca959ac66537fb38680c3c9bccf04ccbbfaaf8868de29739ea"
+        },
+        {
+          "targetid": "39627823501021291",
+          "ra": "151.2102320387051",
+          "dec": "1.554981602990313",
+          "flux_r": "26.044441",
+          "flux_ivar_g": "196.86319",
+          "flux_ivar_r": "61.36039",
+          "flux_ivar_z": "18.123701",
+          "footprint_counts": {
+            "SPHEREx-D1": 26,
+            "SPHEREx-D2": 33,
+            "SPHEREx-D3": 40,
+            "SPHEREx-D4": 26,
+            "SPHEREx-D5": 34,
+            "SPHEREx-D6": 40
+          },
+          "coverage_passed": true,
+          "sia_bytes": 418144,
+          "sia_sha256": "8773860b9032bcde8dff96514c5d08f55a01d9793ddea2e33770034c5df94d86"
+        },
+        {
+          "targetid": "39627811425617766",
+          "ra": "151.3482790551602",
+          "dec": "1.071010679592137",
+          "flux_r": "167.42223",
+          "flux_ivar_g": "43.860634",
+          "flux_ivar_r": "11.648712",
+          "flux_ivar_z": "7.2664404",
+          "footprint_counts": {
+            "SPHEREx-D1": 27,
+            "SPHEREx-D2": 37,
+            "SPHEREx-D3": 40,
+            "SPHEREx-D4": 27,
+            "SPHEREx-D5": 37,
+            "SPHEREx-D6": 41
+          },
+          "coverage_passed": true,
+          "sia_bytes": 439194,
+          "sia_sha256": "225b7fc7cb69f8734aa9f59ec86ef230d4406c080b2c81b9e785ae00b06c0166"
+        },
+        {
+          "targetid": "39627829532431129",
+          "ra": "150.7456028219555",
+          "dec": "1.630312583710628",
+          "flux_r": "14.206272",
+          "flux_ivar_g": "337.58142",
+          "flux_ivar_r": "62.008144",
+          "flux_ivar_z": "12.364965",
+          "footprint_counts": {
+            "SPHEREx-D1": 48,
+            "SPHEREx-D2": 33,
+            "SPHEREx-D3": 59,
+            "SPHEREx-D4": 48,
+            "SPHEREx-D5": 34,
+            "SPHEREx-D6": 60
+          },
+          "coverage_passed": true,
+          "sia_bytes": 591435,
+          "sia_sha256": "080880ab6876d13d4e9edfd65ae471dbdd8164363ad2278bbd019e7def77a1c7"
+        }
+      ],
+      "roster": [
+        {
+          "targetid": "39627811417230604",
+          "ra": "150.9225515062109",
+          "dec": "1.086325934842685",
+          "flux_r": "29.89271",
+          "flux_ivar_g": "124.4899",
+          "flux_ivar_r": "34.615753",
+          "flux_ivar_z": "6.913831",
+          "footprint_counts": {
+            "SPHEREx-D1": 36,
+            "SPHEREx-D2": 37,
+            "SPHEREx-D3": 42,
+            "SPHEREx-D4": 36,
+            "SPHEREx-D5": 36,
+            "SPHEREx-D6": 42
+          },
+          "coverage_passed": true,
+          "sia_bytes": 481021,
+          "sia_sha256": "8d0cf88abdcf43c5d31b2ff560d96b8775d7a38309a90ea1dd6f01fd5e5e9c2c"
+        },
+        {
+          "targetid": "39627817469608474",
+          "ra": "151.5289276510103",
+          "dec": "1.347866047608391",
+          "flux_r": "18.48053",
+          "flux_ivar_g": "169.02219",
+          "flux_ivar_r": "53.92365",
+          "flux_ivar_z": "17.758036",
+          "footprint_counts": {
+            "SPHEREx-D1": 29,
+            "SPHEREx-D2": 35,
+            "SPHEREx-D3": 41,
+            "SPHEREx-D4": 28,
+            "SPHEREx-D5": 35,
+            "SPHEREx-D6": 41
+          },
+          "coverage_passed": true,
+          "sia_bytes": 439063,
+          "sia_sha256": "d80b8c3ed460ea70341f965bad0c9ff061889ac6492baafb511a31acb76002ad"
+        },
+        {
+          "targetid": "39627823505214747",
+          "ra": "151.4297013957679",
+          "dec": "1.615108893474799",
+          "flux_r": "61.63585",
+          "flux_ivar_g": "10.132038",
+          "flux_ivar_r": "3.051367",
+          "flux_ivar_z": "0.87797976",
+          "footprint_counts": {
+            "SPHEREx-D1": 27,
+            "SPHEREx-D2": 35,
+            "SPHEREx-D3": 40,
+            "SPHEREx-D4": 27,
+            "SPHEREx-D5": 35,
+            "SPHEREx-D6": 40
+          },
+          "coverage_passed": true,
+          "sia_bytes": 428558,
+          "sia_sha256": "d08e6019a44316b47a552f63d59ed35b026c2c2db9603e6246c4eba2c9187bbd"
+        },
+        {
+          "targetid": "39627817461222792",
+          "ra": "151.1766309988305",
+          "dec": "1.199536208645498",
+          "flux_r": "230.31004",
+          "flux_ivar_g": "87.95186",
+          "flux_ivar_r": "25.390236",
+          "flux_ivar_z": "12.305972",
+          "footprint_counts": {
+            "SPHEREx-D1": 30,
+            "SPHEREx-D2": 38,
+            "SPHEREx-D3": 41,
+            "SPHEREx-D4": 30,
+            "SPHEREx-D5": 37,
+            "SPHEREx-D6": 41
+          },
+          "coverage_passed": true,
+          "sia_bytes": 455851,
+          "sia_sha256": "aee097d20c5f7abdf09cda8412e28f23964a52fc44be62dda9f97470563a608f"
+        },
+        {
+          "targetid": "39627817457030220",
+          "ra": "150.990845612712",
+          "dec": "1.186582265731709",
+          "flux_r": "35.569572",
+          "flux_ivar_g": "316.5567",
+          "flux_ivar_r": "80.42127",
+          "flux_ivar_z": "20.923925",
+          "footprint_counts": {
+            "SPHEREx-D1": 31,
+            "SPHEREx-D2": 35,
+            "SPHEREx-D3": 40,
+            "SPHEREx-D4": 31,
+            "SPHEREx-D5": 35,
+            "SPHEREx-D6": 40
+          },
+          "coverage_passed": true,
+          "sia_bytes": 445454,
+          "sia_sha256": "6a747a96a333d745625ba314d87bb6f0543361a67e90ce07e440246eb7e6522e"
+        },
+        {
+          "targetid": "39627829536625457",
+          "ra": "150.9933672383969",
+          "dec": "1.702833663428746",
+          "flux_r": "18.974218",
+          "flux_ivar_g": "457.3214",
+          "flux_ivar_r": "140.61888",
+          "flux_ivar_z": "33.703735",
+          "footprint_counts": {
+            "SPHEREx-D1": 26,
+            "SPHEREx-D2": 33,
+            "SPHEREx-D3": 42,
+            "SPHEREx-D4": 26,
+            "SPHEREx-D5": 33,
+            "SPHEREx-D6": 41
+          },
+          "coverage_passed": true,
+          "sia_bytes": 422312,
+          "sia_sha256": "b6ac6515cf3abcc49aba3dfc5756086bb708a3f7db4d8ac1e7c4143acecab8c8"
+        },
+        {
+          "targetid": "39627823505214038",
+          "ra": "151.3863547860375",
+          "dec": "1.388862271354067",
+          "flux_r": "32.849174",
+          "flux_ivar_g": "132.07675",
+          "flux_ivar_r": "58.64524",
+          "flux_ivar_z": "28.504816",
+          "footprint_counts": {
+            "SPHEREx-D1": 29,
+            "SPHEREx-D2": 34,
+            "SPHEREx-D3": 41,
+            "SPHEREx-D4": 29,
+            "SPHEREx-D5": 33,
+            "SPHEREx-D6": 41
+          },
+          "coverage_passed": true,
+          "sia_bytes": 434879,
+          "sia_sha256": "de4784f6248ada39c3f8530f644de0906f49de84b9ce21c12e5028ef354cf14b"
+        },
+        {
+          "targetid": "39627811417228763",
+          "ra": "150.8183332399424",
+          "dec": "1.111546912921156",
+          "flux_r": "45.091152",
+          "flux_ivar_g": "44.99953",
+          "flux_ivar_r": "14.094785",
+          "flux_ivar_z": "2.908679",
+          "footprint_counts": {
+            "SPHEREx-D1": 31,
+            "SPHEREx-D2": 36,
+            "SPHEREx-D3": 42,
+            "SPHEREx-D4": 31,
+            "SPHEREx-D5": 36,
+            "SPHEREx-D6": 42
+          },
+          "coverage_passed": true,
+          "sia_bytes": 458017,
+          "sia_sha256": "fbcb39f8b6eb4deb3891baf72a6792498182b1d1c827aa144d2b61519354d09f"
+        },
+        {
+          "targetid": "39627817465413848",
+          "ra": "151.2591402959342",
+          "dec": "1.151736013145446",
+          "flux_r": "26.798723",
+          "flux_ivar_g": "179.71791",
+          "flux_ivar_r": "64.888855",
+          "flux_ivar_z": "21.987995",
+          "footprint_counts": {
+            "SPHEREx-D1": 28,
+            "SPHEREx-D2": 38,
+            "SPHEREx-D3": 41,
+            "SPHEREx-D4": 29,
+            "SPHEREx-D5": 37,
+            "SPHEREx-D6": 41
+          },
+          "coverage_passed": true,
+          "sia_bytes": 449593,
+          "sia_sha256": "333a795198c66840f6536aa103a881d94daf5c7116699a8e165745744933345e"
+        },
+        {
+          "targetid": "39627829540819168",
+          "ra": "151.2125311353475",
+          "dec": "1.627120950100668",
+          "flux_r": "27.845709",
+          "flux_ivar_g": "292.88385",
+          "flux_ivar_r": "71.549385",
+          "flux_ivar_z": "27.565878",
+          "footprint_counts": {
+            "SPHEREx-D1": 26,
+            "SPHEREx-D2": 33,
+            "SPHEREx-D3": 42,
+            "SPHEREx-D4": 26,
+            "SPHEREx-D5": 33,
+            "SPHEREx-D6": 42
+          },
+          "coverage_passed": true,
+          "sia_bytes": 424400,
+          "sia_sha256": "040ffeff1e4b4204059e9d15ed91ad25d0b8dc6d5c5f362dad3126787641743a"
+        },
+        {
+          "targetid": "39627823505214536",
+          "ra": "151.4186787750921",
+          "dec": "1.49928514460693",
+          "flux_r": "16.511124",
+          "flux_ivar_g": "280.1938",
+          "flux_ivar_r": "71.032906",
+          "flux_ivar_z": "24.193617",
+          "footprint_counts": {
+            "SPHEREx-D1": 26,
+            "SPHEREx-D2": 33,
+            "SPHEREx-D3": 42,
+            "SPHEREx-D4": 26,
+            "SPHEREx-D5": 33,
+            "SPHEREx-D6": 41
+          },
+          "coverage_passed": true,
+          "sia_bytes": 422312,
+          "sia_sha256": "b6ac6515cf3abcc49aba3dfc5756086bb708a3f7db4d8ac1e7c4143acecab8c8"
+        },
+        {
+          "targetid": "39627823496823094",
+          "ra": "150.7606975765344",
+          "dec": "1.53255574150619",
+          "flux_r": "33.683586",
+          "flux_ivar_g": "333.33624",
+          "flux_ivar_r": "102.41339",
+          "flux_ivar_z": "26.036175",
+          "footprint_counts": {
+            "SPHEREx-D1": 47,
+            "SPHEREx-D2": 36,
+            "SPHEREx-D3": 58,
+            "SPHEREx-D4": 47,
+            "SPHEREx-D5": 36,
+            "SPHEREx-D6": 57
+          },
+          "coverage_passed": true,
+          "sia_bytes": 589359,
+          "sia_sha256": "1b7bf8b0e81db8166f97f0cc388c37448b5990febd0d0ba3a0856c06b7c6419b"
+        },
+        {
+          "targetid": "39627829532430618",
+          "ra": "150.7160361843788",
+          "dec": "1.652088309943285",
+          "flux_r": "15.586429",
+          "flux_ivar_g": "114.88133",
+          "flux_ivar_r": "25.036358",
+          "flux_ivar_z": "6.0532274",
+          "footprint_counts": {
+            "SPHEREx-D1": 48,
+            "SPHEREx-D2": 34,
+            "SPHEREx-D3": 42,
+            "SPHEREx-D4": 46,
+            "SPHEREx-D5": 33,
+            "SPHEREx-D6": 45
+          },
+          "coverage_passed": true,
+          "sia_bytes": 520386,
+          "sia_sha256": "2df6b2a1944d0ea5a2110a67ad2969dbc92db8a11592cad5155d511e6a9a3154"
+        },
+        {
+          "targetid": "39627823496826944",
+          "ra": "150.9404111894581",
+          "dec": "1.598012228449748",
+          "flux_r": "14.28218",
+          "flux_ivar_g": "712.00665",
+          "flux_ivar_r": "222.71376",
+          "flux_ivar_z": "54.676323",
+          "footprint_counts": {
+            "SPHEREx-D1": 27,
+            "SPHEREx-D2": 34,
+            "SPHEREx-D3": 42,
+            "SPHEREx-D4": 28,
+            "SPHEREx-D5": 34,
+            "SPHEREx-D6": 42
+          },
+          "coverage_passed": true,
+          "sia_bytes": 434871,
+          "sia_sha256": "3748eee1ca5373513bf3b7980f329bd99a05693d6edce90b1113acf07d755567"
+        },
+        {
+          "targetid": "39627817457025921",
+          "ra": "150.7858091965327",
+          "dec": "1.237058273502204",
+          "flux_r": "16.190113",
+          "flux_ivar_g": "331.81964",
+          "flux_ivar_r": "93.48108",
+          "flux_ivar_z": "20.563635",
+          "footprint_counts": {
+            "SPHEREx-D1": 28,
+            "SPHEREx-D2": 35,
+            "SPHEREx-D3": 60,
+            "SPHEREx-D4": 29,
+            "SPHEREx-D5": 35,
+            "SPHEREx-D6": 60
+          },
+          "coverage_passed": true,
+          "sia_bytes": 518508,
+          "sia_sha256": "edbbcb34b4f76e826489afc1f189bebf755e9deb603757e9889ca56f2751fcf7"
+        },
+        {
+          "targetid": "39627823496824128",
+          "ra": "150.8093212712398",
+          "dec": "1.46772752227091",
+          "flux_r": "21.153563",
+          "flux_ivar_g": "124.292145",
+          "flux_ivar_r": "39.25953",
+          "flux_ivar_z": "8.478785",
+          "footprint_counts": {
+            "SPHEREx-D1": 35,
+            "SPHEREx-D2": 36,
+            "SPHEREx-D3": 59,
+            "SPHEREx-D4": 37,
+            "SPHEREx-D5": 36,
+            "SPHEREx-D6": 59
+          },
+          "coverage_passed": true,
+          "sia_bytes": 549733,
+          "sia_sha256": "ebef02ff2536bd1d068494ed836f5ec9f00c0664dfd8b7ee0a874f988c758cba"
+        },
+        {
+          "targetid": "39627811421425250",
+          "ra": "151.1929891042728",
+          "dec": "1.070448323686518",
+          "flux_r": "61.832607",
+          "flux_ivar_g": "95.91795",
+          "flux_ivar_r": "41.21315",
+          "flux_ivar_z": "17.291523",
+          "footprint_counts": {
+            "SPHEREx-D1": 28,
+            "SPHEREx-D2": 35,
+            "SPHEREx-D3": 39,
+            "SPHEREx-D4": 28,
+            "SPHEREx-D5": 35,
+            "SPHEREx-D6": 41
+          },
+          "coverage_passed": true,
+          "sia_bytes": 432930,
+          "sia_sha256": "7c20fd39ef5cf66386806898db8a3e650700b8562af718a5978a037cd5bf2821"
+        },
+        {
+          "targetid": "39627829540818998",
+          "ra": "151.201983624777",
+          "dec": "1.842371442054826",
+          "flux_r": "21.187658",
+          "flux_ivar_g": "253.23984",
+          "flux_ivar_r": "69.01144",
+          "flux_ivar_z": "23.336384",
+          "footprint_counts": {
+            "SPHEREx-D1": 26,
+            "SPHEREx-D2": 34,
+            "SPHEREx-D3": 41,
+            "SPHEREx-D4": 26,
+            "SPHEREx-D5": 34,
+            "SPHEREx-D6": 41
+          },
+          "coverage_passed": true,
+          "sia_bytes": 424347,
+          "sia_sha256": "30125d704d7b9e841229b4479163e63d718c9eb9bbf8f9454a48c97437401317"
+        },
+        {
+          "targetid": "39627829545010714",
+          "ra": "151.3285364366333",
+          "dec": "1.703530462663904",
+          "flux_r": "20.258852",
+          "flux_ivar_g": "316.36752",
+          "flux_ivar_r": "70.572784",
+          "flux_ivar_z": "30.304287",
+          "footprint_counts": {
+            "SPHEREx-D1": 26,
+            "SPHEREx-D2": 34,
+            "SPHEREx-D3": 39,
+            "SPHEREx-D4": 27,
+            "SPHEREx-D5": 35,
+            "SPHEREx-D6": 39
+          },
+          "coverage_passed": true,
+          "sia_bytes": 420187,
+          "sia_sha256": "af6fafc13a6c00dd02be0e32cb69e758926642cedfe11c4cbdcdcbf72fbeac90"
+        },
+        {
+          "targetid": "39627823496826655",
+          "ra": "150.927581846022",
+          "dec": "1.475241738793004",
+          "flux_r": "13.520673",
+          "flux_ivar_g": "384.99164",
+          "flux_ivar_r": "121.2271",
+          "flux_ivar_z": "31.360918",
+          "footprint_counts": {
+            "SPHEREx-D1": 29,
+            "SPHEREx-D2": 36,
+            "SPHEREx-D3": 41,
+            "SPHEREx-D4": 29,
+            "SPHEREx-D5": 36,
+            "SPHEREx-D6": 42
+          },
+          "coverage_passed": true,
+          "sia_bytes": 447433,
+          "sia_sha256": "e6ba5d8f80095f67c515669e522f8110f680729b55cd6ee42ba1b525c9f80849"
+        },
+        {
+          "targetid": "39627823496827463",
+          "ra": "150.9653244683676",
+          "dec": "1.565301437457147",
+          "flux_r": "53.989223",
+          "flux_ivar_g": "139.84703",
+          "flux_ivar_r": "44.782513",
+          "flux_ivar_z": "13.29308",
+          "footprint_counts": {
+            "SPHEREx-D1": 30,
+            "SPHEREx-D2": 34,
+            "SPHEREx-D3": 42,
+            "SPHEREx-D4": 28,
+            "SPHEREx-D5": 33,
+            "SPHEREx-D6": 42
+          },
+          "coverage_passed": true,
+          "sia_bytes": 439056,
+          "sia_sha256": "530fc26e3c8a6bca959ac66537fb38680c3c9bccf04ccbbfaaf8868de29739ea"
+        },
+        {
+          "targetid": "39627823501021291",
+          "ra": "151.2102320387051",
+          "dec": "1.554981602990313",
+          "flux_r": "26.044441",
+          "flux_ivar_g": "196.86319",
+          "flux_ivar_r": "61.36039",
+          "flux_ivar_z": "18.123701",
+          "footprint_counts": {
+            "SPHEREx-D1": 26,
+            "SPHEREx-D2": 33,
+            "SPHEREx-D3": 40,
+            "SPHEREx-D4": 26,
+            "SPHEREx-D5": 34,
+            "SPHEREx-D6": 40
+          },
+          "coverage_passed": true,
+          "sia_bytes": 418144,
+          "sia_sha256": "8773860b9032bcde8dff96514c5d08f55a01d9793ddea2e33770034c5df94d86"
+        },
+        {
+          "targetid": "39627811425617766",
+          "ra": "151.3482790551602",
+          "dec": "1.071010679592137",
+          "flux_r": "167.42223",
+          "flux_ivar_g": "43.860634",
+          "flux_ivar_r": "11.648712",
+          "flux_ivar_z": "7.2664404",
+          "footprint_counts": {
+            "SPHEREx-D1": 27,
+            "SPHEREx-D2": 37,
+            "SPHEREx-D3": 40,
+            "SPHEREx-D4": 27,
+            "SPHEREx-D5": 37,
+            "SPHEREx-D6": 41
+          },
+          "coverage_passed": true,
+          "sia_bytes": 439194,
+          "sia_sha256": "225b7fc7cb69f8734aa9f59ec86ef230d4406c080b2c81b9e785ae00b06c0166"
+        },
+        {
+          "targetid": "39627829532431129",
+          "ra": "150.7456028219555",
+          "dec": "1.630312583710628",
+          "flux_r": "14.206272",
+          "flux_ivar_g": "337.58142",
+          "flux_ivar_r": "62.008144",
+          "flux_ivar_z": "12.364965",
+          "footprint_counts": {
+            "SPHEREx-D1": 48,
+            "SPHEREx-D2": 33,
+            "SPHEREx-D3": 59,
+            "SPHEREx-D4": 48,
+            "SPHEREx-D5": 34,
+            "SPHEREx-D6": 60
+          },
+          "coverage_passed": true,
+          "sia_bytes": 591435,
+          "sia_sha256": "080880ab6876d13d4e9edfd65ae471dbdd8164363ad2278bbd019e7def77a1c7"
+        }
+      ]
+    },
+    {
+      "tile": 20123,
+      "ra": 209.268,
+      "dec": 10.579,
+      "role": "sealed",
+      "anchor": [
+        210,
+        10
+      ],
+      "responses": [
+        {
+          "sha256": "acee97b0efa04192bdce8c3a5e909252d7ad317ce3711a0bf2a3a2321c2ddda7",
+          "bytes": 1392
+        },
+        {
+          "sha256": "beab30fffaabb456fccba4b90b982af5b056d542e1853e351401e219e565978e",
+          "bytes": 20864
+        }
+      ],
+      "catalog_eligible": 161,
+      "examined": [
+        {
+          "targetid": "39628046629601513",
+          "ra": "209.5019220374982",
+          "dec": "10.63821017745005",
+          "flux_r": "22.715498",
+          "flux_ivar_g": "231.67172",
+          "flux_ivar_r": "58.360176",
+          "flux_ivar_z": "9.728113",
+          "footprint_counts": {
+            "SPHEREx-D1": 43,
+            "SPHEREx-D2": 38,
+            "SPHEREx-D3": 37,
+            "SPHEREx-D4": 43,
+            "SPHEREx-D5": 38,
+            "SPHEREx-D6": 37
+          },
+          "coverage_passed": true,
+          "sia_bytes": 494627,
+          "sia_sha256": "a1ea91ee436accec832bcfd89518b74a9170d69b0c5ee9dfd1caea39480186a1"
+        },
+        {
+          "targetid": "39628046621215882",
+          "ra": "209.1208916038277",
+          "dec": "10.75310638403963",
+          "flux_r": "35.101086",
+          "flux_ivar_g": "180.41519",
+          "flux_ivar_r": "45.595623",
+          "flux_ivar_z": "11.863379",
+          "footprint_counts": {
+            "SPHEREx-D1": 36,
+            "SPHEREx-D2": 38,
+            "SPHEREx-D3": 38,
+            "SPHEREx-D4": 36,
+            "SPHEREx-D5": 38,
+            "SPHEREx-D6": 37
+          },
+          "coverage_passed": true,
+          "sia_bytes": 467499,
+          "sia_sha256": "cb1d3e712a75752e3ae7092b17dd739c46ab6d620ad37fe8d9dcfa454079d8b3"
+        },
+        {
+          "targetid": "39628046617022881",
+          "ra": "208.9128621506273",
+          "dec": "10.78950464481904",
+          "flux_r": "25.998922",
+          "flux_ivar_g": "263.26953",
+          "flux_ivar_r": "54.25686",
+          "flux_ivar_z": "18.334314",
+          "footprint_counts": {
+            "SPHEREx-D1": 37,
+            "SPHEREx-D2": 40,
+            "SPHEREx-D3": 37,
+            "SPHEREx-D4": 37,
+            "SPHEREx-D5": 39,
+            "SPHEREx-D6": 37
+          },
+          "coverage_passed": true,
+          "sia_bytes": 475827,
+          "sia_sha256": "f344c99774701ba59ecde2d8c9cb6be098d13fda49fe830420e099ce53648484"
+        },
+        {
+          "targetid": "39628052560350910",
+          "ra": "209.1516465937234",
+          "dec": "10.95952772192727",
+          "flux_r": "19.43787",
+          "flux_ivar_g": "218.0736",
+          "flux_ivar_r": "47.426746",
+          "flux_ivar_z": "8.860525",
+          "footprint_counts": {
+            "SPHEREx-D1": 36,
+            "SPHEREx-D2": 38,
+            "SPHEREx-D3": 37,
+            "SPHEREx-D4": 36,
+            "SPHEREx-D5": 38,
+            "SPHEREx-D6": 37
+          },
+          "coverage_passed": true,
+          "sia_bytes": 465443,
+          "sia_sha256": "fd532a07a4074a8194b58e15bcbe1241da7fccf9d9dca5dc04bf3478b58ae42d"
+        },
+        {
+          "targetid": "39628040677889081",
+          "ra": "209.1804013128527",
+          "dec": "10.40169501722013",
+          "flux_r": "37.031998",
+          "flux_ivar_g": "87.70361",
+          "flux_ivar_r": "30.953775",
+          "flux_ivar_z": "6.769709",
+          "footprint_counts": {
+            "SPHEREx-D1": 43,
+            "SPHEREx-D2": 39,
+            "SPHEREx-D3": 46,
+            "SPHEREx-D4": 44,
+            "SPHEREx-D5": 39,
+            "SPHEREx-D6": 46
+          },
+          "coverage_passed": true,
+          "sia_bytes": 538348,
+          "sia_sha256": "e52faa5610c0cbfa3ef7ffbcd040290b5500b94492df57796612d28eaacb9af1"
+        },
+        {
+          "targetid": "39628052564546406",
+          "ra": "209.4851013317577",
+          "dec": "10.93919061790223",
+          "flux_r": "33.81252",
+          "flux_ivar_g": "232.26184",
+          "flux_ivar_r": "85.985115",
+          "flux_ivar_z": "26.385939",
+          "footprint_counts": {
+            "SPHEREx-D1": 43,
+            "SPHEREx-D2": 40,
+            "SPHEREx-D3": 42,
+            "SPHEREx-D4": 43,
+            "SPHEREx-D5": 39,
+            "SPHEREx-D6": 44
+          },
+          "coverage_passed": true,
+          "sia_bytes": 525968,
+          "sia_sha256": "f61814c335e52df8196425d5f54536fc7c950ca34f8d2fb1457c18107b3d3ec9"
+        },
+        {
+          "targetid": "39628040677888630",
+          "ra": "209.1596293006708",
+          "dec": "10.61200093448697",
+          "flux_r": "31.526052",
+          "flux_ivar_g": "215.53604",
+          "flux_ivar_r": "70.40913",
+          "flux_ivar_z": "18.39875",
+          "footprint_counts": {
+            "SPHEREx-D1": 38,
+            "SPHEREx-D2": 38,
+            "SPHEREx-D3": 45,
+            "SPHEREx-D4": 38,
+            "SPHEREx-D5": 39,
+            "SPHEREx-D6": 45
+          },
+          "coverage_passed": true,
+          "sia_bytes": 509173,
+          "sia_sha256": "eb0230de36bb1d8d1949cd2c68b48eb5b687dffa7f98af2d1c79c463ccfc5478"
+        },
+        {
+          "targetid": "39628034730365093",
+          "ra": "209.1547539144791",
+          "dec": "10.26521884470696",
+          "flux_r": "15.368529",
+          "flux_ivar_g": "67.268654",
+          "flux_ivar_r": "34.435867",
+          "flux_ivar_z": "7.0467095",
+          "footprint_counts": {
+            "SPHEREx-D1": 46,
+            "SPHEREx-D2": 40,
+            "SPHEREx-D3": 47,
+            "SPHEREx-D4": 47,
+            "SPHEREx-D5": 39,
+            "SPHEREx-D6": 47
+          },
+          "coverage_passed": true,
+          "sia_bytes": 557089,
+          "sia_sha256": "0de4c501bad8d71fe1b90f2d29ddca51beb6d6bccd75e4669a49e1b330c65faa"
+        },
+        {
+          "targetid": "39628046621214161",
+          "ra": "209.0479867249746",
+          "dec": "10.64556325179348",
+          "flux_r": "17.978203",
+          "flux_ivar_g": "325.5093",
+          "flux_ivar_r": "94.36355",
+          "flux_ivar_z": "22.31866",
+          "footprint_counts": {
+            "SPHEREx-D1": 37,
+            "SPHEREx-D2": 38,
+            "SPHEREx-D3": 36,
+            "SPHEREx-D4": 37,
+            "SPHEREx-D5": 39,
+            "SPHEREx-D6": 36
+          },
+          "coverage_passed": true,
+          "sia_bytes": 467471,
+          "sia_sha256": "a94d3670c15b629b8a1177703af5e231899cb86529c510d60570abb1df1659af"
+        },
+        {
+          "targetid": "39628040677889366",
+          "ra": "209.1945125554244",
+          "dec": "10.4928819411193",
+          "flux_r": "16.803595",
+          "flux_ivar_g": "337.36493",
+          "flux_ivar_r": "102.16507",
+          "flux_ivar_z": "24.139458",
+          "footprint_counts": {
+            "SPHEREx-D1": 38,
+            "SPHEREx-D2": 38,
+            "SPHEREx-D3": 47,
+            "SPHEREx-D4": 39,
+            "SPHEREx-D5": 39,
+            "SPHEREx-D6": 46
+          },
+          "coverage_passed": true,
+          "sia_bytes": 517515,
+          "sia_sha256": "7e4dfa83c6e0d2a33187018d283aafd76bb479fc844b342757af3842de431546"
+        },
+        {
+          "targetid": "39628052560351876",
+          "ra": "209.1961634408133",
+          "dec": "10.99295922920262",
+          "flux_r": "14.975956",
+          "flux_ivar_g": "385.37634",
+          "flux_ivar_r": "111.978775",
+          "flux_ivar_z": "29.012623",
+          "footprint_counts": {
+            "SPHEREx-D1": 36,
+            "SPHEREx-D2": 38,
+            "SPHEREx-D3": 36,
+            "SPHEREx-D4": 37,
+            "SPHEREx-D5": 38,
+            "SPHEREx-D6": 37
+          },
+          "coverage_passed": true,
+          "sia_bytes": 465446,
+          "sia_sha256": "59fa2a68d51f73d097491a0d26a0326e9fc61a9b3e12003d5d5355f60e123cc5"
+        },
+        {
+          "targetid": "39628034730364513",
+          "ra": "209.1276263964653",
+          "dec": "10.35299275014106",
+          "flux_r": "16.1329",
+          "flux_ivar_g": "23.122759",
+          "flux_ivar_r": "12.117396",
+          "flux_ivar_z": "2.033707",
+          "footprint_counts": {
+            "SPHEREx-D1": 36,
+            "SPHEREx-D2": 38,
+            "SPHEREx-D3": 47,
+            "SPHEREx-D4": 37,
+            "SPHEREx-D5": 38,
+            "SPHEREx-D6": 47
+          },
+          "coverage_passed": true,
+          "sia_bytes": 509137,
+          "sia_sha256": "925cba623064876bcfd0b0615605d7b069cea93ef325cd95d541859b2ab0e479"
+        },
+        {
+          "targetid": "39628040673694266",
+          "ra": "208.8825842157959",
+          "dec": "10.39086192104169",
+          "flux_r": "22.982943",
+          "flux_ivar_g": "468.89563",
+          "flux_ivar_r": "126.80397",
+          "flux_ivar_z": "37.47116",
+          "footprint_counts": {
+            "SPHEREx-D1": 37,
+            "SPHEREx-D2": 39,
+            "SPHEREx-D3": 38,
+            "SPHEREx-D4": 36,
+            "SPHEREx-D5": 39,
+            "SPHEREx-D6": 37
+          },
+          "coverage_passed": true,
+          "sia_bytes": 473684,
+          "sia_sha256": "7786bf75236669fa200fa55b028be0f05424e8801ddc9c6f5cb48fe20e54c3ff"
+        },
+        {
+          "targetid": "39628046617024247",
+          "ra": "208.973537428495",
+          "dec": "10.80406136007489",
+          "flux_r": "19.667732",
+          "flux_ivar_g": "482.32858",
+          "flux_ivar_r": "126.09175",
+          "flux_ivar_z": "25.414957",
+          "footprint_counts": {
+            "SPHEREx-D1": 36,
+            "SPHEREx-D2": 38,
+            "SPHEREx-D3": 38,
+            "SPHEREx-D4": 36,
+            "SPHEREx-D5": 39,
+            "SPHEREx-D6": 38
+          },
+          "coverage_passed": true,
+          "sia_bytes": 471668,
+          "sia_sha256": "e86ac623b6fdb39d0f77468bd13ef635f6c76e4559adc85e0b180cabde8708d6"
+        },
+        {
+          "targetid": "39628052568738226",
+          "ra": "209.5992901190071",
+          "dec": "10.88764653956711",
+          "flux_r": "38.085484",
+          "flux_ivar_g": "175.51767",
+          "flux_ivar_r": "55.486584",
+          "flux_ivar_z": "14.547215",
+          "footprint_counts": {
+            "SPHEREx-D1": 43,
+            "SPHEREx-D2": 40,
+            "SPHEREx-D3": 36,
+            "SPHEREx-D4": 43,
+            "SPHEREx-D5": 39,
+            "SPHEREx-D6": 38
+          },
+          "coverage_passed": true,
+          "sia_bytes": 500951,
+          "sia_sha256": "d72be2315c3a4a2f8b508887c39338b080b66bb3e6e168626fafdfd4649d58d0"
+        },
+        {
+          "targetid": "39628046629602665",
+          "ra": "209.5598480471939",
+          "dec": "10.76927268114514",
+          "flux_r": "139.72867",
+          "flux_ivar_g": "65.97398",
+          "flux_ivar_r": "21.311058",
+          "flux_ivar_z": "6.766595",
+          "footprint_counts": {
+            "SPHEREx-D1": 43,
+            "SPHEREx-D2": 38,
+            "SPHEREx-D3": 37,
+            "SPHEREx-D4": 42,
+            "SPHEREx-D5": 39,
+            "SPHEREx-D6": 37
+          },
+          "coverage_passed": true,
+          "sia_bytes": 494651,
+          "sia_sha256": "ee2d92665798e7f6f27ab87b1831ad4e5b981f03b9dfc6863c502b05c93dfa20"
+        },
+        {
+          "targetid": "39628034734558417",
+          "ra": "209.3526876278441",
+          "dec": "10.28114504522381",
+          "flux_r": "16.80343",
+          "flux_ivar_g": "552.52",
+          "flux_ivar_r": "144.97559",
+          "flux_ivar_z": "35.898605",
+          "footprint_counts": {
+            "SPHEREx-D1": 45,
+            "SPHEREx-D2": 38,
+            "SPHEREx-D3": 37,
+            "SPHEREx-D4": 45,
+            "SPHEREx-D5": 38,
+            "SPHEREx-D6": 37
+          },
+          "coverage_passed": true,
+          "sia_bytes": 502896,
+          "sia_sha256": "c6d7bfcb8b64a1637b717d871d163444854871f81add929dc8c3a212a7dca9de"
+        },
+        {
+          "targetid": "39628034734556366",
+          "ra": "209.2581349038482",
+          "dec": "10.29424527784015",
+          "flux_r": "14.148883",
+          "flux_ivar_g": "413.79196",
+          "flux_ivar_r": "95.88158",
+          "flux_ivar_z": "39.64581",
+          "footprint_counts": {
+            "SPHEREx-D1": 45,
+            "SPHEREx-D2": 38,
+            "SPHEREx-D3": 47,
+            "SPHEREx-D4": 45,
+            "SPHEREx-D5": 38,
+            "SPHEREx-D6": 47
+          },
+          "coverage_passed": true,
+          "sia_bytes": 544583,
+          "sia_sha256": "3ad0d9ae54630b179426de445a777913da57892983ef15938da37d757c552789"
+        },
+        {
+          "targetid": "39628052560350311",
+          "ra": "209.125299258184",
+          "dec": "10.89526115760036",
+          "flux_r": "22.726994",
+          "flux_ivar_g": "128.59204",
+          "flux_ivar_r": "36.249935",
+          "flux_ivar_z": "8.288693",
+          "footprint_counts": {
+            "SPHEREx-D1": 38,
+            "SPHEREx-D2": 40,
+            "SPHEREx-D3": 36,
+            "SPHEREx-D4": 38,
+            "SPHEREx-D5": 40,
+            "SPHEREx-D6": 37
+          },
+          "coverage_passed": true,
+          "sia_bytes": 480036,
+          "sia_sha256": "fcb8194fe71bffc0d40a455b3af52f556549c69bce17bd104385d8b01e554b2d"
+        },
+        {
+          "targetid": "39628040677888887",
+          "ra": "209.1707683687258",
+          "dec": "10.54191519322385",
+          "flux_r": "27.946335",
+          "flux_ivar_g": "92.017586",
+          "flux_ivar_r": "30.459076",
+          "flux_ivar_z": "6.392222",
+          "footprint_counts": {
+            "SPHEREx-D1": 36,
+            "SPHEREx-D2": 38,
+            "SPHEREx-D3": 46,
+            "SPHEREx-D4": 36,
+            "SPHEREx-D5": 38,
+            "SPHEREx-D6": 46
+          },
+          "coverage_passed": true,
+          "sia_bytes": 502909,
+          "sia_sha256": "1c06cd95aeb27dc9b45ab8cbda9d6ef84986974c706cb98bee0288762e5e52b0"
+        },
+        {
+          "targetid": "39628046629601419",
+          "ra": "209.4966062407161",
+          "dec": "10.71229991975702",
+          "flux_r": "841.7305",
+          "flux_ivar_g": "9.187716",
+          "flux_ivar_r": "3.3146539",
+          "flux_ivar_z": "0.98632807",
+          "footprint_counts": {
+            "SPHEREx-D1": 44,
+            "SPHEREx-D2": 39,
+            "SPHEREx-D3": 43,
+            "SPHEREx-D4": 44,
+            "SPHEREx-D5": 39,
+            "SPHEREx-D6": 45
+          },
+          "coverage_passed": true,
+          "sia_bytes": 532160,
+          "sia_sha256": "cd0083ac515fd1bf28de0a2b519d46e80cc8260609f37eccee370f2e648e1053"
+        },
+        {
+          "targetid": "39628034730361831",
+          "ra": "208.9920702042641",
+          "dec": "10.31058096119972",
+          "flux_r": "31.821012",
+          "flux_ivar_g": "292.74774",
+          "flux_ivar_r": "58.129448",
+          "flux_ivar_z": "12.900452",
+          "footprint_counts": {
+            "SPHEREx-D1": 38,
+            "SPHEREx-D2": 40,
+            "SPHEREx-D3": 37,
+            "SPHEREx-D4": 38,
+            "SPHEREx-D5": 40,
+            "SPHEREx-D6": 37
+          },
+          "coverage_passed": true,
+          "sia_bytes": 482023,
+          "sia_sha256": "0d1e65b1854503152985697745bdd520885923ebcf427bb9c5c6f37268c6f51b"
+        },
+        {
+          "targetid": "39628046629605324",
+          "ra": "209.7001448390638",
+          "dec": "10.63864035868235",
+          "flux_r": "27.203835",
+          "flux_ivar_g": "221.42474",
+          "flux_ivar_r": "44.41931",
+          "flux_ivar_z": "14.144825",
+          "footprint_counts": {
+            "SPHEREx-D1": 37,
+            "SPHEREx-D2": 40,
+            "SPHEREx-D3": 37,
+            "SPHEREx-D4": 37,
+            "SPHEREx-D5": 39,
+            "SPHEREx-D6": 38
+          },
+          "coverage_passed": true,
+          "sia_bytes": 477966,
+          "sia_sha256": "8c0a8eefc67239da62b91db03f8b18ab0bac088f0bcfac372d18ffbf7dce31dc"
+        },
+        {
+          "targetid": "39628046625408005",
+          "ra": "209.2810123299139",
+          "dec": "10.79300145374707",
+          "flux_r": "33.815853",
+          "flux_ivar_g": "142.49083",
+          "flux_ivar_r": "31.832983",
+          "flux_ivar_z": "10.134148",
+          "footprint_counts": {
+            "SPHEREx-D1": 38,
+            "SPHEREx-D2": 39,
+            "SPHEREx-D3": 43,
+            "SPHEREx-D4": 38,
+            "SPHEREx-D5": 39,
+            "SPHEREx-D6": 44
+          },
+          "coverage_passed": true,
+          "sia_bytes": 505046,
+          "sia_sha256": "f4e64613e4cea5107a6e061b50e920127fc4069688441bcb4e0380ffaae247b4"
+        }
+      ],
+      "roster": [
+        {
+          "targetid": "39628046629601513",
+          "ra": "209.5019220374982",
+          "dec": "10.63821017745005",
+          "flux_r": "22.715498",
+          "flux_ivar_g": "231.67172",
+          "flux_ivar_r": "58.360176",
+          "flux_ivar_z": "9.728113",
+          "footprint_counts": {
+            "SPHEREx-D1": 43,
+            "SPHEREx-D2": 38,
+            "SPHEREx-D3": 37,
+            "SPHEREx-D4": 43,
+            "SPHEREx-D5": 38,
+            "SPHEREx-D6": 37
+          },
+          "coverage_passed": true,
+          "sia_bytes": 494627,
+          "sia_sha256": "a1ea91ee436accec832bcfd89518b74a9170d69b0c5ee9dfd1caea39480186a1"
+        },
+        {
+          "targetid": "39628046621215882",
+          "ra": "209.1208916038277",
+          "dec": "10.75310638403963",
+          "flux_r": "35.101086",
+          "flux_ivar_g": "180.41519",
+          "flux_ivar_r": "45.595623",
+          "flux_ivar_z": "11.863379",
+          "footprint_counts": {
+            "SPHEREx-D1": 36,
+            "SPHEREx-D2": 38,
+            "SPHEREx-D3": 38,
+            "SPHEREx-D4": 36,
+            "SPHEREx-D5": 38,
+            "SPHEREx-D6": 37
+          },
+          "coverage_passed": true,
+          "sia_bytes": 467499,
+          "sia_sha256": "cb1d3e712a75752e3ae7092b17dd739c46ab6d620ad37fe8d9dcfa454079d8b3"
+        },
+        {
+          "targetid": "39628046617022881",
+          "ra": "208.9128621506273",
+          "dec": "10.78950464481904",
+          "flux_r": "25.998922",
+          "flux_ivar_g": "263.26953",
+          "flux_ivar_r": "54.25686",
+          "flux_ivar_z": "18.334314",
+          "footprint_counts": {
+            "SPHEREx-D1": 37,
+            "SPHEREx-D2": 40,
+            "SPHEREx-D3": 37,
+            "SPHEREx-D4": 37,
+            "SPHEREx-D5": 39,
+            "SPHEREx-D6": 37
+          },
+          "coverage_passed": true,
+          "sia_bytes": 475827,
+          "sia_sha256": "f344c99774701ba59ecde2d8c9cb6be098d13fda49fe830420e099ce53648484"
+        },
+        {
+          "targetid": "39628052560350910",
+          "ra": "209.1516465937234",
+          "dec": "10.95952772192727",
+          "flux_r": "19.43787",
+          "flux_ivar_g": "218.0736",
+          "flux_ivar_r": "47.426746",
+          "flux_ivar_z": "8.860525",
+          "footprint_counts": {
+            "SPHEREx-D1": 36,
+            "SPHEREx-D2": 38,
+            "SPHEREx-D3": 37,
+            "SPHEREx-D4": 36,
+            "SPHEREx-D5": 38,
+            "SPHEREx-D6": 37
+          },
+          "coverage_passed": true,
+          "sia_bytes": 465443,
+          "sia_sha256": "fd532a07a4074a8194b58e15bcbe1241da7fccf9d9dca5dc04bf3478b58ae42d"
+        },
+        {
+          "targetid": "39628040677889081",
+          "ra": "209.1804013128527",
+          "dec": "10.40169501722013",
+          "flux_r": "37.031998",
+          "flux_ivar_g": "87.70361",
+          "flux_ivar_r": "30.953775",
+          "flux_ivar_z": "6.769709",
+          "footprint_counts": {
+            "SPHEREx-D1": 43,
+            "SPHEREx-D2": 39,
+            "SPHEREx-D3": 46,
+            "SPHEREx-D4": 44,
+            "SPHEREx-D5": 39,
+            "SPHEREx-D6": 46
+          },
+          "coverage_passed": true,
+          "sia_bytes": 538348,
+          "sia_sha256": "e52faa5610c0cbfa3ef7ffbcd040290b5500b94492df57796612d28eaacb9af1"
+        },
+        {
+          "targetid": "39628052564546406",
+          "ra": "209.4851013317577",
+          "dec": "10.93919061790223",
+          "flux_r": "33.81252",
+          "flux_ivar_g": "232.26184",
+          "flux_ivar_r": "85.985115",
+          "flux_ivar_z": "26.385939",
+          "footprint_counts": {
+            "SPHEREx-D1": 43,
+            "SPHEREx-D2": 40,
+            "SPHEREx-D3": 42,
+            "SPHEREx-D4": 43,
+            "SPHEREx-D5": 39,
+            "SPHEREx-D6": 44
+          },
+          "coverage_passed": true,
+          "sia_bytes": 525968,
+          "sia_sha256": "f61814c335e52df8196425d5f54536fc7c950ca34f8d2fb1457c18107b3d3ec9"
+        },
+        {
+          "targetid": "39628040677888630",
+          "ra": "209.1596293006708",
+          "dec": "10.61200093448697",
+          "flux_r": "31.526052",
+          "flux_ivar_g": "215.53604",
+          "flux_ivar_r": "70.40913",
+          "flux_ivar_z": "18.39875",
+          "footprint_counts": {
+            "SPHEREx-D1": 38,
+            "SPHEREx-D2": 38,
+            "SPHEREx-D3": 45,
+            "SPHEREx-D4": 38,
+            "SPHEREx-D5": 39,
+            "SPHEREx-D6": 45
+          },
+          "coverage_passed": true,
+          "sia_bytes": 509173,
+          "sia_sha256": "eb0230de36bb1d8d1949cd2c68b48eb5b687dffa7f98af2d1c79c463ccfc5478"
+        },
+        {
+          "targetid": "39628034730365093",
+          "ra": "209.1547539144791",
+          "dec": "10.26521884470696",
+          "flux_r": "15.368529",
+          "flux_ivar_g": "67.268654",
+          "flux_ivar_r": "34.435867",
+          "flux_ivar_z": "7.0467095",
+          "footprint_counts": {
+            "SPHEREx-D1": 46,
+            "SPHEREx-D2": 40,
+            "SPHEREx-D3": 47,
+            "SPHEREx-D4": 47,
+            "SPHEREx-D5": 39,
+            "SPHEREx-D6": 47
+          },
+          "coverage_passed": true,
+          "sia_bytes": 557089,
+          "sia_sha256": "0de4c501bad8d71fe1b90f2d29ddca51beb6d6bccd75e4669a49e1b330c65faa"
+        },
+        {
+          "targetid": "39628046621214161",
+          "ra": "209.0479867249746",
+          "dec": "10.64556325179348",
+          "flux_r": "17.978203",
+          "flux_ivar_g": "325.5093",
+          "flux_ivar_r": "94.36355",
+          "flux_ivar_z": "22.31866",
+          "footprint_counts": {
+            "SPHEREx-D1": 37,
+            "SPHEREx-D2": 38,
+            "SPHEREx-D3": 36,
+            "SPHEREx-D4": 37,
+            "SPHEREx-D5": 39,
+            "SPHEREx-D6": 36
+          },
+          "coverage_passed": true,
+          "sia_bytes": 467471,
+          "sia_sha256": "a94d3670c15b629b8a1177703af5e231899cb86529c510d60570abb1df1659af"
+        },
+        {
+          "targetid": "39628040677889366",
+          "ra": "209.1945125554244",
+          "dec": "10.4928819411193",
+          "flux_r": "16.803595",
+          "flux_ivar_g": "337.36493",
+          "flux_ivar_r": "102.16507",
+          "flux_ivar_z": "24.139458",
+          "footprint_counts": {
+            "SPHEREx-D1": 38,
+            "SPHEREx-D2": 38,
+            "SPHEREx-D3": 47,
+            "SPHEREx-D4": 39,
+            "SPHEREx-D5": 39,
+            "SPHEREx-D6": 46
+          },
+          "coverage_passed": true,
+          "sia_bytes": 517515,
+          "sia_sha256": "7e4dfa83c6e0d2a33187018d283aafd76bb479fc844b342757af3842de431546"
+        },
+        {
+          "targetid": "39628052560351876",
+          "ra": "209.1961634408133",
+          "dec": "10.99295922920262",
+          "flux_r": "14.975956",
+          "flux_ivar_g": "385.37634",
+          "flux_ivar_r": "111.978775",
+          "flux_ivar_z": "29.012623",
+          "footprint_counts": {
+            "SPHEREx-D1": 36,
+            "SPHEREx-D2": 38,
+            "SPHEREx-D3": 36,
+            "SPHEREx-D4": 37,
+            "SPHEREx-D5": 38,
+            "SPHEREx-D6": 37
+          },
+          "coverage_passed": true,
+          "sia_bytes": 465446,
+          "sia_sha256": "59fa2a68d51f73d097491a0d26a0326e9fc61a9b3e12003d5d5355f60e123cc5"
+        },
+        {
+          "targetid": "39628034730364513",
+          "ra": "209.1276263964653",
+          "dec": "10.35299275014106",
+          "flux_r": "16.1329",
+          "flux_ivar_g": "23.122759",
+          "flux_ivar_r": "12.117396",
+          "flux_ivar_z": "2.033707",
+          "footprint_counts": {
+            "SPHEREx-D1": 36,
+            "SPHEREx-D2": 38,
+            "SPHEREx-D3": 47,
+            "SPHEREx-D4": 37,
+            "SPHEREx-D5": 38,
+            "SPHEREx-D6": 47
+          },
+          "coverage_passed": true,
+          "sia_bytes": 509137,
+          "sia_sha256": "925cba623064876bcfd0b0615605d7b069cea93ef325cd95d541859b2ab0e479"
+        },
+        {
+          "targetid": "39628040673694266",
+          "ra": "208.8825842157959",
+          "dec": "10.39086192104169",
+          "flux_r": "22.982943",
+          "flux_ivar_g": "468.89563",
+          "flux_ivar_r": "126.80397",
+          "flux_ivar_z": "37.47116",
+          "footprint_counts": {
+            "SPHEREx-D1": 37,
+            "SPHEREx-D2": 39,
+            "SPHEREx-D3": 38,
+            "SPHEREx-D4": 36,
+            "SPHEREx-D5": 39,
+            "SPHEREx-D6": 37
+          },
+          "coverage_passed": true,
+          "sia_bytes": 473684,
+          "sia_sha256": "7786bf75236669fa200fa55b028be0f05424e8801ddc9c6f5cb48fe20e54c3ff"
+        },
+        {
+          "targetid": "39628046617024247",
+          "ra": "208.973537428495",
+          "dec": "10.80406136007489",
+          "flux_r": "19.667732",
+          "flux_ivar_g": "482.32858",
+          "flux_ivar_r": "126.09175",
+          "flux_ivar_z": "25.414957",
+          "footprint_counts": {
+            "SPHEREx-D1": 36,
+            "SPHEREx-D2": 38,
+            "SPHEREx-D3": 38,
+            "SPHEREx-D4": 36,
+            "SPHEREx-D5": 39,
+            "SPHEREx-D6": 38
+          },
+          "coverage_passed": true,
+          "sia_bytes": 471668,
+          "sia_sha256": "e86ac623b6fdb39d0f77468bd13ef635f6c76e4559adc85e0b180cabde8708d6"
+        },
+        {
+          "targetid": "39628052568738226",
+          "ra": "209.5992901190071",
+          "dec": "10.88764653956711",
+          "flux_r": "38.085484",
+          "flux_ivar_g": "175.51767",
+          "flux_ivar_r": "55.486584",
+          "flux_ivar_z": "14.547215",
+          "footprint_counts": {
+            "SPHEREx-D1": 43,
+            "SPHEREx-D2": 40,
+            "SPHEREx-D3": 36,
+            "SPHEREx-D4": 43,
+            "SPHEREx-D5": 39,
+            "SPHEREx-D6": 38
+          },
+          "coverage_passed": true,
+          "sia_bytes": 500951,
+          "sia_sha256": "d72be2315c3a4a2f8b508887c39338b080b66bb3e6e168626fafdfd4649d58d0"
+        },
+        {
+          "targetid": "39628046629602665",
+          "ra": "209.5598480471939",
+          "dec": "10.76927268114514",
+          "flux_r": "139.72867",
+          "flux_ivar_g": "65.97398",
+          "flux_ivar_r": "21.311058",
+          "flux_ivar_z": "6.766595",
+          "footprint_counts": {
+            "SPHEREx-D1": 43,
+            "SPHEREx-D2": 38,
+            "SPHEREx-D3": 37,
+            "SPHEREx-D4": 42,
+            "SPHEREx-D5": 39,
+            "SPHEREx-D6": 37
+          },
+          "coverage_passed": true,
+          "sia_bytes": 494651,
+          "sia_sha256": "ee2d92665798e7f6f27ab87b1831ad4e5b981f03b9dfc6863c502b05c93dfa20"
+        },
+        {
+          "targetid": "39628034734558417",
+          "ra": "209.3526876278441",
+          "dec": "10.28114504522381",
+          "flux_r": "16.80343",
+          "flux_ivar_g": "552.52",
+          "flux_ivar_r": "144.97559",
+          "flux_ivar_z": "35.898605",
+          "footprint_counts": {
+            "SPHEREx-D1": 45,
+            "SPHEREx-D2": 38,
+            "SPHEREx-D3": 37,
+            "SPHEREx-D4": 45,
+            "SPHEREx-D5": 38,
+            "SPHEREx-D6": 37
+          },
+          "coverage_passed": true,
+          "sia_bytes": 502896,
+          "sia_sha256": "c6d7bfcb8b64a1637b717d871d163444854871f81add929dc8c3a212a7dca9de"
+        },
+        {
+          "targetid": "39628034734556366",
+          "ra": "209.2581349038482",
+          "dec": "10.29424527784015",
+          "flux_r": "14.148883",
+          "flux_ivar_g": "413.79196",
+          "flux_ivar_r": "95.88158",
+          "flux_ivar_z": "39.64581",
+          "footprint_counts": {
+            "SPHEREx-D1": 45,
+            "SPHEREx-D2": 38,
+            "SPHEREx-D3": 47,
+            "SPHEREx-D4": 45,
+            "SPHEREx-D5": 38,
+            "SPHEREx-D6": 47
+          },
+          "coverage_passed": true,
+          "sia_bytes": 544583,
+          "sia_sha256": "3ad0d9ae54630b179426de445a777913da57892983ef15938da37d757c552789"
+        },
+        {
+          "targetid": "39628052560350311",
+          "ra": "209.125299258184",
+          "dec": "10.89526115760036",
+          "flux_r": "22.726994",
+          "flux_ivar_g": "128.59204",
+          "flux_ivar_r": "36.249935",
+          "flux_ivar_z": "8.288693",
+          "footprint_counts": {
+            "SPHEREx-D1": 38,
+            "SPHEREx-D2": 40,
+            "SPHEREx-D3": 36,
+            "SPHEREx-D4": 38,
+            "SPHEREx-D5": 40,
+            "SPHEREx-D6": 37
+          },
+          "coverage_passed": true,
+          "sia_bytes": 480036,
+          "sia_sha256": "fcb8194fe71bffc0d40a455b3af52f556549c69bce17bd104385d8b01e554b2d"
+        },
+        {
+          "targetid": "39628040677888887",
+          "ra": "209.1707683687258",
+          "dec": "10.54191519322385",
+          "flux_r": "27.946335",
+          "flux_ivar_g": "92.017586",
+          "flux_ivar_r": "30.459076",
+          "flux_ivar_z": "6.392222",
+          "footprint_counts": {
+            "SPHEREx-D1": 36,
+            "SPHEREx-D2": 38,
+            "SPHEREx-D3": 46,
+            "SPHEREx-D4": 36,
+            "SPHEREx-D5": 38,
+            "SPHEREx-D6": 46
+          },
+          "coverage_passed": true,
+          "sia_bytes": 502909,
+          "sia_sha256": "1c06cd95aeb27dc9b45ab8cbda9d6ef84986974c706cb98bee0288762e5e52b0"
+        },
+        {
+          "targetid": "39628046629601419",
+          "ra": "209.4966062407161",
+          "dec": "10.71229991975702",
+          "flux_r": "841.7305",
+          "flux_ivar_g": "9.187716",
+          "flux_ivar_r": "3.3146539",
+          "flux_ivar_z": "0.98632807",
+          "footprint_counts": {
+            "SPHEREx-D1": 44,
+            "SPHEREx-D2": 39,
+            "SPHEREx-D3": 43,
+            "SPHEREx-D4": 44,
+            "SPHEREx-D5": 39,
+            "SPHEREx-D6": 45
+          },
+          "coverage_passed": true,
+          "sia_bytes": 532160,
+          "sia_sha256": "cd0083ac515fd1bf28de0a2b519d46e80cc8260609f37eccee370f2e648e1053"
+        },
+        {
+          "targetid": "39628034730361831",
+          "ra": "208.9920702042641",
+          "dec": "10.31058096119972",
+          "flux_r": "31.821012",
+          "flux_ivar_g": "292.74774",
+          "flux_ivar_r": "58.129448",
+          "flux_ivar_z": "12.900452",
+          "footprint_counts": {
+            "SPHEREx-D1": 38,
+            "SPHEREx-D2": 40,
+            "SPHEREx-D3": 37,
+            "SPHEREx-D4": 38,
+            "SPHEREx-D5": 40,
+            "SPHEREx-D6": 37
+          },
+          "coverage_passed": true,
+          "sia_bytes": 482023,
+          "sia_sha256": "0d1e65b1854503152985697745bdd520885923ebcf427bb9c5c6f37268c6f51b"
+        },
+        {
+          "targetid": "39628046629605324",
+          "ra": "209.7001448390638",
+          "dec": "10.63864035868235",
+          "flux_r": "27.203835",
+          "flux_ivar_g": "221.42474",
+          "flux_ivar_r": "44.41931",
+          "flux_ivar_z": "14.144825",
+          "footprint_counts": {
+            "SPHEREx-D1": 37,
+            "SPHEREx-D2": 40,
+            "SPHEREx-D3": 37,
+            "SPHEREx-D4": 37,
+            "SPHEREx-D5": 39,
+            "SPHEREx-D6": 38
+          },
+          "coverage_passed": true,
+          "sia_bytes": 477966,
+          "sia_sha256": "8c0a8eefc67239da62b91db03f8b18ab0bac088f0bcfac372d18ffbf7dce31dc"
+        },
+        {
+          "targetid": "39628046625408005",
+          "ra": "209.2810123299139",
+          "dec": "10.79300145374707",
+          "flux_r": "33.815853",
+          "flux_ivar_g": "142.49083",
+          "flux_ivar_r": "31.832983",
+          "flux_ivar_z": "10.134148",
+          "footprint_counts": {
+            "SPHEREx-D1": 38,
+            "SPHEREx-D2": 39,
+            "SPHEREx-D3": 43,
+            "SPHEREx-D4": 38,
+            "SPHEREx-D5": 39,
+            "SPHEREx-D6": 44
+          },
+          "coverage_passed": true,
+          "sia_bytes": 505046,
+          "sia_sha256": "f4e64613e4cea5107a6e061b50e920127fc4069688441bcb4e0380ffaae247b4"
+        }
+      ]
+    }
+  ],
+  "sia_bytes": 35005688,
+  "tap_bytes": 56861,
+  "wall_seconds": 40.498
+}

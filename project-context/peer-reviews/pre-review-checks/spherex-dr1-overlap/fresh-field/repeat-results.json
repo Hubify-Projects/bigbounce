@@ -1,0 +1,2075 @@
+{
+  "pooled": {
+    "selected": 149,
+    "mask_rejected": 81,
+    "nominal": {
+      "pairs": 68,
+      "rms": 1.0454044821913298,
+      "median": -0.21563334791882383,
+      "abs_beyond": {
+        "1": 28,
+        "2": 2,
+        "3": 0
+      }
+    },
+    "tight_geometry": {
+      "pairs": 38,
+      "rms": 0.9694774817745401,
+      "median": -0.24091651866864827,
+      "abs_beyond": {
+        "1": 13,
+        "2": 1,
+        "3": 0
+      }
+    }
+  },
+  "usable_unique_exposures": 128,
+  "exposures_reused_across_targets": 8,
+  "targets": [
+    {
+      "targetid": "39627887954888877",
+      "tile": 20714,
+      "summary": {
+        "selected": 17,
+        "mask_rejected": 9,
+        "nominal": {
+          "pairs": 8,
+          "rms": 1.345431011067665,
+          "median": -0.7176437707782987,
+          "abs_beyond": {
+            "1": 5,
+            "2": 1,
+            "3": 0
+          }
+        },
+        "tight_geometry": {
+          "pairs": 3,
+          "rms": 1.018128388697253,
+          "median": -1.179944547898578,
+          "abs_beyond": {
+            "1": 2,
+            "2": 0,
+            "3": 0
+          }
+        }
+      },
+      "by_detector": {
+        "1": {
+          "selected": 0,
+          "mask_rejected": 0,
+          "nominal": {
+            "pairs": 0,
+            "rms": null,
+            "median": null,
+            "abs_beyond": {
+              "1": 0,
+              "2": 0,
+              "3": 0
+            }
+          },
+          "tight_geometry": {
+            "pairs": 0,
+            "rms": null,
+            "median": null,
+            "abs_beyond": {
+              "1": 0,
+              "2": 0,
+              "3": 0
+            }
+          }
+        },
+        "2": {
+          "selected": 2,
+          "mask_rejected": 0,
+          "nominal": {
+            "pairs": 2,
+            "rms": 0.9204646757062107,
+            "median": -0.31508988895058637,
+            "abs_beyond": {
+              "1": 1,
+              "2": 0,
+              "3": 0
+            }
+          },
+          "tight_geometry": {
+            "pairs": 2,
+            "rms": 0.9204646757062107,
+            "median": -0.31508988895058637,
+            "abs_beyond": {
+              "1": 1,
+              "2": 0,
+              "3": 0
+            }
+          }
+        },
+        "3": {
+          "selected": 7,
+          "mask_rejected": 4,
+          "nominal": {
+            "pairs": 3,
+            "rms": 1.6363400929100462,
+            "median": -0.2553429936580194,
+            "abs_beyond": {
+              "1": 2,
+              "2": 1,
+              "3": 0
+            }
+          },
+          "tight_geometry": {
+            "pairs": 0,
+            "rms": null,
+            "median": null,
+            "abs_beyond": {
+              "1": 0,
+              "2": 0,
+              "3": 0
+            }
+          }
+        },
+        "4": {
+          "selected": 0,
+          "mask_rejected": 0,
+          "nominal": {
+            "pairs": 0,
+            "rms": null,
+            "median": null,
+            "abs_beyond": {
+              "1": 0,
+              "2": 0,
+              "3": 0
+            }
+          },
+          "tight_geometry": {
+            "pairs": 0,
+            "rms": null,
+            "median": null,
+            "abs_beyond": {
+              "1": 0,
+              "2": 0,
+              "3": 0
+            }
+          }
+        },
+        "5": {
+          "selected": 2,
+          "mask_rejected": 1,
+          "nominal": {
+            "pairs": 1,
+            "rms": 1.1896410421500743,
+            "median": -1.1896410421500743,
+            "abs_beyond": {
+              "1": 1,
+              "2": 0,
+              "3": 0
+            }
+          },
+          "tight_geometry": {
+            "pairs": 1,
+            "rms": 1.1896410421500743,
+            "median": -1.1896410421500743,
+            "abs_beyond": {
+              "1": 1,
+              "2": 0,
+              "3": 0
+            }
+          }
+        },
+        "6": {
+          "selected": 6,
+          "mask_rejected": 4,
+          "nominal": {
+            "pairs": 2,
+            "rms": 1.292070798704952,
+            "median": -0.9965004036696488,
+            "abs_beyond": {
+              "1": 1,
+              "2": 0,
+              "3": 0
+            }
+          },
+          "tight_geometry": {
+            "pairs": 0,
+            "rms": null,
+            "median": null,
+            "abs_beyond": {
+              "1": 0,
+              "2": 0,
+              "3": 0
+            }
+          }
+        }
+      },
+      "pairs": [
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W30_1B_0325_3/D5",
+          "later": "ivo://irsa.ipac/spherex_dr1?2025W33_2C_0688_1/D5",
+          "detector": 5,
+          "overlap": 0.9952414647343012,
+          "center_gap_um": 8.999999999925734e-05,
+          "gap_days": 25.338432997494237,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W30_1B_0325_2/D2",
+          "later": "ivo://irsa.ipac/spherex_dr1?2025W33_2C_0646_1/D2",
+          "detector": 2,
+          "overlap": 0.9892494374433357,
+          "center_gap_um": 0.0001125000000001819,
+          "gap_days": 25.204130092497508,
+          "standardized_later_minus_earlier": 0.5497647699974052
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W30_1B_0325_2/D5",
+          "later": "ivo://irsa.ipac/spherex_dr1?2025W33_2C_0646_1/D5",
+          "detector": 5,
+          "overlap": 0.9879287143867015,
+          "center_gap_um": 0.00022479999999980294,
+          "gap_days": 25.204130081001495,
+          "standardized_later_minus_earlier": -1.1896410421500743
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W30_1B_0325_3/D2",
+          "later": "ivo://irsa.ipac/spherex_dr1?2025W33_2C_0688_1/D2",
+          "detector": 2,
+          "overlap": 0.9861316857311012,
+          "center_gap_um": 0.0001571000000000211,
+          "gap_days": 25.338432997494237,
+          "standardized_later_minus_earlier": -1.179944547898578
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W30_2B_0365_4/D6",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W03_2A_0498_3/D6",
+          "detector": 6,
+          "overlap": 0.7800201357669595,
+          "center_gap_um": 0.004372499999999668,
+          "gap_days": 175.52190652750141,
+          "standardized_later_minus_earlier": -1.8189564172972952
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W30_2B_0521_1/D6",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W03_2A_0498_4/D6",
+          "detector": 6,
+          "overlap": 0.7549930962673673,
+          "center_gap_um": 0.004897399999999941,
+          "gap_days": 174.7128734489961,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W30_2B_0521_2/D6",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W04_1A_0166_1/D6",
+          "detector": 6,
+          "overlap": 0.7485085353822957,
+          "center_gap_um": 0.00510900000000003,
+          "gap_days": 176.54021047450806,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W30_2B_0365_3/D6",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W03_2A_0498_2/D6",
+          "detector": 6,
+          "overlap": 0.7459883086025273,
+          "center_gap_um": 0.004998999999999754,
+          "gap_days": 175.52190653949947,
+          "standardized_later_minus_earlier": -0.17404439004200234
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W30_2B_0521_2/D3",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W04_1A_0166_1/D3",
+          "detector": 3,
+          "overlap": 0.7432043223328124,
+          "center_gap_um": 0.006347699999999845,
+          "gap_days": 176.54021047450806,
+          "standardized_later_minus_earlier": 1.0985203769227114
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W30_2B_0365_3/D3",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W03_2A_0498_2/D3",
+          "detector": 3,
+          "overlap": 0.7428932289801019,
+          "center_gap_um": 0.005759899999999929,
+          "gap_days": 175.52190653949947,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W31_1A_0393_1/D6",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W03_2A_0052_4/D6",
+          "detector": 6,
+          "overlap": 0.7348202476923295,
+          "center_gap_um": 0.005800999999999945,
+          "gap_days": 169.6887358565,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W30_2B_0365_4/D3",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W03_2A_0498_3/D3",
+          "detector": 3,
+          "overlap": 0.7331715448152497,
+          "center_gap_um": 0.006202800000000064,
+          "gap_days": 175.52190653899743,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W31_1A_0393_1/D3",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W03_2A_0052_4/D3",
+          "detector": 3,
+          "overlap": 0.7329307824362016,
+          "center_gap_um": 0.008735099999999996,
+          "gap_days": 169.6887358565,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W30_2B_0521_1/D3",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W03_2A_0498_4/D3",
+          "detector": 3,
+          "overlap": 0.7299610327461112,
+          "center_gap_um": 0.00647590000000009,
+          "gap_days": 174.7128734489961,
+          "standardized_later_minus_earlier": -2.600169155280079
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W31_1A_0262_2/D3",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W03_2A_0575_1/D3",
+          "detector": 3,
+          "overlap": 0.7246718168950105,
+          "center_gap_um": 0.009303800000000084,
+          "gap_days": 173.01225368049927,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W30_2B_0459_1/D3",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W03_2A_0575_2/D3",
+          "detector": 3,
+          "overlap": 0.7224651411894691,
+          "center_gap_um": 0.009437999999999835,
+          "gap_days": 175.45653153950116,
+          "standardized_later_minus_earlier": -0.2553429936580194
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W31_1A_0262_2/D6",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W03_2A_0575_1/D6",
+          "detector": 6,
+          "overlap": 0.7016543206503905,
+          "center_gap_um": 0.006558000000000064,
+          "gap_days": 173.01225368049927,
+          "standardized_later_minus_earlier": null
+        }
+      ]
+    },
+    {
+      "targetid": "39627875892073681",
+      "tile": 20714,
+      "summary": {
+        "selected": 50,
+        "mask_rejected": 27,
+        "nominal": {
+          "pairs": 23,
+          "rms": 1.186174280369795,
+          "median": 0.36410529110658896,
+          "abs_beyond": {
+            "1": 12,
+            "2": 1,
+            "3": 0
+          }
+        },
+        "tight_geometry": {
+          "pairs": 8,
+          "rms": 1.2720254368358423,
+          "median": 0.11433591245845795,
+          "abs_beyond": {
+            "1": 4,
+            "2": 1,
+            "3": 0
+          }
+        }
+      },
+      "by_detector": {
+        "1": {
+          "selected": 4,
+          "mask_rejected": 2,
+          "nominal": {
+            "pairs": 2,
+            "rms": 0.6136259678306843,
+            "median": -0.5574903027555993,
+            "abs_beyond": {
+              "1": 0,
+              "2": 0,
+              "3": 0
+            }
+          },
+          "tight_geometry": {
+            "pairs": 2,
+            "rms": 0.6136259678306843,
+            "median": -0.5574903027555993,
+            "abs_beyond": {
+              "1": 0,
+              "2": 0,
+              "3": 0
+            }
+          }
+        },
+        "2": {
+          "selected": 4,
+          "mask_rejected": 2,
+          "nominal": {
+            "pairs": 2,
+            "rms": 1.4812467125818718,
+            "median": -1.2724599621664683,
+            "abs_beyond": {
+              "1": 1,
+              "2": 1,
+              "3": 0
+            }
+          },
+          "tight_geometry": {
+            "pairs": 2,
+            "rms": 1.4812467125818718,
+            "median": -1.2724599621664683,
+            "abs_beyond": {
+              "1": 1,
+              "2": 1,
+              "3": 0
+            }
+          }
+        },
+        "3": {
+          "selected": 17,
+          "mask_rejected": 8,
+          "nominal": {
+            "pairs": 9,
+            "rms": 1.2147017973252032,
+            "median": 0.18965025194600943,
+            "abs_beyond": {
+              "1": 6,
+              "2": 0,
+              "3": 0
+            }
+          },
+          "tight_geometry": {
+            "pairs": 0,
+            "rms": null,
+            "median": null,
+            "abs_beyond": {
+              "1": 0,
+              "2": 0,
+              "3": 0
+            }
+          }
+        },
+        "4": {
+          "selected": 4,
+          "mask_rejected": 4,
+          "nominal": {
+            "pairs": 0,
+            "rms": null,
+            "median": null,
+            "abs_beyond": {
+              "1": 0,
+              "2": 0,
+              "3": 0
+            }
+          },
+          "tight_geometry": {
+            "pairs": 0,
+            "rms": null,
+            "median": null,
+            "abs_beyond": {
+              "1": 0,
+              "2": 0,
+              "3": 0
+            }
+          }
+        },
+        "5": {
+          "selected": 4,
+          "mask_rejected": 0,
+          "nominal": {
+            "pairs": 4,
+            "rms": 1.396704370276494,
+            "median": 1.3379378520974186,
+            "abs_beyond": {
+              "1": 3,
+              "2": 0,
+              "3": 0
+            }
+          },
+          "tight_geometry": {
+            "pairs": 4,
+            "rms": 1.396704370276494,
+            "median": 1.3379378520974186,
+            "abs_beyond": {
+              "1": 3,
+              "2": 0,
+              "3": 0
+            }
+          }
+        },
+        "6": {
+          "selected": 17,
+          "mask_rejected": 11,
+          "nominal": {
+            "pairs": 6,
+            "rms": 1.0113788389259644,
+            "median": 0.9230394752121382,
+            "abs_beyond": {
+              "1": 2,
+              "2": 0,
+              "3": 0
+            }
+          },
+          "tight_geometry": {
+            "pairs": 0,
+            "rms": null,
+            "median": null,
+            "abs_beyond": {
+              "1": 0,
+              "2": 0,
+              "3": 0
+            }
+          }
+        }
+      },
+      "pairs": [
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W30_1B_0325_2/D5",
+          "later": "ivo://irsa.ipac/spherex_dr1?2025W33_2C_0646_1/D5",
+          "detector": 5,
+          "overlap": 0.9947036152337652,
+          "center_gap_um": 2.4499999999427757e-05,
+          "gap_days": 25.204130081001495,
+          "standardized_later_minus_earlier": 1.5581334843888532
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W30_1B_0325_2/D2",
+          "later": "ivo://irsa.ipac/spherex_dr1?2025W33_2C_0646_1/D2",
+          "detector": 2,
+          "overlap": 0.991406225441779,
+          "center_gap_um": 0.000140000000000029,
+          "gap_days": 25.204130092497508,
+          "standardized_later_minus_earlier": -2.0307062732144763
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W30_1B_0102_2/D4",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W05_1A_0477_2/D4",
+          "detector": 4,
+          "overlap": 0.9785317739696143,
+          "center_gap_um": 3.2999999999283602e-06,
+          "gap_days": 190.66616129600152,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W30_1B_0325_1/D2",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W04_1A_0460_4/D2",
+          "detector": 2,
+          "overlap": 0.9666787964409818,
+          "center_gap_um": 0.0006538000000000377,
+          "gap_days": 182.52161194449582,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W30_1B_0325_1/D5",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W04_1A_0460_4/D5",
+          "detector": 5,
+          "overlap": 0.9636830051764282,
+          "center_gap_um": 0.0006919000000005227,
+          "gap_days": 182.52161194449582,
+          "standardized_later_minus_earlier": 0.529761287717545
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W30_1B_0102_2/D1",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W05_1A_0477_2/D1",
+          "detector": 1,
+          "overlap": 0.9632322985638808,
+          "center_gap_um": 0.000191369999999913,
+          "gap_days": 190.66616129600152,
+          "standardized_later_minus_earlier": -0.8138911427105694
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W30_1B_0102_1/D4",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W05_1A_0477_1/D4",
+          "detector": 4,
+          "overlap": 0.953727365338815,
+          "center_gap_um": 0.0003293000000001989,
+          "gap_days": 190.66616128449823,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W30_1B_0184_1/D5",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W04_1A_0546_1/D5",
+          "detector": 5,
+          "overlap": 0.935636492271143,
+          "center_gap_um": 0.001180300000000134,
+          "gap_days": 183.67036395800096,
+          "standardized_later_minus_earlier": 1.1177422198059839
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W30_1B_0184_2/D5",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W04_1A_0546_2/D5",
+          "detector": 5,
+          "overlap": 0.9299814504527404,
+          "center_gap_um": 0.001278199999999785,
+          "gap_days": 183.67036394650495,
+          "standardized_later_minus_earlier": 1.960958374041408
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W30_1B_0102_1/D1",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W05_1A_0477_1/D1",
+          "detector": 1,
+          "overlap": 0.928415521925112,
+          "center_gap_um": 4.1899999999928106e-05,
+          "gap_days": 190.66616128449823,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W30_1B_0184_1/D2",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W04_1A_0546_1/D2",
+          "detector": 2,
+          "overlap": 0.9243211919919774,
+          "center_gap_um": 0.0009913000000001393,
+          "gap_days": 183.67036395800096,
+          "standardized_later_minus_earlier": -0.5142136511184604
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W30_1B_0149_1/D4",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W05_1A_0461_2/D4",
+          "detector": 4,
+          "overlap": 0.9124652114840917,
+          "center_gap_um": 0.0048218999999996015,
+          "gap_days": 190.3272239930011,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W30_1B_0184_2/D2",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W04_1A_0546_2/D2",
+          "detector": 2,
+          "overlap": 0.9027510669877886,
+          "center_gap_um": 0.0013470999999998234,
+          "gap_days": 183.67036394650495,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W30_1B_0149_1/D1",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W05_1A_0461_2/D1",
+          "detector": 1,
+          "overlap": 0.9007634881827218,
+          "center_gap_um": 0.0015396000000000853,
+          "gap_days": 190.3272240045044,
+          "standardized_later_minus_earlier": -0.30108946280062915
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W30_2B_0548_2/D6",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W03_2A_0052_1/D6",
+          "detector": 6,
+          "overlap": 0.8798918939118182,
+          "center_gap_um": 0.002322200000000052,
+          "gap_days": 172.32826816000306,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W30_1B_0149_2/D1",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W05_1A_0461_3/D1",
+          "detector": 1,
+          "overlap": 0.8796864211641504,
+          "center_gap_um": 0.001936600000000066,
+          "gap_days": 190.3272240045044,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W31_1A_0110_2/D6",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W03_2A_0575_1/D6",
+          "detector": 6,
+          "overlap": 0.8580920773197517,
+          "center_gap_um": 0.0027713999999994243,
+          "gap_days": 173.82421793999674,
+          "standardized_later_minus_earlier": 1.7935711543056774
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W30_1B_0149_2/D4",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W05_1A_0461_3/D4",
+          "detector": 4,
+          "overlap": 0.8542294232140789,
+          "center_gap_um": 0.008102899999999913,
+          "gap_days": 190.3272240045044,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W31_1A_0110_3/D6",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W03_2A_0575_2/D6",
+          "detector": 6,
+          "overlap": 0.8527545050012983,
+          "center_gap_um": 0.003067599999999615,
+          "gap_days": 173.82421791650268,
+          "standardized_later_minus_earlier": 0.2499386306308204
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W30_2B_0365_4/D6",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W02_2A_0617_3/D6",
+          "detector": 6,
+          "overlap": 0.8505309228184649,
+          "center_gap_um": 0.0029095000000003424,
+          "gap_days": 168.7320762149975,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W30_2B_0365_2/D6",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W02_2A_0617_1/D6",
+          "detector": 6,
+          "overlap": 0.8442873331469783,
+          "center_gap_um": 0.0029935999999999297,
+          "gap_days": 168.73207621549955,
+          "standardized_later_minus_earlier": 1.0708823522616084
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W30_2B_0521_1/D6",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W02_2A_0617_4/D6",
+          "detector": 6,
+          "overlap": 0.8408169735750335,
+          "center_gap_um": 0.0030885000000004936,
+          "gap_days": 167.92304313649947,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W30_2B_0521_2/D6",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W03_1A_0516_1/D6",
+          "detector": 6,
+          "overlap": 0.8403562494431323,
+          "center_gap_um": 0.0032010000000006755,
+          "gap_days": 171.31422774300154,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W31_1A_0110_2/D3",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W03_2A_0575_1/D3",
+          "detector": 3,
+          "overlap": 0.8390529602193071,
+          "center_gap_um": 0.004859199999999841,
+          "gap_days": 173.82421793999674,
+          "standardized_later_minus_earlier": 1.4862821473142411
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W30_2B_0548_4/D6",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W03_2A_0052_3/D6",
+          "detector": 6,
+          "overlap": 0.8382626049749673,
+          "center_gap_um": 0.0031729999999994263,
+          "gap_days": 172.3282859145038,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W30_2B_0365_3/D3",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W02_2A_0617_2/D3",
+          "detector": 3,
+          "overlap": 0.833527999949646,
+          "center_gap_um": 0.0037763000000001767,
+          "gap_days": 168.7320762035015,
+          "standardized_later_minus_earlier": 1.8680596215151934
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W30_2B_0521_4/D6",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W03_1A_0516_3/D6",
+          "detector": 6,
+          "overlap": 0.8282601943887886,
+          "center_gap_um": 0.0034714999999998497,
+          "gap_days": 171.3142277079969,
+          "standardized_later_minus_earlier": -0.07206582554432678
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W30_2B_0521_3/D3",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W03_1A_0516_2/D3",
+          "detector": 3,
+          "overlap": 0.8279390407691358,
+          "center_gap_um": 0.004405199999999887,
+          "gap_days": 171.31422773149825,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W30_2B_0365_2/D3",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W02_2A_0617_1/D3",
+          "detector": 3,
+          "overlap": 0.8267529791586345,
+          "center_gap_um": 0.0038527999999999896,
+          "gap_days": 168.73207621549955,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W30_2B_0548_3/D6",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W03_2A_0052_2/D6",
+          "detector": 6,
+          "overlap": 0.8259937910117063,
+          "center_gap_um": 0.003459000000000323,
+          "gap_days": 172.3282859259998,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W30_2B_0365_4/D3",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W02_2A_0617_3/D3",
+          "detector": 3,
+          "overlap": 0.8254852480742592,
+          "center_gap_um": 0.004139299999999846,
+          "gap_days": 168.73207620349422,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W30_2B_0521_1/D3",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W02_2A_0617_4/D3",
+          "detector": 3,
+          "overlap": 0.8247023739204663,
+          "center_gap_um": 0.004266099999999939,
+          "gap_days": 167.92304313649947,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W30_2B_0548_1/D3",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W03_1A_0516_4/D3",
+          "detector": 3,
+          "overlap": 0.8220451912341687,
+          "center_gap_um": 0.004755799999999866,
+          "gap_days": 171.18093740749464,
+          "standardized_later_minus_earlier": 0.18965025194600943
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W31_1A_0110_1/D6",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W03_2A_0052_4/D6",
+          "detector": 6,
+          "overlap": 0.821216786679247,
+          "center_gap_um": 0.003632699999999822,
+          "gap_days": 171.17987148149405,
+          "standardized_later_minus_earlier": 0.8916556487418058
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W30_2B_0521_4/D3",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W03_1A_0516_3/D3",
+          "detector": 3,
+          "overlap": 0.8201577027191645,
+          "center_gap_um": 0.004627899999999796,
+          "gap_days": 171.3142277195002,
+          "standardized_later_minus_earlier": -1.1680704550987289
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W30_2B_0521_2/D3",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W03_1A_0516_1/D3",
+          "detector": 3,
+          "overlap": 0.8195891655072974,
+          "center_gap_um": 0.004510900000000095,
+          "gap_days": 171.31422773150553,
+          "standardized_later_minus_earlier": -1.1892281206983233
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W31_1A_0251_2/D6",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W03_2A_0575_4/D6",
+          "detector": 6,
+          "overlap": 0.8189440323855678,
+          "center_gap_um": 0.0037807000000000812,
+          "gap_days": 173.0822830440011,
+          "standardized_later_minus_earlier": 0.9544233016824708
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W30_2B_0365_3/D6",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W02_2A_0617_2/D6",
+          "detector": 6,
+          "overlap": 0.8186789510548507,
+          "center_gap_um": 0.003493699999999933,
+          "gap_days": 168.7320762035015,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W30_2B_0548_4/D3",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W03_2A_0052_3/D3",
+          "detector": 3,
+          "overlap": 0.8165100121550859,
+          "center_gap_um": 0.005365400000000076,
+          "gap_days": 172.3282859145038,
+          "standardized_later_minus_earlier": 0.36410529110658896
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W30_2B_0548_2/D3",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W03_2A_0052_1/D3",
+          "detector": 3,
+          "overlap": 0.8141388570309346,
+          "center_gap_um": 0.00510799999999989,
+          "gap_days": 172.32826814849977,
+          "standardized_later_minus_earlier": -0.5230244200303799
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W30_2B_0548_3/D3",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W03_2A_0052_2/D3",
+          "detector": 3,
+          "overlap": 0.8106404418327215,
+          "center_gap_um": 0.005459399999999892,
+          "gap_days": 172.32828591449652,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W31_1A_0110_3/D3",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W03_2A_0575_2/D3",
+          "detector": 3,
+          "overlap": 0.8103888660141995,
+          "center_gap_um": 0.005908299999999755,
+          "gap_days": 173.82421793999674,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W30_2B_0548_1/D6",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W03_1A_0516_4/D6",
+          "detector": 6,
+          "overlap": 0.8079293836546871,
+          "center_gap_um": 0.0038343000000002903,
+          "gap_days": 171.18093740749464,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W31_1A_0251_1/D3",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W03_2A_0575_3/D3",
+          "detector": 3,
+          "overlap": 0.8072184595950748,
+          "center_gap_um": 0.006212699999999849,
+          "gap_days": 173.08228307899844,
+          "standardized_later_minus_earlier": 1.2875741239202898
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W31_1A_0110_1/D3",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W03_2A_0052_4/D3",
+          "detector": 3,
+          "overlap": 0.8047367916399631,
+          "center_gap_um": 0.005944400000000183,
+          "gap_days": 171.17987148149405,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W30_2B_0521_3/D6",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W03_1A_0516_2/D6",
+          "detector": 6,
+          "overlap": 0.804178996876873,
+          "center_gap_um": 0.0039591999999997185,
+          "gap_days": 171.31422771999496,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W31_1A_0251_2/D3",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W03_2A_0575_4/D3",
+          "detector": 3,
+          "overlap": 0.7966732947951088,
+          "center_gap_um": 0.006770600000000293,
+          "gap_days": 173.0822830554971,
+          "standardized_later_minus_earlier": -1.6438458188403062
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W31_1A_0251_1/D6",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W03_2A_0575_3/D6",
+          "detector": 6,
+          "overlap": 0.7794947185846648,
+          "center_gap_um": 0.00455260000000024,
+          "gap_days": 173.08228306749515,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W31_1A_0109_1/D6",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W03_2A_0498_4/D6",
+          "detector": 6,
+          "overlap": 0.7458618146767889,
+          "center_gap_um": 0.00499480000000041,
+          "gap_days": 173.42100712950196,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W31_1A_0109_1/D3",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W03_2A_0498_4/D3",
+          "detector": 3,
+          "overlap": 0.7384445077134235,
+          "center_gap_um": 0.00585239999999998,
+          "gap_days": 173.42100712950196,
+          "standardized_later_minus_earlier": null
+        }
+      ]
+    },
+    {
+      "targetid": "39627811417230604",
+      "tile": 24634,
+      "summary": {
+        "selected": 36,
+        "mask_rejected": 10,
+        "nominal": {
+          "pairs": 26,
+          "rms": 0.8671208761822345,
+          "median": -0.088687568636698,
+          "abs_beyond": {
+            "1": 7,
+            "2": 0,
+            "3": 0
+          }
+        },
+        "tight_geometry": {
+          "pairs": 20,
+          "rms": 0.9114844254452957,
+          "median": 0.12127284503014364,
+          "abs_beyond": {
+            "1": 6,
+            "2": 0,
+            "3": 0
+          }
+        }
+      },
+      "by_detector": {
+        "1": {
+          "selected": 8,
+          "mask_rejected": 1,
+          "nominal": {
+            "pairs": 7,
+            "rms": 0.826689555029275,
+            "median": -0.2746256953602964,
+            "abs_beyond": {
+              "1": 2,
+              "2": 0,
+              "3": 0
+            }
+          },
+          "tight_geometry": {
+            "pairs": 7,
+            "rms": 0.826689555029275,
+            "median": -0.2746256953602964,
+            "abs_beyond": {
+              "1": 2,
+              "2": 0,
+              "3": 0
+            }
+          }
+        },
+        "2": {
+          "selected": 4,
+          "mask_rejected": 1,
+          "nominal": {
+            "pairs": 3,
+            "rms": 1.0861317242254123,
+            "median": 0.6544338279783265,
+            "abs_beyond": {
+              "1": 1,
+              "2": 0,
+              "3": 0
+            }
+          },
+          "tight_geometry": {
+            "pairs": 3,
+            "rms": 1.0861317242254123,
+            "median": 0.6544338279783265,
+            "abs_beyond": {
+              "1": 1,
+              "2": 0,
+              "3": 0
+            }
+          }
+        },
+        "3": {
+          "selected": 5,
+          "mask_rejected": 3,
+          "nominal": {
+            "pairs": 2,
+            "rms": 1.006358674942111,
+            "median": -0.9639437188938025,
+            "abs_beyond": {
+              "1": 1,
+              "2": 0,
+              "3": 0
+            }
+          },
+          "tight_geometry": {
+            "pairs": 0,
+            "rms": null,
+            "median": null,
+            "abs_beyond": {
+              "1": 0,
+              "2": 0,
+              "3": 0
+            }
+          }
+        },
+        "4": {
+          "selected": 9,
+          "mask_rejected": 2,
+          "nominal": {
+            "pairs": 7,
+            "rms": 0.8800760064301838,
+            "median": 0.0500268374442382,
+            "abs_beyond": {
+              "1": 2,
+              "2": 0,
+              "3": 0
+            }
+          },
+          "tight_geometry": {
+            "pairs": 7,
+            "rms": 0.8800760064301838,
+            "median": 0.0500268374442382,
+            "abs_beyond": {
+              "1": 2,
+              "2": 0,
+              "3": 0
+            }
+          }
+        },
+        "5": {
+          "selected": 4,
+          "mask_rejected": 0,
+          "nominal": {
+            "pairs": 4,
+            "rms": 0.8551826099356734,
+            "median": 0.21241038227218537,
+            "abs_beyond": {
+              "1": 1,
+              "2": 0,
+              "3": 0
+            }
+          },
+          "tight_geometry": {
+            "pairs": 3,
+            "rms": 0.9783293595137933,
+            "median": 0.1925188526160491,
+            "abs_beyond": {
+              "1": 1,
+              "2": 0,
+              "3": 0
+            }
+          }
+        },
+        "6": {
+          "selected": 6,
+          "mask_rejected": 3,
+          "nominal": {
+            "pairs": 3,
+            "rms": 0.5334813528613546,
+            "median": -0.27633969374766665,
+            "abs_beyond": {
+              "1": 0,
+              "2": 0,
+              "3": 0
+            }
+          },
+          "tight_geometry": {
+            "pairs": 0,
+            "rms": null,
+            "median": null,
+            "abs_beyond": {
+              "1": 0,
+              "2": 0,
+              "3": 0
+            }
+          }
+        }
+      },
+      "pairs": [
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W17_4B_0104_1/D4",
+          "later": "ivo://irsa.ipac/spherex_dr1?2025W19_2B_0082_2/D4",
+          "detector": 4,
+          "overlap": 1.0000000000000009,
+          "center_gap_um": 0.0,
+          "gap_days": 13.59119407399703,
+          "standardized_later_minus_earlier": -0.9461894433842231
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W17_4B_0104_1/D1",
+          "later": "ivo://irsa.ipac/spherex_dr1?2025W19_2B_0082_2/D1",
+          "detector": 1,
+          "overlap": 0.9999999999999919,
+          "center_gap_um": 0.0,
+          "gap_days": 13.591194085995085,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W17_4B_0043_4/D4",
+          "later": "ivo://irsa.ipac/spherex_dr1?2025W19_2B_0103_4/D4",
+          "detector": 4,
+          "overlap": 0.9978471662988107,
+          "center_gap_um": 7.489999999998886e-05,
+          "gap_days": 14.13215368049714,
+          "standardized_later_minus_earlier": 0.24732929085783942
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W17_4B_0033_3/D1",
+          "later": "ivo://irsa.ipac/spherex_dr1?2025W20_2D_0090_3/D1",
+          "detector": 1,
+          "overlap": 0.9976654121444447,
+          "center_gap_um": 3.540000000001875e-05,
+          "gap_days": 21.062445126997773,
+          "standardized_later_minus_earlier": 0.8487479624098214
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W18_1B_0339_1/D5",
+          "later": "ivo://irsa.ipac/spherex_dr1?2025W19_2B_0011_1/D5",
+          "detector": 5,
+          "overlap": 0.9972620485182658,
+          "center_gap_um": 9.999999999621423e-06,
+          "gap_days": 7.810240589999012,
+          "standardized_later_minus_earlier": 0.1925188526160491
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W17_4B_0043_3/D1",
+          "later": "ivo://irsa.ipac/spherex_dr1?2025W19_2B_0103_3/D1",
+          "detector": 1,
+          "overlap": 0.996938808181901,
+          "center_gap_um": 9.470000000066925e-06,
+          "gap_days": 14.13215368049714,
+          "standardized_later_minus_earlier": -1.073376063758465
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W17_4B_0486_3/D6",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W19_2A_0619_1/D6",
+          "detector": 6,
+          "overlap": 0.996388810725713,
+          "center_gap_um": 1.3499999999666557e-05,
+          "gap_days": 376.1614268405028,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W17_4B_0104_2/D1",
+          "later": "ivo://irsa.ipac/spherex_dr1?2025W19_2B_0082_3/D1",
+          "detector": 1,
+          "overlap": 0.9958456419778828,
+          "center_gap_um": 2.9799999999857718e-05,
+          "gap_days": 13.591194061998976,
+          "standardized_later_minus_earlier": -0.6580432200921627
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W17_4B_0043_3/D4",
+          "later": "ivo://irsa.ipac/spherex_dr1?2025W19_2B_0103_3/D4",
+          "detector": 4,
+          "overlap": 0.9949449043013447,
+          "center_gap_um": 0.0001500000000000945,
+          "gap_days": 14.13215368049714,
+          "standardized_later_minus_earlier": 0.22130690031636582
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W17_4B_0486_2/D6",
+          "later": "ivo://irsa.ipac/spherex_dr1?2025W21_1B_0182_2/D6",
+          "detector": 6,
+          "overlap": 0.9948169695691625,
+          "center_gap_um": 9.01999999998182e-05,
+          "gap_days": 21.943230081000365,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W20_2D_0090_1/D1",
+          "later": "ivo://irsa.ipac/spherex_dr1?2025W47_2A_0357_1/D1",
+          "detector": 1,
+          "overlap": 0.9942688997096224,
+          "center_gap_um": 8.149999999984558e-05,
+          "gap_days": 190.09083879600075,
+          "standardized_later_minus_earlier": -0.22740197471763418
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W17_4B_0486_2/D3",
+          "later": "ivo://irsa.ipac/spherex_dr1?2025W21_1B_0182_2/D3",
+          "detector": 3,
+          "overlap": 0.994129415569959,
+          "center_gap_um": 0.00011430000000012264,
+          "gap_days": 21.943230081000365,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W17_4B_0033_2/D1",
+          "later": "ivo://irsa.ipac/spherex_dr1?2025W20_2D_0090_2/D1",
+          "detector": 1,
+          "overlap": 0.9939190943883212,
+          "center_gap_um": 1.1600000000111521e-05,
+          "gap_days": 21.062445150499116,
+          "standardized_later_minus_earlier": -0.3945420093759672
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W17_4B_0486_3/D3",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W19_2A_0619_1/D3",
+          "detector": 3,
+          "overlap": 0.9934311659765878,
+          "center_gap_um": 0.0001326999999999856,
+          "gap_days": 376.16142685199884,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W19_2B_0082_1/D4",
+          "later": "ivo://irsa.ipac/spherex_dr1?2025W47_2A_0357_1/D4",
+          "detector": 4,
+          "overlap": 0.9930883747394551,
+          "center_gap_um": 0.0003487999999998159,
+          "gap_days": 197.08682494199456,
+          "standardized_later_minus_earlier": 0.0500268374442382
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W18_1B_0339_2/D2",
+          "later": "ivo://irsa.ipac/spherex_dr1?2025W19_2B_0011_2/D2",
+          "detector": 2,
+          "overlap": 0.9926246664742264,
+          "center_gap_um": 7.950000000001012e-05,
+          "gap_days": 7.810240602004342,
+          "standardized_later_minus_earlier": 0.545939164391544
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W17_4B_0167_2/D2",
+          "later": "ivo://irsa.ipac/spherex_dr1?2025W19_2B_0021_2/D2",
+          "detector": 2,
+          "overlap": 0.9916034583084083,
+          "center_gap_um": 7.700000000054885e-06,
+          "gap_days": 12.774007742991671,
+          "standardized_later_minus_earlier": 1.6771145341591007
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W17_4B_0033_1/D4",
+          "later": "ivo://irsa.ipac/spherex_dr1?2025W20_2D_0090_1/D4",
+          "detector": 4,
+          "overlap": 0.9912414111985448,
+          "center_gap_um": 0.0001234999999999431,
+          "gap_days": 21.06244515050639,
+          "standardized_later_minus_earlier": 1.660000205124796
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W17_4B_0104_2/D4",
+          "later": "ivo://irsa.ipac/spherex_dr1?2025W19_2B_0082_3/D4",
+          "detector": 4,
+          "overlap": 0.9910043738277036,
+          "center_gap_um": 0.0003302000000000582,
+          "gap_days": 13.591194050502963,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W17_4B_0167_2/D5",
+          "later": "ivo://irsa.ipac/spherex_dr1?2025W19_2B_0021_2/D5",
+          "detector": 5,
+          "overlap": 0.9864337864717628,
+          "center_gap_um": 0.0002445999999998172,
+          "gap_days": 12.774007754997001,
+          "standardized_later_minus_earlier": 0.9373055435293928
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W17_4B_0043_2/D4",
+          "later": "ivo://irsa.ipac/spherex_dr1?2025W19_2B_0103_2/D4",
+          "detector": 4,
+          "overlap": 0.9857292996487126,
+          "center_gap_um": 0.00012740000000022178,
+          "gap_days": 14.13215369200043,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W18_1B_0339_2/D5",
+          "later": "ivo://irsa.ipac/spherex_dr1?2025W19_2B_0011_2/D5",
+          "detector": 5,
+          "overlap": 0.9846179389759432,
+          "center_gap_um": 0.0002900000000005676,
+          "gap_days": 7.810240613500355,
+          "standardized_later_minus_earlier": -1.398491979425151
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W18_1B_0339_1/D2",
+          "later": "ivo://irsa.ipac/spherex_dr1?2025W19_2B_0011_1/D2",
+          "detector": 2,
+          "overlap": 0.982106108445624,
+          "center_gap_um": 0.0003454000000000512,
+          "gap_days": 7.810240589999012,
+          "standardized_later_minus_earlier": 0.6544338279783265
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W17_4B_0043_4/D1",
+          "later": "ivo://irsa.ipac/spherex_dr1?2025W19_2B_0103_4/D1",
+          "detector": 1,
+          "overlap": 0.9814973823528149,
+          "center_gap_um": 3.676000000008006e-05,
+          "gap_days": 14.13215368049714,
+          "standardized_later_minus_earlier": 1.481750605698466
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W17_4B_0033_1/D1",
+          "later": "ivo://irsa.ipac/spherex_dr1?2025W19_2B_0082_1/D1",
+          "detector": 1,
+          "overlap": 0.9765990628834351,
+          "center_gap_um": 0.00033829999999990257,
+          "gap_days": 14.066458981506003,
+          "standardized_later_minus_earlier": -0.2746256953602964
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W17_4B_0033_2/D4",
+          "later": "ivo://irsa.ipac/spherex_dr1?2025W20_2D_0090_2/D4",
+          "detector": 4,
+          "overlap": 0.974015835147424,
+          "center_gap_um": 0.0013339999999999463,
+          "gap_days": 21.062445150499116,
+          "standardized_later_minus_earlier": -1.2623291660808098
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W17_4B_0033_3/D4",
+          "later": "ivo://irsa.ipac/spherex_dr1?2025W20_2D_0090_3/D4",
+          "detector": 4,
+          "overlap": 0.9721315762678099,
+          "center_gap_um": 0.0005633000000000443,
+          "gap_days": 21.062445126997773,
+          "standardized_later_minus_earlier": -0.25443106261966236
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W19_2B_0011_3/D2",
+          "later": "ivo://irsa.ipac/spherex_dr1?2025W47_2A_0613_4/D2",
+          "detector": 2,
+          "overlap": 0.9166120466091922,
+          "center_gap_um": 0.001729899999999951,
+          "gap_days": 198.71805436349678,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W19_2B_0011_3/D5",
+          "later": "ivo://irsa.ipac/spherex_dr1?2025W47_2A_0613_4/D5",
+          "detector": 5,
+          "overlap": 0.8993781617639601,
+          "center_gap_um": 0.0020446999999998994,
+          "gap_days": 198.7180543400027,
+          "standardized_later_minus_earlier": 0.23230191192832164
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W47_2A_0596_3/D3",
+          "later": "ivo://irsa.ipac/spherex_dr1?2025W48_1A_0555_2/D3",
+          "detector": 3,
+          "overlap": 0.801176097695092,
+          "center_gap_um": 0.0043416000000000565,
+          "gap_days": 3.3937248380025267,
+          "standardized_later_minus_earlier": -0.6748584556297836
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W47_2A_0612_1/D3",
+          "later": "ivo://irsa.ipac/spherex_dr1?2025W48_1A_0555_4/D3",
+          "detector": 3,
+          "overlap": 0.7945014309434569,
+          "center_gap_um": 0.004761999999999933,
+          "gap_days": 3.331725185496907,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W47_2A_0596_4/D6",
+          "later": "ivo://irsa.ipac/spherex_dr1?2025W48_1A_0555_3/D6",
+          "detector": 6,
+          "overlap": 0.7880367263440707,
+          "center_gap_um": 0.004227099999999595,
+          "gap_days": 3.3937248150032246,
+          "standardized_later_minus_earlier": 0.12594863394024988
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W47_2A_0596_4/D3",
+          "later": "ivo://irsa.ipac/spherex_dr1?2025W48_1A_0555_3/D3",
+          "detector": 3,
+          "overlap": 0.780809623421798,
+          "center_gap_um": 0.005041799999999874,
+          "gap_days": 3.3937248150032246,
+          "standardized_later_minus_earlier": -1.2530289821578213
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W47_2A_0612_1/D6",
+          "later": "ivo://irsa.ipac/spherex_dr1?2025W48_1A_0555_4/D6",
+          "detector": 6,
+          "overlap": 0.7667975731913649,
+          "center_gap_um": 0.00463799999999992,
+          "gap_days": 3.331725197000196,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W47_2A_0596_3/D6",
+          "later": "ivo://irsa.ipac/spherex_dr1?2025W48_1A_0555_2/D6",
+          "detector": 6,
+          "overlap": 0.7617523719273095,
+          "center_gap_um": 0.004715999999999276,
+          "gap_days": 3.3937248380025267,
+          "standardized_later_minus_earlier": -0.8726857262613925
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W48_2A_0182_1/D6",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W19_2A_1077_1/D6",
+          "detector": 6,
+          "overlap": 0.7018358068057811,
+          "center_gap_um": 0.006345000000000489,
+          "gap_days": 162.9832391779928,
+          "standardized_later_minus_earlier": -0.27633969374766665
+        }
+      ]
+    },
+    {
+      "targetid": "39627817469608474",
+      "tile": 24634,
+      "summary": {
+        "selected": 46,
+        "mask_rejected": 35,
+        "nominal": {
+          "pairs": 11,
+          "rms": 0.8486962509291424,
+          "median": -0.4662431654506556,
+          "abs_beyond": {
+            "1": 4,
+            "2": 0,
+            "3": 0
+          }
+        },
+        "tight_geometry": {
+          "pairs": 7,
+          "rms": 0.6595958970157848,
+          "median": -0.4662431654506556,
+          "abs_beyond": {
+            "1": 1,
+            "2": 0,
+            "3": 0
+          }
+        }
+      },
+      "by_detector": {
+        "1": {
+          "selected": 5,
+          "mask_rejected": 1,
+          "nominal": {
+            "pairs": 4,
+            "rms": 0.7751181681570294,
+            "median": -0.620057915389443,
+            "abs_beyond": {
+              "1": 1,
+              "2": 0,
+              "3": 0
+            }
+          },
+          "tight_geometry": {
+            "pairs": 4,
+            "rms": 0.7751181681570294,
+            "median": -0.620057915389443,
+            "abs_beyond": {
+              "1": 1,
+              "2": 0,
+              "3": 0
+            }
+          }
+        },
+        "2": {
+          "selected": 2,
+          "mask_rejected": 2,
+          "nominal": {
+            "pairs": 0,
+            "rms": null,
+            "median": null,
+            "abs_beyond": {
+              "1": 0,
+              "2": 0,
+              "3": 0
+            }
+          },
+          "tight_geometry": {
+            "pairs": 0,
+            "rms": null,
+            "median": null,
+            "abs_beyond": {
+              "1": 0,
+              "2": 0,
+              "3": 0
+            }
+          }
+        },
+        "3": {
+          "selected": 16,
+          "mask_rejected": 16,
+          "nominal": {
+            "pairs": 0,
+            "rms": null,
+            "median": null,
+            "abs_beyond": {
+              "1": 0,
+              "2": 0,
+              "3": 0
+            }
+          },
+          "tight_geometry": {
+            "pairs": 0,
+            "rms": null,
+            "median": null,
+            "abs_beyond": {
+              "1": 0,
+              "2": 0,
+              "3": 0
+            }
+          }
+        },
+        "4": {
+          "selected": 5,
+          "mask_rejected": 4,
+          "nominal": {
+            "pairs": 1,
+            "rms": 0.2209755660727362,
+            "median": -0.2209755660727362,
+            "abs_beyond": {
+              "1": 0,
+              "2": 0,
+              "3": 0
+            }
+          },
+          "tight_geometry": {
+            "pairs": 1,
+            "rms": 0.2209755660727362,
+            "median": -0.2209755660727362,
+            "abs_beyond": {
+              "1": 0,
+              "2": 0,
+              "3": 0
+            }
+          }
+        },
+        "5": {
+          "selected": 2,
+          "mask_rejected": 1,
+          "nominal": {
+            "pairs": 1,
+            "rms": 0.6142938323653846,
+            "median": -0.6142938323653846,
+            "abs_beyond": {
+              "1": 0,
+              "2": 0,
+              "3": 0
+            }
+          },
+          "tight_geometry": {
+            "pairs": 1,
+            "rms": 0.6142938323653846,
+            "median": -0.6142938323653846,
+            "abs_beyond": {
+              "1": 0,
+              "2": 0,
+              "3": 0
+            }
+          }
+        },
+        "6": {
+          "selected": 16,
+          "mask_rejected": 11,
+          "nominal": {
+            "pairs": 5,
+            "rms": 1.0093283685739987,
+            "median": -0.4648090143366963,
+            "abs_beyond": {
+              "1": 3,
+              "2": 0,
+              "3": 0
+            }
+          },
+          "tight_geometry": {
+            "pairs": 1,
+            "rms": 0.4648090143366963,
+            "median": -0.4648090143366963,
+            "abs_beyond": {
+              "1": 0,
+              "2": 0,
+              "3": 0
+            }
+          }
+        }
+      },
+      "pairs": [
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W17_4B_0043_1/D1",
+          "later": "ivo://irsa.ipac/spherex_dr1?2025W19_2B_0103_1/D1",
+          "detector": 1,
+          "overlap": 0.9979235829385672,
+          "center_gap_um": 1.7959999999983545e-05,
+          "gap_days": 14.132153657505114,
+          "standardized_later_minus_earlier": -0.7738726653282303
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W17_4B_0043_2/D4",
+          "later": "ivo://irsa.ipac/spherex_dr1?2025W19_2B_0103_2/D4",
+          "detector": 4,
+          "overlap": 0.9955455974706777,
+          "center_gap_um": 7.890000000010389e-05,
+          "gap_days": 14.13215369200043,
+          "standardized_later_minus_earlier": -0.2209755660727362
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W17_4B_0043_4/D4",
+          "later": "ivo://irsa.ipac/spherex_dr1?2025W19_2B_0103_4/D4",
+          "detector": 4,
+          "overlap": 0.99548836737992,
+          "center_gap_um": 0.0001756999999997788,
+          "gap_days": 14.13215368049714,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W17_4B_0043_2/D1",
+          "later": "ivo://irsa.ipac/spherex_dr1?2025W19_2B_0103_2/D1",
+          "detector": 1,
+          "overlap": 0.9952920594637186,
+          "center_gap_um": 2.300000000010627e-06,
+          "gap_days": 14.13215368049714,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W17_4B_0043_3/D4",
+          "later": "ivo://irsa.ipac/spherex_dr1?2025W19_2B_0103_3/D4",
+          "detector": 4,
+          "overlap": 0.9950624136474289,
+          "center_gap_um": 7.009999999985084e-05,
+          "gap_days": 14.13215368049714,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W17_4B_0043_1/D4",
+          "later": "ivo://irsa.ipac/spherex_dr1?2025W19_2B_0103_1/D4",
+          "detector": 4,
+          "overlap": 0.993679577746629,
+          "center_gap_um": 0.00022110000000008512,
+          "gap_days": 14.132153657505114,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W17_4B_0486_2/D3",
+          "later": "ivo://irsa.ipac/spherex_dr1?2025W21_1B_0182_2/D3",
+          "detector": 3,
+          "overlap": 0.9928901317424113,
+          "center_gap_um": 0.0001484000000000485,
+          "gap_days": 21.943230081000365,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W17_4B_0043_4/D1",
+          "later": "ivo://irsa.ipac/spherex_dr1?2025W47_1A_0419_4/D1",
+          "detector": 1,
+          "overlap": 0.9928431449322536,
+          "center_gap_um": 7.220000000007776e-05,
+          "gap_days": 207.82656841399876,
+          "standardized_later_minus_earlier": -0.21029112976491143
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W17_4B_0486_3/D6",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W19_2A_0619_1/D6",
+          "detector": 6,
+          "overlap": 0.9911731115412644,
+          "center_gap_um": 0.00015880000000034755,
+          "gap_days": 376.1614268405028,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W17_4B_0486_1/D3",
+          "later": "ivo://irsa.ipac/spherex_dr1?2025W21_1B_0182_1/D3",
+          "detector": 3,
+          "overlap": 0.9910423005562773,
+          "center_gap_um": 6.709999999987559e-05,
+          "gap_days": 21.943230081000365,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W17_4B_0486_1/D6",
+          "later": "ivo://irsa.ipac/spherex_dr1?2025W21_1B_0182_1/D6",
+          "detector": 6,
+          "overlap": 0.9900546692900325,
+          "center_gap_um": 0.0001673000000002034,
+          "gap_days": 21.943230081000365,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W17_4B_0486_3/D3",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W19_2A_0619_1/D3",
+          "detector": 3,
+          "overlap": 0.9888010304157718,
+          "center_gap_um": 0.00024309999999982956,
+          "gap_days": 376.16142685199884,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W17_4B_0486_2/D6",
+          "later": "ivo://irsa.ipac/spherex_dr1?2025W21_1B_0182_2/D6",
+          "detector": 6,
+          "overlap": 0.988799784319594,
+          "center_gap_um": 0.00010050000000028092,
+          "gap_days": 21.943230081000365,
+          "standardized_later_minus_earlier": -0.4648090143366963
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W17_4B_0167_1/D2",
+          "later": "ivo://irsa.ipac/spherex_dr1?2025W19_2B_0021_1/D2",
+          "detector": 2,
+          "overlap": 0.9856738352576766,
+          "center_gap_um": 0.0001930999999999461,
+          "gap_days": 12.774007754997001,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W17_4B_0167_2/D5",
+          "later": "ivo://irsa.ipac/spherex_dr1?2025W19_2B_0021_2/D5",
+          "detector": 5,
+          "overlap": 0.9855069214905632,
+          "center_gap_um": 0.0002599000000000906,
+          "gap_days": 12.774007754997001,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W17_4B_0167_1/D5",
+          "later": "ivo://irsa.ipac/spherex_dr1?2025W19_2B_0021_1/D5",
+          "detector": 5,
+          "overlap": 0.9825249774234176,
+          "center_gap_um": 0.00031240000000032353,
+          "gap_days": 12.774007743006223,
+          "standardized_later_minus_earlier": -0.6142938323653846
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W17_4B_0043_3/D1",
+          "later": "ivo://irsa.ipac/spherex_dr1?2025W19_2B_0103_3/D1",
+          "detector": 1,
+          "overlap": 0.9799296814001976,
+          "center_gap_um": 0.00020213000000002257,
+          "gap_days": 14.13215368049714,
+          "standardized_later_minus_earlier": -0.4662431654506556
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W17_4B_0167_2/D2",
+          "later": "ivo://irsa.ipac/spherex_dr1?2025W19_2B_0021_2/D2",
+          "detector": 2,
+          "overlap": 0.9797793129711304,
+          "center_gap_um": 0.0002819000000000571,
+          "gap_days": 12.774007742991671,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W47_1A_0537_1/D1",
+          "later": "ivo://irsa.ipac/spherex_dr1?2025W47_2A_0446_1/D1",
+          "detector": 1,
+          "overlap": 0.913312324922417,
+          "center_gap_um": 0.0007842300000000524,
+          "gap_days": 3.0570793984952616,
+          "standardized_later_minus_earlier": -1.2420743728533192
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W48_1A_0509_2/D6",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W20_1A_0134_1/D6",
+          "detector": 6,
+          "overlap": 0.8867269995398492,
+          "center_gap_um": 0.0021924000000002053,
+          "gap_days": 165.96691414349334,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W48_1A_0203_1/D6",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W19_2A_0757_1/D6",
+          "detector": 6,
+          "overlap": 0.874259822661654,
+          "center_gap_um": 0.002378499999999839,
+          "gap_days": 165.495734363496,
+          "standardized_later_minus_earlier": -1.1132035625261683
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W48_1A_0203_4/D3",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W19_2A_1077_3/D3",
+          "detector": 3,
+          "overlap": 0.8727523209429554,
+          "center_gap_um": 0.0032130999999999688,
+          "gap_days": 166.30515828699572,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W48_1A_0509_2/D3",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W20_1A_0134_1/D3",
+          "detector": 3,
+          "overlap": 0.8709104100649174,
+          "center_gap_um": 0.0038624000000000436,
+          "gap_days": 165.96691415499663,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W48_1A_0584_1/D3",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W20_1A_0480_1/D3",
+          "detector": 3,
+          "overlap": 0.8687848615292121,
+          "center_gap_um": 0.004178000000000015,
+          "gap_days": 166.5162061230003,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W48_1A_0203_3/D3",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W19_2A_1077_2/D3",
+          "detector": 3,
+          "overlap": 0.8656957865377823,
+          "center_gap_um": 0.0033578999999999137,
+          "gap_days": 166.3051583100023,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W48_1A_0599_1/D3",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W20_1A_0054_2/D3",
+          "detector": 3,
+          "overlap": 0.8620188282002991,
+          "center_gap_um": 0.004009000000000373,
+          "gap_days": 165.35992171299586,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W48_1A_0509_4/D3",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W20_1A_0453_1/D3",
+          "detector": 3,
+          "overlap": 0.8603932322781006,
+          "center_gap_um": 0.00433450000000013,
+          "gap_days": 166.77632035900024,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W48_1A_0509_3/D3",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W20_1A_0134_2/D3",
+          "detector": 3,
+          "overlap": 0.8587142689516972,
+          "center_gap_um": 0.004298599999999819,
+          "gap_days": 165.96689636600058,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W48_1A_0388_4/D3",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W20_1A_0054_1/D3",
+          "detector": 3,
+          "overlap": 0.8585682355031888,
+          "center_gap_um": 0.0040716999999999,
+          "gap_days": 166.30157002300257,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W48_1A_0203_2/D6",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W19_2A_1077_1/D6",
+          "detector": 6,
+          "overlap": 0.8582710310045928,
+          "center_gap_um": 0.0027850000000002595,
+          "gap_days": 166.3051582754997,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W48_1A_0388_2/D3",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W19_2A_1153_2/D3",
+          "detector": 3,
+          "overlap": 0.8561596858970537,
+          "center_gap_um": 0.0039085000000000925,
+          "gap_days": 165.62666209500458,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W48_1A_0509_4/D6",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W20_1A_0453_1/D6",
+          "detector": 6,
+          "overlap": 0.8556393531897273,
+          "center_gap_um": 0.002902999999999878,
+          "gap_days": 166.77632037050353,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W47_1A_0537_1/D4",
+          "later": "ivo://irsa.ipac/spherex_dr1?2025W47_2A_0446_1/D4",
+          "detector": 4,
+          "overlap": 0.8552358852892137,
+          "center_gap_um": 0.003539799999999982,
+          "gap_days": 3.0570793864972075,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W48_1A_0388_3/D3",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W19_2A_1293_1/D3",
+          "detector": 3,
+          "overlap": 0.8549275051647196,
+          "center_gap_um": 0.004072400000000087,
+          "gap_days": 165.963432094999,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W48_1A_0203_2/D3",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W19_2A_1077_1/D3",
+          "detector": 3,
+          "overlap": 0.854885749561892,
+          "center_gap_um": 0.0035696000000000616,
+          "gap_days": 166.305158298499,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W48_1A_0388_1/D3",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W19_2A_1153_1/D3",
+          "detector": 3,
+          "overlap": 0.8533008616790243,
+          "center_gap_um": 0.003833499999999823,
+          "gap_days": 165.626662083494,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W48_1A_0388_4/D6",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W20_1A_0054_1/D6",
+          "detector": 6,
+          "overlap": 0.8505933922490296,
+          "center_gap_um": 0.002828599999999959,
+          "gap_days": 166.30157001150656,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W48_1A_0203_1/D3",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W19_2A_0757_1/D3",
+          "detector": 3,
+          "overlap": 0.8497581644309931,
+          "center_gap_um": 0.0036340999999999735,
+          "gap_days": 165.495734363496,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W48_1A_0203_3/D6",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W19_2A_1077_2/D6",
+          "detector": 6,
+          "overlap": 0.8465676748185788,
+          "center_gap_um": 0.003039600000000142,
+          "gap_days": 166.30515829850629,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W48_1A_0203_4/D6",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W19_2A_1077_3/D6",
+          "detector": 6,
+          "overlap": 0.8462345663705179,
+          "center_gap_um": 0.0031236999999997295,
+          "gap_days": 166.30515828699572,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W48_1A_0388_2/D6",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W19_2A_1153_2/D6",
+          "detector": 6,
+          "overlap": 0.8349825411634092,
+          "center_gap_um": 0.0032787000000000788,
+          "gap_days": 165.62666209500458,
+          "standardized_later_minus_earlier": 0.7282711643457418
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W48_1A_0584_1/D6",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W20_1A_0480_1/D6",
+          "detector": 6,
+          "overlap": 0.8340980587490338,
+          "center_gap_um": 0.003410500000000205,
+          "gap_days": 166.5162061230003,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W48_1A_0509_3/D6",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W20_1A_0134_2/D6",
+          "detector": 6,
+          "overlap": 0.8340851724276656,
+          "center_gap_um": 0.003338499999999911,
+          "gap_days": 165.96689638899988,
+          "standardized_later_minus_earlier": 1.3968576485344282
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W48_1A_0388_1/D6",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W19_2A_1153_1/D6",
+          "detector": 6,
+          "overlap": 0.8310633992020899,
+          "center_gap_um": 0.0033117000000002506,
+          "gap_days": 165.6266620949973,
+          "standardized_later_minus_earlier": null
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W48_1A_0599_1/D6",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W20_1A_0054_2/D6",
+          "detector": 6,
+          "overlap": 0.8096829961058645,
+          "center_gap_um": 0.0038845999999992387,
+          "gap_days": 165.35992170149984,
+          "standardized_later_minus_earlier": -1.075573803848443
+        },
+        {
+          "earlier": "ivo://irsa.ipac/spherex_dr1?2025W48_1A_0388_3/D6",
+          "later": "ivo://irsa.ipac/spherex_dr1?2026W19_2A_1293_1/D6",
+          "detector": 6,
+          "overlap": 0.7954319603382947,
+          "center_gap_um": 0.004023499999999736,
+          "gap_days": 165.963432094999,
+          "standardized_later_minus_earlier": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,290 @@
+[
+  {
+    "tile": 20714,
+    "targetid": "39627887954888877",
+    "catalog": {
+      "rows": 242,
+      "raw_rows": 242,
+      "url": "https://www.legacysurvey.org/viewer/ls-dr10/cat.fits?ralo=34.858404578&rahi=34.898404578&declo=4.126366606&dechi=4.166366606",
+      "sha256": "948345e13acbf75ef2af5941d4efee6c3a675f3bc797b503864c2bd95e57dc31",
+      "bytes": 671040,
+      "projected_sha256": "f0d669879fb6f7baaf918f77a458e9d6ffc3f57e49486b93bb15b13316110ace"
+    },
+    "target_anchor_arcsec": 0.023256607732788728,
+    "trials": [
+      {
+        "angle_deg": 0,
+        "ra": 34.87840457786842,
+        "dec": 4.158866606041503,
+        "nearest_catalog_source_arcsec": 7.233905463601058,
+        "eligible": false
+      },
+      {
+        "angle_deg": 45,
+        "ra": 34.887266707316876,
+        "dec": 4.155205391346308,
+        "nearest_catalog_source_arcsec": 3.4581207643866145,
+        "eligible": false
+      },
+      {
+        "angle_deg": 90,
+        "ra": 34.89093738126421,
+        "dec": 4.146366507192672,
+        "nearest_catalog_source_arcsec": 9.692217210078292,
+        "eligible": false
+      },
+      {
+        "angle_deg": 135,
+        "ra": 34.8872665091004,
+        "dec": 4.137527721887865,
+        "nearest_catalog_source_arcsec": 5.220244949346299,
+        "eligible": false
+      },
+      {
+        "angle_deg": 180,
+        "ra": 34.87840457786842,
+        "dec": 4.133866606041503,
+        "nearest_catalog_source_arcsec": 4.838036417312243,
+        "eligible": false
+      },
+      {
+        "angle_deg": 225,
+        "ra": 34.86954264663645,
+        "dec": 4.137527721887865,
+        "nearest_catalog_source_arcsec": 5.538482289225213,
+        "eligible": false
+      },
+      {
+        "angle_deg": 270,
+        "ra": 34.86587177447263,
+        "dec": 4.146366507192672,
+        "nearest_catalog_source_arcsec": 8.856304796632747,
+        "eligible": false
+      },
+      {
+        "angle_deg": 315,
+        "ra": 34.86954244841997,
+        "dec": 4.155205391346308,
+        "nearest_catalog_source_arcsec": 3.9030477407104636,
+        "eligible": false
+      }
+    ],
+    "selected": null
+  },
+  {
+    "tile": 20714,
+    "targetid": "39627875892073681",
+    "catalog": {
+      "rows": 198,
+      "raw_rows": 198,
+      "url": "https://www.legacysurvey.org/viewer/ls-dr10/cat.fits?ralo=34.948874016&rahi=34.988874016&declo=3.701910253&dechi=3.741910253",
+      "sha256": "b4504e63aa630e7ae9a673ef57c30697e9ab40a22812907f950917c35f766bfd",
+      "bytes": 564480,
+      "projected_sha256": "985d7113a6d2a225d9eeb86cd592af11d14a99bc9687abfef556c5c1b0298c6a"
+    },
+    "target_anchor_arcsec": 0.0036446974961825336,
+    "trials": [
+      {
+        "angle_deg": 0,
+        "ra": 34.96887401624869,
+        "dec": 3.734410252921956,
+        "nearest_catalog_source_arcsec": 6.368715951204944,
+        "eligible": false
+      },
+      {
+        "angle_deg": 45,
+        "ra": 34.97773162164502,
+        "dec": 3.7307490433014348,
+        "nearest_catalog_source_arcsec": 5.386183120504686,
+        "eligible": false
+      },
+      {
+        "angle_deg": 90,
+        "ra": 34.98140043612383,
+        "dec": 3.7219101642222587,
+        "nearest_catalog_source_arcsec": 8.51190819226734,
+        "eligible": false
+      },
+      {
+        "angle_deg": 135,
+        "ra": 34.977731443870674,
+        "dec": 3.7130713738427783,
+        "nearest_catalog_source_arcsec": 5.693428331696861,
+        "eligible": false
+      },
+      {
+        "angle_deg": 180,
+        "ra": 34.96887401624869,
+        "dec": 3.709410252921955,
+        "nearest_catalog_source_arcsec": 0.732800912529874,
+        "eligible": false
+      },
+      {
+        "angle_deg": 225,
+        "ra": 34.960016588626715,
+        "dec": 3.7130713738427783,
+        "nearest_catalog_source_arcsec": 2.9374013202475022,
+        "eligible": false
+      },
+      {
+        "angle_deg": 270,
+        "ra": 34.956347596373554,
+        "dec": 3.7219101642222587,
+        "nearest_catalog_source_arcsec": 7.783111846795612,
+        "eligible": false
+      },
+      {
+        "angle_deg": 315,
+        "ra": 34.96001641085236,
+        "dec": 3.7307490433014348,
+        "nearest_catalog_source_arcsec": 5.152698880142383,
+        "eligible": false
+      }
+    ],
+    "selected": null
+  },
+  {
+    "tile": 24634,
+    "targetid": "39627811417230604",
+    "catalog": {
+      "rows": 262,
+      "raw_rows": 262,
+      "url": "https://www.legacysurvey.org/viewer/ls-dr10/cat.fits?ralo=150.902551506&rahi=150.942551506&declo=1.066325935&dechi=1.106325935",
+      "sha256": "2cd20acbe0ac7ef7ce8db7a09d416bee43340099a48b4c8ba868026853ccb852",
+      "bytes": 720000,
+      "projected_sha256": "8150994957af0f0e4cd6f7d3261f7064fea3f8275e9c8a2ef8aed0c818f70936"
+    },
+    "target_anchor_arcsec": 0.009409029767042843,
+    "trials": [
+      {
+        "angle_deg": 0,
+        "ra": 150.9225515062109,
+        "dec": 1.0988259348426852,
+        "nearest_catalog_source_arcsec": 3.9674844383280874,
+        "eligible": false
+      },
+      {
+        "angle_deg": 45,
+        "ra": 150.93139195583754,
+        "dec": 1.0951647566445513,
+        "nearest_catalog_source_arcsec": 1.3712958348683872,
+        "eligible": false
+      },
+      {
+        "angle_deg": 90,
+        "ra": 150.93505375329897,
+        "dec": 1.086325908986946,
+        "nearest_catalog_source_arcsec": 4.098793886401854,
+        "eligible": false
+      },
+      {
+        "angle_deg": 135,
+        "ra": 150.9313919041168,
+        "dec": 1.0774870871850792,
+        "nearest_catalog_source_arcsec": 2.9738061120287616,
+        "eligible": false
+      },
+      {
+        "angle_deg": 180,
+        "ra": 150.9225515062109,
+        "dec": 1.073825934842685,
+        "nearest_catalog_source_arcsec": 10.660805422003222,
+        "eligible": false
+      },
+      {
+        "angle_deg": 225,
+        "ra": 150.91371110830502,
+        "dec": 1.0774870871850792,
+        "nearest_catalog_source_arcsec": 4.59944990612691,
+        "eligible": false
+      },
+      {
+        "angle_deg": 270,
+        "ra": 150.91004925912287,
+        "dec": 1.086325908986946,
+        "nearest_catalog_source_arcsec": 3.4616303948868845,
+        "eligible": false
+      },
+      {
+        "angle_deg": 315,
+        "ra": 150.91371105658428,
+        "dec": 1.0951647566445513,
+        "nearest_catalog_source_arcsec": 1.7792096343690984,
+        "eligible": false
+      }
+    ],
+    "selected": null
+  },
+  {
+    "tile": 24634,
+    "targetid": "39627817469608474",
+    "catalog": {
+      "rows": 336,
+      "raw_rows": 336,
+      "url": "https://www.legacysurvey.org/viewer/ls-dr10/cat.fits?ralo=151.508927651&rahi=151.548927651&declo=1.327866048&dechi=1.367866048",
+      "sha256": "0a1e0b54f343906c0d589bb962b254efed75b60849373192f4d333534cc2793f",
+      "bytes": 901440,
+      "projected_sha256": "1171e10b51918476955ae3161e8b272f4233d8a78df4c353a0ec1da9d9f96b3f"
+    },
+    "target_anchor_arcsec": 0.004712381990033906,
+    "trials": [
+      {
+        "angle_deg": 0,
+        "ra": 151.5289276510103,
+        "dec": 1.3603660476083912,
+        "nearest_catalog_source_arcsec": 7.743801886854686,
+        "eligible": false
+      },
+      {
+        "angle_deg": 45,
+        "ra": 151.53776896425762,
+        "dec": 1.35670486629673,
+        "nearest_catalog_source_arcsec": 3.466773033695802,
+        "eligible": false
+      },
+      {
+        "angle_deg": 90,
+        "ra": 151.54143111063,
+        "dec": 1.3478660155256383,
+        "nearest_catalog_source_arcsec": 1.568550033709689,
+        "eligible": false
+      },
+      {
+        "angle_deg": 135,
+        "ra": 151.53776890007435,
+        "dec": 1.339027196837299,
+        "nearest_catalog_source_arcsec": 5.618049564949486,
+        "eligible": false
+      },
+      {
+        "angle_deg": 180,
+        "ra": 151.5289276510103,
+        "dec": 1.335366047608391,
+        "nearest_catalog_source_arcsec": 5.649800269450609,
+        "eligible": false
+      },
+      {
+        "angle_deg": 225,
+        "ra": 151.52008640194626,
+        "dec": 1.339027196837299,
+        "nearest_catalog_source_arcsec": 10.384790501492878,
+        "eligible": false
+      },
+      {
+        "angle_deg": 270,
+        "ra": 151.51642419139063,
+        "dec": 1.3478660155256383,
+        "nearest_catalog_source_arcsec": 4.2991606280166375,
+        "eligible": false
+      },
+      {
+        "angle_deg": 315,
+        "ra": 151.520086337763,
+        "dec": 1.35670486629673,
+        "nearest_catalog_source_arcsec": 8.1563823961321,
+        "eligible": false
+      }
+    ],
+    "selected": null
+  }
+]
