@@ -8,7 +8,7 @@
     <key>ProgramArguments</key>
     <array>
         <string>/bin/bash</string>
-        <string>/Users/houstongolden/Code/bigbounce/tools/loop_watchdog.sh</string>
+        <string>__BIGBOUNCE_CODE_ROOT__/bigbounce/tools/loop_watchdog.sh</string>
     </array>
 
     <!-- run every 15 minutes -->
@@ -20,12 +20,12 @@
     <true/>
 
     <key>StandardOutPath</key>
-    <string>/Users/houstongolden/Code/bigbounce-runtime/watchdog.log</string>
+    <string>__BIGBOUNCE_CODE_ROOT__/bigbounce-runtime/watchdog.log</string>
     <key>StandardErrorPath</key>
-    <string>/Users/houstongolden/Code/bigbounce-runtime/watchdog.log</string>
+    <string>__BIGBOUNCE_CODE_ROOT__/bigbounce-runtime/watchdog.log</string>
 
     <key>WorkingDirectory</key>
-    <string>/Users/houstongolden/Code/bigbounce</string>
+    <string>__BIGBOUNCE_CODE_ROOT__/bigbounce</string>
 
     <!-- Resolve the installed Codex CLI and timeout utility. -->
     <key>EnvironmentVariables</key>
@@ -33,13 +33,13 @@
         <key>PATH</key>
         <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
         <key>BIGBOUNCE_REPO</key>
-        <string>/Users/houstongolden/Code/bigbounce</string>
+        <string>__BIGBOUNCE_CODE_ROOT__/bigbounce</string>
         <key>BIGBOUNCE_RUNTIME_DIR</key>
-        <string>/Users/houstongolden/Code/bigbounce-runtime</string>
+        <string>__BIGBOUNCE_CODE_ROOT__/bigbounce-runtime</string>
         <key>BIGBOUNCE_WATCHDOG_RECOVERY_MARKER</key>
-        <string>/Users/houstongolden/Code/bigbounce-runtime/watchdog-last-recovery</string>
+        <string>__BIGBOUNCE_CODE_ROOT__/bigbounce-runtime/watchdog-last-recovery</string>
         <key>BIGBOUNCE_WATCHDOG_RECOVERY_LOG</key>
-        <string>/Users/houstongolden/Code/bigbounce-runtime/watchdog-recovery.log</string>
+        <string>__BIGBOUNCE_CODE_ROOT__/bigbounce-runtime/watchdog-recovery.log</string>
         <key>BIGBOUNCE_WATCHDOG_EXPECTED_ROLE</key>
         <string>lease-free</string>
         <key>BIGBOUNCE_WATCHDOG_CONVEX_ALERTS</key>

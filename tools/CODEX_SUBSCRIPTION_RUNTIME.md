@@ -85,12 +85,30 @@ shellcheck tools/int_wave.sh tools/int_wave_apjs.sh \
 
 ## Deployment
 
-The templates in `tools/launchd` invoke the tracked scripts directly from
-`/Users/houstongolden/Code/bigbounce` and use
-`/Users/houstongolden/Code/bigbounce-runtime` for runtime state and logs. Before
-a coordinated installation, create the runtime directory and verify that the
-selected checkout is clean, at the pinned revision, and readable by launchd.
-Check the actual installed job configuration on each machine before replacing it.
+Render the templates in `tools/launchd` for the account that will own the
+jobs. The following writes reviewable plists under `~/Code`. Run it from
+the pinned BigBounce checkout.
+
+```bash
+python3 - <<'PYTHON'
+from pathlib import Path
+from xml.sax.saxutils import escape
+
+code_root = Path.home() / "Code"
+output = code_root / "bigbounce-runtime"
+output.mkdir(exist_ok=True)
+for template in sorted(Path("tools/launchd").glob("com.bigbounce.*.plist")):
+    text = template.read_text().replace("__BIGBOUNCE_CODE_ROOT__", escape(str(code_root)))
+    (output / template.name).write_text(text)
+PYTHON
+plutil -lint ~/Code/bigbounce-runtime/com.bigbounce.*.plist
+```
+
+The rendered jobs read scripts from `~/Code/bigbounce` and write logs and
+state under `~/Code/bigbounce-runtime`. During a coordinated installation,
+verify that the selected checkout is clean, at the pinned revision, and
+readable by launchd. Inspect the installed job configurations on each machine
+before replacing them.
 
 The cron template starts in `BIGBOUNCE_CRON_ROLE_POLICY=lease-free` and skips
 all lease operations. The watchdog template sets
