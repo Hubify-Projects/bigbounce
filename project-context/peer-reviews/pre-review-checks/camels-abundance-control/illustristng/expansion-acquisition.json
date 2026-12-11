@@ -1,0 +1,23 @@
+[
+  {
+    "name": "1P_p2_n2",
+    "url": "https://users.flatironinstitute.org/~camels/FOF_Subfind/IllustrisTNG/L25n256/1P/1P_p2_n2/groups_090.hdf5",
+    "bytes": 18892264,
+    "sha256": "60ecd739b3e8dce6060eae3a30d6aab57a68c84fa74db51fe3d34d0d947f7bae",
+    "seconds": 26.80542974997661
+  },
+  {
+    "name": "1P_p2_0",
+    "url": "https://users.flatironinstitute.org/~camels/FOF_Subfind/IllustrisTNG/L25n256/1P/1P_p2_0/groups_090.hdf5",
+    "bytes": 17415496,
+    "sha256": "7216a514edad95257c94e9c5e402d882513efd3b3cdfe11b5b633eaa188ee923",
+    "seconds": 1.4912480830098502
+  },
+  {
+    "name": "1P_p2_2",
+    "url": "https://users.flatironinstitute.org/~camels/FOF_Subfind/IllustrisTNG/L25n256/1P/1P_p2_2/groups_090.hdf5",
+    "bytes": 16002488,
+    "sha256": "d5597b697f08c60920ae8b4264297ed0956993f3aa3d75909b7e41945238395c",
+    "seconds": 1.2822729579929728
+  }
+]

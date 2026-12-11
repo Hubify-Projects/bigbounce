@@ -13,6 +13,10 @@ In both rows the unweighted mean over the stated active responses has a 30% stan
 
 These are local Fisher sensitivities for the assumed C15 model. The result shows that an average response calibration alone is insufficient to retain the original sensitivity when relative responses are unconstrained. A survey-specific calibration would need to estimate both the coherent and tracer–redshift response directions, with its covariance carried into a reanalysis. Selection-matched separate-universe response simulations with independent seeds, held-out tracers and a covariance validation against mocks would address the limitation directly.
 
+### Fixed-seed simulation control
+
+Matched-seed CAMELS runs show why the response should be calibrated at survey selection and verified across galaxy-formation models. At the $10^{10}\,M_\odot/h$ stellar-mass cut, the narrow-step finite response is 1.847 in IllustrisTNG and 0.955 in SIMBA. Each response also moves substantially with the step width. [Data, replay, and model comparison](camels-abundance-control/README.md)
+
 ### Independent checks and archive corrections
 
 The Grok Bot reviewer reconstructed C15’s matrix using the archived C13 physics primitives and independently inverted the nuisance ladder. With the projection amplitude marginalized, its common-prior widths agreed at 40.22% for 2σ and 10.03% for 3σ. With projection fixed they agreed at 44.27% and 17.81%. The visible reviewer reports matrix agreement within 5.07e−5 relative to the archived environment and machine-level agreement in the algebra derived from the archived matrix. A separate Codex Astra review checked the new tracer derivatives, whitening and coherent-versus-relative precision algebra. On the Pro Mac the new NumPy, SciPy and CAMB replay is CPU-only and finishes in seconds.
