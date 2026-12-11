@@ -34,6 +34,9 @@ const P2_CALIBRATION_FIGURE = "/research/paper-2/response-calibration.png";
 const P2_CAMELS_SOURCE =
   "https://github.com/Hubify-Projects/bigbounce/blob/17181f915bc7a1d36b67b562c664e938a757ab48/project-context/peer-reviews/pre-review-checks/camels-abundance-control/README.md";
 const P2_CAMELS_FIGURE = "/research/paper-2/camels-step-sensitivity.png";
+const P2_SPHEREX_SOURCE =
+  "https://github.com/Hubify-Projects/bigbounce/blob/78ffa897214bcc07a008105e12f9a8b8852b905b/project-context/peer-reviews/pre-review-checks/spherex-dr1-overlap";
+const P2_SPHEREX_FIGURE = "/research/paper-2/spherex-mask-audit.png";
 
 const SOURCE_LABEL = { supabase: "Supabase", convex: "Convex (legacy)", snapshot: "Snapshot" } as const;
 
@@ -52,7 +55,7 @@ export default async function PaperReader({ params }: { params: Params }) {
     ...(w.plain.length > 1 ? ([["understand", "Understand it"]] as [string, string][]) : []),
     ...(w.figures.length ? ([["figures", "Figures"]] as [string, string][]) : []),
     ...(w.slug === "paper-a3m" ? ([["explore", "Explore the numbers"]] as [string, string][]) : []),
-    ...(showCalibration ? ([["calibration", "Calibration"]] as [string, string][]) : []),
+    ...(showCalibration ? ([["calibration", "Calibration"], ["spherex-mask", "SPHEREx pixel audit"]] as [string, string][]) : []),
     ["paper", "Read the paper"],
     ...(w.package.length ? ([["package", "Research package"]] as [string, string][]) : []),
     ["progress", "Live progress"],
@@ -295,6 +298,52 @@ export default async function PaperReader({ params }: { params: Params }) {
               <div className="bb-row" style={{ marginTop: 16 }}>
                 <a className="bb-btn" data-variant="ghost" href={P2_CAMELS_SOURCE}>
                   CAMELS methods, counts and replay
+                </a>
+              </div>
+              <h3 id="spherex-mask" className="bb-h3"
+                  style={{ marginTop: 36, scrollMarginTop: "calc(var(--topbar-h) + 24px)" }}>
+                Which SPHEREx pixels did the fit exclude?
+              </h3>
+              <p className="bb-body">
+                We replayed the masks on 13 SPHEREx DR1 cutouts from one field. Nine of the 257
+                pixels within 2.5 pixels of a target carried exclusion flags. The fitted samples
+                already excluded all nine.
+              </p>
+              <figure className="bb-figure" style={{ marginTop: 20, maxWidth: 730 }}>
+                <a className="bb-plate" href={P2_SPHEREX_FIGURE} target="_blank" rel="noreferrer"
+                   aria-label="Open full-size SPHEREx pixel audit">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={P2_SPHEREX_FIGURE}
+                    alt="Four cutouts show the first target aperture with zero excluded pixels and three affected apertures with four, one, and four excluded pixels."
+                    width={1368}
+                    height={1476}
+                    loading="lazy"
+                  />
+                  <span style={{ display: "block", paddingTop: 8, color: "#154958", fontSize: 14 }}>
+                    Open full-size audit ↗
+                  </span>
+                </a>
+                <figcaption>
+                  Circles mark the diagnostic aperture. The fit used the full cutout and rejected
+                  non-SOURCE flags. The two transient pixels also carried halo flags.
+                </figcaption>
+              </figure>
+              <dl className="bb-dl" aria-label="SPHEREx pixel audit counts" style={{ marginTop: 20 }}>
+                <dt>Apertures with excluded pixels</dt><dd>3 of 13</dd>
+                <dt>Excluded pixels within apertures</dt><dd>9 of 257</dd>
+                <dt>Full-cutout fit pixel counts reproduced</dt><dd>13 of 13</dd>
+              </dl>
+              <p className="bb-body" style={{ marginTop: 16 }}>
+                Calibrated fluxes, galaxy redshifts, and correlated errors across exposures still
+                need independent validation before this archive sample can inform the forecast.
+              </p>
+              <div className="bb-row" style={{ marginTop: 16 }}>
+                <a className="bb-btn" data-variant="ghost" href={`${P2_SPHEREX_SOURCE}/README.md#pixel-mask-audit`}>
+                  Mask audit methods and replay
+                </a>
+                <a className="bb-btn" data-variant="ghost" href={`${P2_SPHEREX_SOURCE}/flag-audit-receipt.json`}>
+                  Pixel counts and FITS checksums
                 </a>
               </div>
             </section>
