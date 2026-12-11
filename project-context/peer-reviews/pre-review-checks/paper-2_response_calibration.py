@@ -20,7 +20,7 @@ def outer(left, middle, right):
     return np.einsum("a,b,c->abc", left, middle, right)
 
 
-def derivatives_by_bin(model, index):
+def derivatives_by_bin(model, index, window_response=False):
     c13 = model.c13
     n_tracers = c13.N_TR
     amplitude = c13.F_NL_BOUNCE
@@ -38,6 +38,8 @@ def derivatives_by_bin(model, index):
     ])
     tracer_density = bias[:, None] * damping
     bias_response = 2 * c13.DELTA_C * (bias[:, None] - c13.P_UNIV) / transfer
+    if window_response:
+        bias_response *= damping
     whitener = [
         np.linalg.solve(np.linalg.cholesky(model.c13_pgg(bias, density, damping, matter, i)), np.eye(n_tracers))
         for i in range(len(k))

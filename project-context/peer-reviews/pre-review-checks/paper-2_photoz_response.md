@@ -66,3 +66,26 @@ matrix entry and the pinned source hashes. A separate Codex reviewer
 verified the four C14 uncertainties by reconstructing them from the
 two matrices and auditing the variant's call path. The four runs took
 29.62 seconds after CAMB imports on a one-thread Pro CPU replay.
+
+## Allowing separate tracer–redshift responses
+
+The [calibration replay](paper-2_photoz_calibration.py) crosses the
+window treatment with freedom among the same 29 active tracer–redshift
+cells. It adds a 30% Gaussian prior on the common mean of the 29
+fractional responses in both variants. The projection amplitude is
+marginalized. The second row additionally applies a 30% prior in each
+orthonormal relative direction.
+
+| Relative responses | Archived derivative | Windowed derivative |
+| --- | ---: | ---: |
+| Fixed | 2.324σ | 0.879σ |
+| 30% relative uncertainty | 2.269σ | 0.867σ |
+| Free | 1.277σ | 0.507σ |
+
+Compressing the cell Fisher matrix to the shared response reproduces
+the corresponding three-parameter C15 matrix for each variant. Raising
+relative uncertainty relaxes a positive-semidefinite precision term.
+The 0.879σ value at fixed relative responses is therefore an upper
+limit for this particular fixed-mean-prior family. The replay found no
+2σ crossing in that family. These results are conditional on the
+prescribed covariance and priors. [Replay receipt](paper-2_photoz_calibration.json)
