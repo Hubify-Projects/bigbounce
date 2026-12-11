@@ -26,3 +26,7 @@ The 2,000 fixed-seed synthetic injections gave a bias of 0.0086 nominal standard
 ![The observed cutout after plane removal, fitted point template, and residual at a fixed public DESI coordinate. The same diagonal noise scale is used in all three panels.](epsf-diagnostic.png)
 
 Run `python3 epsf-fit.py --figure` with Astropy, NumPy, SciPy and Matplotlib after retrieving the exact FITS as `first-cutout.fits`. The [fixed protocol](epsf-test-protocol.md), [fit receipt](epsf-fit-receipt.json), and [IRSA ePSF guide](https://caltech-ipac.github.io/irsa-tutorials/spherex-psf/) record the assumptions. The [next pilot design](photoz-pilot.md) defines a held-back test on public data.
+
+## Repeat-exposure follow-up
+
+The [wavelength-matched repeat screen](repeat/README.md) compares six fixed pairs after evaluating the local WCS at each galaxy. All six differences were within 1.61 diagonal-noise errors. The three galaxies share the same four exposures, which makes this a single-field engineering check.
