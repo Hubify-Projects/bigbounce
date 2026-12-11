@@ -46,6 +46,10 @@ def cutout_inputs(path, spec):
         flags = hdus["FLAGS"].data.astype(np.int64)
         sky = SkyCoord(*spec["position_deg"], unit="deg", frame="icrs")
         x0, y0 = map(float, WCS(hdu.header, fobj=hdus).celestial.world_to_pixel(sky))
+        if not (0 <= x0 < image.shape[1] and 0 <= y0 < image.shape[0]):
+            raise ValueError(f"Pinned position is outside the cutout: {path.name}")
+        if "detector" in spec and hdu.header.get("DETECTOR") != spec["detector"]:
+            raise ValueError(f"Unexpected detector in FITS: {path.name}")
         lib = hdus["EPSF"]
         parent_x, parent_y = 1 + x0 - hdu.header["CRPIX1A"], 1 + y0 - hdu.header["CRPIX2A"]
         zone = lib.data[np.argmin((lib.data["XCENTER"] - parent_x)**2 +

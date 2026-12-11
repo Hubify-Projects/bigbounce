@@ -36,3 +36,34 @@ positions. Use broadband neighbor flux to rank positions and compare the
 predicted ranking with measured blank flux before using it in a held-out
 redshift test. No archival jobs, new pixel downloads, or held-out labels
 were needed for this replay.
+
+## Six-detector extension
+
+The [preregistered extension](detector-protocol.md) froze one mid-band DR1
+exposure per detector for the first bright development galaxy. The six
+cutouts belong to four distinct pointings. Coordinate and detector-header
+checks passed. The six public downloads totaled 23,800,320 bytes in 9.75
+seconds on the Pro. The analysis used local CPU only.
+
+| Tested offset | Constant background passed | Plane background passed |
+| ---: | ---: | ---: |
+| 2.0 pixels | 28 / 48 | 28 / 48 |
+| 2.5 pixels | 48 / 48 | 48 / 48 |
+| 3.0 pixels | 42 / 48 | 41 / 48 |
+
+At 2 pixels detector 5 failed all eight directions with either background.
+Its largest planar bias was 0.514 nominal fit errors. At 3 pixels the losses
+were concentrated in detector 5, with some also in detectors 1 and 6.
+Only 2.5 pixels passed every sampled case across the two backgrounds in
+this extension. The detector-1 result at 2 pixels fails to transfer to the
+other detectors. The position-level contamination check remains open.
+
+![Directional pass counts out of eight per detector and offset. Both backgrounds passed every test at 2.5 pixels. Detector 5 passed no directions at 2 pixels.](six-detector-response.png)
+
+The [frozen list](detector-plan.json) pins the six selected publisher
+identifiers. The [download manifest](detector-downloads.json) gives URLs and
+hashes. The [response receipt](detector-response.json) includes each signed
+transfer and the direct-injection agreement. Use `python detector_pilot.py
+fetch DIRECTORY` to reacquire the exact six files into an empty directory
+and `python detector_pilot.py score DIRECTORY` to replay their measurements.
+The 24-target validation field stays sealed.

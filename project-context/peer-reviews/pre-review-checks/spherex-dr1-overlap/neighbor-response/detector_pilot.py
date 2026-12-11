@@ -104,6 +104,9 @@ def main():
             output = list(pool.map(lambda row: obtain(row, args.path), selection))
     else:
         receipt = json.loads((ROOT / "detector-downloads.json").read_text())
+        selection = json.loads((ROOT / "detector-plan.json").read_text())
+        if [{key: row[key] for key in pin} for row, pin in zip(receipt, selection, strict=True)] != selection:
+            raise ValueError("Download receipt differs from frozen detector plan")
         if sorted(row["detector"] for row in receipt) != list(range(1, 7)):
             raise ValueError("Expected exactly one pinned cutout per detector")
         output = []
