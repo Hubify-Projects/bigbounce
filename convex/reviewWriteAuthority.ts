@@ -23,6 +23,30 @@ export const read = internalQuery({
   },
 });
 
+export const snapshot = internalQuery({
+  args: { expectedEpoch: v.number() },
+  handler: async (ctx, { expectedEpoch }) => {
+    const fence = await readFence(ctx);
+    if (!fence || fence.state !== "fenced" || fence.epoch !== expectedEpoch) {
+      throw new Error("The requested BigBounce review fence is not closed");
+    }
+    const [reviews, waves, events, papers] = await Promise.all([
+      ctx.db.query("papers_externalReviews").collect(),
+      ctx.db.query("readinessMetrics").collect(),
+      ctx.db.query("rigorEvents").collect(),
+      ctx.db.query("papers").collect(),
+    ]);
+    return {
+      schema: "bigbounce/review-cutover/v1",
+      fence: { state: fence.state, epoch: fence.epoch },
+      reviews,
+      waves,
+      events,
+      caps: papers.map(({ _id, slug, readinessCap }) => ({ _id, slug, readinessCap })),
+    };
+  },
+});
+
 export const bootstrap = internalMutation({
   args: {},
   handler: async (ctx) => {

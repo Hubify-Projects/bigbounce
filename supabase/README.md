@@ -283,8 +283,9 @@ exact transition is safe. A stale epoch cannot change the current state.
 
 The environment flag `BIGBOUNCE_REVIEW_WRITE_AUTHORITY` remains a separate
 stop control. Unset or `convex` permits a write only when the transactional
-fence is also open. Other flag values deny writes. Paper metadata updates
-without a cap remain available.
+fence is also open. Other flag values deny writes. Metadata updates on
+existing papers without a cap remain available. New paper registrations
+read the fence within their transaction to keep snapshot membership stable.
 
 During an approved operator window, stop legacy automation and confirm the
 transactional fence on the named serving deployment. Reconcile the frozen
@@ -303,6 +304,40 @@ The disposable verdict test holds an in-flight write through PostgREST,
 checks that disabling waits, then confirms that subsequent writes fail.
 The fence epoch guards against stale operations. It does not attest to cross-provider
 reconciliation or authorize a production transition.
+
+#### Verify the closed review scope
+
+Keep the Supabase authority on `convex` and use the named Convex serving
+deployment. After closing the initialized Convex fence, read its returned
+epoch. Call `reviewWriteAuthority:snapshot` with that epoch using the
+authorized Convex CLI. It reads reviews, readiness waves, rigor events and
+paper caps in one transaction and rejects an open or different epoch.
+Suspend administrative imports and Supabase paper registration through
+the parity check and authority transition. Those operations use separate
+permissions from the application writer fences.
+Write the JSON under the owner-only `~/Code/.bigbounce-private` directory
+using `umask 077`. The snapshot includes private review contents.
+
+Run `tools/verify_review_cutover.sql` as one SELECT against the independently
+verified linked BigBounce Supabase project, using
+`supabase --agent=no db query --linked --output json --file <path>`.
+Save that JSON alongside the Convex snapshot. The SQL encodes the exact
+PostgreSQL float bytes, including review creation clocks. Normal JSON numeric
+output from the management API can round these clocks during serialization.
+
+Run `python3 -B tools/verify_review_cutover.py <convex.json> <supabase.json>
+--expected-epoch <closed epoch>` from the repository root. An equal receipt
+requires the same identities, mirrored fields, application clocks and paper
+caps, with no duplicate review clocks or entity keys. The receipt contains
+counts, field names and snapshot digests. It returns exit status 1 for
+differences and 2 for an invalid snapshot or fence state. Re-read the live
+fence and both backend authorities before any transition.
+
+For a non-fenced diagnostic, use `--preflight` with a manually assembled
+Convex object with schema `bigbounce/review-cutover-preflight/v1` and
+`reviews`, `waves`, `events`, and `caps` arrays from named-deployment table
+reads. This marks the receipt as a preflight. Run the fenced procedure again
+before using parity to authorize the transition.
 
 ### Staged wave adjudication and history import
 
