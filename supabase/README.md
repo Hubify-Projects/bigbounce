@@ -211,6 +211,7 @@ stop time between its registered start and the observation. A missing pod with
 unresolved lifecycle state makes the observation unavailable. A pod that
 reappears is evaluated using its current provider state.
 `--apply` explicitly publishes through the service-only
-`record_compute_observation` RPC. Older and exact-time writes cannot replace the
+`record_compute_observation` RPC. The service role has no direct table write
+grant. Older and exact-time writes cannot replace the
 current observation. The preview has no database write. Review the roster and
 verify a named account before enabling a publisher.

@@ -11,7 +11,6 @@ create table public.compute_observation (
 alter table public.compute_observation enable row level security;
 revoke all on public.compute_observation from public, anon, authenticated, service_role;
 grant select (observed_at, running_pods, hourly_cost_usd) on public.compute_observation to anon;
-grant select, insert, update on public.compute_observation to service_role;
 
 create policy public_recent_observation on public.compute_observation
   for select to anon
@@ -21,7 +20,7 @@ create function public.record_compute_observation(
   p_observed_at timestamptz,
   p_running_pods integer,
   p_hourly_cost_usd numeric
-) returns boolean language plpgsql security invoker set search_path = '' as $$
+) returns boolean language plpgsql security definer set search_path = '' as $$
 begin
   if p_observed_at is null or
      p_observed_at not between statement_timestamp() - interval '15 minutes' and statement_timestamp() then
