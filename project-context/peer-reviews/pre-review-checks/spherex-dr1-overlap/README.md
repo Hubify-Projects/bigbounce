@@ -70,3 +70,10 @@ passed the nominal flag screen and differed by 0.147 diagonal errors. The
 other pair contains a flagged transient and halo. The [official extraction
 replay](official-spectrophotometry/README.md) includes the spectral table,
 absolute units, exact archive join and scope of the result.
+
+### Fresh-field extraction
+
+The [fresh-field pilot](fresh-field/README.md) freezes two new development
+fields and one sealed field before retrieving DESI redshift values. It records
+72 targets with footprint coverage in every detector and two official
+multi-object extraction submissions covering four development targets.

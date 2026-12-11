@@ -1,0 +1,7 @@
+SELECT TOP 5001 z.targetid,p.ra,p.dec,p.flux_r,p.flux_ivar_g,p.flux_ivar_r,p.flux_ivar_z
+FROM desi_dr1.ztile z JOIN desi_dr1.photometry p ON z.targetid=p.targetid
+WHERE z.tileid=20123 AND z.survey='main' AND z.program='bright'
+AND 't'=z.zcat_primary AND z.zwarn=0 AND z.spectype='GALAXY'
+AND p.flux_r>=13.1825674 AND p.flux_ivar_g>0 AND p.flux_ivar_r>0 AND p.flux_ivar_z>0
+AND p.ra BETWEEN 208.768 AND 209.768 AND p.dec BETWEEN 10.129000000000001 AND 11.029
+ORDER BY z.targetid

@@ -1,0 +1,44 @@
+# Fresh-field SPHEREx extraction pilot
+
+The [fixed protocol](protocol.md) defines a geometry- and brightness-selected
+DESI DR1 sample with two development fields and one sealed field. The target
+queries project coordinates, photometry and identifiers. The eligibility
+criteria use the DESI galaxy classification and quality flag. The queries
+do not retrieve spectroscopic redshift values.
+
+| DESI bright tile | Role | Catalog eligible | Six-detector footprints | Submitted to extraction |
+| --- | --- | ---: | ---: | ---: |
+| 20714 | Development | 89 | 24 of 24 | 2 |
+| 24634 | Development | 137 | 24 of 24 | 2 |
+| 20123 | Sealed | 161 | 24 of 24 | 0 |
+
+The eligibility lists are disjoint by DESI TARGETID. The 72 screened targets
+all have footprint metadata in all six SPHEREx wide detectors. Footprint
+coverage by itself gives no usable-flux count or constraint on redshift.
+
+The [receipt](frozen-fields.json) records each query payload size and
+SHA-256, the target selection order, and the detector footprint counts.
+The six ADQL files reproduce the exact queries. The spectrum submission
+tables and sealed roster are pinned in [roster-sha256.txt](roster-sha256.txt).
+[Original CSV checksums](submitted-crlf-sha256.txt) cover the CRLF files used
+for the initial freeze and submission. The checked-in CSVs use LF with the
+same columns and values.
+
+Run `python freeze_fields.py` with Astropy in an isolated copy to replay
+selection and archive checks. At the initial run, the rounded wall time was
+40.5 s and the public archive transferred 35,062,549 bytes of metadata.
+The NOIRLab service declined the initial ADQL spatial function. The recorded
+queries use enclosing boxes and Astropy's great-circle filter, preserving
+both angular selection radii. Source archives can change their payloads.
+
+Two official point-source multi-object jobs were submitted on December 11,
+2026, at 19:29:41 and 19:30:04 UTC, in the order shown in the table. Both
+request all six detectors with no time restrictions and the deep-field
+collection disabled. Only the four frozen development positions were sent
+for extraction. This receipt records submissions. Extraction results and
+eligibility under the spectral mask are tracked separately.
+
+Sources are the [DESI DR1 database](https://data.desi.lbl.gov/doc/access/database/),
+[NOIRLab TAP service](https://datalab.noirlab.edu/data/desi),
+[IRSA data access](https://irsa.ipac.caltech.edu/spherex-archive-documentation/spherex-data-access/)
+and [IRSA spectrophotometry tool guide](https://irsa.ipac.caltech.edu/onlinehelp/spherex/spherex/sp.html).
