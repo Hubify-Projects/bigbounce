@@ -1,0 +1,92 @@
+[
+  {
+    "factor": 0.8,
+    "maps": [
+      {
+        "clock": -6.5,
+        "exact_seed_basis": [
+          839.5748325296412,
+          433.84110198796924,
+          28.816276360601343,
+          31.966874524599348
+        ],
+        "maximum_seed_replacement_shift": 0.00041146269340522064,
+        "truncated_seed_roots": [
+          2.0910125997338094
+        ],
+        "exact_seed_roots": [
+          2.091013753916712
+        ],
+        "held_out_phase": 1.88,
+        "held_out_predicted_shift": 0.0003157653924639029,
+        "held_out_direct_shift": 0.0003157644197031573
+      },
+      {
+        "clock": -8.0,
+        "exact_seed_basis": [
+          839.5779743471396,
+          433.8471381815215,
+          28.806665189441812,
+          31.964841775502006
+        ],
+        "maximum_seed_replacement_shift": 0.000029706299083633104,
+        "truncated_seed_roots": [
+          2.0910240443332633
+        ],
+        "exact_seed_roots": [
+          2.0910239732183244
+        ],
+        "held_out_phase": 1.88,
+        "held_out_predicted_shift": -0.000016698452588774626,
+        "held_out_direct_shift": -0.000016685364968793692
+      }
+    ],
+    "truncated_seed_between_start_gap": 0.004208302173875217,
+    "exact_seed_between_start_gap": 0.003802777887228882
+  },
+  {
+    "factor": 0.82,
+    "maps": [
+      {
+        "clock": -6.5,
+        "exact_seed_basis": [
+          -319.5444506993775,
+          933.6484637388018,
+          -1003.2502609771606,
+          291.42916081652794
+        ],
+        "maximum_seed_replacement_shift": 0.0014038820653390848,
+        "truncated_seed_roots": [
+          1.1481460951339055
+        ],
+        "exact_seed_roots": [
+          1.1481475898069717
+        ],
+        "held_out_phase": 1.35,
+        "held_out_predicted_shift": -0.000261365419248177,
+        "held_out_direct_shift": -0.00026136662586395687
+      },
+      {
+        "clock": -8.0,
+        "exact_seed_basis": [
+          -319.5417402510918,
+          933.6571909113345,
+          -1003.2583083395484,
+          291.42623169495965
+        ],
+        "maximum_seed_replacement_shift": 0.000047768300693901806,
+        "truncated_seed_roots": [
+          1.1481580698475662
+        ],
+        "exact_seed_roots": [
+          1.1481581491759456
+        ],
+        "held_out_phase": 1.35,
+        "held_out_predicted_shift": -0.00001808181904813377,
+        "held_out_direct_shift": -0.000018125120931244965
+      }
+    ],
+    "truncated_seed_between_start_gap": 0.004724924283651021,
+    "exact_seed_between_start_gap": 0.0039815965675616665
+  }
+]

@@ -1,0 +1,106 @@
+[
+  {
+    "factor": 0.8,
+    "maps": [
+      {
+        "clock": -6.5,
+        "basis": [
+          839.5751469434427,
+          433.84076892929363,
+          28.816512264208086,
+          31.966628808395633
+        ],
+        "peak": 876.0756863541543,
+        "roots": [
+          2.0910125997338094
+        ],
+        "earlier_scalar_roots": [
+          1.0112931348865386
+        ],
+        "repeated_root_margin": 0.03221334225540574,
+        "held_out_phase": 1.88,
+        "held_out_rtol": 3E-10,
+        "held_out_direct": 34.284613994489966,
+        "held_out_fit": 34.284610499939724,
+        "held_out_abs_error": 0.0000034945502420669072
+      },
+      {
+        "clock": -8.0,
+        "basis": [
+          839.5779492169087,
+          433.84715575633163,
+          28.80663896318393,
+          31.964850103492164
+        ],
+        "peak": 876.0791271612715,
+        "roots": [
+          2.0910240443332633
+        ],
+        "earlier_scalar_roots": [
+          1.0449777040263193,
+          1.8245304910332383,
+          2.306673538703766
+        ],
+        "repeated_root_margin": 0.03221192769379938,
+        "held_out_phase": 1.88,
+        "held_out_rtol": 3E-10,
+        "held_out_direct": 34.28629431911045,
+        "held_out_fit": 34.28628368462778,
+        "held_out_abs_error": 0.000010634482670468515
+      }
+    ],
+    "maximum_between_start_change": 0.004208302173875217,
+    "earlier_scalar_maximum_between_start_change": 331.9136836296187
+  },
+  {
+    "factor": 0.82,
+    "maps": [
+      {
+        "clock": -6.5,
+        "basis": [
+          -319.54305338315436,
+          933.6486348187801,
+          -1003.2492691095282,
+          291.42919512968615
+        ],
+        "peak": 900.8130237492455,
+        "roots": [
+          1.1481460951339055
+        ],
+        "earlier_scalar_roots": [
+          0.03620182133333927
+        ],
+        "repeated_root_margin": 0.031046852523916292,
+        "held_out_phase": 1.35,
+        "held_out_rtol": 3E-9,
+        "held_out_direct": 101.87347742278628,
+        "held_out_fit": 101.87347741275013,
+        "held_out_abs_error": 1.0036146136371826E-8
+      },
+      {
+        "clock": -8.0,
+        "basis": [
+          -319.5416955751122,
+          933.6572117813799,
+          -1003.2582733275209,
+          291.42624174500696
+        ],
+        "peak": 900.817718229901,
+        "roots": [
+          1.1481580698475662
+        ],
+        "earlier_scalar_roots": [
+          0.029192348218891162
+        ],
+        "repeated_root_margin": 0.031046095784020022,
+        "held_out_phase": 1.35,
+        "held_out_rtol": 3E-9,
+        "held_out_direct": 101.86927222188052,
+        "held_out_fit": 101.86927220425295,
+        "held_out_abs_error": 1.762757051437802E-8
+      }
+    ],
+    "maximum_between_start_change": 0.004724924283651021,
+    "earlier_scalar_maximum_between_start_change": 205.61493330383954
+  }
+]
