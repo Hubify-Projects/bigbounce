@@ -28,6 +28,10 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   };
 }
 
+const P2_CALIBRATION_SOURCE =
+  "https://github.com/Hubify-Projects/bigbounce/blob/398923bfea8f1a472851dde0db3817b73774b3a0/project-context/peer-reviews/pre-review-checks/paper-2_response_calibration";
+const P2_CALIBRATION_FIGURE = "/research/paper-2/response-calibration.png";
+
 const SOURCE_LABEL = { supabase: "Supabase", convex: "Convex (legacy)", snapshot: "Snapshot" } as const;
 
 export default async function PaperReader({ params }: { params: Params }) {
@@ -38,11 +42,14 @@ export default async function PaperReader({ params }: { params: Params }) {
   const parent = w.foldedInto ? getWork(w.foldedInto) : undefined;
   const isMain = w.role !== "retired" && w.role !== "folded";
 
+  const showCalibration = w.slug === "paper-2";
+
   const toc: [string, string][] = [
     ["overview", "Overview"],
     ...(w.plain.length > 1 ? ([["understand", "Understand it"]] as [string, string][]) : []),
     ...(w.figures.length ? ([["figures", "Figures"]] as [string, string][]) : []),
     ...(w.slug === "paper-a3m" ? ([["explore", "Explore the numbers"]] as [string, string][]) : []),
+    ...(showCalibration ? ([["calibration", "Calibration"]] as [string, string][]) : []),
     ["paper", "Read the paper"],
     ...(w.package.length ? ([["package", "Research package"]] as [string, string][]) : []),
     ["progress", "Live progress"],
@@ -195,6 +202,49 @@ export default async function PaperReader({ params }: { params: Params }) {
                 <div style={{ marginTop: 24 }}>
                   <FnlExplorer />
                 </div>
+              </div>
+            </section>
+          )}
+
+          {showCalibration && (
+            <section id="calibration" aria-labelledby="calibration-heading">
+              <h2 id="calibration-heading" className="bb-h3" style={{ display: "block", marginBottom: 8 }}>
+                How galaxy calibration changes the signal
+              </h2>
+              <p className="bb-body">
+                In the Paper 2 Gaussian model, sensitivity falls from 2.32σ to 1.28σ when 29
+                tracer–redshift responses vary freely while the mean has 30% assumed uncertainty. The
+                calculation assumes a transmitted amplitude of −35/16.
+              </p>
+              <figure className="bb-figure" style={{ marginTop: 20 }}>
+                <a className="bb-plate" href={P2_CALIBRATION_FIGURE} target="_blank" rel="noreferrer"
+                   aria-label="Open full-size calibration chart">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={P2_CALIBRATION_FIGURE}
+                    alt="Two model curves drop below two sigma as uncertainty in relative calibration grows."
+                    width={1360}
+                    height={765}
+                    loading="lazy"
+                  />
+                </a>
+                <figcaption>
+                  Dashed for five tracer responses, solid for 29 tracer–redshift responses.
+                  Both curves marginalize the modeled relativistic projection.
+                </figcaption>
+              </figure>
+              <dl className="bb-dl" aria-label="Sensitivity for 29 active responses" style={{ marginTop: 20 }}>
+                <dt>Relative responses fixed</dt><dd>2.324σ</dd>
+                <dt>30% relative uncertainty</dt><dd>2.269σ</dd>
+                <dt>Relative responses free</dt><dd>1.277σ</dd>
+              </dl>
+              <div className="bb-row" style={{ marginTop: 16 }}>
+                <a className="bb-btn" data-variant="ghost" href={`${P2_CALIBRATION_SOURCE}.md`}>
+                  Methods and independent checks
+                </a>
+                <a className="bb-btn" data-variant="ghost" href={`${P2_CALIBRATION_SOURCE}.json`}>
+                  Figure data
+                </a>
               </div>
             </section>
           )}
