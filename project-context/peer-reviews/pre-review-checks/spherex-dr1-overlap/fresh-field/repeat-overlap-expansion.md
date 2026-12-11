@@ -59,3 +59,17 @@ witness and range-reader checks with a cap of 90 parent exposures. The
 [second-stage plan](repeat-overlap-expansion-stage2-plan.json) was frozen
 before evaluating these wavelengths. Use `--stage 2` for this plan and its
 corresponding receipt.
+
+## Second expansion result
+
+All 73 requested positions were inside their detector images. The ranges
+transferred 23,656,320 bytes versus 4,777,545,600 bytes for the full files.
+Neither detector had a pair above the 70% minimum overlap. Independent
+calculation found maxima of 54.4% for D3 and 55.7% for D6 after applying
+the same time separation requirement. Adding this target did not fill
+either remaining field–detector cell. The result applies to this target and
+its available exposures. It does not exclude suitable pairs elsewhere in
+the field.
+
+The [stage-two receipt](repeat-overlap-expansion-stage2-results.json)
+reproduces without network access using `verify` and `--stage 2`.
