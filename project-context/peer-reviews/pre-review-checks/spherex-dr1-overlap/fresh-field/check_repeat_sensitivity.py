@@ -1,4 +1,4 @@
-"""Descriptive leave-one-target-out diagnostics on archived repeat residuals."""
+"""Descriptive composition and target sensitivity of archived repeat residuals."""
 
 from collections import Counter
 import hashlib
@@ -47,11 +47,44 @@ def analyze(archive, minimum_overlap, archive_key):
     }
 
 
+def compare_overlap(archive, stratify_by_target):
+    strata = {}
+    for target in archive["targets"]:
+        for row in target["pairs"]:
+            if row["standardized_later_minus_earlier"] is None:
+                continue
+            detector = str(row["detector"])
+            key = f"{target['targetid']}/{detector}" if stratify_by_target else detector
+            by_overlap = strata.setdefault(key, {"tight": [], "loose": []})
+            by_overlap["tight" if row["overlap"] >= 0.90 else "loose"].append(row)
+
+    results = {
+        key: {sample: summarize(rows) if rows else {"pairs": 0} for sample, rows in groups.items()}
+        for key, groups in sorted(strata.items())
+    }
+    common = [groups for groups in results.values() if all(group["pairs"] for group in groups.values())]
+    common_total = sum(group["pairs"] for groups in common for group in groups.values())
+    matched = {}
+    for sample in ("tight", "loose"):
+        weighted_variance = sum(
+            (groups["tight"]["pairs"] + groups["loose"]["pairs"]) * groups[sample]["rms"] ** 2
+            for groups in common
+        )
+        matched[sample] = {
+            "pooled": summarize([row for groups in strata.values() for row in groups[sample]]),
+            "pairs_on_common_support": sum(groups[sample]["pairs"] for groups in common),
+            "standardized_rms": sqrt(weighted_variance / common_total) if common_total else None,
+        }
+    return {"strata": results, "strata_on_common_support": len(common), **matched}
+
+
 raw = Path(__file__).with_name("repeat-results.json").read_bytes()
 archive = json.loads(raw)
 result = {
     "archive_sha256": hashlib.sha256(raw).hexdigest(),
     "nominal": analyze(archive, 0, "nominal"),
     "tight_geometry": analyze(archive, 0.90, "tight_geometry"),
+    "matched_by_detector": compare_overlap(archive, stratify_by_target=False),
+    "matched_by_target_and_detector": compare_overlap(archive, stratify_by_target=True),
 }
 print(json.dumps(result, indent=2))

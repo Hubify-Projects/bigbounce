@@ -134,3 +134,28 @@ targets. Correlation through shared pointings and calibration can persist
 after removing directly repeated exposure IDs. Run
 `python check_repeat_sensitivity.py` to reproduce the diagnostics from
 the archived repeat results. No new spectra or redshift values were used.
+
+### Detector coverage of the overlap comparison
+
+Among the mask-passing pairs, the pooled scatter is 0.969 for at least 90%
+overlap (38 pairs) and 1.134 for below 90% overlap (30 pairs). Detectors 1,
+2 and 4 contribute only to the higher-overlap group. Detector 3 contributes
+only to the lower-overlap group. Only detectors 5 and 6 have pairs on
+both sides of the threshold.
+
+| Comparison | Pairs at or above 90% | Pairs below 90% | RMS at or above 90% | RMS below 90% |
+| --- | ---: | ---: | ---: | ---: |
+| All pairs, pooled | 38 | 30 | 0.969 | 1.134 |
+| Common detectors, standardized | 10 | 16 | 0.816 | 0.803 |
+| Common target × detector strata, standardized | 4 | 5 | 0.739 | 0.838 |
+
+For each standardized comparison, both groups use the same stratum weights,
+proportional to the combined sample size in each stratum containing both
+groups. The RMS is the square root of the weighted mean squared residual.
+The pooled contrast changes direction under detector standardization.
+The target-by-detector comparison includes only nine pairs and has a
+different target mix. The pilot supports designing the next measurement
+with both overlap ranges represented in each detector and development
+field. It cannot establish a detector-independent effect of overlap on the
+reported flux errors. These checks use the same `check_repeat_sensitivity.py`
+replay and leave the sealed sample untouched.
