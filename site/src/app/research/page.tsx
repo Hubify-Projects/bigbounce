@@ -24,6 +24,7 @@ import { cubicPreparationEvidence } from "./cubic-preparation-evidence";
 import { cubicBoundaryEvidence } from "./cubic-boundary-evidence";
 import { cubicIncomingEvidence } from "./cubic-incoming-evidence";
 import { cubicEndpointEvidence } from "./cubic-endpoint-evidence";
+import { bridgeScaleEvidence } from "./bridge-scale-evidence";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Band, PageHeader, EvidenceChip, RowList } from "@/components/primitives";
@@ -125,6 +126,13 @@ export default async function ResearchPage() {
             </div>
             {track.slug === "track-a" && (
               <div className={dhostStyles.exhibits}>
+                <ResearchEvidence evidence={bridgeScaleEvidence} heading="h4">
+                  <a href={bridgeScaleEvidence.figure.src} aria-label="Open the full-size bridge scale figure">
+                    <Image {...bridgeScaleEvidence.figure} alt={bridgeScaleEvidence.figure.alt} unoptimized loading="lazy"
+                      style={{ display: "block", width: "100%", height: "auto" }} />
+                    <span>Open full-size figure</span>
+                  </a>
+                </ResearchEvidence>
                 <ResearchEvidence evidence={cubicEndpointEvidence} heading="h4">
                   <a href={cubicEndpointEvidence.figure.src} aria-label="Open the full-size endpoint matching figure">
                     <Image {...cubicEndpointEvidence.figure} alt={cubicEndpointEvidence.figure.alt} unoptimized loading="lazy"
