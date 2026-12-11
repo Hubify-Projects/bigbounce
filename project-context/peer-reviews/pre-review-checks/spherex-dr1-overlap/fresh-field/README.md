@@ -185,9 +185,9 @@ or apply quality flags to the witnesses.
 
 The frozen geometry-first plan already represented both ranges in eight of
 these nine strata before the mask. Only two strata retained both ranges
-after masking. Across targets, every detector has a geometric witness,
-while the four-target sample leaves no detector represented in both
-development fields. A crossed field-by-detector design therefore needs
+after masking. Across targets, every detector has a geometric witness.
+Only detector 4 has a witness in both development fields. A crossed
+field-by-detector design therefore needs
 additional development coverage. Reserve multiple planned observations
 per overlap range and retain quality-rejected pairs as failed measurements.
 The witnesses are local to each target and detector. They do not establish
