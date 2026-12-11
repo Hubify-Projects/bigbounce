@@ -3,7 +3,6 @@
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
-from itertools import combinations
 import json
 from pathlib import Path
 import sys
@@ -60,7 +59,7 @@ def freeze(footprint_dir):
             "jobs": sorted(jobs, key=lambda job: (job["tile"], job["detector"], job["publisher_did"]))}
 
 
-def screen(plan, cache):
+def screen(plan, cache, offline=False):
     cache.mkdir(exist_ok=True, parents=True)
 
     def get(job):
@@ -68,6 +67,8 @@ def screen(plan, cache):
         path = cache / f"{identity}.json"
         if path.exists():
             return json.loads(path.read_text())
+        if offline:
+            return {"failed": job, "error": "Archived header receipt unavailable"}
         fields = {key: value for key, value in job.items() if key != "url"}
         try:
             result = lookup_many(job["url"], [fields])
@@ -78,8 +79,22 @@ def screen(plan, cache):
 
     with ThreadPoolExecutor(max_workers=5) as workers:
         results = list(workers.map(get, plan["jobs"]))
+    return summarize(plan, results)
+
+
+def summarize(plan, results):
     failed = [row for row in results if "failed" in row]
     successes = [row for row in results if "failed" not in row]
+    recorded_jobs = [entry["failed"] for entry in failed]
+    for record in successes:
+        for point in record["positions"]:
+            recorded_jobs.append({key: point[key] for key in (
+                "tile", "targetid", "detector", "position_deg", "publisher_did",
+            )} | {"url": record["url"]})
+    recorded = sorted(json.dumps(row, sort_keys=True) for row in recorded_jobs)
+    expected = sorted(json.dumps(row, sort_keys=True) for row in plan["jobs"])
+    if recorded != expected:
+        raise ValueError("Archived positions do not match the frozen plan")
     summaries = []
     for target in plan["targets"]:
         data = []
@@ -90,10 +105,17 @@ def screen(plan, cache):
             data.append(("dr1", "false", point["detector"], record["midpoint_mjd"],
                          point["wavelength_um"], point["bandwidth_um"], point["publisher_did"]))
         table = Table(rows=data, names=("data_collection", "deep_flg", "det_id", "mjd", "lambda",
-                                       "lambda_width", "obs_publisher_did"), dtype=("U3", "U5", "i4", "f8", "f8", "U100"))
+                                       "lambda_width", "obs_publisher_did"),
+                      dtype=("U3", "U5", "i4", "f8", "f8", "f8", "U100"))
         detectors = overlap_coverage(candidate_pairs(table), [])
-        summaries.append({**target, "inside_rows": len(data),
-                          "by_detector": {str(number): detectors[str(number)] for number in target["detectors"]}})
+        summaries.append({
+            **target, "inside_rows": len(data),
+            "by_detector": {
+                str(number): {key: value for key, value in detectors[str(number)].items()
+                              if not key.startswith("frozen_")}
+                for number in target["detectors"]
+            },
+        })
     return {"requested": len(plan["jobs"]), "received": len(successes), "failed": failed,
             "payload_bytes_on_success": sum(row["payload_bytes"] for row in successes),
             "full_bytes_on_success": sum(row["full_bytes"] for row in successes),
@@ -102,8 +124,16 @@ def screen(plan, cache):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("freeze", "screen"))
+    parser.add_argument("action", choices=("freeze", "screen", "replay", "verify"))
     parser.add_argument("directory", type=Path)
     args = parser.parse_args()
-    result = freeze(args.directory) if args.action == "freeze" else screen(json.loads(PLAN.read_text()), args.directory)
+    if args.action == "freeze":
+        result = freeze(args.directory)
+    elif args.action == "verify":
+        saved = json.loads(args.directory.read_text())
+        result = summarize(json.loads(PLAN.read_text()), saved["sources"] + saved["failed"])
+        if json.loads(canonical(result)) != saved:
+            raise ValueError("Archived geometry or transfer counts changed")
+    else:
+        result = screen(json.loads(PLAN.read_text()), args.directory, offline=args.action == "replay")
     print(canonical(result), end="")

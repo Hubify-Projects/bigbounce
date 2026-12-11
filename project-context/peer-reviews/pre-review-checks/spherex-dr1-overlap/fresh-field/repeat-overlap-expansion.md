@@ -25,3 +25,27 @@ sample and do not estimate redshift accuracy.
 
 Reproduce the plan with `python expand_overlap_metadata.py freeze PATH_TO_FOOTPRINTS`.
 Use the committed plan with `python expand_overlap_metadata.py screen PATH_TO_CACHE`.
+
+## First expansion result
+
+The [frozen plan](repeat-overlap-expansion-plan.json) requested 178
+target–exposure positions. All were inside their parent detector images.
+The range reads transferred 57,332,160 bytes. Fetching those same files in
+full would have transferred 11,636,314,560 bytes.
+
+| Tile | Detector | Pairs at 90% or higher | Pairs at 70% to below 90% | Disjoint witness |
+| --- | --- | ---: | ---: | --- |
+| 20714 | D2 | 2 | 13 | Yes |
+| 20714 | D3 | 0 | 13 | No |
+| 20714 | D5 | 2 | 13 | Yes |
+| 20714 | D6 | 0 | 13 | No |
+| 24634 | D1 | 4 | 8 | Yes |
+
+The two new targets restore geometric coverage in three of the five
+previously missing field–detector cells. D3 and D6 in tile 20714 still need
+coverage. An independent computation checked all receipt identities, byte
+counts, overlap ranges and witnesses. The positions have no accompanying
+flux-quality validation.
+
+Verify the [archived result](repeat-overlap-expansion-results.json) without
+network access with `python expand_overlap_metadata.py verify repeat-overlap-expansion-results.json`.
