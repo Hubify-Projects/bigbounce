@@ -19,7 +19,7 @@ Sources: [DESI DR1 file access](https://data.desi.lbl.gov/doc/access/) · [SPHER
 
 Using the archived cutout, the planar-background fit at the fixed DESI position gives a point-template coefficient of 0.10383 ± 0.03926 in summed native-pixel surface-brightness units. The quoted uncertainty assumes diagonal pixel noise. The residual χ² is 184.60 for 137 degrees of freedom. The constant-background estimate is 0.10608, and the four fixed ±0.25-pixel perturbations span 0.07861–0.12028.
 
-Excluding all SOURCE-flagged pixels removes 43 pixels. The diagonal uncertainty increases from 0.03926 to 7.03461. The retained weight information for the coefficient is only 0.0031% of the original, even though the fit remains full rank. This tests mask sensitivity rather than identifying which source contributed the modeled light.
+The cutout contains 98 unflagged pixels, 43 with only the SOURCE bit and 3 with only the OUTLIER bit. The fit inspects all 144 pixels and excludes the three outliers. Excluding all SOURCE-flagged pixels removes 43 additional pixels. The diagonal uncertainty increases from 0.03926 to 7.03461. The retained weight information for the coefficient is only 0.0031% of the original, even though the fit remains full rank. This tests mask sensitivity rather than identifying which source contributed the modeled light.
 
 The 2,000 fixed-seed synthetic injections gave a bias of 0.0086 nominal standard deviations and 69.85% empirical one-sigma coverage. Injecting into the actual cutout recovered the applied increment to numerical precision. These checks validate the linear fit under the assumed noise. They supply no calibrated detection, deblending, integrated flux, or redshift.
 
