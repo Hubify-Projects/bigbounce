@@ -182,6 +182,21 @@ begin
   if previous_generation is distinct from {generation} then
     raise exception 'Supabase review authority generation changed';
   end if;
+  if exists (
+    select 1 from unnest(array[
+      'public.post_review_verdict(text,text,text,date,text,double precision,double precision,text,text)',
+      'public.record_review_wave(jsonb,boolean)',
+      'public.seed_external_reviews(jsonb,boolean)',
+      'public.record_rigor_event(jsonb,boolean,double precision)'
+    ]) as signature(name)
+    cross join lateral (select to_regprocedure(signature.name) as function_oid) as rpc
+    where rpc.function_oid is null
+      or not has_function_privilege('service_role', rpc.function_oid, 'EXECUTE')
+      or has_function_privilege('anon', rpc.function_oid, 'EXECUTE')
+      or has_function_privilege('authenticated', rpc.function_oid, 'EXECUTE')
+  ) or has_table_privilege('service_role','public.rigor_events','INSERT, UPDATE, DELETE, TRUNCATE') then
+    raise exception 'Supabase review writer entry points are not staged with the required permissions';
+  end if;
   select encode(sha256(convert_to(target.scope, 'UTF8')), 'hex') into strict actual
   from (
 {snapshot}

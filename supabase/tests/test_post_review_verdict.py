@@ -91,6 +91,15 @@ def guarded_activation(sql, connection):
         editor.wait(timeout=4)
     assert sql("select backend from review_write_authority where singleton;") == 'convex'
     sql("update rigor_events set description='Operator adjudication';")
+    sql("revoke execute on function record_rigor_event(jsonb,boolean,double precision) from service_role;")
+    try:
+        sql(transaction)
+    except RuntimeError as error:
+        assert 'writer entry points are not staged' in str(error)
+    else:
+        raise AssertionError("Activation accepted a missing writer grant.")
+    assert sql("select backend from review_write_authority where singleton;") == 'convex'
+    sql("grant execute on function record_rigor_event(jsonb,boolean,double precision) to service_role;")
     assert sql(transaction).splitlines() == ['convex', f"supabase|1|1|{receipt['supabase_scope_sha256']}"]
     try:
         sql(transaction)
@@ -435,6 +444,7 @@ def main():
                     receipt={'checked_at':datetime.now(timezone.utc).isoformat(),'normal_shell_through_postgrest':True,
                              'default_authority_refused':True,'guarded_activation_rejects_concurrent_scope_change':True,
                              'guarded_activation_rejects_replay_after_rollback':True,
+                             'guarded_activation_requires_writer_grants':True,
                              'public_roles_denied':True,'rich_wave_preserved':True,
                              'existing_identity_updated':True,'repeat_no_row_churn':True,'same_key_race_serialized':True,
                              'pending_wave_skipped':True,'missing_clock_refused':True,'late_failure_rolled_back':True,

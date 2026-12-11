@@ -349,8 +349,10 @@ database, using the authorized administrative connection.
 
 The transaction locks the Supabase authority row, waits for writes to
 drain, and holds a write-conflicting lock on the four scoped tables while
-recomputing the digest. It changes authority only if the digest, generation
-and previous authority still match. The database advances its generation on
+recomputing the digest. It checks that all four writer procedures are
+available to the service role and that legacy direct rigor-event writes
+are fenced. It changes authority only if the digest, generation and
+previous authority still match. The database advances its generation on
 each authority change, including rollback, so a saved activation file
 expires after either transition. Check that the transaction committed and
 read the live authority independently. If the connection drops or an
