@@ -53,3 +53,11 @@ redshift and cross-exposure uncertainty still require separate validation.
 Reacquire the pinned FITS files using the first-fit and repeat instructions
 above, then run `python audit_flags.py` and compare the output with
 [`flag-audit-receipt.json`](flag-audit-receipt.json).
+
+![Four cutout pixel maps show the original aperture with no exclusion flags and
+the three affected apertures with four, one and four excluded pixels.](flag-audit.png)
+
+The circle marks the diagnostic aperture, and the cross marks the target
+position. Counts use pixel centers. Run `python plot_flag_audit.py` with
+Astropy, NumPy and Matplotlib after reacquiring the same cutouts to regenerate
+the figure.
