@@ -88,6 +88,11 @@ Add `--plot paper-2_calibration_sensitivity.png` to regenerate the figure.
 The calculation took 0.15 seconds on the Pro CPU.
 [Replay script](paper-2_calibration_sensitivity.py)
 
+Holding the mean response calibration at 30% while allowing 29 active
+tracer–redshift responses to differ lowers the conditional sensitivity from
+2.324σ to 1.277σ when those relative responses are unconstrained.
+[Calibration freedom, independent checks, and replay](paper-2_response_calibration.md)
+
 ## Referee disposition
 
 The original board evaluated v1.7.130. Its dispositions describe v1.7.131 as closing numerous editorial findings while leaving three essential scientific issues open. The paper needs a claim boundary for the reconstruction from previously published vertices, a justification for the asymmetrical use of squeezed-limit consistency relations, and an explicit survey and covariance specification for the Fisher ladder. These results verify package and numerical details for preparation of a successor revision. They do not close those three findings or authorize submission. [Existing dispositions](https://github.com/Hubify-Projects/bigbounce/blob/45a8b71b6e88b294e38403428518cd493491d373/project-context/peer-reviews/DISPOSITIONS/P2.md)
