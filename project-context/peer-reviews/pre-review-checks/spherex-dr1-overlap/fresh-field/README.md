@@ -51,3 +51,31 @@ duplicate exposures before applying the fixed mask. Its JSON represents
 missing tables explicitly. Counts are per-exposure spectral measurements
 and can include repeated wavelengths. The prior development spectrum
 replayed at 13 eligible rows out of 15 in one detector.
+
+## First returned field
+
+IRSA completed tile 24634 in 479 seconds after the reported start. The two
+spectra contain 236 and 222 rows. The tool returned DR1 and QR3 together,
+despite deep-field images being disabled. All returned rows are wide. Keeping
+the fixed DR1 scope removes 8 and 12 QR3 rows before eligibility scoring.
+
+| DESI target | All returned | DR1 wide | Pass fixed mask | Detectors with at least one passing row |
+| --- | ---: | ---: | ---: | ---: |
+| 39627811417230604 | 236 | 228 | 182 | 6/6 |
+| 39627817469608474 | 222 | 210 | 75 | 6/6 |
+
+The [spectrum receipt](results.json) resolves per-detector counts. An
+independent text parser reproduced both release partitions and all detector
+counts from the original table values. The [content digests](spectrum-checksums.json)
+identify both downloaded files. The checked-in copies remove transient
+IRSA table-path metadata and trailing padding. The second spectrum's UI
+initially exported a stale first-target table, which the coordinate check
+correctly rejected. The retried export matched the second target.
+
+![DR1 rows returned and rows that passed the fixed mask, grouped by six detectors for each of the first two returned targets.](dr1-wide-yield.png)
+
+These are repeat-capable per-exposure rows. The reduced yield for the second
+target is directly visible across the detectors. Neither exposure counts
+nor finite positive errors establish independent wavelength channels or
+photometric-redshift performance. No sealed-target extraction or labels were
+accessed.
