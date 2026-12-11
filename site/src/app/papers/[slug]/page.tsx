@@ -40,6 +40,9 @@ const P2_SPHEREX_FIGURE = "/research/paper-2/spherex-mask-audit.png";
 const P2_SPHEREX_YIELD_SOURCE =
   "https://github.com/Hubify-Projects/bigbounce/blob/cfc461993a7e26fed4d05f0d649772fa44755617/project-context/peer-reviews/pre-review-checks/spherex-dr1-overlap/fresh-field";
 const P2_SPHEREX_YIELD_FIGURE = "/research/paper-2/spherex-dr1-wide-yield.png";
+const P2_SPHEREX_NEIGHBOR_SOURCE =
+  "https://github.com/Hubify-Projects/bigbounce/blob/5d5834b7eacc054007d43c607beaeb7cd262528a/project-context/peer-reviews/pre-review-checks/spherex-dr1-overlap/neighbor-response/README.md#six-detector-extension";
+const P2_SPHEREX_NEIGHBOR_FIGURE = "/research/paper-2/spherex-neighbor-response.png";
 
 const SOURCE_LABEL = { supabase: "Supabase", convex: "Convex (legacy)", snapshot: "Snapshot" } as const;
 
@@ -58,7 +61,7 @@ export default async function PaperReader({ params }: { params: Params }) {
     ...(w.plain.length > 1 ? ([["understand", "Understand it"]] as [string, string][]) : []),
     ...(w.figures.length ? ([["figures", "Figures"]] as [string, string][]) : []),
     ...(w.slug === "paper-a3m" ? ([["explore", "Explore the numbers"]] as [string, string][]) : []),
-    ...(showCalibration ? ([["calibration", "Calibration"], ["spherex-mask", "SPHEREx pixel audit"], ["spherex-yield", "SPHEREx extraction"]] as [string, string][]) : []),
+    ...(showCalibration ? ([["calibration", "Calibration"], ["spherex-mask", "SPHEREx pixel audit"], ["spherex-yield", "SPHEREx extraction"], ["spherex-neighbors", "Neighbor contamination"]] as [string, string][]) : []),
     ["paper", "Read the paper"],
     ...(w.package.length ? ([["package", "Research package"]] as [string, string][]) : []),
     ["progress", "Live progress"],
@@ -386,6 +389,46 @@ export default async function PaperReader({ params }: { params: Params }) {
               <div className="bb-row" style={{ marginTop: 16 }}>
                 <a className="bb-btn" data-variant="ghost" href={`${P2_SPHEREX_YIELD_SOURCE}/README.md`}>
                   Extraction methods, spectra and replay
+                </a>
+              </div>
+              <h3 id="spherex-neighbors" className="bb-h3"
+                  style={{ marginTop: 36, scrollMarginTop: "calc(var(--topbar-h) + 24px)" }}>
+                Does moving a neighbor farther away always help?
+              </h3>
+              <p className="bb-body">
+                We injected an offset point source into six archived DR1 cutouts of one
+                development galaxy. We counted directions where a neighbor ten times the
+                nominal fit error biased the target by less than a quarter of that error.
+              </p>
+              <figure className="bb-figure" style={{ marginTop: 20, maxWidth: 730 }}>
+                <a className="bb-plate" href={P2_SPHEREX_NEIGHBOR_FIGURE} target="_blank" rel="noreferrer"
+                   aria-label="Open full-size six-detector neighbor contamination chart">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={P2_SPHEREX_NEIGHBOR_FIGURE}
+                    alt="Each cell counts passing directions out of eight. All six detectors passed at 2.5 pixels under both background models. Detector 5 passed none at 2 pixels."
+                    width={1360}
+                    height={782}
+                    loading="lazy"
+                  />
+                  <span style={{ display: "block", paddingTop: 8, color: "#154958", fontSize: 14 }}>
+                    Open full-size chart ↗
+                  </span>
+                </a>
+                <figcaption>
+                  Both background models passed 28 of 48 cases at 2 pixels and 48 of 48
+                  at 2.5 pixels. At 3 pixels, 42 of 48 passed with a constant background
+                  and 41 of 48 with a plane.
+                </figcaption>
+              </figure>
+              <p className="bb-body" style={{ marginTop: 16 }}>
+                The six cutouts came from four pointings. The failures at larger offsets show why
+                the blank-field control needs a check at each detector and position. The
+                validation field remains sealed.
+              </p>
+              <div className="bb-row" style={{ marginTop: 16 }}>
+                <a className="bb-btn" data-variant="ghost" href={P2_SPHEREX_NEIGHBOR_SOURCE}>
+                  Injection protocol, counts and replay
                 </a>
               </div>
             </section>
