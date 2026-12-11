@@ -16,22 +16,25 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT.parent / "repeat"))
 from range_wcs import LIMIT, lookup_many
 
-DETECTORS = {20714: {2, 3, 5, 6}, 24634: {1}}
-PLAN = ROOT / "repeat-overlap-expansion-plan.json"
+STAGES = {
+    1: (3, {20714: {2, 3, 5, 6}, 24634: {1}}),
+    2: (4, {20714: {3, 6}}),
+}
 
 
 def canonical(value):
     return json.dumps(value, indent=2, allow_nan=False) + "\n"
 
 
-def freeze(footprint_dir):
+def freeze(footprint_dir, stage):
+    rank, detectors = STAGES[stage]
     fields = json.loads((ROOT / "frozen-fields.json").read_text())["fields"]
     targets, jobs = [], []
     for field in sorted(fields, key=lambda item: item["tile"]):
         tile = field["tile"]
-        if field["role"] != "development" or tile not in DETECTORS:
+        if field["role"] != "development" or tile not in detectors:
             continue
-        target = field["roster"][2]
+        target = field["roster"][rank - 1]
         targetid = target["targetid"]
         data = (footprint_dir / f"{targetid}.html").read_bytes()
         if sha256(data).hexdigest() != target["sia_sha256"]:
@@ -39,20 +42,21 @@ def freeze(footprint_dir):
         parser = Footprints()
         parser.feed(data.decode())
         columns, *rows = parser.rows
-        targets.append({"tile": tile, "targetid": targetid, "rank": 3, "sia_sha256": target["sia_sha256"],
-                        "detectors": sorted(DETECTORS[tile])})
+        targets.append({"tile": tile, "targetid": targetid, "rank": rank, "sia_sha256": target["sia_sha256"],
+                        "detectors": sorted(detectors[tile])})
+        bands = {f"SPHEREx-D{number}" for number in detectors[tile]}
         for row in rows:
             entry = dict(zip(columns, row, strict=True))
             if entry["obs_collection"] != "spherex_dr1":
                 raise ValueError("Unexpected archive collection")
             label = entry["energy_bandpassname"]
-            if label not in {f"SPHEREx-D{number}" for number in DETECTORS[tile]}:
+            if label not in bands:
                 continue
             jobs.append({"tile": tile, "targetid": targetid, "detector": int(label[-1]),
                          "position_deg": [float(target["ra"]), float(target["dec"])],
                          "publisher_did": entry["obs_publisher_did"], "url": entry["access_url"]})
-    if len(targets) != len(DETECTORS) or not (0 < len(jobs) <= 200):
-        raise ValueError("The freeze exceeds the two-target, 200-exposure scope")
+    if len(targets) != len(detectors) or not (0 < len(jobs) <= {1: 200, 2: 90}[stage]):
+        raise ValueError("The freeze exceeds the planned target count or exposure cap")
     if len({(job["targetid"], job["publisher_did"]) for job in jobs}) != len(jobs):
         raise ValueError("Duplicate exposure/target combination")
     return {"targets": targets, "max_bytes": LIMIT * len(jobs),
@@ -126,14 +130,17 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("freeze", "screen", "replay", "verify"))
     parser.add_argument("directory", type=Path)
+    parser.add_argument("--stage", choices=STAGES, type=int, default=1)
     args = parser.parse_args()
+    suffix = "" if args.stage == 1 else "-stage2"
+    plan_path = ROOT / f"repeat-overlap-expansion{suffix}-plan.json"
     if args.action == "freeze":
-        result = freeze(args.directory)
+        result = freeze(args.directory, args.stage)
     elif args.action == "verify":
         saved = json.loads(args.directory.read_text())
-        result = summarize(json.loads(PLAN.read_text()), saved["sources"] + saved["failed"])
+        result = summarize(json.loads(plan_path.read_text()), saved["sources"] + saved["failed"])
         if json.loads(canonical(result)) != saved:
             raise ValueError("Archived geometry or transfer counts changed")
     else:
-        result = screen(json.loads(PLAN.read_text()), args.directory, offline=args.action == "replay")
+        result = screen(json.loads(plan_path.read_text()), args.directory, offline=args.action == "replay")
     print(canonical(result), end="")

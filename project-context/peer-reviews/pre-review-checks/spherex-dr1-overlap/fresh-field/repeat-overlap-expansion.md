@@ -49,3 +49,13 @@ flux-quality validation.
 
 Verify the [archived result](repeat-overlap-expansion-results.json) without
 network access with `python expand_overlap_metadata.py verify repeat-overlap-expansion-results.json`.
+
+## Second expansion freeze
+
+Use the fourth target in tile 20714 for the two unresolved detectors, D3
+and D6. The choice follows the remaining coverage gaps from the first
+stage. No flux values were used for selection. Apply the same four-exposure
+witness and range-reader checks with a cap of 90 parent exposures. The
+[second-stage plan](repeat-overlap-expansion-stage2-plan.json) was frozen
+before evaluating these wavelengths. Use `--stage 2` for this plan and its
+corresponding receipt.
