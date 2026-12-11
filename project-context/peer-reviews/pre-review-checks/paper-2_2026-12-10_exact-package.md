@@ -45,6 +45,49 @@ A local CAMB 1.6.0 replay of the release source reproduced the archived bounce F
 
 For the separately reported redshift-space check, use the angle-dependent Kaiser power $P_i^{XY}$ with $b_X\to b_X+f\mu_i^2$, the tree-level $Z_2$ kernel on the closure leg, and an $8\times8$ Gauss–Legendre by uniform-azimuth orientation rule. The C13/C14 bounce-template comparison changes $\sigma(f_{\rm NL})$ from 0.68835 to 0.44912, a reduction of 34.75% relative to the real-space baseline. Heinrich et al. report an 18% **increase** in uncertainty for an already-redshift-space monopole relative to their full-angular result, equivalent to a 15.25% reduction when going in the opposite direction. These are different comparisons. A fresh C13/C14 run reproduced both bias-marginalized uncertainties within $9\times10^{-12}$ absolute. The targeted reduced-grid $12\times12$ versus $8\times8$ convergence replay changed the bounce uncertainty by $1.412\times10^{-6}$ fractionally. The C14 calculation holds quadratic and tidal galaxy bias fixed and omits Fingers-of-God damping and connected covariance. [Redshift-space implementation](https://github.com/Hubify-Projects/bigbounce/blob/45a8b71b6e88b294e38403428518cd493491d373/research/focused_paper_source_integration/scripts/c14_rsd_multipole_fisher.py) · [Heinrich et al.](https://journals.aps.org/prd/abstract/10.1103/PhysRevD.109.123511)
 
+## Calibration sensitivity of the archived Fisher matrix
+
+The archived C15 matrix implies that the projection-marginalized surrogate
+reaches \(2\sigma\) with a shared fractional-bias prior width of 40.2% or less
+and \(3\sigma\) with a width of 10.0% or less. These are model-dependent
+calibration targets at the fiducial transmitted amplitude \(\lvert f_*\rvert=35/16\).
+Their interpretation also depends on the Gaussian covariance and the linearized
+nuisance model. The separate published SPHEREx analysis supplies context for the
+survey design. [Heinrich et al.](https://doi.org/10.1103/PhysRevD.109.123511)
+
+| Projection amplitude | Widest bias prior for \(2\sigma\) | Widest bias prior for \(3\sigma\) | Sensitivity with bias free | Sensitivity with bias fixed |
+| --- | ---: | ---: | ---: | ---: |
+| Marginalized | 40.22% | 10.03% | \(0.423\sigma\) | \(3.137\sigma\) |
+| Fixed | 44.27% | 17.81% | \(0.489\sigma\) | \(3.468\sigma\) |
+
+After eliminating the projection amplitude when it is free, write the
+remaining Fisher entries for \((f_{\rm NL},\beta)\) as \((a,b;b,c)\).
+The marginalized information is \(a-b^2/(c+\sigma_\beta^{-2})\).
+For each target we equate this to \((S/\lvert f_*\rvert)^2\). Direct inversion
+of the original matrix with the resulting prior reproduces all four targets.
+An independent Codex calculation agrees. Solving on the fresh CAMB replay
+shifts each prior width by less than \(10^{-9}\) in fractional units. With
+projection marginalized, allowing the shared bias response to float leaves
+1.82% of the fixed-bias Fisher information. The 30% prior in the manuscript
+gives \(2.324\sigma\).
+
+![Two curves showing how sensitivity declines as the shared bias prior broadens, with lower sensitivity when the projection amplitude is marginalized.](paper-2_calibration_sensitivity.png)
+
+The archived metadata refers to a product-amplitude prior and additional Wick
+permutations. The actual implementation varies one common fractional response
+\(\beta\), with derivative \(f_*D_{\rm SDB}\), and uses an ordered product of the
+three leg power matrices with the permutation factor already included. The
+calibration targets follow the code and archived matrix. They supply a
+quantitative goal for future tracer calibration, conditional on the model.
+[Archived matrix](https://github.com/Hubify-Projects/bigbounce/blob/45a8b71b6e88b294e38403428518cd493491d373/research/focused_paper_source_integration/outputs/c15_channel_native_fisher.json)
+· [C15 implementation](https://github.com/Hubify-Projects/bigbounce/blob/45a8b71b6e88b294e38403428518cd493491d373/research/focused_paper_source_integration/scripts/c15_channel_native_fisher.py)
+
+Reproduce from the archived JSON with
+`python paper-2_calibration_sensitivity.py c15_channel_native_fisher.json`.
+Add `--plot paper-2_calibration_sensitivity.png` to regenerate the figure.
+The calculation took 0.15 seconds on the Pro CPU.
+[Replay script](paper-2_calibration_sensitivity.py)
+
 ## Referee disposition
 
 The original board evaluated v1.7.130. Its dispositions describe v1.7.131 as closing numerous editorial findings while leaving three essential scientific issues open. The paper needs a claim boundary for the reconstruction from previously published vertices, a justification for the asymmetrical use of squeezed-limit consistency relations, and an explicit survey and covariance specification for the Fisher ladder. These results verify package and numerical details for preparation of a successor revision. They do not close those three findings or authorize submission. [Existing dispositions](https://github.com/Hubify-Projects/bigbounce/blob/45a8b71b6e88b294e38403428518cd493491d373/project-context/peer-reviews/DISPOSITIONS/P2.md)
