@@ -26,3 +26,23 @@ export const bridgeScaleEvidence = {
   data,
   followUp: { url: source + "/audit.py", label: "Replay code" },
 };
+
+const coupledRevision = "1a6fc3d7ccf0065e92c34f8d4b080b0d9263cffe";
+export const bridgeScaleFigures = {
+  bounce: {
+    label: "Full bounce",
+    figure: bridgeScaleEvidence.figure,
+  },
+  crossings: {
+    label: "Crossing detail",
+    figure: {
+      src: "/images/dhost-bridge-coupled-window.png",
+      width: 1408,
+      height: 784,
+      alt: "The fastest sampled coupled principal frequency at the third harmonic stays below the curvature scale near both isolated scalar crossings.",
+    },
+    caption: "The fastest sampled coupled mode at the third harmonic stayed below 0.336 times the curvature scale in both scans. This comparison uses the principal frequencies, which come from the gradient terms.",
+    report: `https://github.com/houstongolden/bigbounce/blob/${coupledRevision}/${archive}/COUPLED.md`,
+    data: `https://raw.githubusercontent.com/houstongolden/bigbounce/${coupledRevision}/${archive}/local-scattering-window-receipt.json`,
+  },
+};
