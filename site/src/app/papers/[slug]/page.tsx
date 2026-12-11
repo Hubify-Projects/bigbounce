@@ -37,6 +37,9 @@ const P2_CAMELS_FIGURE = "/research/paper-2/camels-step-sensitivity.png";
 const P2_SPHEREX_SOURCE =
   "https://github.com/Hubify-Projects/bigbounce/blob/78ffa897214bcc07a008105e12f9a8b8852b905b/project-context/peer-reviews/pre-review-checks/spherex-dr1-overlap";
 const P2_SPHEREX_FIGURE = "/research/paper-2/spherex-mask-audit.png";
+const P2_SPHEREX_YIELD_SOURCE =
+  "https://github.com/Hubify-Projects/bigbounce/blob/cfc461993a7e26fed4d05f0d649772fa44755617/project-context/peer-reviews/pre-review-checks/spherex-dr1-overlap/fresh-field";
+const P2_SPHEREX_YIELD_FIGURE = "/research/paper-2/spherex-dr1-wide-yield.png";
 
 const SOURCE_LABEL = { supabase: "Supabase", convex: "Convex (legacy)", snapshot: "Snapshot" } as const;
 
@@ -55,7 +58,7 @@ export default async function PaperReader({ params }: { params: Params }) {
     ...(w.plain.length > 1 ? ([["understand", "Understand it"]] as [string, string][]) : []),
     ...(w.figures.length ? ([["figures", "Figures"]] as [string, string][]) : []),
     ...(w.slug === "paper-a3m" ? ([["explore", "Explore the numbers"]] as [string, string][]) : []),
-    ...(showCalibration ? ([["calibration", "Calibration"], ["spherex-mask", "SPHEREx pixel audit"]] as [string, string][]) : []),
+    ...(showCalibration ? ([["calibration", "Calibration"], ["spherex-mask", "SPHEREx pixel audit"], ["spherex-yield", "SPHEREx extraction"]] as [string, string][]) : []),
     ["paper", "Read the paper"],
     ...(w.package.length ? ([["package", "Research package"]] as [string, string][]) : []),
     ["progress", "Live progress"],
@@ -344,6 +347,45 @@ export default async function PaperReader({ params }: { params: Params }) {
                 </a>
                 <a className="bb-btn" data-variant="ghost" href={`${P2_SPHEREX_SOURCE}/flag-audit-receipt.json`}>
                   Pixel counts and FITS checksums
+                </a>
+              </div>
+              <h3 id="spherex-yield" className="bb-h3"
+                  style={{ marginTop: 36, scrollMarginTop: "calc(var(--topbar-h) + 24px)" }}>
+                How much of a SPHEREx spectrum survives the mask?
+              </h3>
+              <p className="bb-body">
+                IRSA returned spectra for four DESI galaxies across two sky fields. All four
+                retained usable measurements in every detector. The quality screen accepted
+                592 of 894 DR1 exposure rows, with the usable share ranging from 35.7% to 79.8% by target.
+              </p>
+              <figure className="bb-figure" style={{ marginTop: 20, maxWidth: 730 }}>
+                <a className="bb-plate" href={P2_SPHEREX_YIELD_FIGURE} target="_blank" rel="noreferrer"
+                   aria-label="Open full-size SPHEREx extraction chart">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={P2_SPHEREX_YIELD_FIGURE}
+                    alt="Four target panels compare total and mask-passing exposure rows for each of the six SPHEREx detectors."
+                    width={1360}
+                    height={1222}
+                    loading="lazy"
+                  />
+                  <span style={{ display: "block", paddingTop: 8, color: "#154958", fontSize: 14 }}>
+                    Open full-size chart ↗
+                  </span>
+                </a>
+                <figcaption>
+                  The four targets retained 161 of 226, 174 of 230, 182 of 228, and 75 of
+                  210 DR1 rows. IRSA also returned 250 QR3 measurements, excluded by release
+                  before the quality screen.
+                </figcaption>
+              </figure>
+              <p className="bb-body" style={{ marginTop: 16 }}>
+                The test measures extraction yield. The 24-target validation field remains sealed
+                for a separate redshift accuracy test.
+              </p>
+              <div className="bb-row" style={{ marginTop: 16 }}>
+                <a className="bb-btn" data-variant="ghost" href={`${P2_SPHEREX_YIELD_SOURCE}/README.md`}>
+                  Extraction methods, spectra and replay
                 </a>
               </div>
             </section>
