@@ -22,6 +22,7 @@ import { stateTransportEvidence } from "./state-transport-evidence";
 import { smoothBridgeEvidence } from "./smooth-bridge-evidence";
 import { cubicPreparationEvidence } from "./cubic-preparation-evidence";
 import { cubicBoundaryEvidence } from "./cubic-boundary-evidence";
+import { cubicIncomingEvidence } from "./cubic-incoming-evidence";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Band, PageHeader, EvidenceChip, RowList } from "@/components/primitives";
@@ -123,6 +124,12 @@ export default async function ResearchPage() {
             </div>
             {track.slug === "track-a" && (
               <div className={dhostStyles.exhibits}>
+                <ResearchEvidence evidence={cubicIncomingEvidence} heading="h4">
+                  <a href={cubicIncomingEvidence.figure.src} aria-label="Open the full-size incoming-slice figure">
+                    <Image {...cubicIncomingEvidence.figure} unoptimized loading="lazy"
+                      style={{ display: "block", width: "100%", height: "auto" }} />
+                  </a>
+                </ResearchEvidence>
                 {dhostStabilityEvidence.map((evidence) => (
                   <ResearchEvidence key={evidence.id} evidence={evidence} heading="h4" />
                 ))}
