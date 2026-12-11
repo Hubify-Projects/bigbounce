@@ -43,6 +43,9 @@ const P2_SPHEREX_YIELD_FIGURE = "/research/paper-2/spherex-dr1-wide-yield.png";
 const P2_SPHEREX_NEIGHBOR_SOURCE =
   "https://github.com/Hubify-Projects/bigbounce/blob/5d5834b7eacc054007d43c607beaeb7cd262528a/project-context/peer-reviews/pre-review-checks/spherex-dr1-overlap/neighbor-response/README.md#six-detector-extension";
 const P2_SPHEREX_NEIGHBOR_FIGURE = "/research/paper-2/spherex-neighbor-response.png";
+const P2_SPHEREX_OVERLAP_SOURCE =
+  "https://github.com/Hubify-Projects/bigbounce/blob/db2e54356886462ccc6cd806326c0e18f7fb9f83/project-context/peer-reviews/pre-review-checks/spherex-dr1-overlap/fresh-field/README.md#detector-coverage-of-the-overlap-comparison";
+const P2_SPHEREX_OVERLAP_FIGURE = "/research/paper-2/spherex-detector-overlap.png";
 
 const SOURCE_LABEL = { supabase: "Supabase", convex: "Convex (legacy)", snapshot: "Snapshot" } as const;
 
@@ -389,6 +392,38 @@ export default async function PaperReader({ params }: { params: Params }) {
               <div className="bb-row" style={{ marginTop: 16 }}>
                 <a className="bb-btn" data-variant="ghost" href={`${P2_SPHEREX_YIELD_SOURCE}/README.md`}>
                   Extraction methods, spectra and replay
+                </a>
+              </div>
+              <h3 id="spherex-overlap" className="bb-h3"
+                  style={{ marginTop: 36, scrollMarginTop: "calc(var(--topbar-h) + 24px)" }}>
+                Does matching wavelengths reduce repeat scatter?
+              </h3>
+              <p className="bb-body">
+                In the four-target development sample, pairs at or above the 90% overlap threshold
+                had lower pooled scatter. Only two detectors supplied pairs in both overlap
+                ranges. With those detectors weighted the same way in each group, scatter was
+                0.816 at or above 90% overlap and 0.803 below 90%, in combined reported errors.
+              </p>
+              <figure className="bb-figure" style={{ marginTop: 20, maxWidth: 730 }}>
+                <a className="bb-plate" href={P2_SPHEREX_OVERLAP_FIGURE} target="_blank" rel="noreferrer"
+                   aria-label="Open full-size SPHEREx overlap and detector comparison">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={P2_SPHEREX_OVERLAP_FIGURE}
+                       alt="Only detectors 5 and 6 contribute pairs to both overlap groups. The higher-overlap group has lower pooled scatter but similar scatter once detector weights are matched."
+                       width={1768} height={799} loading="lazy" />
+                  <span style={{ display: "block", paddingTop: 8, color: "#154958", fontSize: 14 }}>
+                    Open full-size chart ↗
+                  </span>
+                </a>
+                <figcaption>
+                  The pooled comparison uses 68 pairs. Matching detectors leaves 26 pairs.
+                  Matching both target and detector leaves nine. The next validation sample needs
+                  both overlap ranges represented within each detector.
+                </figcaption>
+              </figure>
+              <div className="bb-row" style={{ marginTop: 16 }}>
+                <a className="bb-btn" data-variant="ghost" href={P2_SPHEREX_OVERLAP_SOURCE}>
+                  Detector counts and reproducible comparison
                 </a>
               </div>
               <h3 id="spherex-neighbors" className="bb-h3"
