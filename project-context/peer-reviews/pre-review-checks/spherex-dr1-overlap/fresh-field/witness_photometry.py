@@ -10,6 +10,7 @@ import sys
 from urllib.parse import urlencode, urlsplit
 
 import numpy as np
+from astropy import log
 from astropy.io import fits
 
 ROOT = Path(__file__).resolve().parent
@@ -101,6 +102,7 @@ def score(plan, received, directory):
 
 
 if __name__ == "__main__":
+    log.setLevel("WARNING")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("freeze", "fetch", "score"))
     parser.add_argument("directory", type=Path, nargs="?")
