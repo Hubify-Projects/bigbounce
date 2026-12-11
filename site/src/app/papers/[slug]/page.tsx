@@ -406,7 +406,7 @@ export default async function PaperReader({ params }: { params: Params }) {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={P2_SPHEREX_NEIGHBOR_FIGURE}
-                    alt="Each cell counts passing directions out of eight. All six detectors passed at 2.5 pixels under both background models. Detector 5 passed none at 2 pixels."
+                    alt="In the six tested cutouts, both background models passed eight of eight directions at 2.5 pixels. Detector 5 passed zero of eight at 2 pixels."
                     width={1360}
                     height={782}
                     loading="lazy"
