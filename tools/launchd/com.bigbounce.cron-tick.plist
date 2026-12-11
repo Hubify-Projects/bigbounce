@@ -9,18 +9,31 @@
 	<key>ProgramArguments</key>
 	<array>
 		<string>/bin/bash</string>
-		<string>/Users/houstongolden/Library/Application Support/bigbounce/bigbounce-cron-tick.sh</string>
+		<string>/Users/houstongolden/Code/bigbounce/tools/bigbounce_cron_tick.sh</string>
 	</array>
 	<key>RunAtLoad</key>
 	<false/>
 	<key>StandardErrorPath</key>
-	<string>/Users/houstongolden/Desktop/CODE_2025/bigbounce/project-context/cron-logs/launchd.err</string>
+	<string>/Users/houstongolden/Code/bigbounce-runtime/cron.err</string>
 	<key>StandardOutPath</key>
-	<string>/Users/houstongolden/Desktop/CODE_2025/bigbounce/project-context/cron-logs/launchd.out</string>
+	<string>/Users/houstongolden/Code/bigbounce-runtime/cron.out</string>
 	<key>StartCalendarInterval</key>
 	<dict>
 		<key>Minute</key>
 		<integer>7</integer>
+	</dict>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>BIGBOUNCE_REPO</key>
+		<string>/Users/houstongolden/Code/bigbounce</string>
+		<key>BIGBOUNCE_RUNTIME_DIR</key>
+		<string>/Users/houstongolden/Code/bigbounce-runtime</string>
+		<key>BIGBOUNCE_LOGDIR</key>
+		<string>/Users/houstongolden/Code/bigbounce-runtime</string>
+		<key>BIGBOUNCE_CRON_LOCK</key>
+		<string>/Users/houstongolden/Code/bigbounce-runtime/cron.lock</string>
+		<key>BIGBOUNCE_CRON_ROLE_POLICY</key>
+		<string>lease-free</string>
 	</dict>
 </dict>
 </plist>

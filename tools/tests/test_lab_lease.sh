@@ -135,6 +135,24 @@ lease_free_out="$("${cron_common[@]}" "$TMP/a/tools/bigbounce_cron_tick.sh")"
 [[ "$lease_free_out" == *"role=lease-free"* && "$lease_free_out" == *"no_state=1"* ]]
 driver_out="$("${cron_common[@]}" BIGBOUNCE_CRON_DRY_RUN_ROLE=driver "$TMP/a/tools/bigbounce_cron_tick.sh")"
 [[ "$driver_out" == *"role=driver"* && "$driver_out" == *"no_state=1"* ]]
+expect_exit 1 "${cron_common[@]}" BIGBOUNCE_CRON_ROLE_POLICY=lease-free BIGBOUNCE_CRON_DRY_RUN_ROLE=driver "$TMP/a/tools/bigbounce_cron_tick.sh"
+cat > "$TMP/fixture-codex" <<'SH'
+#!/bin/bash
+if [ "$1" = login ] && [ "$2" = status ]; then
+  echo 'Logged in using ChatGPT'
+  exit 0
+fi
+printf '%s\n' "$@" > "$BIGBOUNCE_TEST_CODEX_ARGS"
+cat >/dev/null
+SH
+chmod +x "$TMP/fixture-codex"
+export BIGBOUNCE_TEST_CODEX_ARGS="$TMP/codex-args"
+env BIGBOUNCE_CRON_ROLE_POLICY=lease-free BIGBOUNCE_REPO="$TMP/a" \
+  BIGBOUNCE_CODEX_BIN="$TMP/fixture-codex" BIGBOUNCE_LOGDIR="$TMP/forced-logs" \
+  BIGBOUNCE_RUNTIME_DIR="$TMP/forced-runtime" BIGBOUNCE_CRON_LOCK="$TMP/forced.lock" \
+  "$TMP/a/tools/bigbounce_cron_tick.sh"
+grep -Fx 'read-only' "$TMP/codex-args"
+jq -e '.role == "lease-free"' "$TMP/forced-runtime/LOOP_HEARTBEAT.json" >/dev/null
 [ ! -e "$TMP/runtime" ] && [ ! -e "$TMP/cron-logs" ] && [ ! -e "$TMP/cron.lock" ]
 [ "$(wc -l < "$BIGBOUNCE_TEST_TRANSPORT_LOG")" = "$transport_before" ]
 

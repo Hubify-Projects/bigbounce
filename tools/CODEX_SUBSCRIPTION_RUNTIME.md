@@ -85,18 +85,19 @@ shellcheck tools/int_wave.sh tools/int_wave_apjs.sh \
 
 ## Deployment
 
-macOS launchd cannot execute the canonical scripts from `~/Desktop` on this
-machine, so deploy verified copies without reloading the LaunchAgent:
+The templates in `tools/launchd` invoke the tracked scripts directly from
+`/Users/houstongolden/Code/bigbounce` and use
+`/Users/houstongolden/Code/bigbounce-runtime` for runtime state and logs. Before
+a coordinated installation, create the runtime directory and verify that the
+selected checkout is clean, at the pinned revision, and readable by launchd.
+Check the actual installed job configuration on each machine before replacing it.
 
-```bash
-install -m 0755 tools/bigbounce_cron_tick.sh \
-  "$HOME/Library/Application Support/bigbounce/bigbounce-cron-tick.sh"
-install -m 0755 tools/loop_watchdog.sh \
-  "$HOME/Library/Application Support/bigbounce/loop_watchdog.sh"
-```
-
-After copying, compare SHA-256 hashes and rerun the deployed scripts' dry-run
-paths. Reloading launchd is a separate, explicit operation.
+The cron template starts in `BIGBOUNCE_CRON_ROLE_POLICY=lease-free` and skips
+all lease operations. The watchdog template sets
+`BIGBOUNCE_WATCHDOG_CONVEX_ALERTS=0` so it records local diagnostic status without
+posting legacy alerts to Convex. Retained interactive callers default to their
+existing policies. Only switch the designated machine to `auto` after its
+canonical lease destination and active review-writer authority are verified.
 
 The cron and watchdog wrappers now publish heartbeat JSON with temp-file plus
 atomic-rename, preventing readers from observing the previous truncate/write
@@ -104,22 +105,10 @@ window.
 
 ## Rollback
 
-1. Set `BIGBOUNCE_CODEX_SUBSCRIPTION_ENABLED=0` in the LaunchAgent environment
-   to stop all OpenAI subscription sessions while keeping Grok/Gemini API legs available.
-2. Restore the four canonical scripts from the last known-good git revision,
-   then redeploy and hash-compare them.
-3. Keep the LaunchAgent unloaded until deployed dry-runs pass.
-
-The `.pre-c2018dc6` deployed copies are forensic backups of the former
-Anthropic implementation. Do not reactivate them while the non-Anthropic
-constraint is in force.
-
-## Launchd caveat
-
-Interactive ChatGPT authentication is confirmed, but this migration does not
-launch or reload the LaunchAgent. The first controlled launchd smoke test must
-verify that the user LaunchAgent can access the Codex credential store and read
-the Desktop repository under macOS TCC. A dry-run can validate the credential
-store from the deployed path, but only a deliberately triggered read-only
-recovery can prove repository access. Until that smoke test passes, launchd
-noninteractive access remains the sole residual runtime blocker.
+1. Stop and disable the selected LaunchAgents and verify that their children
+   drained before rolling back their runtime configuration.
+2. Restore the previous reviewed job configuration and exact checkout
+   revision. Keep writer mode closed during validation.
+3. Verify templates with `plutil -lint` and use the no-state previews. A
+   scheduled read-only smoke test verifies noninteractive credential access
+   before the director enables the designated writer.

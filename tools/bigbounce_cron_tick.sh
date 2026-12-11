@@ -1,9 +1,7 @@
 #!/usr/bin/env bash
 # bigbounce_cron_tick.sh — canonical durable loop tick source.
 #
-# Deploy (do not run from Desktop under launchd; macOS TCC blocks it):
-#   cp tools/bigbounce_cron_tick.sh \
-#     "$HOME/Library/Application Support/bigbounce/bigbounce-cron-tick.sh"
+# See tools/CODEX_SUBSCRIPTION_RUNTIME.md for the launchd templates.
 #
 # The lease is checked before work starts. One machine becomes DRIVER and may
 # adjudicate/write verdicts or use the headed browser. Every other machine runs
@@ -13,9 +11,10 @@
 set -uo pipefail
 
 export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:$HOME/Library/TinyTeX/bin/universal-darwin:$PATH"
-REPO="${BIGBOUNCE_REPO:-$HOME/Desktop/CODE_YOU/bigbounce}"
+REPO="${BIGBOUNCE_REPO:-$HOME/Code/bigbounce}"
 LOGDIR="${BIGBOUNCE_LOGDIR:-$REPO/project-context/cron-logs}"
 RUNTIME_DIR="${BIGBOUNCE_RUNTIME_DIR:-$HOME/Library/Application Support/bigbounce}"
+ROLE_POLICY="${BIGBOUNCE_CRON_ROLE_POLICY:-auto}"
 LOCK="${BIGBOUNCE_CRON_LOCK:-/tmp/bigbounce-cron.lock}"
 CODEX_ENABLED="${BIGBOUNCE_CODEX_SUBSCRIPTION_ENABLED:-1}"
 CODEX_BIN="${BIGBOUNCE_CODEX_BIN:-$(command -v codex 2>/dev/null || { [ -x /opt/homebrew/bin/codex ] && printf '%s' /opt/homebrew/bin/codex; })}"
@@ -28,6 +27,7 @@ LEASE_TTL="${BIGBOUNCE_LEASE_TTL_MINUTES:-75}"
 MACHINE_ID="${BIGBOUNCE_MACHINE_ID:-$(hostname -s 2>/dev/null | tr -d '\n' | tr -c 'A-Za-z0-9._-' '-')}"
 TS="$(date +%Y%m%d-%H%M%S)"
 
+case "$ROLE_POLICY" in auto|lease-free) ;; *) echo "FAIL: BIGBOUNCE_CRON_ROLE_POLICY must be auto or lease-free" >&2; exit 1 ;; esac
 case "$CODEX_ENABLED" in 0|1) ;; *) echo "FAIL: BIGBOUNCE_CODEX_SUBSCRIPTION_ENABLED must be 0 or 1" >&2; exit 1 ;; esac
 case "$EFFORT" in minimal|low|medium|high|xhigh|max|ultra) ;; *) echo "FAIL: BIGBOUNCE_CODEX_EFFORT must be minimal|low|medium|high|xhigh|max|ultra" >&2; exit 1 ;; esac
 case "$DRIVER_SANDBOX" in workspace-write|danger-full-access) ;; *) echo "FAIL: BIGBOUNCE_CRON_DRIVER_SANDBOX must be workspace-write or danger-full-access" >&2; exit 1 ;; esac
@@ -37,6 +37,10 @@ case "$DRIVER_SANDBOX" in workspace-write|danger-full-access) ;; *) echo "FAIL: 
 # inspect the authorized driver command; lease-free is the safe default.
 if [ "${BIGBOUNCE_CRON_DRY_RUN:-0}" = "1" ]; then
   DRY_ROLE="${BIGBOUNCE_CRON_DRY_RUN_ROLE:-lease-free}"
+  if [ "$ROLE_POLICY" = lease-free ] && [ "$DRY_ROLE" = driver ]; then
+    echo "FAIL: lease-free configuration forbids previewing a driver command" >&2
+    exit 1
+  fi
   case "$DRY_ROLE" in driver) DRY_SANDBOX="$DRIVER_SANDBOX" ;; lease-free) DRY_SANDBOX="read-only" ;; *) echo "FAIL: BIGBOUNCE_CRON_DRY_RUN_ROLE must be driver or lease-free" >&2; exit 1 ;; esac
   LOGIN="unavailable"
   if [ -n "$CODEX_BIN" ]; then LOGIN="$(env -u OPENAI_API_KEY -u CODEX_API_KEY -u ANTHROPIC_API_KEY "$CODEX_BIN" login status 2>&1 || true)"; fi
@@ -98,7 +102,9 @@ LEASE="$REPO/tools/lab_lease.sh"
 # Remote lease CAS. A network/parse failure fails closed into LEASE-FREE mode.
 ROLE="lease-free"
 LEASE_NOTE="lease unavailable or held by another machine"
-if "$LEASE" holds "$MACHINE_ID" >/dev/null 2>&1; then
+if [ "$ROLE_POLICY" = lease-free ]; then
+  LEASE_NOTE="configured lease-free"
+elif "$LEASE" holds "$MACHINE_ID" >/dev/null 2>&1; then
   if "$LEASE" renew "$MACHINE_ID" "$LEASE_TTL" >> "$LOG" 2>&1; then
     ROLE="driver"; LEASE_NOTE="fresh lease renewed"
   fi
