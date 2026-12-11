@@ -28,6 +28,9 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   };
 }
 
+const P2_PHOTOZ_SOURCE =
+  "https://github.com/Hubify-Projects/bigbounce/blob/4b1f05ea52bf518dd418c5f21aa421c2afe0cf0d/project-context/peer-reviews/pre-review-checks/paper-2_photoz_response";
+const P2_PHOTOZ_FIGURE = "/research/paper-2/photoz-response.png";
 const P2_CALIBRATION_SOURCE =
   "https://github.com/Hubify-Projects/bigbounce/blob/398923bfea8f1a472851dde0db3817b73774b3a0/project-context/peer-reviews/pre-review-checks/paper-2_response_calibration";
 const P2_CALIBRATION_FIGURE = "/research/paper-2/response-calibration.png";
@@ -224,12 +227,54 @@ export default async function PaperReader({ params }: { params: Params }) {
           {showCalibration && (
             <section id="calibration" aria-labelledby="calibration-heading">
               <h2 id="calibration-heading" className="bb-h3" style={{ display: "block", marginBottom: 8 }}>
-                How galaxy calibration changes the signal
+                How survey assumptions change the signal
               </h2>
+              <h3 id="photoz-response" className="bb-h3"
+                  style={{ marginTop: 28, scrollMarginTop: "calc(var(--topbar-h) + 24px)" }}>
+                Photometric-redshift smearing weakens the modeled signal
+              </h3>
               <p className="bb-body">
-                In the Paper 2 Gaussian model, sensitivity falls from 2.32σ to 1.28σ when 29
-                tracer–redshift responses vary freely while the mean has 30% assumed uncertainty. The
-                calculation assumes a transmitted amplitude of −35/16.
+                With a 30% prior on the shared galaxy response, the real-space Fisher sensitivity falls
+                from 2.324σ to 0.879σ when the same photometric-redshift window is applied to
+                the differentiated bias-response leg. Both companion legs already carry the window.
+                The covariance and other inputs stay fixed.
+              </p>
+              <figure className="bb-figure" style={{ marginTop: 20, maxWidth: 730 }}>
+                <a className="bb-plate" href={P2_PHOTOZ_FIGURE} target="_blank" rel="noreferrer"
+                   aria-label="Open full-size photo-z response comparison">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={P2_PHOTOZ_FIGURE}
+                       alt="Archived to windowed sensitivities: both nuisances fixed, 3.468 to 1.151 sigma; projection free, 3.137 to 0.893; projection free with 30 percent response prior, 2.324 to 0.879; both free, 0.423 to 0.398."
+                       width={1344} height={720} loading="lazy" />
+                </a>
+                <figcaption>
+                  Four comparisons in the real-space Gaussian model, assuming a transmitted
+                  amplitude of −35/16. The dotted guide marks 1σ. The comparison isolates
+                  the effect of the window within this model.
+                </figcaption>
+              </figure>
+              <p className="bb-body" style={{ marginTop: 16 }}>
+                With the same window in the real- and redshift-space calculations, the
+                bias-marginalized uncertainty falls from 2.289 to 1.649. The relative reduction
+                is 28.0%, versus 34.8% in the archived comparison.
+              </p>
+              <div className="bb-row" style={{ marginTop: 16 }}>
+                <a className="bb-btn" data-variant="ghost" href={`${P2_PHOTOZ_SOURCE}.md`}>
+                  Assumptions and reproducible comparison
+                </a>
+                <a className="bb-btn" data-variant="ghost" href={`${P2_PHOTOZ_SOURCE}.json`}>
+                  Figure data
+                </a>
+              </div>
+              <h3 id="response-calibration" className="bb-h3"
+                  style={{ marginTop: 36, scrollMarginTop: "calc(var(--topbar-h) + 24px)" }}>
+                How galaxy calibration changes the signal
+              </h3>
+              <p className="bb-body">
+                This separate Fisher test starts at the same 2.324σ archived case, with the projection
+                amplitude free and 30% uncertainty on the mean response. Keeping the archived
+                window convention and freeing the 29 relative tracer–redshift responses brings
+                sensitivity to 1.277σ.
               </p>
               <figure className="bb-figure" style={{ marginTop: 20 }}>
                 <a className="bb-plate" href={P2_CALIBRATION_FIGURE} target="_blank" rel="noreferrer"
