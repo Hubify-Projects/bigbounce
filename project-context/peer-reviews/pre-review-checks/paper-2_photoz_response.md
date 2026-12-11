@@ -30,8 +30,7 @@ Both runs took 1.58 seconds after import on the Pro with CAMB 1.6.0
 and CPU thread limits set to one. The equal-shell subspace result
 continues to apply because equivalent shell legs receive the same
 window. The archived redshift-space code also follows the original
-response convention and its results require a separate replay to
-quantify an analogous change.
+response convention. The matched replay below quantifies its effect.
 
 This is a controlled sensitivity result for a Gaussian real-space
 surrogate. It does not supply a measured signal, survey covariance,
@@ -40,3 +39,30 @@ mapping and the contraction-phase amplitude do not enter this change.
 
 [Pinned C15 implementation](https://github.com/Hubify-Projects/bigbounce/blob/45a8b71b6e88b294e38403428518cd493491d373/research/focused_paper_source_integration/scripts/c15_channel_native_fisher.py)
 · [Pinned C14 implementation](https://github.com/Hubify-Projects/bigbounce/blob/45a8b71b6e88b294e38403428518cd493491d373/research/focused_paper_source_integration/scripts/c14_rsd_multipole_fisher.py)
+
+## Matched real-space and redshift-space replay
+
+A separate [C13/C14 replay](paper-2_photoz_rsd_response.py) applies the
+same differentiated-leg window in both geometric treatments. These
+runs vary the ordinary common bias-amplitude nuisance. They do not
+contain the distinct C15 projection and shared-response nuisance ladder.
+C14 uses the original 8×8 orientation grid. Each run uses the original
+2,330 triangle bins.
+
+| Model | Archived σ, bias fixed | Archived σ, bias marginalized | Windowed σ, bias fixed | Windowed σ, bias marginalized |
+| --- | ---: | ---: | ---: | ---: |
+| C13 real space | 0.63084 | 0.68835 | 1.90053 | 2.28948 |
+| C14 redshift space | 0.41652 | 0.44912 | 1.40390 | 1.64912 |
+
+The relative reduction in the marginalized uncertainty going from
+C13 to C14 is 34.75% in the archived pair and 27.97% in the matched
+windowed pair. These are comparisons within one surrogate family.
+The windowed comparison retains a relative gain in redshift space
+while weakening the absolute sensitivity. It supplies no independent
+survey covariance or replacement for the published SPHEREx comparison.
+
+The [four-run receipt](paper-2_photoz_rsd_response.json) includes every
+matrix entry and the pinned source hashes. A separate Codex reviewer
+verified the four C14 uncertainties by reconstructing them from the
+two matrices and auditing the variant's call path. The four runs took
+29.62 seconds after CAMB imports on a one-thread Pro CPU replay.
