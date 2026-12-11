@@ -118,3 +118,19 @@ Astropy and NumPy to replay the [pair and detector results](repeat-results.json)
 Run `python plot_repeats.py` with Matplotlib for the chart. Next compare fixed
 nearby blank positions using the same exposures and matching rules. The sealed
 field and its spectroscopic redshifts remain outside this development screen.
+
+### Sensitivity to target and exposure reuse
+
+Across the four leave-one-target-out samples, the nominal RMS ranges from
+0.966 to 1.142 combined reported errors. With the 90% overlap cut, it ranges
+from 0.871 to 1.030. Omitting target …08474 changes the median standardized
+difference from negative to positive in both samples. Removing every pair
+that touches a reused exposure leaves 58 nominal pairs with RMS 1.016 and
+30 tightly matched pairs with RMS 0.891. Reuse is counted separately
+within each sample using the exact archive exposure identifiers.
+
+These are descriptive sensitivity checks of the same four development
+targets. Correlation through shared pointings and calibration can persist
+after removing directly repeated exposure IDs. Run
+`python check_repeat_sensitivity.py` to reproduce the diagnostics from
+the archived repeat results. No new spectra or redshift values were used.
