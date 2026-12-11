@@ -30,3 +30,26 @@ Run `python3 epsf-fit.py --figure` with Astropy, NumPy, SciPy and Matplotlib aft
 ## Repeat-exposure follow-up
 
 The [wavelength-matched repeat screen](repeat/README.md) compares six fixed pairs after evaluating the local WCS at each galaxy. All six differences were within 1.61 diagonal-noise errors. The three galaxies share the same four exposures, which makes this a single-field engineering check.
+
+### Pixel-mask audit
+
+An offline replay checked the FITS SHA-256, the full cutout and a 2.5-pixel
+aperture about the recorded target position for each of the 13 distinct
+cutouts used by the first fit and the metadata-selected repeat fits. The
+radius follows the [IRSA diagnostic aperture](https://irsa.ipac.caltech.edu/data/SPHEREx/docs/SPHEREx_Expsupp.pdf#page=45).
+The measurement itself fits the full cutout after excluding pixels with
+non-SOURCE flags or invalid image or variance values.
+
+The first aperture had 19 SOURCE-only pixels. Three OUTLIER pixels elsewhere
+in that cutout were excluded by the fit. Across all 13 files, three apertures
+contained nine distinct non-SOURCE-flagged pixels out of 257 sampled pixels.
+The overlapping flag counts were eight HALO, two TRANSIENT and one OUTLIER.
+The full cutouts had 75 non-SOURCE-flagged pixels out of 1,872. All 13 eligible
+pixel counts match the original fit receipts. Flag names match the
+FITS headers and the [IRSA flag reference](https://caltech-ipac.github.io/irsa-tutorials/spherex-intro/).
+
+The check verifies flag handling in this field. Calibrated flux, galaxy
+redshift and cross-exposure uncertainty still require separate validation.
+Reacquire the pinned FITS files using the first-fit and repeat instructions
+above, then run `python audit_flags.py` and compare the output with
+[`flag-audit-receipt.json`](flag-audit-receipt.json).
