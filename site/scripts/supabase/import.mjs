@@ -21,6 +21,10 @@ const KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
 const H = { "content-type": "application/json", ...(KEY ? { apikey: KEY, authorization: `Bearer ${KEY}` } : {}) };
 const SNAP = join(dirname(fileURLToPath(import.meta.url)), "snapshot");
 const only = process.env.IMPORT_ONLY?.split(",");
+if (only?.includes("rigor_events")) {
+  console.error("Rigor events require a reconciled migration snapshot or the fenced event writer.");
+  process.exit(1);
+}
 const reviewArchive = process.env.BIGBOUNCE_REVIEW_ARCHIVE;
 let reviewRows;
 if (only?.includes("papers_external_reviews") && !reviewArchive) {
@@ -81,6 +85,7 @@ const files = (await readdir(SNAP)).filter((f) => f.endsWith(".json") && !f.star
 for (const f of files) {
   const table = f.replace(/\.json$/, "");
   if (only && !only.includes(table)) continue;
+  if (table === "rigor_events") continue;
   if (table === "papers_external_reviews" && !reviewRows) {
     console.log("SKIP papers_external_reviews: no private source supplied.");
     continue;

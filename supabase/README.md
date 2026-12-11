@@ -268,8 +268,8 @@ reconciling fresh review ordering first.
 
 ### Convex review write fence
 
-Review additions, updates and removals, readiness-cap changes, and wave
-adjudication read the same Convex fence within their write transaction. The
+Review additions, updates and removals, readiness-cap changes, wave
+adjudication, and rigor events read the same Convex fence within their write transaction. The
 fence is closed to writes until it has a record. In a coordinated rollout,
 initialize the fence at epoch 0 while the operator has explicitly set legacy
 authority to Convex. An authorized re-initialization attempt returns the
@@ -284,13 +284,20 @@ exact transition is safe. A stale epoch cannot change the current state.
 The environment flag `BIGBOUNCE_REVIEW_WRITE_AUTHORITY` remains a separate
 stop control. Unset or `convex` permits a write only when the transactional
 fence is also open. Other flag values deny writes. Paper metadata updates
-without a cap and rigor events remain available.
+without a cap remain available.
 
 During an approved operator window, stop legacy automation and confirm the
 transactional fence on the named serving deployment. Reconcile the frozen
-archive, readiness caps and wave history before granting Supabase authority.
+archive, readiness caps, wave history and rigor events before granting Supabase authority.
 For rollback after Supabase has accepted a write, disable its writer first
-and reconcile those new records before reopening Convex. Disabling the
+and reconcile those new records before reopening Convex, including changes to
+`rigorEvents` keyed by date and label. Preserve imported IDs, clocks and all
+prior event content when reconciling the rollback snapshot. The normal
+Convex mutation assigns a fresh clock, so it cannot perform that restore.
+Rehearse exact snapshot replay on a disposable deployment before activation.
+The generic Supabase importer skips rigor events and the service role has no
+direct table-write grants. A rebuild needs an explicitly reconciled snapshot
+restored by an administrator with both application writers closed. Disabling the
 Supabase writer waits for accepted writes holding the authority row lock.
 The disposable verdict test holds an in-flight write through PostgREST,
 checks that disabling waits, then confirms that subsequent writes fail.
@@ -308,7 +315,16 @@ Identical requests leave the existing row unchanged.
 `tools/backfill_readiness_metrics.py` accepts `--ext-rounds` and
 `--int-verdicts` to point at reviewed source files. In Supabase mode it
 fills missing wave identities and preserves every existing wave, including
-audited rows. Rigor-event backfill still runs through the legacy path.
+audited rows. It also fills missing rigor-event identities keyed by date and
+label while preserving every existing event. `tools/post_rigor_event.py`
+uses the same service-only connection to record an event from a JSON envelope
+with `args` containing `label`, `dateISO` (YYYY-MM-DD), `description`, and
+`source`. The response contains `event_id`, `changed`, and `clock_ms`.
+To correct an event, provide the current event clock as `expectedClockMs`
+alongside `args`. The correction retains the row ID and advances its
+clock. An exact retry leaves the row and clock unchanged. A stale correction
+whose content differs from the current row fails.
+The Supabase RPC reads the same authority row lock as verdicts and waves.
 Run `python3 supabase/tests/test_post_review_verdict.py` to exercise both
 commands against disposable PostgreSQL and PostgREST.
 

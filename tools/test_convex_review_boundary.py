@@ -110,6 +110,9 @@ def test_write_authority(origin, key, env, review_args, original):
         "genuinelyNewCount": 2, "cleanWaveStreak": 3, "openComputeCount": 0, "openVenueCount": 0,
         "verdicts": [{"reviewer": "Grok", "channel": "EXT", "verdict": "accept"}],
     }
+    event = {"label": "fixture", "dateISO": "2026-12-05", "description": "fixture", "source": "fixture"}
+    assert send(origin, "readinessMetrics:recordRigorEvent", event, key)["status"] == "success"
+    original_events = send(origin, "readinessMetrics:listRigorEvents")["value"]
     assert send(origin, "papers:upsert", paper, key)["status"] == "success"
     assert send(origin, "readinessMetrics:recordWave", wave, key)["status"] == "success"
     original_wave = send(origin, "readinessMetrics:listWaves")["value"]
@@ -133,6 +136,7 @@ def test_write_authority(origin, key, env, review_args, original):
         ("papers:setReadinessCap", {"slug": slug, "cap": 85}),
         ("papers:setReadinessCap", {"slug": slug, "cap": None}),
         ("readinessMetrics:recordWave", {**wave, "cleanWaveStreak": 0}),
+        ("readinessMetrics:recordRigorEvent", {**event, "description": "fenced"}),
     ):
         assert_fenced(path, args)
     assert reader.call("externalReviews:operatorArchive", {})["rows"] == original_reviews
@@ -144,9 +148,7 @@ def test_write_authority(origin, key, env, review_args, original):
     assert send(origin, "papers:upsert", metadata, key)["status"] == "success"
     after = send(origin, "papers:getBySlug", {"slug": slug})["value"]
     assert after["title"] == metadata["title"] and after["readinessCap"] == 73
-    assert send(origin, "readinessMetrics:recordRigorEvent", {
-        "label": "fixture", "dateISO": "2026-12-05", "description": "fixture", "source": "fixture",
-    }, key)["status"] == "success"
+    assert send(origin, "readinessMetrics:listRigorEvents")["value"] == original_events
 
     set_authority("unknown-owner")
     assert_fenced("externalReviews:add", review_args)
@@ -198,6 +200,7 @@ def test_write_authority(origin, key, env, review_args, original):
         ("papers:setReadinessCap", {"slug": slug, "cap": 85}),
         ("papers:setReadinessCap", {"slug": slug, "cap": None}),
         ("readinessMetrics:recordWave", wave),
+        ("readinessMetrics:recordRigorEvent", {**event, "description": "fenced"}),
     ):
         assert_fenced(path, args)
     assert send(origin, "papers:upsert", metadata, key)["status"] == "success"
@@ -209,14 +212,20 @@ def test_write_authority(origin, key, env, review_args, original):
     assert send(origin, transition, restore, key)["value"] == reopened
     assert send(origin, transition, fence_args, key)["status"] == "error"
     assert send(origin, "externalReviews:remove", {"id": original["_id"]}, key)["status"] == "success"
+    corrected = {**event, "description": "after reopen"}
+    assert send(origin, "readinessMetrics:recordRigorEvent", corrected, key)["status"] == "success"
+    restored = send(origin, "readinessMetrics:listRigorEvents")["value"]
+    assert len(restored) == 1 and restored[0]["_id"] == original_events[0]["_id"]
+    assert restored[0]["description"] == corrected["description"]
     # A restore that omits the singleton must not quietly give Convex authority.
     assert send(origin, "fixtureReviewFence:omitForRestore", key=key)["status"] == "success"
     assert send(origin, read_fence, key=key)["value"] is None
     assert_fenced("externalReviews:add", review_args)
+    assert_fenced("readinessMetrics:recordRigorEvent", event)
     assert send(origin, transition, restore, key)["status"] == "error"
     assert send(origin, "reviewWriteAuthority:bootstrap", key=key)["status"] == "error"
     print("Transaction fence: private controls, transaction-snapshot race, exact retry, stale epochs, reopen, and missing-row refusal passed.")
-    print("Loopback Convex write fence: six mutations denied, cap clear denied, reads and unrelated writes preserved, rollback restored writes.")
+    print("Loopback Convex write fence: review, readiness, and rigor writers denied, reads and unrelated writes preserved, rollback restored writes.")
 
 
 def run():

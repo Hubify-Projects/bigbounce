@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """
 backfill_readiness_metrics.py — one-shot historical backfill of the
-readinessMetrics table + rigorEvents, posted via the Convex public HTTP
-mutation API (no auth key needed for data writes).
+readinessMetrics table + rigorEvents, using the selected review writer.
 
 HONESTY CONTRACT (Houston, 2026-07-10):
   - EXT verdicts come ONLY from site/src/data/reviewTimeline.ts
@@ -37,6 +36,7 @@ import time
 import urllib.request
 
 from post_review_wave import record_wave
+from post_rigor_event import record_rigor_event
 
 CONVEX_MUT = "https://brilliant-panther-471.convex.cloud/api/mutation"
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -61,7 +61,11 @@ def post_mutation(path, args):
         print(f"  [dry] {path} :: {json.dumps(args)[:110]}")
         return {"status": "success", "value": {"dry": True}}
     if WRITE_SOURCE == "supabase":
-        return {"status": "success", "value": record_wave(args, insert_only=True)}
+        writers = {
+            "readinessMetrics:recordWave": record_wave,
+            "readinessMetrics:recordRigorEvent": record_rigor_event,
+        }
+        return {"status": "success", "value": writers[path](args, insert_only=True)}
     req = urllib.request.Request(
         CONVEX_MUT, data=payload, headers={"Content-Type": "application/json"}
     )
@@ -246,10 +250,9 @@ def main():
     print(f"Posted {ok} readinessMetrics rows.")
 
     re_ok = 0
-    if WRITE_SOURCE == "convex":
-        for e in RIGOR_EVENTS:
-            post_mutation("readinessMetrics:recordRigorEvent", e)
-            re_ok += int(not DRY)
+    for event in RIGOR_EVENTS:
+        receipt = post_mutation("readinessMetrics:recordRigorEvent", event)
+        re_ok += int(receipt["value"].get("changed", not DRY))
     print(f"Posted {re_ok} rigorEvents.")
 
     print("BACKFILL COMPLETE"
