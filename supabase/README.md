@@ -322,16 +322,40 @@ Run `tools/verify_review_cutover.sql` as one SELECT against the independently
 verified linked BigBounce Supabase project, using
 `supabase --agent=no db query --linked --output json --file <path>`.
 Save that JSON alongside the Convex snapshot. The SQL encodes the exact
-PostgreSQL float bytes, including review creation clocks. Normal JSON numeric
-output from the management API can round these clocks during serialization.
+PostgreSQL float bytes, including review creation clocks, and returns a
+deterministically ordered scope as text. Normal JSON numeric output from
+the management API can round these clocks during serialization.
 
 Run `python3 -B tools/verify_review_cutover.py <convex.json> <supabase.json>
 --expected-epoch <closed epoch>` from the repository root. An equal receipt
 requires the same identities, mirrored fields, application clocks and paper
 caps, with no duplicate review clocks or entity keys. The receipt contains
 counts, field names and snapshot digests. It returns exit status 1 for
-differences and 2 for an invalid snapshot or fence state. Re-read the live
-fence and both backend authorities before any transition.
+differences and 2 for an invalid snapshot or fence state.
+
+During the coordinated activation window, use the same command with
+`--activation-sql <new operator SQL file>` to prepare the transaction.
+Preparation requires the staged Supabase authority-generation migration
+and parity at the expected closed epoch. The script
+binds the transaction to a digest of the exact scope text the verifier
+compared and the captured Supabase authority generation. The operator SQL
+contains the digest, generation and epoch, without review contents.
+Immediately before executing it,
+re-read the live Convex fence and confirm the same epoch is closed. The
+single writer coordinator must keep it closed throughout the operation.
+Execute the generated file with `psql --no-psqlrc --set=ON_ERROR_STOP=1
+--file <operator SQL file>` on the independently verified BigBounce
+database, using the authorized administrative connection.
+
+The transaction locks the Supabase authority row, waits for writes to
+drain, and holds a write-conflicting lock on the four scoped tables while
+recomputing the digest. It changes authority only if the digest, generation
+and previous authority still match. The database advances its generation on
+each authority change, including rollback, so a saved activation file
+expires after either transition. Check that the transaction committed and
+read the live authority independently. If the connection drops or an
+acknowledgment is lost, read both authorities before resuming any writer.
+For a stale digest, leave the Convex fence closed and recapture parity.
 
 For a non-fenced diagnostic, use `--preflight` with a manually assembled
 Convex object with schema `bigbounce/review-cutover-preflight/v1` and

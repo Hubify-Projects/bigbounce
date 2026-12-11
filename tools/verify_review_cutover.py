@@ -95,10 +95,17 @@ def compare(source, target, expected_epoch):
         if (not isinstance(fence, dict) or type(fence.get("epoch")) is not int
                 or fence != {"state": "fenced", "epoch": expected_epoch}):
             raise ValueError("The source snapshot does not match the expected closed epoch.")
-    if not isinstance(target, dict) or target.get("schema") != "bigbounce/review-cutover-target/v1":
+    if not isinstance(target, dict) or target.get("schema") != "bigbounce/review-cutover-target/v2":
         raise ValueError("Use the exact-byte Supabase snapshot query.")
     if target.get("authority") != "convex":
         raise ValueError("The Supabase writer must be closed during reconciliation.")
+    generation = target.get("generation")
+    if generation is not None:
+        if not isinstance(generation, str) or not re.fullmatch("[0-9]{1,19}", generation):
+            raise ValueError("The Supabase authority generation is invalid.")
+        generation = int(generation)
+        if generation >= (1 << 63)-1:
+            raise ValueError("The Supabase authority generation cannot advance.")
     observed = target.get("observed_at")
     if not isinstance(observed, str) or len(observed) > 40:
         raise ValueError("Supabase snapshot time is missing or invalid.")
@@ -106,10 +113,17 @@ def compare(source, target, expected_epoch):
     if observed.tzinfo is None:
         raise ValueError("The Supabase snapshot time must include its time zone.")
 
+    scope = target.get("scope")
+    if not isinstance(scope, str):
+        raise ValueError("The Supabase snapshot must contain its exact scope text.")
+    tables = json.loads(scope)
+    if not isinstance(tables, list) or len(tables) != len(FIELDS):
+        raise ValueError("The Supabase scope has an unexpected projection.")
+
     summary = {}
-    for table, columns in FIELDS.items():
+    for (table, columns), target_rows in zip(FIELDS.items(), tables, strict=True):
         before = index_rows(source.get(table), columns, UNIQUE_KEYS[table], source=True)
-        after = index_rows(target.get(table), columns, UNIQUE_KEYS[table], source=False)
+        after = index_rows(target_rows, columns, UNIQUE_KEYS[table], source=False)
         missing, extra = before.keys() - after.keys(), after.keys() - before.keys()
         mismatched = Counter()
         for identity in before.keys() & after.keys():
@@ -128,10 +142,65 @@ def compare(source, target, expected_epoch):
         "mode": "fenced" if expected_epoch is not None else "preflight",
         "convex_epoch": expected_epoch,
         "supabase_authority": target["authority"],
+        "supabase_generation": generation,
         "supabase_observed_at": observed.astimezone(timezone.utc).isoformat(),
+        "supabase_scope_sha256": hashlib.sha256(scope.encode("utf-8")).hexdigest(),
         "equal": equal,
         "tables": summary,
     }
+
+
+def activation_sql(receipt):
+    epoch = receipt["convex_epoch"]
+    generation = receipt["supabase_generation"]
+    digest = receipt["supabase_scope_sha256"]
+    if (receipt["mode"] != "fenced" or receipt["equal"] is not True
+            or type(epoch) is not int or epoch < 1
+            or type(generation) is not int or not 0 <= generation < (1 << 63)-1
+            or not re.fullmatch("[0-9a-f]{64}", digest)):
+        raise ValueError("Activation requires a matching closed epoch, scope and authority generation.")
+    snapshot = Path(__file__).with_suffix(".sql").read_text().strip().removesuffix(";")
+    return f"""begin isolation level read committed;
+set local lock_timeout = '5s';
+set local statement_timeout = '30s';
+-- Take locks in the order used by the Supabase review writers.
+select backend from public.review_write_authority where singleton for update;
+lock table public.papers, public.papers_external_reviews, public.readiness_metrics,
+  public.rigor_events in share mode;
+do $review_cutover$
+declare
+  actual text;
+  previous_backend text;
+  previous_generation bigint;
+  next_generation bigint;
+begin
+  select backend, generation into previous_backend, previous_generation
+    from public.review_write_authority where singleton;
+  if previous_backend is distinct from 'convex' then
+    raise exception 'Supabase review writer is not closed';
+  end if;
+  if previous_generation is distinct from {generation} then
+    raise exception 'Supabase review authority generation changed';
+  end if;
+  select encode(sha256(convert_to(target.scope, 'UTF8')), 'hex') into strict actual
+  from (
+{snapshot}
+  ) as target;
+  if actual is distinct from '{digest}' then
+    raise exception 'Supabase review scope changed after parity verification';
+  end if;
+  update public.review_write_authority set backend = 'supabase'
+    where singleton and backend = 'convex' and generation = {generation}
+    returning generation into next_generation;
+  if next_generation is distinct from {generation + 1} then
+    raise exception 'Review authority did not advance';
+  end if;
+end
+$review_cutover$;
+select backend, generation, {epoch} as verified_convex_epoch, '{digest}' as verified_scope_sha256
+  from public.review_write_authority where singleton;
+commit;
+"""
 
 
 def main():
@@ -141,6 +210,7 @@ def main():
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--expected-epoch", type=int)
     mode.add_argument("--preflight", action="store_true")
+    parser.add_argument("--activation-sql", type=Path, help="prepare the guarded operator transaction")
     args = parser.parse_args()
     try:
         if args.expected_epoch is not None and args.expected_epoch < 1:
@@ -150,6 +220,10 @@ def main():
         if not isinstance(target, list) or len(target) != 1:
             raise ValueError("The Supabase query must return exactly one snapshot row.")
         receipt = compare(json.loads(convex), target[0], args.expected_epoch)
+        if args.activation_sql:
+            transaction = activation_sql(receipt)
+            with args.activation_sql.open("x", encoding="utf-8") as output:
+                output.write(transaction)
     except (ValueError, OSError):
         # JSON parser and file-system failures may include private values or paths.
         parser.exit(2, "Could not verify the review snapshots. Check schema, authority, epoch and inputs.\n")

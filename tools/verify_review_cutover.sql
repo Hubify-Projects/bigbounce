@@ -1,16 +1,14 @@
 -- One consistent Supabase read of the review writer's complete scope.
 -- Float values use wire bytes because the management API can round JSON numbers.
+with projection as (
 select
-  'bigbounce/review-cutover-target/v1' as schema,
-  statement_timestamp() as observed_at,
-  (select backend from public.review_write_authority where singleton) as authority,
   (select coalesce(jsonb_agg(
     (to_jsonb(r) - array['id', 'inserted_at']) || jsonb_build_object(
       'source_created_at_ms', encode(float8send(r.source_created_at_ms), 'hex'),
       'blocker_count', encode(float8send(r.blocker_count), 'hex'),
       'major_count', encode(float8send(r.major_count), 'hex'),
       'minor_count', encode(float8send(r.minor_count), 'hex')
-    )), '[]') from public.papers_external_reviews r) as reviews,
+    ) order by r.convex_id collate "C", r.id), '[]') from public.papers_external_reviews r) as reviews,
   (select coalesce(jsonb_agg(
     (to_jsonb(w) - array['id', 'inserted_at']) || jsonb_build_object(
       'seq', encode(float8send(w.seq), 'hex'),
@@ -19,11 +17,20 @@ select
       'open_compute_count', encode(float8send(w.open_compute_count), 'hex'),
       'open_venue_count', encode(float8send(w.open_venue_count), 'hex'),
       'created_at', encode(float8send(w.created_at), 'hex')
-    )), '[]') from public.readiness_metrics w) as waves,
+    ) order by w.convex_id collate "C", w.id), '[]') from public.readiness_metrics w) as waves,
   (select coalesce(jsonb_agg(
     (to_jsonb(e) - array['id', 'inserted_at']) ||
       jsonb_build_object('created_at', encode(float8send(e.created_at), 'hex'))
+      order by e.convex_id collate "C", e.id
     ), '[]') from public.rigor_events e) as events,
   (select coalesce(jsonb_agg(jsonb_build_object(
     'convex_id', convex_id, 'slug', slug, 'readiness_cap', encode(float8send(readiness_cap), 'hex')
-  )), '[]') from public.papers) as caps;
+  ) order by convex_id collate "C", id), '[]') from public.papers) as caps
+)
+select
+  'bigbounce/review-cutover-target/v2' as schema,
+  statement_timestamp() as observed_at,
+  (select backend from public.review_write_authority where singleton) as authority,
+  (select to_jsonb(a)->>'generation' from public.review_write_authority a where singleton) as generation,
+  jsonb_build_array(reviews, waves, events, caps)::text as scope
+from projection;
