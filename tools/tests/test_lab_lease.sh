@@ -152,7 +152,8 @@ env BIGBOUNCE_CRON_ROLE_POLICY=lease-free BIGBOUNCE_REPO="$TMP/a" \
   BIGBOUNCE_RUNTIME_DIR="$TMP/forced-runtime" BIGBOUNCE_CRON_LOCK="$TMP/forced.lock" \
   "$TMP/a/tools/bigbounce_cron_tick.sh"
 grep -Fx 'read-only' "$TMP/codex-args"
-jq -e '.role == "lease-free"' "$TMP/forced-runtime/LOOP_HEARTBEAT.json" >/dev/null
+jq -e '.role == "lease-free"' "$TMP/forced-runtime/LOOP_OBSERVER_HEARTBEAT.json"
+[ ! -e "$TMP/forced-runtime/LOOP_HEARTBEAT.json" ] >/dev/null
 [ ! -e "$TMP/runtime" ] && [ ! -e "$TMP/cron-logs" ] && [ ! -e "$TMP/cron.lock" ]
 [ "$(wc -l < "$BIGBOUNCE_TEST_TRANSPORT_LOG")" = "$transport_before" ]
 

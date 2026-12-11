@@ -11,10 +11,10 @@
 # launchd (~/Library/LaunchAgents/com.bigbounce.loopwatchdog.plist, every 15min).
 #
 # What it does each run:
-#   - reads project-context/LOOP_HEARTBEAT.json (lastTickUTC)
-#   - if the heartbeat is FRESH (<45min): log one PASS line, exit 0 (silent).
-#   - if the heartbeat is STALE (>=45min), the loop is considered DOWN:
-#       (a) macOS notification: "bigbounce loop DOWN — last tick <age>"
+#   - reads the configured cron role heartbeat (lastTickUTC)
+#   - if the heartbeat is FRESH (<75min): log one PASS line, exit 0 (silent).
+#   - if the heartbeat is STALE (>=75min), the loop is considered DOWN:
+#       (a) macOS notification: "bigbounce $EXPECTED_ROLE cron DOWN — last tick <age>"
 #       (b) POST a Convex activityFeed:add alert row so the live site shows it
 #       (c) RECOVERY: launch ONE lease-free, read-only `codex exec` diagnostic.
 #           It runs site_freshness_check read-only and reports pending raw harvests
@@ -35,17 +35,20 @@ export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:$PAT
 # ---------------------------------------------------------------------------
 REPO="${BIGBOUNCE_REPO:-$HOME/Code/bigbounce}"
 RUNTIME_DIR="${BIGBOUNCE_RUNTIME_DIR:-$HOME/Library/Application Support/bigbounce}"
-HEARTBEAT_RUNTIME="$RUNTIME_DIR/LOOP_HEARTBEAT.json"
-HEARTBEAT="$REPO/project-context/LOOP_HEARTBEAT.json"          # repo mirror
+EXPECTED_ROLE="${BIGBOUNCE_WATCHDOG_EXPECTED_ROLE:-driver}"
+case "$EXPECTED_ROLE" in
+  driver) HEARTBEAT_NAME="LOOP_HEARTBEAT.json" ;;
+  lease-free) HEARTBEAT_NAME="LOOP_OBSERVER_HEARTBEAT.json" ;;
+  *) echo "FAIL: BIGBOUNCE_WATCHDOG_EXPECTED_ROLE must be driver or lease-free" >&2; exit 1 ;;
+esac
+HEARTBEAT_RUNTIME="$RUNTIME_DIR/$HEARTBEAT_NAME"
+HEARTBEAT="$REPO/project-context/$HEARTBEAT_NAME"
+RECOVERY_HEARTBEAT="$RUNTIME_DIR/LOOP_WATCHDOG_HEARTBEAT.json"
 WATCHDOG_LOG_RUNTIME="$RUNTIME_DIR/LOOP_WATCHDOG_LOG.md"
 WATCHDOG_LOG="$REPO/project-context/LOOP_WATCHDOG_LOG.md"      # repo mirror
 CONVEX_MUTATION_URL="https://brilliant-panther-471.convex.cloud/api/mutation"
-STALE_SECONDS=$((45 * 60))          # 45 minutes
-RECOVERY_COOLDOWN_SECONDS=$((60 * 60))  # 60 minutes — a closed session gets ~hourly
-                                         # headless recovery ticks (each writes the
-                                         # heartbeat, runs the freshness gate, harvests
-                                         # pending EXT rounds). Tightened from 2h
-                                         # 2026-07-11 so the loop never idles >1h.
+STALE_SECONDS=$((75 * 60))  # Hourly cron plus 15 minutes of tolerance.
+RECOVERY_COOLDOWN_SECONDS=$((60 * 60))
 # marker file records the epoch of the last recovery launch (recovery cap)
 RECOVERY_MARKER="${BIGBOUNCE_WATCHDOG_RECOVERY_MARKER:-/tmp/bigbounce_watchdog_last_recovery}"
 RECOVERY_LOG="${BIGBOUNCE_WATCHDOG_RECOVERY_LOG:-/tmp/bigbounce_watchdog_recovery.log}"
@@ -106,13 +109,18 @@ age_str() {
 # parse the FRESHEST lastTickUTC epoch across the runtime + repo heartbeats
 # (runtime is authoritative; repo is a best-effort mirror that may be stale).
 heartbeat_epoch() {
-  python3 - "$HEARTBEAT_RUNTIME" "$HEARTBEAT" <<'PY' 2>/dev/null
+  python3 - "$EXPECTED_ROLE" "$HEARTBEAT_RUNTIME" "$HEARTBEAT" <<'PY' 2>/dev/null
 import sys, json
 from datetime import datetime, timezone
 best = None
-for path in sys.argv[1:]:
+expected_role = sys.argv[1]
+for path in sys.argv[2:]:
     try:
-        s = json.load(open(path)).get("lastTickUTC", "").strip()
+        with open(path) as handle:
+            heartbeat = json.load(handle)
+        if heartbeat.get("source") != "cron-tick" or heartbeat.get("role") != expected_role:
+            continue
+        s = heartbeat.get("lastTickUTC", "").strip()
         if not s:
             continue
         if s.endswith("Z"):
@@ -212,7 +220,7 @@ print(json.dumps({
 }))
 PY
 )"
-      atomic_write "$HEARTBEAT_RUNTIME" "$RECOVERY_HB" 2>/dev/null || true
+      atomic_write "$RECOVERY_HEARTBEAT" "$RECOVERY_HB" 2>/dev/null || true
     fi
   ) &
   return 0
@@ -225,9 +233,9 @@ HB_EPOCH="$(heartbeat_epoch)"
 
 if [ -z "$HB_EPOCH" ]; then
   # No parseable heartbeat at all — treat as DOWN.
-  log_line "DOWN   heartbeat missing/unparseable — recovery requested"
-  notify "bigbounce loop DOWN — no heartbeat"
-  convex_alert "bigbounce loop DOWN" "Watchdog found no parseable LOOP_HEARTBEAT.json at $NOW_ISO. Launching recovery tick."
+  log_line "DOWN   $EXPECTED_ROLE heartbeat missing/unparseable — recovery requested"
+  notify "bigbounce $EXPECTED_ROLE cron DOWN — no heartbeat"
+  convex_alert "bigbounce loop DOWN" "Watchdog found no parseable $EXPECTED_ROLE cron heartbeat at $NOW_ISO. Launching recovery tick."
   REC_LAST="$(recovery_last_epoch)"
   if [ "$((NOW_EPOCH - REC_LAST))" -lt "$RECOVERY_COOLDOWN_SECONDS" ]; then
     log_line "RECOVERY skipped — last recovery <1h ago (notify-only)"
@@ -246,24 +254,24 @@ AGE_H="$(age_str "$AGE")"
 
 if [ "$AGE" -lt "$STALE_SECONDS" ]; then
   # fresh — silent pass
-  log_line "PASS   heartbeat fresh (age ${AGE_H})"
+  log_line "PASS   $EXPECTED_ROLE heartbeat fresh (age ${AGE_H})"
   exit 0
 fi
 
 # STALE — the loop is DOWN
-notify "bigbounce loop DOWN — last tick ${AGE_H} ago"
-convex_alert "bigbounce loop DOWN — last tick ${AGE_H} ago" \
-  "The drive-to-100 loop heartbeat is ${AGE_H} old (threshold 45m) as of ${NOW_ISO}. The OS watchdog is attempting a recovery tick."
+notify "bigbounce $EXPECTED_ROLE cron DOWN — last tick ${AGE_H} ago"
+convex_alert "bigbounce $EXPECTED_ROLE cron DOWN — last tick ${AGE_H} ago" \
+  "The drive-to-100 loop heartbeat is ${AGE_H} old (threshold 75m) as of ${NOW_ISO}. The OS watchdog is attempting a recovery tick."
 
 REC_LAST="$(recovery_last_epoch)"
 if [ "$((NOW_EPOCH - REC_LAST))" -lt "$RECOVERY_COOLDOWN_SECONDS" ]; then
   REC_AGE="$(age_str $((NOW_EPOCH - REC_LAST)))"
-  log_line "DOWN   heartbeat stale (age ${AGE_H}) — recovery SKIPPED (last recovery ${REC_AGE} ago, <1h cap)"
+  log_line "DOWN   $EXPECTED_ROLE heartbeat stale (age ${AGE_H}) — recovery SKIPPED (last recovery ${REC_AGE} ago, <1h cap)"
 else
   if launch_recovery; then
-    log_line "DOWN   heartbeat stale (age ${AGE_H}) — RECOVERY launched (read-only Codex diagnostic)"
+    log_line "DOWN   $EXPECTED_ROLE heartbeat stale (age ${AGE_H}) — RECOVERY launched (read-only Codex diagnostic)"
   else
-    log_line "DOWN   heartbeat stale (age ${AGE_H}) — RECOVERY unavailable (Codex disabled/CLI/auth)"
+    log_line "DOWN   $EXPECTED_ROLE heartbeat stale (age ${AGE_H}) — RECOVERY unavailable (Codex disabled/CLI/auth)"
   fi
 fi
 exit 0

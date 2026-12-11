@@ -98,6 +98,11 @@ all lease operations. The watchdog template sets
 posting legacy alerts to Convex. Retained interactive callers default to their
 existing policies. Only switch the designated machine to `auto` after its
 canonical lease destination and active review-writer authority are verified.
+Set that machine's `BIGBOUNCE_WATCHDOG_EXPECTED_ROLE` to `driver` in the same
+maintenance window. The observer template watches its own hourly cron start.
+Cron driver, cron observer and watchdog diagnostic heartbeats use separate
+files. A fresh heartbeat records scheduler activity for the named role.
+Research results and writer authority have their own checks.
 
 The cron and watchdog wrappers now publish heartbeat JSON with temp-file plus
 atomic-rename, preventing readers from observing the previous truncate/write

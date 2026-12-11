@@ -113,8 +113,12 @@ elif "$LEASE" claim "$MACHINE_ID" "$LEASE_TTL" >> "$LOG" 2>&1; then
 fi
 
 # Heartbeat records machine identity and whether this tick owns the driver lane.
-HEARTBEAT_RUNTIME="$RUNTIME_DIR/LOOP_HEARTBEAT.json"
-HEARTBEAT_REPO="$REPO/project-context/LOOP_HEARTBEAT.json"
+HEARTBEAT_NAME="LOOP_HEARTBEAT.json"
+if [ "$ROLE" = lease-free ]; then
+  HEARTBEAT_NAME="LOOP_OBSERVER_HEARTBEAT.json"
+fi
+HEARTBEAT_RUNTIME="$RUNTIME_DIR/$HEARTBEAT_NAME"
+HEARTBEAT_REPO="$REPO/project-context/$HEARTBEAT_NAME"
 HB_JSON="$(python3 - "$MACHINE_ID" "$ROLE" "$LEASE_NOTE" <<'PY'
 import datetime, json, sys
 print(json.dumps({

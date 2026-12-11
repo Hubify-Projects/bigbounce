@@ -360,7 +360,7 @@ else:
 
 # ---------------------------------------------------------------------------
 # 5. HEARTBEAT (loop liveness — report-level; the launchd watchdog is the actor)
-#    STALE if LOOP_HEARTBEAT.json lastTickUTC is >45min old (or missing), unless
+#    STALE if LOOP_HEARTBEAT.json lastTickUTC is 75 minutes old or older (or missing), unless
 #    live-status.ts explicitly records that no autonomous review wave is running.
 #    This is a REPORT signal only: tools/loop_watchdog.sh (launchd, ~15min) is
 #    what actually notifies + posts a Convex alert + fires recovery.
@@ -373,17 +373,20 @@ else:
   try:
     hb = json.load(open(heartbeat))
     last = parse_iso(hb.get("lastTickUTC", ""))
-    if last is None:
+    if hb.get("source") != "cron-tick" or hb.get("role") != "driver":
+        results.append(("STALE", "heartbeat", "driver cron heartbeat missing"))
+        overall_fail = True
+    elif last is None:
         results.append(("STALE", "heartbeat", "LOOP_HEARTBEAT.json has no parseable lastTickUTC"))
         overall_fail = True
     else:
         age_min = (now_utc() - last).total_seconds() / 60.0
-        if age_min > 45:
+        if age_min >= 75:
             results.append(("STALE", "heartbeat",
-                "loop heartbeat %.0fmin old (>45min) — watchdog should have fired; check LOOP_WATCHDOG_LOG.md" % age_min))
+                "driver cron heartbeat %.0fmin old (75min or more) — watchdog should have fired; check LOOP_WATCHDOG_LOG.md" % age_min))
             overall_fail = True
         else:
-            results.append(("FRESH", "heartbeat", "loop heartbeat %.0fmin old" % age_min))
+            results.append(("FRESH", "heartbeat", "driver cron heartbeat %.0fmin old" % age_min))
   except FileNotFoundError:
       results.append(("STALE", "heartbeat", "LOOP_HEARTBEAT.json missing — loop never started / watchdog down"))
       overall_fail = True

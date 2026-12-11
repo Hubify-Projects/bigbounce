@@ -40,6 +40,8 @@
         <string>/Users/houstongolden/Code/bigbounce-runtime/watchdog-last-recovery</string>
         <key>BIGBOUNCE_WATCHDOG_RECOVERY_LOG</key>
         <string>/Users/houstongolden/Code/bigbounce-runtime/watchdog-recovery.log</string>
+        <key>BIGBOUNCE_WATCHDOG_EXPECTED_ROLE</key>
+        <string>lease-free</string>
         <key>BIGBOUNCE_WATCHDOG_CONVEX_ALERTS</key>
         <string>0</string>
     </dict>
