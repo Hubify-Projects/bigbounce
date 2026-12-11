@@ -12,6 +12,25 @@ Test whether adding calibrated SPHEREx forced spectra to a frozen optical-only f
 
 Score paired changes on the common test sample in median bias and normalized median absolute deviation of `(z_phot − z_spec)/(1+z_spec)`, catastrophic outlier fraction above 0.15, and one credible-interval coverage statistic. Publish the paired differences and label the first-tile results as feasibility. Require a second held-out field for an inference about transfer and uncertainty. If the blank-position extraction, repeat-exposure consistency or fit availability check fails, resolve that before interpreting the photo-z scores.
 
+### What the first held-out field can resolve
+
+Even with 24 successful fits and zero catastrophic outliers, the exact
+one-sided 95% binomial upper bound is 11.7% under independent, common-rate
+trials. The bound is calculated as `1 - 0.05**(1/n)`. At least 59 independent
+successful fits with zero outliers are required to put this bound below 5%.
+These are best-case illustrations. They do not size the paired comparison:
+that depends on the two methods' discordant failures and their field-level
+correlation. Record both missing fits and pair discordance. Add independent
+fields if the eventual claim concerns survey-wide performance. Preserve the
+24-target tile as a feasibility cohort.
+
+The [four-target extraction pilot](fresh-field/README.md) confirms access
+to usable DR1 wide measurements in both development fields after excluding
+QR3. It also shows strong target-to-target mask yield variation. Before
+unblinding, group repeated wavelengths and test uncertainty against
+repeat-exposure differences, rather than treating every accepted exposure
+row as an independent spectral channel.
+
 ## Data and resources
 
 The first real cutout was 3,954,240 bytes. With 242 such cutouts per target, a naïve full fetch would transfer about 0.96 GB per target, or 23 GB for 24 targets, before ancillary files. Actual cutout sizes and exposure counts vary. Measure bytes and elapsed time on three development targets with reusable ePSF assets and archive-local access before scaling. The confirmed one-exposure diagnostic ran on the Pro without a GPU. GPU credits have no demonstrated role in this pilot.
