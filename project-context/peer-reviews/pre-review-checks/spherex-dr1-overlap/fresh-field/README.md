@@ -52,30 +52,37 @@ missing tables explicitly. Counts are per-exposure spectral measurements
 and can include repeated wavelengths. The prior development spectrum
 replayed at 13 eligible rows out of 15 in one detector.
 
-## First returned field
+## Official extraction results
 
-IRSA completed tile 24634 in 479 seconds after the reported start. The two
-spectra contain 236 and 222 rows. The tool returned DR1 and QR3 together,
-despite deep-field images being disabled. All returned rows are wide. Keeping
-the fixed DR1 scope removes 8 and 12 QR3 rows before eligibility scoring.
+IRSA completed both jobs. Tile 20714 took 725 seconds from its reported start.
+Tile 24634 took 479 seconds. With deep-field images disabled, the tool still
+returned a mix of DR1 and QR3 wide data. The release labels were explicit in
+each output row. The fixed DR1 scope excludes all 250 QR3 rows before scoring.
 
-| DESI target | All returned | DR1 wide | Pass fixed mask | Detectors with at least one passing row |
-| --- | ---: | ---: | ---: | ---: |
-| 39627811417230604 | 236 | 228 | 182 | 6/6 |
-| 39627817469608474 | 222 | 210 | 75 | 6/6 |
+| DESI bright tile | TARGETID | All returned | DR1 wide | Pass fixed mask | Passing detectors |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 20714 | 39627887954888877 | 337 | 226 | 161 | 6/6 |
+| 20714 | 39627875892073681 | 349 | 230 | 174 | 6/6 |
+| 24634 | 39627811417230604 | 236 | 228 | 182 | 6/6 |
+| 24634 | 39627817469608474 | 222 | 210 | 75 | 6/6 |
 
-The [spectrum receipt](results.json) resolves per-detector counts. An
-independent text parser reproduced both release partitions and all detector
-counts from the original table values. The [content digests](spectrum-checksums.json)
-identify both downloaded files. The checked-in copies remove transient
-IRSA table-path metadata and trailing padding. The second spectrum's UI
-initially exported a stale first-target table, which the coordinate check
-correctly rejected. The retried export matched the second target.
+All four frozen development targets were returned. The fixed mask accepts
+592 of 894 DR1 exposure rows. Target-level yield ranges from 35.7% to 79.8%.
+Each target has at least one passing row in each detector.
 
-![DR1 rows returned and rows that passed the fixed mask, grouped by six detectors for each of the first two returned targets.](dr1-wide-yield.png)
+The [spectrum receipt](results.json) records every detector denominator.
+An independent text parser reproduced all release partitions and detector
+counts. The [table digests](spectrum-checksums.json) identify raw and portable
+copies of all four original downloads. `prep_tables.py` removes transient
+IRSA table-path metadata and trailing padding. A stale export for the second
+target in tile 24634 failed the coordinate check. A second download of the same
+result after the spectrum pane updated matched the requested target.
 
-These are repeat-capable per-exposure rows. The reduced yield for the second
-target is directly visible across the detectors. Neither exposure counts
-nor finite positive errors establish independent wavelength channels or
-photometric-redshift performance. No sealed-target extraction or labels were
-accessed.
+![Returned and mask-passing DR1 measurements grouped by the six detectors for each of the four development targets.](dr1-wide-yield.png)
+
+Run `python plot_feasibility.py` with Matplotlib to reproduce the chart.
+These are per-exposure rows and can include repeated wavelengths. The results
+establish extraction feasibility and illustrate the gap between footprint
+coverage and usable measurements. Redshift accuracy and uncertainty
+calibration require separate validation. No spectra were retrieved for the 24 sealed targets. The extraction and
+replay did not use spectroscopic redshift values.
