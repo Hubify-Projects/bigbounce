@@ -43,7 +43,14 @@ push, drive a browser, or write review/Convex/site state. Reviewer final text is
 saved under the existing INT evidence directories with `codex` in its filename
 and run-log keys (`codex=`, `codex_raw=`).
 
-The durable cron tick is role-sensitive:
+The durable cron tick is role-sensitive.
+
+The driver lease is stored on `Hubify-Projects/bigbounce` main. The selected
+Git remote must point to that repository for both fetch and push. In a fork
+checkout, set `BIGBOUNCE_LEASE_REMOTE` to a configured canonical upstream
+remote. A fork, different branch, or split fetch/push configuration cannot
+acquire the driver role. Older installed launch scripts need to be updated
+through the coordinated writer handoff before this check covers them.
 
 - `lease-free`: fixed `read-only`; it reports one recommendation and cannot act.
 - `driver`: retains the existing authorized mutation contract only after the
