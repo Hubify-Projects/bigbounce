@@ -198,3 +198,11 @@ Run `python check_repeats.py overlap-coverage` with Astropy to reproduce the
 all edge counts and verified the nine witnesses. The existing frozen plan
 and scored replay remain byte-identical. The sealed field and its redshift
 values were not used.
+
+### Follow-up on newly selected pairs
+
+The [frozen witness photometry](overlap-witness-photometry.md) tests six
+additional overlap pairs in three target–detector cells on two development
+targets. It uses local fixed-position fits on twelve cutouts. The official
+extraction and these local fits have different cohorts and measurement
+paths.

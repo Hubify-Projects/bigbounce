@@ -43,3 +43,10 @@ The [receipt](overlap-witness-cutout-receipt.json) records each FITS
 checksum. Run the script's fetch action into a fresh directory and
 save its JSON as downloads.json there. Run score on that directory
 to reproduce the [results](overlap-witness-cutout-results.json).
+
+![Six signed repeat measurements in detector pairs. The largest absolute difference is 1.413 combined diagonal errors.](overlap-witness-photometry.png)
+
+The shaded region marks ±1 combined diagonal error on the plotted scale.
+The D2 and D5 tight pairs share pointing times. Run
+`python plot_witness_photometry.py overlap-witness-photometry.png`
+with Matplotlib to regenerate the figure.

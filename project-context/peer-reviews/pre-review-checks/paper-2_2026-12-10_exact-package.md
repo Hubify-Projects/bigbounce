@@ -93,6 +93,25 @@ tracer–redshift responses to differ lowers the conditional sensitivity from
 2.324σ to 1.277σ when those relative responses are unconstrained.
 [Calibration freedom, independent checks, and replay](paper-2_response_calibration.md)
 
+## SPHEREx DR1 development checks
+
+The official extraction returned all four planned development targets.
+The fixed quality mask retained 592 of 894 DR1 exposure rows, with at least
+one retained row in each of the six detectors for every target.
+[Official extraction counts and figure](spherex-dr1-overlap/fresh-field/README.md#official-extraction-results)
+
+In a separate check, local fixed-position fits succeeded on twelve cutouts
+covering ten parent pointings. The six preselected same-detector pairs span
+two development targets and three detector cells. Their signed differences
+are all within 1.414 combined diagonal formal errors. The D2 and D5 tight
+pairs share pointing times. [Frozen pair plan, score, figure and replay](spherex-dr1-overlap/fresh-field/overlap-witness-photometry.md)
+
+These checks establish retrieval and measurement feasibility for the
+chosen development positions. Photometric redshift accuracy and error
+coverage require held-out measurements. Survey covariance and tracer
+response require separate calibration. The forecast significance is
+unchanged.
+
 ## Referee disposition
 
 The original board evaluated v1.7.130. Its dispositions describe v1.7.131 as closing numerous editorial findings while leaving three essential scientific issues open. The paper needs a claim boundary for the reconstruction from previously published vertices, a justification for the asymmetrical use of squeezed-limit consistency relations, and an explicit survey and covariance specification for the Fisher ladder. These results verify package and numerical details for preparation of a successor revision. They do not close those three findings or authorize submission. [Existing dispositions](https://github.com/Hubify-Projects/bigbounce/blob/45a8b71b6e88b294e38403428518cd493491d373/project-context/peer-reviews/DISPOSITIONS/P2.md)
