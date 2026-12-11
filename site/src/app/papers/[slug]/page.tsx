@@ -249,7 +249,8 @@ export default async function PaperReader({ params }: { params: Params }) {
                   Figure data
                 </a>
               </div>
-              <h3 id="camels" className="bb-h3" style={{ marginTop: 36 }}>
+              <h3 id="camels" className="bb-h3"
+                  style={{ marginTop: 36, scrollMarginTop: "calc(var(--topbar-h) + 24px)" }}>
                 Galaxy response changes with the simulation and the step
               </h3>
               <p className="bb-body">
@@ -269,6 +270,9 @@ export default async function PaperReader({ params }: { params: Params }) {
                     height={810}
                     loading="lazy"
                   />
+                  <span style={{ display: "block", paddingTop: 8, color: "#154958", fontSize: 14 }}>
+                    Open full-size chart ↗
+                  </span>
                 </a>
                 <figcaption>
                   Left, counts relative to the σ<sub>8</sub> = 0.8 catalog. Right, response
