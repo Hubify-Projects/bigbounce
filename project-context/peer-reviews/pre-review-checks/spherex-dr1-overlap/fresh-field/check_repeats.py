@@ -17,7 +17,7 @@ TIGHT_OVERLAP = 0.90
 PLAN_PATH = ROOT / "repeat-plan.json"
 
 
-def plan_pairs(table):
+def candidate_pairs(table):
     geometry = []
     for row in table["data_collection", "deep_flg", "det_id", "mjd", "lambda",
                      "lambda_width", "obs_publisher_did"]:
@@ -45,9 +45,13 @@ def plan_pairs(table):
         if overlap >= MIN_OVERLAP:
             candidates.append((-overlap, abs(right_center - left_center), left_id, right_id,
                                detector, gap, left_time <= right_time))
+    return sorted(candidates)
+
+
+def plan_pairs(candidates):
     selected = []
     used = set()
-    for neg_overlap, distance, left_id, right_id, detector, gap, left_first in sorted(candidates):
+    for neg_overlap, distance, left_id, right_id, detector, gap, left_first in candidates:
         if used.intersection((left_id, right_id)):
             continue
         used.update((left_id, right_id))
@@ -55,6 +59,28 @@ def plan_pairs(table):
         selected.append({"earlier": earlier, "later": later, "detector": detector,
                          "overlap": -neg_overlap, "center_gap_um": distance, "gap_days": gap})
     return {"eligible_edges": len(candidates), "selected": selected}
+
+
+def overlap_coverage(candidates, selected):
+    detectors = {}
+    for detector in range(1, 7):
+        tight = [edge[2:4] for edge in candidates if edge[4] == detector and -edge[0] >= TIGHT_OVERLAP]
+        loose = [edge[2:4] for edge in candidates if edge[4] == detector and -edge[0] < TIGHT_OVERLAP]
+        witness = next(
+            ({"tight": first, "loose": second}
+             for first in tight for second in loose if len(set(first + second)) == 4),
+            None,
+        )
+        frozen = [pair for pair in selected if pair["detector"] == detector]
+        frozen_tight = sum(pair["overlap"] >= TIGHT_OVERLAP for pair in frozen)
+        detectors[str(detector)] = {
+            "tight_edges": len(tight),
+            "loose_edges": len(loose),
+            "one_disjoint_pair_per_range": witness,
+            "frozen_tight_pairs": frozen_tight,
+            "frozen_loose_pairs": len(frozen) - frozen_tight,
+        }
+    return detectors
 
 
 def stats(values):
@@ -99,12 +125,12 @@ def main():
     import argparse
 
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("phase", choices=("freeze", "score"))
+    parser.add_argument("phase", choices=("freeze", "score", "overlap-coverage"))
     args = parser.parse_args()
     recorded = json.loads((ROOT / "results.json").read_text())["results"]
     if len(recorded) != 4 or {entry["tile"] for entry in recorded} != {20714, 24634}:
         raise ValueError("Expected only the four frozen development spectra")
-    tables, proposed = {}, []
+    tables, proposed, coverage = {}, [], []
     for entry in recorded:
         path = ROOT / "official-download" / entry["path"]
         digest = hashlib.sha256(path.read_bytes()).hexdigest()
@@ -112,12 +138,20 @@ def main():
             raise ValueError(f"Changed published spectrum {path.name}")
         table = ascii.read(path, format="ipac")
         tables[entry["targetid"]] = table
-        proposed.append({key: entry[key] for key in ("targetid", "tile", "sha256")} | plan_pairs(table))
+        identity = {key: entry[key] for key in ("targetid", "tile", "sha256")}
+        candidates = candidate_pairs(table)
+        geometry = plan_pairs(candidates)
+        proposed.append(identity | geometry)
+        if args.phase == "overlap-coverage":
+            coverage.append(identity | {"by_detector": overlap_coverage(candidates, geometry["selected"])})
     if args.phase == "freeze":
         print(json.dumps(proposed, indent=2))
         return
     if json.loads(PLAN_PATH.read_text()) != proposed:
         raise ValueError("Current pairing differs from frozen plan")
+    if args.phase == "overlap-coverage":
+        print(json.dumps(coverage, indent=2))
+        return
     results = []
     exposures = Counter()
     for plan in proposed:

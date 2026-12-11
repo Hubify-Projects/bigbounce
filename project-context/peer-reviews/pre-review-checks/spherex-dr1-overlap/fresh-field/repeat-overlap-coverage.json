@@ -1,0 +1,279 @@
+[
+  {
+    "targetid": "39627887954888877",
+    "tile": 20714,
+    "sha256": "663533ac1fb556ad8ac28fc01660bc75c37d7cbb7ecab5e0a363478fdc947d2a",
+    "by_detector": {
+      "1": {
+        "tight_edges": 0,
+        "loose_edges": 0,
+        "one_disjoint_pair_per_range": null,
+        "frozen_tight_pairs": 0,
+        "frozen_loose_pairs": 0
+      },
+      "2": {
+        "tight_edges": 2,
+        "loose_edges": 0,
+        "one_disjoint_pair_per_range": null,
+        "frozen_tight_pairs": 2,
+        "frozen_loose_pairs": 0
+      },
+      "3": {
+        "tight_edges": 0,
+        "loose_edges": 7,
+        "one_disjoint_pair_per_range": null,
+        "frozen_tight_pairs": 0,
+        "frozen_loose_pairs": 7
+      },
+      "4": {
+        "tight_edges": 0,
+        "loose_edges": 0,
+        "one_disjoint_pair_per_range": null,
+        "frozen_tight_pairs": 0,
+        "frozen_loose_pairs": 0
+      },
+      "5": {
+        "tight_edges": 2,
+        "loose_edges": 0,
+        "one_disjoint_pair_per_range": null,
+        "frozen_tight_pairs": 2,
+        "frozen_loose_pairs": 0
+      },
+      "6": {
+        "tight_edges": 0,
+        "loose_edges": 6,
+        "one_disjoint_pair_per_range": null,
+        "frozen_tight_pairs": 0,
+        "frozen_loose_pairs": 6
+      }
+    }
+  },
+  {
+    "targetid": "39627875892073681",
+    "tile": 20714,
+    "sha256": "12351b029117353ee8546b1d0578b80f6fb7def8e8128a8faa713142f54546e8",
+    "by_detector": {
+      "1": {
+        "tight_edges": 3,
+        "loose_edges": 2,
+        "one_disjoint_pair_per_range": {
+          "tight": [
+            "ivo://irsa.ipac/spherex_dr1?2025W30_1B_0102_2/D1",
+            "ivo://irsa.ipac/spherex_dr1?2026W05_1A_0477_2/D1"
+          ],
+          "loose": [
+            "ivo://irsa.ipac/spherex_dr1?2025W30_1B_0149_2/D1",
+            "ivo://irsa.ipac/spherex_dr1?2026W05_1A_0461_3/D1"
+          ]
+        },
+        "frozen_tight_pairs": 3,
+        "frozen_loose_pairs": 1
+      },
+      "2": {
+        "tight_edges": 6,
+        "loose_edges": 0,
+        "one_disjoint_pair_per_range": null,
+        "frozen_tight_pairs": 4,
+        "frozen_loose_pairs": 0
+      },
+      "3": {
+        "tight_edges": 0,
+        "loose_edges": 18,
+        "one_disjoint_pair_per_range": null,
+        "frozen_tight_pairs": 0,
+        "frozen_loose_pairs": 17
+      },
+      "4": {
+        "tight_edges": 3,
+        "loose_edges": 1,
+        "one_disjoint_pair_per_range": {
+          "tight": [
+            "ivo://irsa.ipac/spherex_dr1?2025W30_1B_0102_2/D4",
+            "ivo://irsa.ipac/spherex_dr1?2026W05_1A_0477_2/D4"
+          ],
+          "loose": [
+            "ivo://irsa.ipac/spherex_dr1?2025W30_1B_0149_2/D4",
+            "ivo://irsa.ipac/spherex_dr1?2026W05_1A_0461_3/D4"
+          ]
+        },
+        "frozen_tight_pairs": 3,
+        "frozen_loose_pairs": 1
+      },
+      "5": {
+        "tight_edges": 6,
+        "loose_edges": 0,
+        "one_disjoint_pair_per_range": null,
+        "frozen_tight_pairs": 4,
+        "frozen_loose_pairs": 0
+      },
+      "6": {
+        "tight_edges": 0,
+        "loose_edges": 17,
+        "one_disjoint_pair_per_range": null,
+        "frozen_tight_pairs": 0,
+        "frozen_loose_pairs": 17
+      }
+    }
+  },
+  {
+    "targetid": "39627811417230604",
+    "tile": 24634,
+    "sha256": "0e61f4d5a526dfecf5beabac1cd2c99a1ef590513ab137aa1e2d04d24db602b8",
+    "by_detector": {
+      "1": {
+        "tight_edges": 28,
+        "loose_edges": 0,
+        "one_disjoint_pair_per_range": null,
+        "frozen_tight_pairs": 8,
+        "frozen_loose_pairs": 0
+      },
+      "2": {
+        "tight_edges": 7,
+        "loose_edges": 1,
+        "one_disjoint_pair_per_range": {
+          "tight": [
+            "ivo://irsa.ipac/spherex_dr1?2025W18_1B_0339_2/D2",
+            "ivo://irsa.ipac/spherex_dr1?2025W19_2B_0011_2/D2"
+          ],
+          "loose": [
+            "ivo://irsa.ipac/spherex_dr1?2025W18_1B_0339_1/D2",
+            "ivo://irsa.ipac/spherex_dr1?2025W47_2A_0613_2/D2"
+          ]
+        },
+        "frozen_tight_pairs": 4,
+        "frozen_loose_pairs": 0
+      },
+      "3": {
+        "tight_edges": 2,
+        "loose_edges": 3,
+        "one_disjoint_pair_per_range": {
+          "tight": [
+            "ivo://irsa.ipac/spherex_dr1?2025W17_4B_0486_2/D3",
+            "ivo://irsa.ipac/spherex_dr1?2025W21_1B_0182_2/D3"
+          ],
+          "loose": [
+            "ivo://irsa.ipac/spherex_dr1?2025W47_2A_0596_3/D3",
+            "ivo://irsa.ipac/spherex_dr1?2025W48_1A_0555_2/D3"
+          ]
+        },
+        "frozen_tight_pairs": 2,
+        "frozen_loose_pairs": 3
+      },
+      "4": {
+        "tight_edges": 29,
+        "loose_edges": 0,
+        "one_disjoint_pair_per_range": null,
+        "frozen_tight_pairs": 9,
+        "frozen_loose_pairs": 0
+      },
+      "5": {
+        "tight_edges": 7,
+        "loose_edges": 1,
+        "one_disjoint_pair_per_range": {
+          "tight": [
+            "ivo://irsa.ipac/spherex_dr1?2025W18_1B_0339_1/D5",
+            "ivo://irsa.ipac/spherex_dr1?2025W19_2B_0011_1/D5"
+          ],
+          "loose": [
+            "ivo://irsa.ipac/spherex_dr1?2025W19_2B_0011_3/D5",
+            "ivo://irsa.ipac/spherex_dr1?2025W47_2A_0613_4/D5"
+          ]
+        },
+        "frozen_tight_pairs": 3,
+        "frozen_loose_pairs": 1
+      },
+      "6": {
+        "tight_edges": 2,
+        "loose_edges": 4,
+        "one_disjoint_pair_per_range": {
+          "tight": [
+            "ivo://irsa.ipac/spherex_dr1?2025W17_4B_0486_3/D6",
+            "ivo://irsa.ipac/spherex_dr1?2026W19_2A_0619_1/D6"
+          ],
+          "loose": [
+            "ivo://irsa.ipac/spherex_dr1?2025W47_2A_0596_4/D6",
+            "ivo://irsa.ipac/spherex_dr1?2025W48_1A_0555_3/D6"
+          ]
+        },
+        "frozen_tight_pairs": 2,
+        "frozen_loose_pairs": 4
+      }
+    }
+  },
+  {
+    "targetid": "39627817469608474",
+    "tile": 24634,
+    "sha256": "4c657bcd5a06d81c1da564e473bc89558930737749bc29163d47144d9bae9eeb",
+    "by_detector": {
+      "1": {
+        "tight_edges": 13,
+        "loose_edges": 0,
+        "one_disjoint_pair_per_range": null,
+        "frozen_tight_pairs": 5,
+        "frozen_loose_pairs": 0
+      },
+      "2": {
+        "tight_edges": 2,
+        "loose_edges": 0,
+        "one_disjoint_pair_per_range": null,
+        "frozen_tight_pairs": 2,
+        "frozen_loose_pairs": 0
+      },
+      "3": {
+        "tight_edges": 3,
+        "loose_edges": 19,
+        "one_disjoint_pair_per_range": {
+          "tight": [
+            "ivo://irsa.ipac/spherex_dr1?2025W17_4B_0486_2/D3",
+            "ivo://irsa.ipac/spherex_dr1?2025W21_1B_0182_2/D3"
+          ],
+          "loose": [
+            "ivo://irsa.ipac/spherex_dr1?2025W48_1A_0203_4/D3",
+            "ivo://irsa.ipac/spherex_dr1?2026W19_2A_1077_3/D3"
+          ]
+        },
+        "frozen_tight_pairs": 3,
+        "frozen_loose_pairs": 13
+      },
+      "4": {
+        "tight_edges": 12,
+        "loose_edges": 1,
+        "one_disjoint_pair_per_range": {
+          "tight": [
+            "ivo://irsa.ipac/spherex_dr1?2025W17_4B_0043_2/D4",
+            "ivo://irsa.ipac/spherex_dr1?2025W19_2B_0103_2/D4"
+          ],
+          "loose": [
+            "ivo://irsa.ipac/spherex_dr1?2025W47_1A_0537_1/D4",
+            "ivo://irsa.ipac/spherex_dr1?2025W47_2A_0446_1/D4"
+          ]
+        },
+        "frozen_tight_pairs": 4,
+        "frozen_loose_pairs": 1
+      },
+      "5": {
+        "tight_edges": 2,
+        "loose_edges": 0,
+        "one_disjoint_pair_per_range": null,
+        "frozen_tight_pairs": 2,
+        "frozen_loose_pairs": 0
+      },
+      "6": {
+        "tight_edges": 3,
+        "loose_edges": 19,
+        "one_disjoint_pair_per_range": {
+          "tight": [
+            "ivo://irsa.ipac/spherex_dr1?2025W17_4B_0486_3/D6",
+            "ivo://irsa.ipac/spherex_dr1?2026W19_2A_0619_1/D6"
+          ],
+          "loose": [
+            "ivo://irsa.ipac/spherex_dr1?2025W48_1A_0509_2/D6",
+            "ivo://irsa.ipac/spherex_dr1?2026W20_1A_0134_1/D6"
+          ]
+        },
+        "frozen_tight_pairs": 3,
+        "frozen_loose_pairs": 13
+      }
+    }
+  }
+]

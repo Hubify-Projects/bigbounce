@@ -165,3 +165,36 @@ replay and leave the sealed sample untouched.
 Run `python check_repeat_sensitivity.py > repeat-composition.json`, then
 `python plot_detector_overlap.py repeat-composition.json repeat-detector-overlap.png`
 with Matplotlib to reproduce the figure.
+
+### Geometry screen for the next paired design
+
+The matching metadata support a disjoint pair in each overlap range in
+**9 of 24** development target-by-detector strata. A witness uses four
+distinct exposure IDs, with two exposures at 90% or greater overlap and two
+at 70% to below 90%. Each pair meets the original same-detector and time-gap
+rules. This check enumerates all admissible edges before testing each
+stratum for a witness. It uses exposure metadata and does not score fluxes
+or apply quality flags to the witnesses.
+
+| Development tile | Target suffix | Detectors with a disjoint witness | Detectors with both ranges in the frozen plan |
+| --- | --- | --- | --- |
+| 20714 | …88877 | 0 | 0 |
+| 20714 | …73681 | 1, 4 | 1, 4 |
+| 24634 | …30604 | 2, 3, 5, 6 | 3, 5, 6 |
+| 24634 | …08474 | 3, 4, 6 | 3, 4, 6 |
+
+The frozen geometry-first plan already represented both ranges in eight of
+these nine strata before the mask. Only two strata retained both ranges
+after masking. Across targets, every detector has a geometric witness,
+while the four-target sample leaves no detector represented in both
+development fields. A crossed field-by-detector design therefore needs
+additional development coverage. Reserve multiple planned observations
+per overlap range and retain quality-rejected pairs as failed measurements.
+The witnesses are local to each target and detector. They do not establish
+exposure independence across targets or provide validation measurements.
+
+Run `python check_repeats.py overlap-coverage` with Astropy to reproduce the
+[geometry receipt](repeat-overlap-coverage.json). A separate parser reproduced
+all edge counts and verified the nine witnesses. The existing frozen plan
+and scored replay remain byte-identical. The sealed field and its redshift
+values were not used.
