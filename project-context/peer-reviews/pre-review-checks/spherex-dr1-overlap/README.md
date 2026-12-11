@@ -61,3 +61,12 @@ The circle marks the diagnostic aperture, and the cross marks the target
 position. Counts use pixel centers. Run `python plot_flag_audit.py` with
 Astropy, NumPy and Matplotlib after reacquiring the same cutouts to regenerate
 the figure.
+
+### Official extraction cross-check
+
+IRSA's own Tractor path returned 15 Band 1 flux measurements for a single
+development target. It recovered all four predetermined exposures. One pair
+passed the nominal flag screen and differed by 0.147 diagonal errors. The
+other pair contains a flagged transient and halo. The [official extraction
+replay](official-spectrophotometry/README.md) includes the spectral table,
+absolute units, exact archive join and scope of the result.

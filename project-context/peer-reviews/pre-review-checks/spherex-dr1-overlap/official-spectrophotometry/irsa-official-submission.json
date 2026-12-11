@@ -1,0 +1,24 @@
+{
+  "archive": "IRSA SPHEREx Spectrophotometry Tool",
+  "development_target": "39627568986458862",
+  "icrs_degrees": [
+    55.97391707935291,
+    -8.980595831413059
+  ],
+  "model": "Point Source",
+  "detector": "D1",
+  "mjd": [
+    60891.9,
+    60902.2
+  ],
+  "include_deep_field": false,
+  "started_at": "2026-12-11T19:15:30.917394+00:00",
+  "purpose": "Official extraction feasibility and repeat-receipt comparison",
+  "created_utc": "2026-12-11T19:15:31Z",
+  "started_utc": "2026-12-11T19:15:36Z",
+  "completed_utc": "2026-12-11T19:16:52Z",
+  "provider_execution_seconds": 76,
+  "downloaded_bytes": 5115,
+  "original_sha256": "ef90112534943d70939e75f5ef659c0ae7b473a84de77e8690314e5ef4fe747e",
+  "table_sha256": "79e376f23da397fd7924e7248ca9ecc73228a300652245aebfbc7b226ea60db4"
+}
