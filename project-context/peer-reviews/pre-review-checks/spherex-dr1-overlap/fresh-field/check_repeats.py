@@ -126,7 +126,10 @@ def main():
             if pair["standardized_later_minus_earlier"] is not None:
                 exposures.update((pair["earlier"], pair["later"]))
         results.append({"targetid": plan["targetid"], "tile": plan["tile"],
-                        "summary": summarize(pairs), "pairs": pairs})
+                        "summary": summarize(pairs),
+                        "by_detector": {str(d): summarize([pair for pair in pairs if pair["detector"] == d])
+                                        for d in range(1, 7)},
+                        "pairs": pairs})
     pooled = summarize([pair for result in results for pair in result["pairs"]])
     print(json.dumps({"pooled": pooled, "usable_unique_exposures": len(exposures),
                       "exposures_reused_across_targets": sum(n > 1 for n in exposures.values()),

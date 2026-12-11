@@ -86,3 +86,35 @@ establish extraction feasibility and illustrate the gap between footprint
 coverage and usable measurements. Redshift accuracy and uncertainty
 calibration require separate validation. No spectra were retrieved for the 24 sealed targets. The extraction and
 replay did not use spectroscopic redshift values.
+
+## Development repeat measurements
+
+The [matching protocol](repeat-protocol.md) selected 149 disjoint pairs within
+targets using only times, detector identifiers and approximate wavelength
+overlap. The [frozen plan](repeat-plan.json) precedes scoring. Both exposures
+passed the fixed mask in 68 pairs, and 81 pairs were rejected without
+replacement. An independent text parser reproduced every reported residual
+and mask decision from the archived values.
+
+| Sample | Selected | Pass mask | RMS in combined reported errors |
+| --- | ---: | ---: | ---: |
+| Tile 20714, …88877 | 17 | 8 | 1.345 |
+| Tile 20714, …73681 | 50 | 23 | 1.186 |
+| Tile 24634, …30604 | 36 | 26 | 0.867 |
+| Tile 24634, …08474 | 46 | 11 | 0.849 |
+| All four targets | 149 | 68 | 1.045 |
+
+Two of the 68 standardized differences exceed two combined reported errors
+in absolute value. None exceed three. The tighter 90% overlap subset
+contains 38 passing pairs with RMS 0.969. The 68 accepted pairs use 128
+unique exposures, and eight exposures occur in more than one target's pair.
+This shared sampling and differences in effective bandpass prevent using
+the pooled RMS as a survey-wide calibration.
+
+![Four development targets' repeated flux differences in combined reported error units, plotted by wavelength overlap. The four-target RMS is 1.045. The vertical line marks the 90% overlap subset.](repeat-residuals.png)
+
+Run `python check_repeats.py freeze` and `python check_repeats.py score` with
+Astropy and NumPy to replay the [pair and detector results](repeat-results.json).
+Run `python plot_repeats.py` with Matplotlib for the chart. Next compare fixed
+nearby blank positions using the same exposures and matching rules. The sealed
+field and its spectroscopic redshifts remain outside this development screen.
