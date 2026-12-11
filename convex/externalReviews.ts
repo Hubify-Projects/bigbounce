@@ -1,5 +1,8 @@
-import { mutation, query } from "./_generated/server";
+import { internalQuery, mutation, query } from "./_generated/server";
 import { v } from "convex/values";
+import { requireConvexReviewWriter } from "./reviewWriteAuthority";
+import type { QueryCtx } from "./_generated/server";
+import type { Doc } from "./_generated/dataModel";
 
 // ──────────────────────────────────────────────────────────────────────
 // papers_externalReviews — referee-report metadata (Gap #1, closed
@@ -32,15 +35,50 @@ const recommendationValidator = v.union(
   v.literal("pending")
 );
 
+async function reviewsForPaper(ctx: QueryCtx, paperSlug: string) {
+  const rows = await ctx.db
+    .query("papers_externalReviews")
+    .withIndex("by_paper", (q) => q.eq("paperSlug", paperSlug))
+    .collect();
+  return rows.sort((a, b) => b.receivedAt.localeCompare(a.receivedAt));
+}
+
+function publicMetadata(rows: Doc<"papers_externalReviews">[]) {
+  return rows.filter(({ source }) => source === "internal-stage3").map((row) => ({
+    paperSlug: row.paperSlug,
+    source: row.source,
+    reviewerLabel: row.reviewerLabel,
+    receivedAt: row.receivedAt,
+    recommendation: row.recommendation,
+    majorCount: row.majorCount,
+    minorCount: row.minorCount,
+    paperVersionReviewed: row.paperVersionReviewed,
+  }));
+}
+
 export const list = query({
   args: { paperSlug: v.string() },
   handler: async (ctx, args) => {
-    const rows = await ctx.db
-      .query("papers_externalReviews")
-      .withIndex("by_paper", (q) => q.eq("paperSlug", args.paperSlug))
-      .collect();
-    rows.sort((a, b) => b.receivedAt.localeCompare(a.receivedAt));
-    return rows;
+    const rows = await reviewsForPaper(ctx, args.paperSlug);
+    if (process.env.BIGBOUNCE_REVIEW_PUBLIC_METADATA !== "1") return rows;
+    return publicMetadata(rows);
+  },
+});
+
+export const operatorScoreRows = internalQuery({
+  args: { paperSlug: v.string() },
+  handler: async (ctx, args) => (await reviewsForPaper(ctx, args.paperSlug)).map((row) => ({
+    _creationTime: row._creationTime,
+    reviewerLabel: row.reviewerLabel,
+    recommendation: row.recommendation,
+  })),
+});
+
+export const operatorArchive = internalQuery({
+  args: {},
+  handler: async (ctx) => {
+    const rows = await ctx.db.query("papers_externalReviews").collect();
+    return { schema: "bigbounce/reviews-archive/v1", rows };
   },
 });
 
@@ -48,8 +86,9 @@ export const list = query({
 export const listAll = query({
   handler: async (ctx) => {
     const rows = await ctx.db.query("papers_externalReviews").collect();
-    const grouped: Record<string, typeof rows> = {};
-    for (const row of rows) {
+    const visible = process.env.BIGBOUNCE_REVIEW_PUBLIC_METADATA === "1" ? publicMetadata(rows) : rows;
+    const grouped: Record<string, (typeof visible)[number][]> = {};
+    for (const row of visible) {
       if (!grouped[row.paperSlug]) grouped[row.paperSlug] = [];
       grouped[row.paperSlug].push(row);
     }
@@ -75,6 +114,7 @@ export const add = mutation({
     notes: v.optional(v.string()),
   },
   handler: async (ctx, args) => {
+    requireConvexReviewWriter();
     return await ctx.db.insert("papers_externalReviews", args);
   },
 });
@@ -99,6 +139,7 @@ export const upsertByLabelDate = mutation({
     paperVersionReviewed: v.optional(v.string()),
   },
   handler: async (ctx, args) => {
+    requireConvexReviewWriter();
     const rows = await ctx.db
       .query("papers_externalReviews")
       .withIndex("by_paper", (q) => q.eq("paperSlug", args.paperSlug))
@@ -118,6 +159,7 @@ export const upsertByLabelDate = mutation({
 export const remove = mutation({
   args: { id: v.id("papers_externalReviews") },
   handler: async (ctx, args) => {
+    requireConvexReviewWriter();
     await ctx.db.delete(args.id);
   },
 });

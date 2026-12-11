@@ -1,5 +1,6 @@
 import { mutation, query } from "./_generated/server";
 import { v } from "convex/values";
+import { requireConvexReviewWriter } from "./reviewWriteAuthority";
 
 /** Sort mixed human-readable and ISO datestamps newest-first. */
 function sortVersions<T extends { datestamp: string; createdAt?: number }>(vs: T[]): T[] {
@@ -63,6 +64,7 @@ export const upsert = mutation({
     readinessCap: v.optional(v.number()),
   },
   handler: async (ctx, args) => {
+    if (args.readinessCap !== undefined) requireConvexReviewWriter();
     const existing = await ctx.db
       .query("papers")
       .withIndex("by_slug", (q) => q.eq("slug", args.slug))
@@ -126,6 +128,7 @@ export const setReadinessCap = mutation({
     cap: v.union(v.number(), v.null()),
   },
   handler: async (ctx, args) => {
+    requireConvexReviewWriter();
     const paper = await ctx.db
       .query("papers")
       .withIndex("by_slug", (q) => q.eq("slug", args.slug))
