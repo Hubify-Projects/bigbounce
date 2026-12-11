@@ -42,3 +42,12 @@ Sources are the [DESI DR1 database](https://data.desi.lbl.gov/doc/access/databas
 [NOIRLab TAP service](https://datalab.noirlab.edu/data/desi),
 [IRSA data access](https://irsa.ipac.caltech.edu/spherex-archive-documentation/spherex-data-access/)
 and [IRSA spectrophotometry tool guide](https://irsa.ipac.caltech.edu/onlinehelp/spherex/spherex/sp.html).
+
+When the official downloads are available, place each source's original
+IPAC spectrum table in `official-download/tile-TILE-TARGETID.tbl` below this
+directory. Run `python assess_spectra.py` with Astropy and NumPy. It checks
+table positions, catalog, deep-field flag, units, detector identity and
+duplicate exposures before applying the fixed mask. Its JSON represents
+missing tables explicitly. Counts are per-exposure spectral measurements
+and can include repeated wavelengths. The prior development spectrum
+replayed at 13 eligible rows out of 15 in one detector.
