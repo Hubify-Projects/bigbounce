@@ -129,6 +129,8 @@ for path in sys.argv[2:]:
         if dt.tzinfo is None:
             dt = dt.replace(tzinfo=timezone.utc)
         e = int(dt.timestamp())
+        if e > int(datetime.now(timezone.utc).timestamp()):
+            continue
         if best is None or e > best:
             best = e
     except Exception:

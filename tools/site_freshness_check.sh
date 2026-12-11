@@ -26,7 +26,7 @@
 
 set -uo pipefail
 
-REPO="/Users/houstongolden/Desktop/CODE_YOU/bigbounce"
+REPO="${BIGBOUNCE_REPO:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 LIVE_STATUS="$REPO/site/src/data/live-status.ts"
 REVIEW_TIMELINE="$REPO/site/src/data/reviewTimeline.ts"
 EXT_REAL="$REPO/project-context/peer-reviews/EXT_real"
@@ -381,7 +381,10 @@ else:
         overall_fail = True
     else:
         age_min = (now_utc() - last).total_seconds() / 60.0
-        if age_min >= 75:
+        if age_min < 0:
+            results.append(("STALE", "heartbeat", "driver cron timestamp is in the future"))
+            overall_fail = True
+        elif age_min >= 75:
             results.append(("STALE", "heartbeat",
                 "driver cron heartbeat %.0fmin old (75min or more) — watchdog should have fired; check LOOP_WATCHDOG_LOG.md" % age_min))
             overall_fail = True

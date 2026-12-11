@@ -32,6 +32,8 @@
 		<string>__BIGBOUNCE_CODE_ROOT__/bigbounce-runtime</string>
 		<key>BIGBOUNCE_CRON_LOCK</key>
 		<string>__BIGBOUNCE_CODE_ROOT__/bigbounce-runtime/cron.lock</string>
+		<key>BIGBOUNCE_LEASE_CONVEX_NOTE</key>
+		<string>0</string>
 		<key>BIGBOUNCE_CRON_ROLE_POLICY</key>
 		<string>lease-free</string>
 	</dict>
