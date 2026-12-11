@@ -159,3 +159,9 @@ with both overlap ranges represented in each detector and development
 field. It cannot establish a detector-independent effect of overlap on the
 reported flux errors. These checks use the same `check_repeat_sensitivity.py`
 replay and leave the sealed sample untouched.
+
+![Pair counts by detector and pooled and standardized scatter for both overlap groups. Only detectors 5 and 6 contribute to both groups. The apparent scatter advantage for at least 90% overlap disappears after standardizing by detector.](repeat-detector-overlap.png)
+
+Run `python check_repeat_sensitivity.py > repeat-composition.json`, then
+`python plot_detector_overlap.py repeat-composition.json repeat-detector-overlap.png`
+with Matplotlib to reproduce the figure.
