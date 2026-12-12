@@ -31,6 +31,63 @@ for repo in a b; do
   git -C "$TMP/$repo" config user.email test@example.invalid
 done
 
+# Expose a canonical remote to the lease helper while routing every network
+# operation to the sandbox's bare repo. No test leaves the machine.
+CANONICAL=https://github.com/Hubify-Projects/bigbounce.git
+BIGBOUNCE_TEST_GIT="$(command -v git)"
+export BIGBOUNCE_TEST_GIT
+export BIGBOUNCE_TEST_REMOTE="$TMP/remote.git"
+export BIGBOUNCE_TEST_CANONICAL="$CANONICAL"
+export BIGBOUNCE_TEST_TRANSPORT_LOG="$TMP/transport.log"
+mkdir "$TMP/bin"
+cat > "$TMP/bin/git" <<'GIT_SHIM'
+#!/usr/bin/env bash
+case " $* " in
+  *" fetch "*|*" push "*)
+    printf '%s\n' transport >> "$BIGBOUNCE_TEST_TRANSPORT_LOG"
+    # Only rewrite the explicitly pinned fixture URL.
+    cd_arg="$2"
+    remote=""
+    for arg in "$@"; do
+      if [[ "$remote" == "--" ]]; then remote="$arg"; break; fi
+      if [[ "$arg" == "--" ]]; then remote="--"; fi
+    done
+    [ -n "$remote" ] && [ "$remote" != "--" ] || exit 83
+    fetch_url=$("$BIGBOUNCE_TEST_GIT" -C "$cd_arg" remote get-url --all -- "$remote")
+    push_url=$("$BIGBOUNCE_TEST_GIT" -C "$cd_arg" remote get-url --push --all -- "$remote")
+    [ "$fetch_url" = "$BIGBOUNCE_TEST_CANONICAL" ] && [ "$push_url" = "$BIGBOUNCE_TEST_CANONICAL" ] || exit 83
+    exec "$BIGBOUNCE_TEST_GIT" -c "url.$BIGBOUNCE_TEST_REMOTE.insteadOf=$BIGBOUNCE_TEST_CANONICAL" "$@"
+    ;;
+  *) exec "$BIGBOUNCE_TEST_GIT" "$@" ;;
+esac
+GIT_SHIM
+chmod +x "$TMP/bin/git"
+export PATH="$TMP/bin:$PATH"
+for repo in a b; do
+  git -C "$TMP/$repo" remote set-url origin "$CANONICAL"
+done
+unset BIGBOUNCE_LEASE_REMOTE BIGBOUNCE_LEASE_BRANCH
+
+expect_exit() {
+  local expected="$1" result=0
+  shift
+  "$@" >/dev/null 2>&1 || result=$?
+  [ "$result" -eq "$expected" ]
+}
+
+# A fork, conflicting push destination, or alternate branch stops before I/O.
+git -C "$TMP/a" remote add fork https://github.com/houstongolden/bigbounce.git
+expect_exit 5 env BIGBOUNCE_LEASE_REMOTE=fork "$TMP/a/tools/lab_lease.sh" claim machine-a 15
+git -C "$TMP/a" remote set-url --push origin https://github.com/houstongolden/bigbounce.git
+expect_exit 5 "$TMP/a/tools/lab_lease.sh" claim machine-a 15
+git -C "$TMP/a" config --unset remote.origin.pushurl
+git -C "$TMP/a" remote set-url --add --push origin "$CANONICAL"
+git -C "$TMP/a" remote set-url --add --push origin https://github.com/houstongolden/bigbounce.git
+expect_exit 5 "$TMP/a/tools/lab_lease.sh" claim machine-a 15
+git -C "$TMP/a" config --unset-all remote.origin.pushurl
+expect_exit 5 env BIGBOUNCE_LEASE_BRANCH=another-lease "$TMP/a/tools/lab_lease.sh" claim machine-a 15
+[ ! -e "$BIGBOUNCE_TEST_TRANSPORT_LOG" ]
+
 # Dirty + staged user state must survive every lease operation byte-for-byte.
 printf 'dirty\n' >> "$TMP/a/README.md"
 printf 'staged\n' > "$TMP/a/staged.txt"
@@ -40,19 +97,19 @@ INDEX_BEFORE="$(git -C "$TMP/a" write-tree)"
 HEAD_BEFORE="$(git -C "$TMP/a" rev-parse HEAD)"
 
 export BIGBOUNCE_LEASE_CONVEX_NOTE=0
-set +e
-"$TMP/a/tools/lab_lease.sh" status >/dev/null 2>&1
-rc=$?
-set -e
-[ "$rc" -eq 4 ]
+expect_exit 4 "$TMP/a/tools/lab_lease.sh" status
 
 "$TMP/a/tools/lab_lease.sh" claim machine-a 15 >/dev/null
 "$TMP/a/tools/lab_lease.sh" holds machine-a
-! "$TMP/b/tools/lab_lease.sh" holds machine-b
-! "$TMP/b/tools/lab_lease.sh" claim machine-b 15 >/dev/null 2>&1
+git -C "$TMP/b" remote add upstream "$CANONICAL"
+git -C "$TMP/b" remote set-url origin https://github.com/houstongolden/bigbounce.git
+BIGBOUNCE_LEASE_REMOTE=upstream "$TMP/b/tools/lab_lease.sh" holds machine-a
+git -C "$TMP/b" remote set-url origin "$CANONICAL"
+expect_exit 1 "$TMP/b/tools/lab_lease.sh" holds machine-b
+expect_exit 1 "$TMP/b/tools/lab_lease.sh" claim machine-b 15
 "$TMP/a/tools/lab_lease.sh" renew machine-a 20 >/dev/null
-! "$TMP/a/tools/lab_lease.sh" claim 'bad id' 15 >/dev/null 2>&1
-! "$TMP/a/tools/lab_lease.sh" renew machine-a 999 >/dev/null 2>&1
+expect_exit 2 "$TMP/a/tools/lab_lease.sh" claim 'bad id' 15
+expect_exit 2 "$TMP/a/tools/lab_lease.sh" renew machine-a 999
 "$TMP/a/tools/lab_lease.sh" release machine-a >/dev/null
 
 # Concurrent contenders: exactly one isolated CAS wins.
@@ -68,28 +125,49 @@ set -e
 [ "$(git -C "$TMP/a" write-tree)" = "$INDEX_BEFORE" ]
 [ "$(git -C "$TMP/a" rev-parse HEAD)" = "$HEAD_BEFORE" ]
 
-# Durable cron routing: a non-holder is lease-free; the remote holder is driver.
+# Preview mode only reports the configured role. It never claims a lease or
+# creates state, even when displaying the driver command.
 cron_common=(env BIGBOUNCE_CRON_DRY_RUN=1 BIGBOUNCE_REPO="$TMP/a"
-  BIGBOUNCE_LOGDIR="$TMP/cron-logs" BIGBOUNCE_RUNTIME_DIR="$TMP/runtime"
-  BIGBOUNCE_CRON_LOCK="$TMP/cron.lock" BIGBOUNCE_LEASE_CONVEX_NOTE=0)
-lease_free_out="$("${cron_common[@]}" BIGBOUNCE_MACHINE_ID=cron-outsider "$TMP/a/tools/bigbounce_cron_tick.sh")"
-[[ "$lease_free_out" == *"role=lease-free"* ]]
-winner="$(git --git-dir="$TMP/remote.git" show main:ops/handoff/LEASE.json | python3 -c 'import json,sys; print(json.load(sys.stdin)["holder"])')"
-driver_out="$("${cron_common[@]}" BIGBOUNCE_MACHINE_ID="$winner" "$TMP/a/tools/bigbounce_cron_tick.sh")"
-[[ "$driver_out" == *"role=driver"* ]]
-python3 - "$TMP/runtime/LOOP_HEARTBEAT.json" "$winner" <<'PY'
-import json, sys
-d = json.load(open(sys.argv[1]))
-assert d["machineId"] == sys.argv[2]
-assert d["role"] == "driver"
-PY
+  BIGBOUNCE_CODEX_BIN="$TMP/no-codex" BIGBOUNCE_LOGDIR="$TMP/cron-logs"
+  BIGBOUNCE_RUNTIME_DIR="$TMP/runtime" BIGBOUNCE_CRON_LOCK="$TMP/cron.lock")
+transport_before="$(wc -l < "$BIGBOUNCE_TEST_TRANSPORT_LOG")"
+lease_free_out="$("${cron_common[@]}" "$TMP/a/tools/bigbounce_cron_tick.sh")"
+[[ "$lease_free_out" == *"role=lease-free"* && "$lease_free_out" == *"no_state=1"* ]]
+driver_out="$("${cron_common[@]}" BIGBOUNCE_CRON_DRY_RUN_ROLE=driver "$TMP/a/tools/bigbounce_cron_tick.sh")"
+[[ "$driver_out" == *"role=driver"* && "$driver_out" == *"no_state=1"* ]]
+expect_exit 1 "${cron_common[@]}" BIGBOUNCE_CRON_ROLE_POLICY=lease-free BIGBOUNCE_CRON_DRY_RUN_ROLE=driver "$TMP/a/tools/bigbounce_cron_tick.sh"
+cat > "$TMP/fixture-codex" <<'SH'
+#!/bin/bash
+if [ "$1" = login ] && [ "$2" = status ]; then
+  echo 'Logged in using ChatGPT'
+  exit 0
+fi
+printf '%s\n' "$@" > "$BIGBOUNCE_TEST_CODEX_ARGS"
+cat >/dev/null
+SH
+chmod +x "$TMP/fixture-codex"
+export BIGBOUNCE_TEST_CODEX_ARGS="$TMP/codex-args"
+mkdir -p "$TMP/a/project-context"
+env BIGBOUNCE_CRON_ROLE_POLICY=lease-free BIGBOUNCE_REPO="$TMP/a" \
+  BIGBOUNCE_CODEX_BIN="$TMP/fixture-codex" BIGBOUNCE_LOGDIR="$TMP/forced-logs" \
+  BIGBOUNCE_RUNTIME_DIR="$TMP/forced-runtime" BIGBOUNCE_CRON_LOCK="$TMP/forced.lock" \
+  "$TMP/a/tools/bigbounce_cron_tick.sh"
+grep -Fx 'read-only' "$TMP/codex-args"
+jq -e '.role == "lease-free"' "$TMP/forced-runtime/LOOP_OBSERVER_HEARTBEAT.json"
+[ ! -e "$TMP/forced-runtime/LOOP_HEARTBEAT.json" ]
+env BIGBOUNCE_WATCHDOG_EXPECTED_ROLE=lease-free BIGBOUNCE_WATCHDOG_CONVEX_ALERTS=0 \
+  BIGBOUNCE_CODEX_SUBSCRIPTION_ENABLED=0 BIGBOUNCE_REPO="$TMP/a" \
+  BIGBOUNCE_RUNTIME_DIR="$TMP/forced-runtime" bash "$SOURCE_ROOT/tools/loop_watchdog.sh"
+grep -F 'PASS   lease-free heartbeat fresh' "$TMP/forced-runtime/LOOP_WATCHDOG_LOG.md"
+[ ! -e "$TMP/a/project-context/LOOP_OBSERVER_HEARTBEAT.json" ]
+[ ! -e "$TMP/a/project-context/LOOP_WATCHDOG_LOG.md" ]
+[ "$(git -C "$TMP/a" status --porcelain=v1 -uall)" = "$STATUS_BEFORE" ]
+[ "$(git -C "$TMP/a" write-tree)" = "$INDEX_BEFORE" ]
+[ ! -e "$TMP/runtime" ] && [ ! -e "$TMP/cron-logs" ] && [ ! -e "$TMP/cron.lock" ]
+[ "$(wc -l < "$BIGBOUNCE_TEST_TRANSPORT_LOG")" = "$transport_before" ]
 
-# Remote uncertainty fails closed.
-git -C "$TMP/a" remote set-url origin "$TMP/missing.git"
-set +e
-"$TMP/a/tools/lab_lease.sh" holds machine-a >/dev/null 2>&1
-rc=$?
-set -e
-[ "$rc" -eq 5 ]
+# Test a transport failure after the target itself passed validation.
+expect_exit 5 env BIGBOUNCE_TEST_REMOTE="$TMP/missing.git" "$TMP/a/tools/lab_lease.sh" holds machine-a
+[ "$(wc -l < "$BIGBOUNCE_TEST_TRANSPORT_LOG")" -eq $((transport_before + 1)) ]
 
-echo "PASS: isolated lease CAS, cron role routing, validation, fail-closed behavior, and worktree/index invariance"
+echo "PASS: canonical lease routing, isolated CAS, no-state cron preview, and worktree/index invariance"

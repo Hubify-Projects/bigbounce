@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # lab_lease.sh — single-driver lease coordinated through an isolated git CAS.
 #
-# The lease is stored at ops/handoff/LEASE.json on origin/main. Every command
-# reads a freshly fetched remote snapshot. Mutating commands build a commit with
+# The lease is stored at ops/handoff/LEASE.json on Hubify-Projects/bigbounce main.
+# Each command reads a freshly fetched snapshot. Mutating commands build a commit with
 # a temporary index + git commit-tree, then push with --force-with-lease against
 # the fetched parent. They never checkout, pull, rebase, stash, stage, commit, or
 # otherwise modify the caller's worktree, index, or current branch.
@@ -79,10 +79,30 @@ assert isinstance(d["seq"], int) and not isinstance(d["seq"], bool) and d["seq"]
 PY
 }
 
+_canonical_remote_url() {
+  case "$(printf '%s' "$1" | tr '[:upper:]' '[:lower:]')" in
+    https://github.com/hubify-projects/bigbounce|https://github.com/hubify-projects/bigbounce.git|\
+    git@github.com:hubify-projects/bigbounce|git@github.com:hubify-projects/bigbounce.git|\
+    ssh://git@github.com/hubify-projects/bigbounce|ssh://git@github.com/hubify-projects/bigbounce.git|\
+    ssh://git@ssh.github.com:443/hubify-projects/bigbounce|ssh://git@ssh.github.com:443/hubify-projects/bigbounce.git)
+      return 0 ;;
+    *) return 1 ;;
+  esac
+}
+
+_verify_lease_target() {
+  local read_url write_url
+  [ "$BRANCH" = "main" ] || return 1
+  read_url="$(_git remote get-url --all -- "$REMOTE" 2>/dev/null)" || return 1
+  write_url="$(_git remote get-url --push --all -- "$REMOTE" 2>/dev/null)" || return 1
+  _canonical_remote_url "$read_url" && _canonical_remote_url "$write_url"
+}
+
 _remote_snapshot() {
+  _verify_lease_target || return 1
   # Fetch only the lease branch. Updating a remote-tracking ref does not touch
   # HEAD, the worktree, or the user's index.
-  _git fetch --quiet --no-tags "$REMOTE" "+$BRANCH_REF:$REMOTE_REF" || return 1
+  _git fetch --quiet --no-tags -- "$REMOTE" "+$BRANCH_REF:$REMOTE_REF" || return 1
   BASE_SHA="$(_git rev-parse --verify "$REMOTE_REF^{commit}" 2>/dev/null)" || return 1
   _git cat-file -e "$BASE_SHA:$LEASE_REL" 2>/dev/null || return 1
   _git show "$BASE_SHA:$LEASE_REL" > "$SNAPSHOT" 2>/dev/null || return 1
@@ -152,9 +172,10 @@ _publish_candidate() { # commit message; return 0 pushed, 1 CAS lost/error
     GIT_COMMITTER_NAME="${GIT_COMMITTER_NAME:-bigbounce-lab-lease}" \
     GIT_COMMITTER_EMAIL="${GIT_COMMITTER_EMAIL:-lab-lease@bigbounce.local}" \
     _git commit-tree "$tree" -p "$BASE_SHA")" || return 1
+  _verify_lease_target || return 1
   _git push --quiet --no-verify \
     --force-with-lease="$BRANCH_REF:$BASE_SHA" \
-    "$REMOTE" "$commit:$BRANCH_REF" >/dev/null 2>&1
+    -- "$REMOTE" "$commit:$BRANCH_REF" >/dev/null 2>&1
 }
 
 _convex_note() {
@@ -182,7 +203,7 @@ case "$cmd" in
     [ "$#" -eq 2 ] || { echo "usage: lab_lease.sh claim <machine-id> <ttl-minutes>" >&2; exit 2; }
     MACHINE_ID="$1"; TTL="$2"
     _validate_machine_id "$MACHINE_ID" && _validate_ttl "$TTL" || exit 2
-    _remote_snapshot || _closed "cannot fetch or validate $REMOTE/$BRANCH:$LEASE_REL"
+    _remote_snapshot || _closed "cannot verify the canonical lease at $REMOTE/$BRANCH:$LEASE_REL"
     holder="$(_field holder)"
     if _is_fresh && [ "$holder" != "$MACHINE_ID" ]; then
       echo "DENIED: lease held by '$holder' until $(_field expiresUTC) (fresh)."
@@ -201,7 +222,7 @@ case "$cmd" in
   renew)
     [ "$#" -ge 1 ] && [ "$#" -le 2 ] || { echo "usage: lab_lease.sh renew <machine-id> [<ttl-minutes>]" >&2; exit 2; }
     MACHINE_ID="$1"; _validate_machine_id "$MACHINE_ID" || exit 2
-    _remote_snapshot || _closed "cannot fetch or validate $REMOTE/$BRANCH:$LEASE_REL"
+    _remote_snapshot || _closed "cannot verify the canonical lease at $REMOTE/$BRANCH:$LEASE_REL"
     holder="$(_field holder)"
     if [ "$holder" != "$MACHINE_ID" ] || ! _is_fresh; then
       echo "REFUSED: '$MACHINE_ID' does not hold the fresh lease (holder '$holder')."
@@ -220,7 +241,7 @@ case "$cmd" in
   release)
     [ "$#" -eq 1 ] || { echo "usage: lab_lease.sh release <machine-id>" >&2; exit 2; }
     MACHINE_ID="$1"; _validate_machine_id "$MACHINE_ID" || exit 2
-    _remote_snapshot || _closed "cannot fetch or validate $REMOTE/$BRANCH:$LEASE_REL"
+    _remote_snapshot || _closed "cannot verify the canonical lease at $REMOTE/$BRANCH:$LEASE_REL"
     holder="$(_field holder)"
     [ "$holder" = "$MACHINE_ID" ] || {
       echo "REFUSED: lease held by '$holder', not '$MACHINE_ID'."
@@ -238,7 +259,7 @@ case "$cmd" in
     ;;
   status)
     [ "$#" -eq 0 ] || { echo "usage: lab_lease.sh status" >&2; exit 2; }
-    _remote_snapshot || _closed "cannot fetch or validate $REMOTE/$BRANCH:$LEASE_REL"
+    _remote_snapshot || _closed "cannot verify the canonical lease at $REMOTE/$BRANCH:$LEASE_REL"
     holder="$(_field holder)"
     if [ -z "$holder" ]; then
       echo "LAB LEASE: FREE."

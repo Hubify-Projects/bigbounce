@@ -8,7 +8,7 @@
     <key>ProgramArguments</key>
     <array>
         <string>/bin/bash</string>
-        <string>/Users/houstongolden/Desktop/CODE_YOU/bigbounce/tools/loop_watchdog.sh</string>
+        <string>__BIGBOUNCE_CODE_ROOT__/bigbounce/tools/loop_watchdog.sh</string>
     </array>
 
     <!-- run every 15 minutes -->
@@ -20,18 +20,30 @@
     <true/>
 
     <key>StandardOutPath</key>
-    <string>/tmp/bigbounce_watchdog.log</string>
+    <string>__BIGBOUNCE_CODE_ROOT__/bigbounce-runtime/watchdog.log</string>
     <key>StandardErrorPath</key>
-    <string>/tmp/bigbounce_watchdog.log</string>
+    <string>__BIGBOUNCE_CODE_ROOT__/bigbounce-runtime/watchdog.log</string>
 
     <key>WorkingDirectory</key>
-    <string>/Users/houstongolden/Desktop/CODE_YOU/bigbounce</string>
+    <string>__BIGBOUNCE_CODE_ROOT__/bigbounce</string>
 
-    <!-- ensure claude + tinytex on PATH for the recovery tick -->
+    <!-- Resolve the installed Codex CLI and timeout utility. -->
     <key>EnvironmentVariables</key>
     <dict>
         <key>PATH</key>
-        <string>/Users/houstongolden/.claude/local:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+        <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+        <key>BIGBOUNCE_REPO</key>
+        <string>__BIGBOUNCE_CODE_ROOT__/bigbounce</string>
+        <key>BIGBOUNCE_RUNTIME_DIR</key>
+        <string>__BIGBOUNCE_CODE_ROOT__/bigbounce-runtime</string>
+        <key>BIGBOUNCE_WATCHDOG_RECOVERY_MARKER</key>
+        <string>__BIGBOUNCE_CODE_ROOT__/bigbounce-runtime/watchdog-last-recovery</string>
+        <key>BIGBOUNCE_WATCHDOG_RECOVERY_LOG</key>
+        <string>__BIGBOUNCE_CODE_ROOT__/bigbounce-runtime/watchdog-recovery.log</string>
+        <key>BIGBOUNCE_WATCHDOG_EXPECTED_ROLE</key>
+        <string>lease-free</string>
+        <key>BIGBOUNCE_WATCHDOG_CONVEX_ALERTS</key>
+        <string>0</string>
     </dict>
 </dict>
 </plist>

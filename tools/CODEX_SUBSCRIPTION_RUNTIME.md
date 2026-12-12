@@ -43,7 +43,14 @@ push, drive a browser, or write review/Convex/site state. Reviewer final text is
 saved under the existing INT evidence directories with `codex` in its filename
 and run-log keys (`codex=`, `codex_raw=`).
 
-The durable cron tick is role-sensitive:
+The durable cron tick is role-sensitive.
+
+The driver lease is stored on `Hubify-Projects/bigbounce` main. The selected
+Git remote must point to that repository for both fetch and push. In a fork
+checkout, set `BIGBOUNCE_LEASE_REMOTE` to a configured canonical upstream
+remote. A fork, different branch, or split fetch/push configuration cannot
+acquire the driver role. Older installed launch scripts need to be updated
+through the coordinated writer handoff before this check covers them.
 
 - `lease-free`: fixed `read-only`; it reports one recommendation and cannot act.
 - `driver`: retains the existing authorized mutation contract only after the
@@ -78,18 +85,44 @@ shellcheck tools/int_wave.sh tools/int_wave_apjs.sh \
 
 ## Deployment
 
-macOS launchd cannot execute the canonical scripts from `~/Desktop` on this
-machine, so deploy verified copies without reloading the LaunchAgent:
+Render the templates in `tools/launchd` for the account that will own the
+jobs. The following writes reviewable plists under `~/Code`. Run it from
+the pinned BigBounce checkout.
 
 ```bash
-install -m 0755 tools/bigbounce_cron_tick.sh \
-  "$HOME/Library/Application Support/bigbounce/bigbounce-cron-tick.sh"
-install -m 0755 tools/loop_watchdog.sh \
-  "$HOME/Library/Application Support/bigbounce/loop_watchdog.sh"
+python3 - <<'PYTHON'
+from pathlib import Path
+from xml.sax.saxutils import escape
+
+code_root = Path.home() / "Code"
+output = code_root / "bigbounce-runtime"
+output.mkdir(exist_ok=True)
+for template in sorted(Path("tools/launchd").glob("com.bigbounce.*.plist")):
+    text = template.read_text().replace("__BIGBOUNCE_CODE_ROOT__", escape(str(code_root)))
+    (output / template.name).write_text(text)
+PYTHON
+plutil -lint ~/Code/bigbounce-runtime/com.bigbounce.*.plist
 ```
 
-After copying, compare SHA-256 hashes and rerun the deployed scripts' dry-run
-paths. Reloading launchd is a separate, explicit operation.
+The rendered jobs read scripts from `~/Code/bigbounce` and write logs and
+state under `~/Code/bigbounce-runtime`. During a coordinated installation,
+verify that the selected checkout is clean, at the pinned revision, and
+readable by launchd. Inspect the installed job configurations on each machine
+before replacing them.
+
+The cron template starts in `BIGBOUNCE_CRON_ROLE_POLICY=lease-free` and skips
+all lease operations. The watchdog template sets
+`BIGBOUNCE_WATCHDOG_CONVEX_ALERTS=0` so it records local diagnostic status without
+posting legacy alerts to Convex. Retained interactive callers default to their
+existing policies. Only switch the designated machine to `auto` after its
+canonical lease destination and active review-writer authority are verified.
+Set that machine's `BIGBOUNCE_WATCHDOG_EXPECTED_ROLE` to `driver` in the same
+maintenance window. The observer template watches its own hourly cron start.
+Observer heartbeats and watchdog logs stay under the configured runtime
+directory. Only the driver uses the checkout mirror.
+Cron driver, cron observer and watchdog diagnostic heartbeats use separate
+files. A fresh heartbeat records scheduler activity for the named role.
+Research results and writer authority have their own checks.
 
 The cron and watchdog wrappers now publish heartbeat JSON with temp-file plus
 atomic-rename, preventing readers from observing the previous truncate/write
@@ -97,22 +130,10 @@ window.
 
 ## Rollback
 
-1. Set `BIGBOUNCE_CODEX_SUBSCRIPTION_ENABLED=0` in the LaunchAgent environment
-   to stop all OpenAI subscription sessions while keeping Grok/Gemini API legs available.
-2. Restore the four canonical scripts from the last known-good git revision,
-   then redeploy and hash-compare them.
-3. Keep the LaunchAgent unloaded until deployed dry-runs pass.
-
-The `.pre-c2018dc6` deployed copies are forensic backups of the former
-Anthropic implementation. Do not reactivate them while the non-Anthropic
-constraint is in force.
-
-## Launchd caveat
-
-Interactive ChatGPT authentication is confirmed, but this migration does not
-launch or reload the LaunchAgent. The first controlled launchd smoke test must
-verify that the user LaunchAgent can access the Codex credential store and read
-the Desktop repository under macOS TCC. A dry-run can validate the credential
-store from the deployed path, but only a deliberately triggered read-only
-recovery can prove repository access. Until that smoke test passes, launchd
-noninteractive access remains the sole residual runtime blocker.
+1. Stop and disable the selected LaunchAgents and verify that their children
+   drained before rolling back their runtime configuration.
+2. Restore the previous reviewed job configuration and exact checkout
+   revision. Keep writer mode closed during validation.
+3. Verify templates with `plutil -lint` and use the no-state previews. A
+   scheduled read-only smoke test verifies noninteractive credential access
+   before the director enables the designated writer.
