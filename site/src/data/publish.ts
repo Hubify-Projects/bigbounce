@@ -64,7 +64,6 @@ export const publicationMap: readonly PublicationMapGroup[] = [
     title: "Data products",
     detail: "Catalogs are reusable research outputs. They support papers but are not themselves evidence for a bounce.",
     rows: [
-      { name: "DESI Public-ID recovery dataset", role: "Historical-list provenance dataset", status: "Released supporting data", destination: "Integrated with rebuilt anomaly flagship", dependency: "P3’s frozen-list provenance", nextGate: "Keep match-confidence and scope labels with every reuse", href: "https://doi.org/10.5281/zenodo.21461888", external: true },
       { name: "8.47M galaxy chirality catalog", role: "Observed-label catalog", status: "Released research dataset", destination: "P4 lead paper and P5 companion", dependency: "Classifier/systematics documentation", nextGate: "Archive final paper-linked snapshot after approval", href: "https://huggingface.co/datasets/bamfai/galaxy-chirality-catalog", external: true },
     ],
   },
