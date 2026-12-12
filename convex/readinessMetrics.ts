@@ -97,6 +97,7 @@ export const recordRigorEvent = mutation({
     source: v.string(),
   },
   handler: async (ctx, args) => {
+    await requireConvexReviewWriter(ctx);
     const existing = await ctx.db
       .query("rigorEvents")
       .withIndex("by_date", (q) => q.eq("dateISO", args.dateISO))

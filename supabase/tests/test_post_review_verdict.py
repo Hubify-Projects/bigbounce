@@ -13,6 +13,7 @@ import select
 import shutil
 import socket
 import subprocess
+import sys
 import tempfile
 import threading
 import time
@@ -73,11 +74,15 @@ def main():
         try:
             sql('create role anon; create role authenticated; create role service_role bypassrls;'
                 'create role authenticator login noinherit; grant anon, authenticated, service_role to authenticator;'
-                + '\n'.join(pg_schema(t) for t in ('papers', 'papers_external_reviews', 'readiness_metrics')))
+                + '\n'.join(pg_schema(t) for t in ('papers', 'papers_external_reviews', 'readiness_metrics', 'rigor_events')))
             sql((MIGRATIONS / '20261206013035_review_source_creation_time.sql').read_text())
             sql((MIGRATIONS / '20261206015730_stage_review_verdict_writer.sql').read_text())
             sql((MIGRATIONS / '20261206015731_stage_review_wave_writer.sql').read_text())
             sql((MIGRATIONS / '20261206015733_stage_bulk_review_writer.sql').read_text())
+            sql('grant select,insert,update,delete,truncate on public.rigor_events to service_role;')
+            sql((MIGRATIONS / '20261211115300_stage_rigor_event_writer.sql').read_text())
+            for privilege in ('INSERT', 'UPDATE', 'DELETE', 'TRUNCATE'):
+                assert sql(f"select has_table_privilege('service_role','public.rigor_events','{privilege}');") == 'f'
             assert sql("select has_column_privilege('service_role','public.review_write_authority','backend','UPDATE');")=='f'
             sql("""grant select, insert, update on public.papers, public.papers_external_reviews,
                   public.readiness_metrics to service_role;
@@ -90,6 +95,8 @@ def main():
                   major_count,minor_count,recommendation,source_created_at_ms,paper_version_reviewed)
                 values ('paper-4','internal-stage3','Baseline-Gemini','December 4, 2026',0,0,0,'major-revisions',100.25,'fixture-old'),
                        ('paper-4','colleague-private','Private Reviewer','December 4, 2026',0,0,0,'reject',101.5,null);
+                insert into rigor_events (convex_id, label, date_iso, description, source, created_at)
+                values ('legacy-event','Integrity gate','2026-06-26','Operator adjudication','Fixture source',100);
                 insert into readiness_metrics (paper_slug,paper_id,wave_label,date_iso,seq,genuinely_new_count,
                   clean_wave_streak,open_compute_count,open_venue_count,verdicts,created_at)
                 values ('paper-4','P4','Rich','2026-12-04',1,5,7,2,9,'[{"reviewer":"legacy"}]',1);
@@ -116,7 +123,7 @@ def main():
 
                 def do_POST(self):
                     assert self.path in {'/rest/v1/rpc/post_review_verdict', '/rest/v1/rpc/record_review_wave',
-                                         '/rest/v1/rpc/seed_external_reviews'}
+                                         '/rest/v1/rpc/seed_external_reviews', '/rest/v1/rpc/record_rigor_event'}
                     req = Request(f'http://127.0.0.1:{rest_port}'+self.path.removeprefix('/rest/v1'),
                                   data=self.rfile.read(int(self.headers['Content-Length'])),
                                   headers={k:self.headers[k] for k in ('Authorization','content-type')})
@@ -147,6 +154,15 @@ def main():
                     assert result.returncode!=0
 
                 try:
+                    event_command = [sys.executable, ROOT/'tools/post_rigor_event.py']
+                    event_args = {'label':'Fixture event','dateISO':'2026-12-11',
+                                  'description':'Initial evidence','source':'Fixture source'}
+                    def event_request(changes=None, role='service_role', expected_clock=None):
+                        return request(event_command, role,
+                                       json.dumps({'args':{**event_args, **(changes or {})},
+                                                   'expectedClockMs':expected_clock}))
+
+                    assert event_request().returncode != 0
                     before='select count(*) from papers_external_reviews;'
                     assert sql(before)=='2'
                     run(ok=False)
@@ -155,6 +171,33 @@ def main():
                     for role in ('anon','authenticated'):
                         run(role=role,ok=False)
                     assert sql(before)=='2'
+                    for role in ('anon','authenticated'):
+                        assert event_request(role=role).returncode != 0
+                    assert event_request({'dateISO':'2026-02-30'}).returncode != 0
+                    assert event_request({'label':17}).returncode != 0
+                    with ThreadPoolExecutor(max_workers=2) as writers:
+                        duplicate = [job.result() for job in [writers.submit(event_request) for _ in range(2)]]
+                    assert all(response.returncode == 0 for response in duplicate)
+                    attempts = [json.loads(response.stdout) for response in duplicate]
+                    assert attempts[0]['event_id'] == attempts[1]['event_id']
+                    assert sum(response['changed'] for response in attempts) == 1
+                    event_id = attempts[0]['event_id']
+                    event_before = sql(f"select xmin::text || ':' || created_at::text from rigor_events where id={event_id};")
+                    clock = attempts[0]['clock_ms']
+                    assert attempts[1]['clock_ms'] == clock
+                    assert json.loads(event_request().stdout) == {'event_id':event_id,'changed':False,'clock_ms':clock}
+                    assert sql(f"select xmin::text || ':' || created_at::text from rigor_events where id={event_id};") == event_before
+                    assert event_request({'description':'Missing correction clock'}).returncode != 0
+                    revised = event_request({'description':'Corrected evidence'}, expected_clock=clock)
+                    assert revised.returncode == 0, revised.stderr
+                    revision = json.loads(revised.stdout)
+                    assert revision['event_id'] == event_id and revision['changed'] and revision['clock_ms'] > clock
+                    assert json.loads(event_request({'description':'Corrected evidence'}, expected_clock=clock).stdout) == {
+                        **revision, 'changed':False}
+                    assert event_request(expected_clock=clock).returncode != 0
+                    assert event_request({'description':'Stale correction'}, expected_clock=clock).returncode != 0
+                    assert event_request({'label':'Missing event'}, expected_clock=clock).returncode != 0
+                    assert sql(f"select description from rigor_events where id={event_id};") == 'Corrected evidence'
                     first=run()
                     assert first['readiness_cap']==73 and not first['wave_changed']
                     assert sql("select clean_wave_streak from readiness_metrics where wave_label='Rich';")=='7'
@@ -211,11 +254,14 @@ def main():
                     initial = request(backfill)
                     assert initial.returncode == 0, initial.stderr
                     assert 'Posted 1 readinessMetrics rows.' in initial.stdout
-                    assert 'Posted 0 rigorEvents.' in initial.stdout
+                    assert 'Posted 5 rigorEvents.' in initial.stdout
+                    assert sql("select description || ':' || created_at::text from rigor_events "
+                               "where convex_id='legacy-event';") == 'Operator adjudication:100'
                     assert sql("select verdicts->0->>'verdict' from readiness_metrics where wave_label='Rich';") == 'failed'
                     assert sql("select verdicts->1->>'verdict' from readiness_metrics where wave_label='Backfill';") == 'failed'
                     again = request(backfill)
                     assert again.returncode == 0 and 'Posted 0 readinessMetrics rows.' in again.stdout
+                    assert 'Posted 0 rigorEvents.' in again.stdout
                     sources = temp/'project-context/peer-reviews/findings-archive'
                     sources.mkdir(parents=True)
                     destination = temp/'tools'
@@ -312,6 +358,7 @@ def main():
                     assert request(seed).returncode != 0
                     assert request(explicit).returncode != 0
                     assert request(backfill).returncode != 0
+                    assert event_request({'label':'Rejected after rollback'}).returncode != 0
                     receipt={'checked_at':datetime.now(timezone.utc).isoformat(),'normal_shell_through_postgrest':True,
                              'default_authority_refused':True,'public_roles_denied':True,'rich_wave_preserved':True,
                              'existing_identity_updated':True,'repeat_no_row_churn':True,'same_key_race_serialized':True,
@@ -321,7 +368,8 @@ def main():
                              'real_bulk_seeder_fixture':True,'bulk_batch_late_failure_rolled_back':True,
                              'bulk_replacement_preserved_review_provenance':True,'bulk_refused_source_conflict':True,
                              'authority_rollback_waited_for_inflight_verdict':True,
-                             'hosted_writes':0}
+                             'rigor_event_routing_and_fence':True,'rigor_event_same_key_race_and_replay':True,
+                             'rigor_history_preserved':True,'hosted_writes':0}
                     print(json.dumps(receipt))
                 finally:
                     proxy.shutdown()
