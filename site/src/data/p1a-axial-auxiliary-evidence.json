@@ -1,0 +1,30 @@
+{
+  "id": "p1a-axial-auxiliary",
+  "title": "Where do the homogeneous axial potentials reach their minima?",
+  "result": "The temporal field b is real. The spatial Gaussian variable u is real and gives an imaginary physical spatial shift i u.",
+  "scope": "These are separate homogeneous axes of the regulated one-loop potential, with the other field held at zero. The benchmarks use maximal Einstein–Cartan contact at the cutoff ceiling Λ = Mₚₗ, with the unreduced Planck mass.",
+  "figure": {
+    "src": "/images/p1a-axial-temporal-potential.png",
+    "width": 1440,
+    "height": 810,
+    "alt": "Massless temporal potential for one, three, and nine identical Dirac copies. One and three have a unique minimum at zero. Nine has a formal minimum at |b|/Λ = 9/π, beyond the marked cutoff."
+  },
+  "table": {
+    "caption": "Zero minima and the formal temporal minimum. Copy counts refer to identical Dirac fermions.",
+    "columns": ["Axis and cutoff", "Any fixed mass", "Massless"],
+    "rows": [
+      ["Real temporal · spatial ball", "1 copy: unique zero minimum", "1 and 3: unique zero minimum. 9: formal minimum at |b|/Λ = 9/π, outside the cutoff."],
+      ["Spatial Gaussian · canonical four-ball", "1 and 3 copies: unique zero minimum", "1, 3, and 9: unique zero minimum"]
+    ]
+  },
+  "references": [
+    {
+      "url": "https://github.com/houstongolden/bigbounce/blob/cfc49a4598373faab4081a69a3637b92be69abc7/research/p1a-vector-routing-20261207/axial-auxiliary/REPORT.md",
+      "label": "Temporal potential and contour signs"
+    },
+    {
+      "url": "https://github.com/houstongolden/bigbounce/blob/ba151ad60fd977c7a542cb0d2d9b6cce2d36a4bd/research/p1a-vector-routing-20261207/axial-spatial-contour/REPORT.md",
+      "label": "Spatial Gaussian bound"
+    }
+  ]
+}
