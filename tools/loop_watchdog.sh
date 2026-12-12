@@ -67,7 +67,7 @@ NOW_ISO="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 case "$CONVEX_ALERTS" in 0|1) ;; *) echo "FAIL: BIGBOUNCE_WATCHDOG_CONVEX_ALERTS must be 0 or 1" >&2; exit 1 ;; esac
 case "$CODEX_ENABLED" in 0|1) ;; *) echo "FAIL: BIGBOUNCE_CODEX_SUBSCRIPTION_ENABLED must be 0 or 1" >&2; exit 1 ;; esac
 case "$CODEX_EFFORT" in minimal|low|medium|high|xhigh|max|ultra) ;; *) echo "FAIL: BIGBOUNCE_CODEX_EFFORT must be minimal|low|medium|high|xhigh|max|ultra" >&2; exit 1 ;; esac
-case "$CODEX_TIMEOUT_SECONDS" in ''|*[!0-9]*) echo "FAIL: BIGBOUNCE_WATCHDOG_CODEX_TIMEOUT_SECONDS must be a positive integer" >&2; exit 1 ;; 0) echo "FAIL: BIGBOUNCE_WATCHDOG_CODEX_TIMEOUT_SECONDS must be >0" >&2; exit 1 ;; esac
+case "$CODEX_TIMEOUT_SECONDS" in ''|*[!0-9]*) echo "FAIL: BIGBOUNCE_WATCHDOG_CODEX_TIMEOUT_SECONDS must be a positive integer" >&2; exit 1 ;; 0*) echo "FAIL: BIGBOUNCE_WATCHDOG_CODEX_TIMEOUT_SECONDS must be >0" >&2; exit 1 ;; esac
 
 # True no-launch/no-state validation path: no mkdir, log append, notification,
 # Convex mutation, marker write, heartbeat write, or agent session.
@@ -112,16 +112,18 @@ age_str() {
 heartbeat_epoch() {
   local paths=("$HEARTBEAT_RUNTIME")
   if [ "$EXPECTED_ROLE" = driver ]; then paths+=("$HEARTBEAT"); fi
-  python3 - "$EXPECTED_ROLE" "${paths[@]}" <<'PY' 2>/dev/null
+  python3 - "$EXPECTED_ROLE" "$MACHINE_ID" "${paths[@]}" <<'PY' 2>/dev/null
 import sys, json
 from datetime import datetime, timezone
 best = None
-expected_role = sys.argv[1]
-for path in sys.argv[2:]:
+expected_role, machine = sys.argv[1:3]
+for path in sys.argv[3:]:
     try:
         with open(path) as handle:
             heartbeat = json.load(handle)
         if heartbeat.get("source") != "cron-tick" or heartbeat.get("role") != expected_role:
+            continue
+        if not machine or heartbeat.get("machineId") != machine:
             continue
         s = heartbeat.get("lastTickUTC", "").strip()
         if not s:
@@ -130,7 +132,7 @@ for path in sys.argv[2:]:
             s = s[:-1] + "+00:00"
         dt = datetime.fromisoformat(s)
         if dt.tzinfo is None:
-            dt = dt.replace(tzinfo=timezone.utc)
+            continue
         e = int(dt.timestamp())
         if e > int(datetime.now(timezone.utc).timestamp()):
             continue
@@ -143,6 +145,7 @@ PY
 }
 
 notify() {
+  [ "${BIGBOUNCE_WATCHDOG_NOTIFY:-1}" = 1 ] || return 0
   # macOS user notification (best-effort; never fail the run on it)
   /usr/bin/osascript -e "display notification \"$1\" with title \"bigbounce watchdog\"" >/dev/null 2>&1 || true
 }
@@ -199,22 +202,21 @@ RECOVERY_PROMPT="You are the OS-level RECOVERY diagnostic for the bigbounce loop
 The watchdog wrapper, not you, records runtime health only after a successful diagnostic. Do not start sweeps or open new work."
 
 launch_recovery() {
-  # Fire-and-forget read-only recovery diagnostic. The wrapper records only an
-  # atomic runtime-health heartbeat after Codex exits successfully; the model is
-  # sandboxed from every repo/review/Convex/browser write.
+  # launchd can reap children when the job exits. Keep this bounded
+  # diagnostic in the foreground and report success only after persistence.
   [ "$CODEX_ENABLED" = 1 ] || return 1
   [ -n "$CODEX_BIN" ] || return 1
   [ -n "$TIMEOUT_BIN" ] || return 1
-  CODEX_LOGIN="$(env -u OPENAI_API_KEY -u CODEX_API_KEY -u ANTHROPIC_API_KEY "$CODEX_BIN" login status 2>&1 || true)"
+  CODEX_LOGIN="$(env -u OPENAI_API_KEY -u CODEX_API_KEY -u ANTHROPIC_API_KEY "$TIMEOUT_BIN" -k 5 30 "$CODEX_BIN" login status 2>&1)" || return 1
   printf '%s' "$CODEX_LOGIN" | grep -q 'Logged in using ChatGPT' || return 1
-  echo "$NOW_EPOCH" > "$RECOVERY_MARKER"
-  ( if printf '%s\n' "$RECOVERY_PROMPT" | env -u OPENAI_API_KEY -u CODEX_API_KEY -u ANTHROPIC_API_KEY \
-      "$TIMEOUT_BIN" "$CODEX_TIMEOUT_SECONDS" "$CODEX_BIN" \
+  atomic_write "$RECOVERY_MARKER" "$NOW_EPOCH" || return 1
+  if printf '%s\n' "$RECOVERY_PROMPT" | env -u OPENAI_API_KEY -u CODEX_API_KEY -u ANTHROPIC_API_KEY \
+      "$TIMEOUT_BIN" -k 5 "$CODEX_TIMEOUT_SECONDS" "$CODEX_BIN" \
         --cd "$REPO" --sandbox read-only --ask-for-approval never \
         --model "$CODEX_MODEL" -c "model_reasoning_effort=\"$CODEX_EFFORT\"" \
         exec --ephemeral --ignore-user-config \
         --color never - >> "$RECOVERY_LOG" 2>&1; then
-      RECOVERY_HB="$(python3 - "$MACHINE_ID" <<'PY'
+    RECOVERY_HB="$(python3 - "$MACHINE_ID" <<'PY'
 import datetime, json, sys
 print(json.dumps({
   "lastTickUTC": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -224,11 +226,12 @@ print(json.dumps({
   "note": "read-only Codex diagnostic completed; no science/review state written",
 }))
 PY
-)"
-      atomic_write "$RECOVERY_HEARTBEAT" "$RECOVERY_HB" 2>/dev/null || true
-    fi
-  ) &
-  return 0
+)" || return 1
+    [ -n "$RECOVERY_HB" ] || return 1
+    atomic_write "$RECOVERY_HEARTBEAT" "$RECOVERY_HB" || return 1
+  else
+    return 1
+  fi
 }
 
 # ---------------------------------------------------------------------------
@@ -246,9 +249,9 @@ if [ -z "$HB_EPOCH" ]; then
     log_line "RECOVERY skipped — last recovery <1h ago (notify-only)"
   else
     if launch_recovery; then
-      log_line "RECOVERY launched (read-only Codex ChatGPT-subscription diagnostic)"
+      log_line "RECOVERY completed (read-only Codex ChatGPT-subscription diagnostic)"
     else
-      log_line "RECOVERY unavailable (Codex disabled, CLI missing, or ChatGPT login unavailable)"
+      log_line "RECOVERY failed or unavailable (check runtime logs)"
     fi
   fi
   exit 0
@@ -274,9 +277,9 @@ if [ "$((NOW_EPOCH - REC_LAST))" -lt "$RECOVERY_COOLDOWN_SECONDS" ]; then
   log_line "DOWN   $EXPECTED_ROLE heartbeat stale (age ${AGE_H}) — recovery SKIPPED (last recovery ${REC_AGE} ago, <1h cap)"
 else
   if launch_recovery; then
-    log_line "DOWN   $EXPECTED_ROLE heartbeat stale (age ${AGE_H}) — RECOVERY launched (read-only Codex diagnostic)"
+    log_line "DOWN   $EXPECTED_ROLE heartbeat stale (age ${AGE_H}) — RECOVERY completed (read-only Codex diagnostic)"
   else
-    log_line "DOWN   $EXPECTED_ROLE heartbeat stale (age ${AGE_H}) — RECOVERY unavailable (Codex disabled/CLI/auth)"
+    log_line "DOWN   $EXPECTED_ROLE heartbeat stale (age ${AGE_H}) — RECOVERY failed or unavailable (check runtime logs)"
   fi
 fi
 exit 0

@@ -128,6 +128,21 @@ The cron and watchdog wrappers now publish heartbeat JSON with temp-file plus
 atomic-rename, preventing readers from observing the previous truncate/write
 window.
 
+### Verify the watchdog on macOS
+
+Run `python3 tools/tests/test_watchdog_launchd.py` in a GUI login session.
+The test loads unique, unscheduled jobs using a mock CLI and disables
+notifications and Convex alerts. It leaves diagnostic files under `~/Code`.
+A valid cron start needs a matching machine ID, role, source and timezone-aware
+timestamp. A start alone cannot establish that the agent finished.
+
+Keep the diagnostic in the foreground so launchd can supervise it. Login
+has a 30-second timeout. The model command uses the configured positive
+timeout in seconds without leading zeros. Both commands allow five seconds
+for termination. If recovery fails, check the timestamp of the last good
+diagnostic and the newest watchdog log entry. The one-hour cooldown starts
+when the attempt is recorded. A successful diagnostic never refreshes cron.
+
 ## Rollback
 
 1. Stop and disable the selected LaunchAgents and verify that their children
