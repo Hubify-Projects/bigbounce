@@ -437,3 +437,16 @@ source text in `tools/historical-review-recipes/`. Their hardcoded versions,
 caps and partial multi-operation sequences describe historical releases.
 Use the verdict, wave and bulk-seed commands above for current review work.
 The scheduled review template calls the same operator entry points.
+
+### Public review readers
+
+Apply migration `20261212154900` in one transaction before the authority
+switch. It removes browser mutation and table administration grants on
+`papers` and `readiness_metrics`. Existing reads, row policies and service
+writers are unchanged. No authority or generation change occurs.
+
+If the effective privilege check fails, roll back the transaction and inspect
+inherited roles and column grants. Keep the current writer active while
+resolving the discrepancy. Run `supabase/tests/test_post_review_verdict.py`
+on a disposable database to check both reader roles, repeated application,
+an inherited grant refusal and the service writer flows.

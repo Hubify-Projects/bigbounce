@@ -182,6 +182,25 @@ def main():
                 update papers_external_reviews set convex_id = 'review-fixture-' || id;
                 update readiness_metrics set convex_id = 'wave-fixture-' || id;
             """)
+            # Reproduce the hosted table grants before restricting both browser roles.
+            sql('grant select, delete, truncate, references, trigger on papers, readiness_metrics '
+                'to anon, authenticated; grant insert, update on papers, readiness_metrics to authenticated;')
+            restriction = (MIGRATIONS / '20261212154900_restrict_review_reader_grants.sql').read_text()
+            for _ in range(2):
+                sql(restriction)
+                assert sql("""select bool_and(
+                    has_table_privilege(r,t,'select')
+                    and not has_table_privilege(r,t,'delete,truncate,trigger')
+                    and not has_any_column_privilege(r,t,'insert,update,references'))
+                    from unnest(array['anon','authenticated']) r
+                    cross join unnest(array['public.papers','public.readiness_metrics']) t;""") == 't'
+            try:
+                sql('begin; create role fixture_writer; grant update(title) on papers to fixture_writer; '
+                    'grant fixture_writer to anon; ' + restriction + ' rollback;')
+            except RuntimeError as error:
+                assert 'Unexpected residual grant for anon' in str(error)
+            else:
+                raise AssertionError('Missed inherited column grant')
             log = (temp / 'rest.log').open('w')
             server = subprocess.Popen([REST], stdout=log, stderr=log, env={
                 **os.environ, 'PGRST_DB_URI': f'postgresql://authenticator@127.0.0.1:{db_port}/postgres',
