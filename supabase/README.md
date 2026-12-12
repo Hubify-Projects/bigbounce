@@ -452,3 +452,9 @@ inherited roles and column grants. Keep the current writer active while
 resolving the discrepancy. Run `supabase/tests/test_post_review_verdict.py`
 on a disposable database to check both reader roles, repeated application,
 an inherited grant refusal and the service writer flows.
+
+Migration `20261212170300` applies the same browser restrictions to
+`paper_versions` and `rigor_events`. It preserves trusted version updates
+and the existing procedure-only path for rigor writes. Apply it in a
+separate transaction. Compare the archived version hashes, event contents,
+reader roles and service privileges before and after application.
