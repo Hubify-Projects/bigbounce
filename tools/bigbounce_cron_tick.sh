@@ -131,7 +131,9 @@ print(json.dumps({
 PY
 )"
 atomic_write "$HEARTBEAT_RUNTIME" "$HB_JSON" 2>/dev/null || true
-atomic_write "$HEARTBEAT_REPO" "$HB_JSON" 2>/dev/null || true
+if [ "$ROLE" = driver ]; then
+  atomic_write "$HEARTBEAT_REPO" "$HB_JSON" 2>/dev/null || true
+fi
 
 if [ "$ROLE" = "driver" ]; then
   ROLE_PROMPT="DRIVER MODE: machine $MACHINE_ID holds the fresh lab lease. You may harvest, truth-audit/adjudicate, write verdict/ledger/Convex state, and commit the same-commit site mirror. Drive EXT only if the visible gstack browser is already healthy and reports Mode: headed; never substitute headless. Renew the lease before any additional long driver phase."

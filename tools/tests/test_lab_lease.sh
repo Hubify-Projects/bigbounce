@@ -147,13 +147,22 @@ cat >/dev/null
 SH
 chmod +x "$TMP/fixture-codex"
 export BIGBOUNCE_TEST_CODEX_ARGS="$TMP/codex-args"
+mkdir -p "$TMP/a/project-context"
 env BIGBOUNCE_CRON_ROLE_POLICY=lease-free BIGBOUNCE_REPO="$TMP/a" \
   BIGBOUNCE_CODEX_BIN="$TMP/fixture-codex" BIGBOUNCE_LOGDIR="$TMP/forced-logs" \
   BIGBOUNCE_RUNTIME_DIR="$TMP/forced-runtime" BIGBOUNCE_CRON_LOCK="$TMP/forced.lock" \
   "$TMP/a/tools/bigbounce_cron_tick.sh"
 grep -Fx 'read-only' "$TMP/codex-args"
 jq -e '.role == "lease-free"' "$TMP/forced-runtime/LOOP_OBSERVER_HEARTBEAT.json"
-[ ! -e "$TMP/forced-runtime/LOOP_HEARTBEAT.json" ] >/dev/null
+[ ! -e "$TMP/forced-runtime/LOOP_HEARTBEAT.json" ]
+env BIGBOUNCE_WATCHDOG_EXPECTED_ROLE=lease-free BIGBOUNCE_WATCHDOG_CONVEX_ALERTS=0 \
+  BIGBOUNCE_CODEX_SUBSCRIPTION_ENABLED=0 BIGBOUNCE_REPO="$TMP/a" \
+  BIGBOUNCE_RUNTIME_DIR="$TMP/forced-runtime" bash "$SOURCE_ROOT/tools/loop_watchdog.sh"
+grep -F 'PASS   lease-free heartbeat fresh' "$TMP/forced-runtime/LOOP_WATCHDOG_LOG.md"
+[ ! -e "$TMP/a/project-context/LOOP_OBSERVER_HEARTBEAT.json" ]
+[ ! -e "$TMP/a/project-context/LOOP_WATCHDOG_LOG.md" ]
+[ "$(git -C "$TMP/a" status --porcelain=v1 -uall)" = "$STATUS_BEFORE" ]
+[ "$(git -C "$TMP/a" write-tree)" = "$INDEX_BEFORE" ]
 [ ! -e "$TMP/runtime" ] && [ ! -e "$TMP/cron-logs" ] && [ ! -e "$TMP/cron.lock" ]
 [ "$(wc -l < "$BIGBOUNCE_TEST_TRANSPORT_LOG")" = "$transport_before" ]
 

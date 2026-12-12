@@ -21,7 +21,7 @@
 #           without harvesting, adjudicating, editing, browsing, or writing state.
 #       RECOVERY CAP: if a recovery ran <60min ago, only notify+alert (don't stack).
 #       => a closed session gets ~hourly headless recovery ticks.
-#   - every run logs exactly one line to project-context/LOOP_WATCHDOG_LOG.md.
+#   - observer logs stay in the runtime directory.
 #
 # See canonical spec: ~/.claude/scistack/astrostack/bigbounce-r-round/SKILL.md
 #   §"Loop watchdog".
@@ -93,7 +93,8 @@ log_line() {
   # before an inline 2>/dev/null takes effect).
   ( [ -f "$WATCHDOG_LOG_RUNTIME" ] || printf "$hdr" > "$WATCHDOG_LOG_RUNTIME"
     printf '%s  %s\n' "$NOW_ISO" "$1" >> "$WATCHDOG_LOG_RUNTIME" ) 2>/dev/null || true
-  # Mirror into the checkout when the working tree is writable.
+  # Keep observer state out of the research checkout.
+  [ "$EXPECTED_ROLE" = driver ] || return 0
   ( [ -f "$WATCHDOG_LOG" ] || printf "$hdr" > "$WATCHDOG_LOG"
     printf '%s  %s\n' "$NOW_ISO" "$1" >> "$WATCHDOG_LOG" ) 2>/dev/null || true
 }
@@ -109,7 +110,9 @@ age_str() {
 # parse the FRESHEST lastTickUTC epoch across the runtime + repo heartbeats
 # (runtime is authoritative; repo is a best-effort mirror that may be stale).
 heartbeat_epoch() {
-  python3 - "$EXPECTED_ROLE" "$HEARTBEAT_RUNTIME" "$HEARTBEAT" <<'PY' 2>/dev/null
+  local paths=("$HEARTBEAT_RUNTIME")
+  if [ "$EXPECTED_ROLE" = driver ]; then paths+=("$HEARTBEAT"); fi
+  python3 - "$EXPECTED_ROLE" "${paths[@]}" <<'PY' 2>/dev/null
 import sys, json
 from datetime import datetime, timezone
 best = None
