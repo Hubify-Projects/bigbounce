@@ -52,7 +52,7 @@ def pg_schema(table):
     return BASELINE[start:BASELINE.index('\ncreate index ', start)]
 
 
-def guarded_activation(sql, connection):
+def guarded_activation(sql, connection, check_import):
     snapshot_query = (ROOT/'tools/verify_review_cutover.sql').read_text().strip().removesuffix(';')
     snapshot = json.loads(sql(f"select row_to_json(target) from ({snapshot_query}) target;"))
     source = {"schema": "bigbounce/review-cutover/v1", "fence": {"state": "fenced", "epoch": 1}}
@@ -100,7 +100,80 @@ def guarded_activation(sql, connection):
         raise AssertionError("Activation accepted a missing writer grant.")
     assert sql("select backend from review_write_authority where singleton;") == 'convex'
     sql("grant execute on function record_rigor_event(jsonb,boolean,double precision) to service_role;")
+    def rejected(statement, reason):
+        try:
+            sql(statement)
+        except RuntimeError as error:
+            assert reason in str(error), str(error)
+        else:
+            raise AssertionError(f"Expected refusal for {reason}")
+
+    wave = 'public.record_review_wave(jsonb,boolean)'
+    sql('create role fixture_cap_editor;')
+    sql(f'grant execute on function {wave} to fixture_cap_editor;')
+    rejected(transaction, 'writer entry points are not staged')
+    sql(f'revoke execute on function {wave} from fixture_cap_editor;')
+    sql(f'alter function {wave} set search_path=public;')
+    rejected(transaction, 'writer entry points are not staged')
+    sql(f"alter function {wave} set search_path='';")
+    if int(sql('show server_version_num;')) >= 170000:
+        sql("grant maintain on public.papers to service_role;")
+    sql("grant update(readiness_cap) on public.papers to fixture_cap_editor;"
+        "grant fixture_cap_editor to service_role;")
+    rejected(transaction, 'Residual direct review writer privileges')
+    assert sql("select backend, generation from review_write_authority;") == 'convex|0'
+    assert sql(f"select prosecdef from pg_proc where oid='{wave}'::regprocedure;") == 'f'
+    sql("revoke fixture_cap_editor from service_role;")
+    assert sql("select has_table_privilege('service_role','public.papers','UPDATE');") == 't'
+
+    def check_version_writer():
+        request = json.dumps(dict(paperSlug="paper-2", version="fixture-release", datestamp="2026-12-12",
+            texCommit="fixture", pdfMd5="fixture", pdfPages=1, pdfSizeBytes=10, changelog="fixture",
+            expectedParentId=None, sitePdfPath="/papers/fixture.pdf"))
+        # Exercise the staged function, including the row lock, replay and PDF pointer.
+        call = f"select public.bump_working_paper_version('{request}'::jsonb);"
+        result = sql("begin; set local role service_role;" + call + call +
+                     "select site_pdf_path from public.papers where slug='paper-2'; rollback;").splitlines()
+        assert result[0].startswith('sql-paper-version:') and result[0] == result[1]
+        assert result[2] == '/papers/fixture.pdf'
+
+    check_version_writer()
+    sql("revoke insert on paper_version_ops.bump_receipts from service_role;")
+    rejected(transaction, 'Existing version publication grants missing')
+    sql("grant insert on paper_version_ops.bump_receipts to service_role;")
+    sql("alter function paper_version_ops.stamp(text) set timezone='America/Los_Angeles';")
+    rejected(transaction, 'writer entry points are not staged')
+    sql("alter function paper_version_ops.stamp(text) set timezone='UTC';")
+    sql("grant update(version) on public.paper_versions to fixture_cap_editor;"
+        "grant fixture_cap_editor to service_role;")
+    rejected(transaction, 'Residual direct review writer privileges')
+    assert sql("select prosecdef from pg_proc where oid="
+               "'public.bump_working_paper_version(jsonb)'::regprocedure;") == 'f'
+    sql("revoke fixture_cap_editor from service_role;")
+
+    def check_direct_denials():
+        check_version_writer()
+        for table in ('public.paper_versions', 'paper_version_ops.bump_receipts'):
+            assert sql(f"select has_any_column_privilege('service_role','{table}','INSERT, UPDATE');") == 'f'
+        for command in (
+            'update public.papers set readiness_cap=readiness_cap',
+            'update public.papers set slug=slug',
+            'update public.papers set site_pdf_path=site_pdf_path',
+            'update public.paper_versions set version=version',
+            'delete from public.paper_versions',
+            'delete from paper_version_ops.bump_receipts',
+            'update public.review_write_authority set singleton=singleton',
+            'delete from public.papers_external_reviews',
+            'delete from public.readiness_metrics',
+            'delete from public.rigor_events',
+        ):
+            rejected(f'begin; set local role service_role; {command} where false; rollback;', 'permission denied')
+        sql('set role service_role; select readiness_cap from public.papers limit 1;')
+
     assert sql(transaction).splitlines() == ['convex', f"supabase|1|1|{receipt['supabase_scope_sha256']}"]
+    check_direct_denials()
+    check_import(False)
+    check_import(False, tables="activity_feed,paper_versions")
     try:
         sql(transaction)
     except RuntimeError as error:
@@ -115,13 +188,23 @@ def guarded_activation(sql, connection):
         assert 'generation changed' in str(error)
     else:
         raise AssertionError("Activation replayed a file prepared before rollback.")
+    check_direct_denials()
+    check_import(False)
+    check_import(False, tables="activity_feed,paper_versions")
     fresh = json.loads(sql(f"select row_to_json(target) from ({snapshot_query}) target;"))
     source['fence']['epoch'] = 3
     after_rollback = compare(source, fresh, 3)
     assert after_rollback['supabase_scope_sha256'] == receipt['supabase_scope_sha256']
+    # An installation that already removed the PDF grant must never gain it.
+    sql('revoke update(site_pdf_path) on public.papers from service_role;')
+    rehearsal = activation_sql(after_rollback).rstrip().removesuffix('commit;')
+    assert sql(rehearsal + "select has_any_column_privilege('service_role',"
+               "'public.papers','UPDATE'); rollback;").splitlines()[-1] == 'f'
+    sql('grant update(site_pdf_path) on public.papers to service_role;')
     assert sql(activation_sql(after_rollback)).splitlines() == [
         'convex', f"supabase|3|3|{receipt['supabase_scope_sha256']}"
     ]
+    check_direct_denials()
 
 
 def main():
@@ -151,6 +234,7 @@ def main():
             sql('create role anon; create role authenticated; create role service_role bypassrls;'
                 'create role authenticator login noinherit; grant anon, authenticated, service_role to authenticator;'
                 + '\n'.join(pg_schema(t) for t in ('papers', 'papers_external_reviews', 'readiness_metrics', 'rigor_events', 'paper_versions')))
+            sql((MIGRATIONS / '20261204220000_stage_paper_version_bump.sql').read_text())
             sql((MIGRATIONS / '20261206013035_review_source_creation_time.sql').read_text())
             sql((MIGRATIONS / '20261206015730_stage_review_verdict_writer.sql').read_text())
             sql((MIGRATIONS / '20261206015731_stage_review_wave_writer.sql').read_text())
@@ -241,6 +325,8 @@ def main():
                 assert 'Unexpected residual grant for authenticated' in str(error)
             else:
                 raise AssertionError('Missed inherited archive column grant')
+            sql("create table activity_feed(convex_id text primary key, label text not null);"
+                "grant select, insert, update on activity_feed to service_role;")
             log = (temp / 'rest.log').open('w')
             server = subprocess.Popen([REST], stdout=log, stderr=log, env={
                 **os.environ, 'PGRST_DB_URI': f'postgresql://authenticator@127.0.0.1:{db_port}/postgres',
@@ -256,6 +342,36 @@ def main():
                     time.sleep(.1)
             else:
                 raise RuntimeError('PostgREST did not become ready.')
+
+            # An earlier alphabetic table must stay untouched on mixed import refusal.
+            importer = temp / 'import.mjs'
+            shutil.copyfile(ROOT / 'site/scripts/supabase/import.mjs', importer)
+            (temp / 'snapshot').mkdir()
+            for table in ('papers', 'readiness_metrics', 'paper_versions'):
+                (temp / 'snapshot' / f'{table}.json').write_text('[]')
+
+            sentinel = temp / 'snapshot/activity_feed.json'
+            sentinel.write_text('[{"_id":"canary","label":"fixture"}]')
+
+            def check_import(initial, role='service_role', tables='activity_feed,papers, readiness_metrics', failure='authority'):
+                env = {**os.environ, 'SUPABASE_REST_URL': f'http://127.0.0.1:{rest_port}',
+                       'SUPABASE_SERVICE_ROLE_KEY': token(secret, role),
+                       'IMPORT_ONLY': tables}
+                result = subprocess.run(['node', importer], env=env, text=True, capture_output=True, timeout=8)
+                if initial:
+                    assert result.returncode == 0 and 'activity_feed: 1' in result.stdout, result.stderr
+                    assert sql('select label from activity_feed;') == 'fixture'
+                    sql('truncate activity_feed;')
+                else:
+                    assert result.returncode != 0 and failure in result.stderr, result.stderr
+                    assert sql('select count(*) from activity_feed;') == '0'
+
+            check_import(True)
+            check_import(True, tables='activity_feed,paper_versions')
+            check_import(False, 'anon')
+            sentinel.write_text('[{"_id":"invalid"}]')
+            check_import(False, tables='activity_feed', failure='activity_feed [0]: 400')
+            sentinel.write_text('[{"_id":"canary","label":"fixture"}]')
 
             class Proxy(BaseHTTPRequestHandler):
                 def log_message(self, *args):
@@ -308,7 +424,8 @@ def main():
                     run(ok=False)
                     assert sql(before)=='2'
                     guarded_activation(sql, [str(PG/'psql'), '-h', '127.0.0.1', '-p', str(db_port),
-                                               '-U', 'postgres', '-XqAtv', 'ON_ERROR_STOP=1'])
+                                               '-U', 'postgres', '-XqAtv', 'ON_ERROR_STOP=1'], check_import)
+                    check_import(True, tables='activity_feed')
                     for role in ('anon','authenticated'):
                         run(role=role,ok=False)
                     assert sql(before)=='2'
@@ -504,6 +621,14 @@ def main():
                              'default_authority_refused':True,'guarded_activation_rejects_concurrent_scope_change':True,
                              'guarded_activation_rejects_replay_after_rollback':True,
                              'guarded_activation_requires_writer_grants':True,
+                             'snapshot_refused_after_activation_and_rollback':True,
+                             'version_lock_pointer_and_replay_preserved':True,
+                             'direct_pdf_version_and_receipt_changes_denied':True,
+                             'version_helper_timezone_drift_refused':True,
+                             'mixed_version_import_preflight':True,
+                             'unexpected_executor_and_search_path_refused':True,
+                             'inherited_cap_update_aborts_activation':True,
+                             'service_direct_writes_denied_after_switch_and_return':True,
                              'public_roles_denied':True,'rich_wave_preserved':True,
                              'existing_identity_updated':True,'repeat_no_row_churn':True,'same_key_race_serialized':True,
                              'pending_wave_skipped':True,'missing_clock_refused':True,'late_failure_rolled_back':True,

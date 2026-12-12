@@ -14,8 +14,18 @@ site/scripts/supabase/local-down.sh
 
 ## Hosted project
 The production site reads hosted Supabase. The public papers API identifies the source for each paper under `live.source`. For an explicitly authorized new deployment:
-`supabase link --project-ref <ref> && supabase db push`  (or `psql "$DB_URL" -f migrations/20261130000000_init.sql`),
+`supabase link --project-ref <ref> && supabase db push`,
 then run `import.mjs` with `SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY`.
+
+The local launcher uses `~/Code/.bigbounce-local/pg` unless BB_LOCAL_DIR is set.
+It stages the review authority and generation on the throwaway database.
+Full imports and selections containing papers, readiness metrics or external
+reviews require exactly one readable authority row at Convex generation zero.
+A rollback does not reopen this path. For an unrelated subset, select tables
+explicitly with e.g. `IMPORT_ONLY=activity_feed`. This also skips lineup seeding.
+A failed request stops the process with a nonzero exit. Completed batches are
+durable, so reconcile them before retrying. Never overlap imports and cutover.
+A checked-in snapshot is a bootstrap fixture and may lag live publications.
 
 ## Env vars
 - `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` — site reads
@@ -373,8 +383,37 @@ Execute the generated file with `psql --no-psqlrc --set=ON_ERROR_STOP=1
 --file <operator SQL file>` on the independently verified BigBounce
 database, using the authorized administrative connection.
 
+Before activation, stop snapshot imports and inventory any other service-key
+jobs that edit papers, external reviews or readiness metrics. In particular,
+`site/scripts/supabase/import.mjs` upserts directly and can partially apply
+a mixed snapshot. Keep those tables out of subsequent imports. Confirm a
+separate operator path for paper metadata changes before switching.
+
+Review the generated SQL as a privilege change. The four review writers,
+`public.bump_working_paper_version(jsonb)` and its timestamp parser must match
+the pinned signatures, owners, source digests, settings and execution grants.
+Before changing an invoker version procedure, the transaction checks for the
+existing service schema usage, PDF update and both insert grants. Missing
+grants abort the switch. The five writer procedures run as their PostgreSQL
+owner after activation.
+The parser retains its existing execution mode. The service role loses direct
+writes to the review tables, paper metadata, version history and version receipts.
+Stop legacy PDF and version upserts before activation. Mixed snapshot imports
+including `paper_versions` require generation zero and Convex authority.
+
+Version publication remains independent of review authority. The version
+procedure can still lock the paper, append a child, set its PDF pointer and
+record the request atomically. Retrying an identical request returns the same
+handle. The service role cannot update the PDF pointer separately. Audit all
+existing versions, receipts and PDF pointers before activation. The extra locks
+serialize the grant change but do not add version history to the parity digest.
+Any inherited residual direct grant aborts activation.
+A later switch back to Convex leaves these restrictions in place. Recheck direct denials and procedure refusal before
+reopening the source. This check does not inventory other privileged functions,
+operator accounts or external workers.
+
 The transaction locks the Supabase authority row, waits for writes to
-drain, and holds a write-conflicting lock on the four scoped tables while
+drain, and holds write-conflicting locks on the four scoped tables and both version tables while
 recomputing the digest. It checks that all four writer procedures are
 available to the service role and that legacy direct rigor-event writes
 are fenced. It changes authority only if the digest, generation and
