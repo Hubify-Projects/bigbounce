@@ -437,3 +437,24 @@ source text in `tools/historical-review-recipes/`. Their hardcoded versions,
 caps and partial multi-operation sequences describe historical releases.
 Use the verdict, wave and bulk-seed commands above for current review work.
 The scheduled review template calls the same operator entry points.
+
+### Public review readers
+
+Apply migration `20261212154900` in one transaction before the authority
+switch. It removes browser mutation and table administration grants on
+`papers` and `readiness_metrics`. On PostgreSQL 17 and later this includes
+`MAINTAIN`, even when the role can only read rows under RLS. The migration
+aborts if an inherited grant remains. Existing reads, row policies and service
+writers are unchanged. No authority or generation change occurs.
+
+If the effective privilege check fails, roll back the transaction and inspect
+inherited roles and column grants. Keep the current writer active while
+resolving the discrepancy. Run `supabase/tests/test_post_review_verdict.py`
+on a disposable database to check both reader roles, repeated application,
+an inherited grant refusal and the service writer flows.
+
+Migration `20261212170300` applies the same browser restrictions to
+`paper_versions` and `rigor_events`. It preserves trusted version updates
+and the existing procedure-only path for rigor writes. Apply it in a
+separate transaction. Compare the archived version hashes, event contents,
+reader roles and service privileges before and after application.

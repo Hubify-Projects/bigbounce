@@ -150,7 +150,7 @@ def main():
         try:
             sql('create role anon; create role authenticated; create role service_role bypassrls;'
                 'create role authenticator login noinherit; grant anon, authenticated, service_role to authenticator;'
-                + '\n'.join(pg_schema(t) for t in ('papers', 'papers_external_reviews', 'readiness_metrics', 'rigor_events')))
+                + '\n'.join(pg_schema(t) for t in ('papers', 'papers_external_reviews', 'readiness_metrics', 'rigor_events', 'paper_versions')))
             sql((MIGRATIONS / '20261206013035_review_source_creation_time.sql').read_text())
             sql((MIGRATIONS / '20261206015730_stage_review_verdict_writer.sql').read_text())
             sql((MIGRATIONS / '20261206015731_stage_review_wave_writer.sql').read_text())
@@ -182,6 +182,65 @@ def main():
                 update papers_external_reviews set convex_id = 'review-fixture-' || id;
                 update readiness_metrics set convex_id = 'wave-fixture-' || id;
             """)
+            # Reproduce the hosted table grants before restricting both browser roles.
+            sql('grant select, delete, truncate, references, trigger on papers, readiness_metrics '
+                'to anon, authenticated; grant insert, update on papers, readiness_metrics to authenticated;')
+            maintain = int(sql("show server_version_num;")) >= 170000
+            if maintain:
+                sql("grant maintain on papers, readiness_metrics to anon, authenticated;")
+                assert sql("select has_table_privilege('anon','papers','maintain');") == 't'
+            restriction = (MIGRATIONS / '20261212154900_restrict_review_reader_grants.sql').read_text()
+            for _ in range(2):
+                sql(restriction)
+                if maintain:
+                    assert sql("""select bool_and(not has_table_privilege(r,t,'maintain'))
+                        from unnest(array['anon','authenticated']) r
+                        cross join unnest(array['public.papers','public.readiness_metrics']) t;""") == 't'
+                assert sql("""select bool_and(
+                    has_table_privilege(r,t,'select')
+                    and not has_table_privilege(r,t,'delete,truncate,trigger')
+                    and not has_any_column_privilege(r,t,'insert,update,references'))
+                    from unnest(array['anon','authenticated']) r
+                    cross join unnest(array['public.papers','public.readiness_metrics']) t;""") == 't'
+            try:
+                sql('begin; create role fixture_writer; grant update(title) on papers to fixture_writer; '
+                    'grant fixture_writer to anon; ' + restriction + ' rollback;')
+            except RuntimeError as error:
+                assert 'Unexpected residual grant for anon' in str(error)
+            else:
+                raise AssertionError('Missed inherited column grant')
+            if maintain:
+                try:
+                    sql('begin; create role fixture_maintainer; grant maintain on readiness_metrics '
+                        'to fixture_maintainer; grant fixture_maintainer to authenticated; '
+                        + restriction + ' rollback;')
+                except RuntimeError as error:
+                    assert 'Unexpected residual grant for authenticated' in str(error) and 'MAINTAIN' in str(error)
+                else:
+                    raise AssertionError('Missed inherited maintenance grant')
+            archive = (MIGRATIONS / '20261212170300_restrict_archive_reader_grants.sql').read_text()
+            sql("grant all on paper_versions to authenticated, service_role; "
+                "grant select,delete,truncate,references,trigger on paper_versions to anon; "
+                "grant select,references,trigger on rigor_events to anon,authenticated;")
+            if maintain:
+                sql("grant maintain on paper_versions, rigor_events to anon, authenticated;")
+            for _ in range(2):
+                sql(archive)
+                for target in ['paper_versions', 'rigor_events']:
+                    for role in ['anon', 'authenticated']:
+                        forbidden = 'delete,truncate,trigger' + (',maintain' if maintain else '')
+                        assert sql(f"""select has_table_privilege('{role}','{target}','select')
+                            and not has_table_privilege('{role}','{target}','{forbidden}')
+                            and not has_any_column_privilege('{role}','{target}','insert,update,references')""") == 't'
+                assert sql("select has_table_privilege('service_role','paper_versions','update')") == 't'
+                assert sql("select has_table_privilege('service_role','rigor_events','update')") == 'f'
+            try:
+                sql('begin; create role history_editor; grant update(version) on paper_versions '
+                    'to history_editor; grant history_editor to authenticated; ' + archive + ' rollback;')
+            except RuntimeError as error:
+                assert 'Unexpected residual grant for authenticated' in str(error)
+            else:
+                raise AssertionError('Missed inherited archive column grant')
             log = (temp / 'rest.log').open('w')
             server = subprocess.Popen([REST], stdout=log, stderr=log, env={
                 **os.environ, 'PGRST_DB_URI': f'postgresql://authenticator@127.0.0.1:{db_port}/postgres',
