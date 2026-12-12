@@ -100,7 +100,45 @@ def guarded_activation(sql, connection):
         raise AssertionError("Activation accepted a missing writer grant.")
     assert sql("select backend from review_write_authority where singleton;") == 'convex'
     sql("grant execute on function record_rigor_event(jsonb,boolean,double precision) to service_role;")
+    def rejected(statement, reason):
+        try:
+            sql(statement)
+        except RuntimeError as error:
+            assert reason in str(error), str(error)
+        else:
+            raise AssertionError(f"Expected refusal for {reason}")
+
+    wave = 'public.record_review_wave(jsonb,boolean)'
+    sql('create role fixture_cap_editor;')
+    sql(f'grant execute on function {wave} to fixture_cap_editor;')
+    rejected(transaction, 'writer entry points are not staged')
+    sql(f'revoke execute on function {wave} from fixture_cap_editor;')
+    sql(f'alter function {wave} set search_path=public;')
+    rejected(transaction, 'writer entry points are not staged')
+    sql(f"alter function {wave} set search_path='';")
+    if int(sql('show server_version_num;')) >= 170000:
+        sql("grant maintain on public.papers to service_role;")
+    sql("grant update(readiness_cap) on public.papers to fixture_cap_editor;"
+        "grant fixture_cap_editor to service_role;")
+    rejected(transaction, 'Residual direct review writer privileges')
+    assert sql("select backend, generation from review_write_authority;") == 'convex|0'
+    assert sql(f"select prosecdef from pg_proc where oid='{wave}'::regprocedure;") == 'f'
+    sql("revoke fixture_cap_editor from service_role;")
+    assert sql("select has_table_privilege('service_role','public.papers','UPDATE');") == 't'
+
+    def check_direct_denials():
+        for command in (
+            'update public.papers set readiness_cap=readiness_cap',
+            'update public.review_write_authority set singleton=singleton',
+            'delete from public.papers_external_reviews',
+            'delete from public.readiness_metrics',
+            'delete from public.rigor_events',
+        ):
+            rejected(f'begin; set local role service_role; {command} where false; rollback;', 'permission denied')
+        sql('set role service_role; select readiness_cap from public.papers limit 1;')
+
     assert sql(transaction).splitlines() == ['convex', f"supabase|1|1|{receipt['supabase_scope_sha256']}"]
+    check_direct_denials()
     try:
         sql(transaction)
     except RuntimeError as error:
@@ -115,6 +153,7 @@ def guarded_activation(sql, connection):
         assert 'generation changed' in str(error)
     else:
         raise AssertionError("Activation replayed a file prepared before rollback.")
+    check_direct_denials()
     fresh = json.loads(sql(f"select row_to_json(target) from ({snapshot_query}) target;"))
     source['fence']['epoch'] = 3
     after_rollback = compare(source, fresh, 3)
@@ -504,6 +543,9 @@ def main():
                              'default_authority_refused':True,'guarded_activation_rejects_concurrent_scope_change':True,
                              'guarded_activation_rejects_replay_after_rollback':True,
                              'guarded_activation_requires_writer_grants':True,
+                             'unexpected_executor_and_search_path_refused':True,
+                             'inherited_cap_update_aborts_activation':True,
+                             'service_direct_writes_denied_after_switch_and_return':True,
                              'public_roles_denied':True,'rich_wave_preserved':True,
                              'existing_identity_updated':True,'repeat_no_row_churn':True,'same_key_race_serialized':True,
                              'pending_wave_skipped':True,'missing_clock_refused':True,'late_failure_rolled_back':True,

@@ -373,6 +373,21 @@ Execute the generated file with `psql --no-psqlrc --set=ON_ERROR_STOP=1
 --file <operator SQL file>` on the independently verified BigBounce
 database, using the authorized administrative connection.
 
+Before activation, stop snapshot imports and inventory any other service-key
+jobs that edit papers, external reviews or readiness metrics. In particular,
+`site/scripts/supabase/import.mjs` upserts directly and can partially apply
+a mixed snapshot. Keep those tables out of subsequent imports. Confirm a
+separate operator path for paper metadata changes before switching.
+
+Review the generated SQL as a privilege change. It checks the four function
+signatures, owners, body hashes, search paths and execution grants before
+running them as their PostgreSQL owner. It removes direct service writes on
+the four scoped tables and the authority lock column. Inherited write access
+aborts the whole transaction. A later switch back to Convex leaves these
+restrictions in place. Recheck direct denials and procedure refusal before
+reopening the source. This check does not inventory other privileged functions,
+operator accounts or external workers.
+
 The transaction locks the Supabase authority row, waits for writes to
 drain, and holds a write-conflicting lock on the four scoped tables while
 recomputing the digest. It checks that all four writer procedures are
