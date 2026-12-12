@@ -272,8 +272,8 @@ else:
 # ---------------------------------------------------------------------------
 loop_intentionally_paused = "No autonomous review wave is running" in ls_text
 if loop_intentionally_paused:
-    results.append(("FRESH", "heartbeat",
-        "autonomous review loop intentionally paused by anti-loop stop rule"))
+    results.append(("PAUSED", "heartbeat",
+        "site records no autonomous review wave. Live scheduler state unverified"))
 else:
   try:
     hb = json.load(open(heartbeat))
