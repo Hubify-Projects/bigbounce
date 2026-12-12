@@ -52,7 +52,7 @@ def pg_schema(table):
     return BASELINE[start:BASELINE.index('\ncreate index ', start)]
 
 
-def guarded_activation(sql, connection):
+def guarded_activation(sql, connection, check_import):
     snapshot_query = (ROOT/'tools/verify_review_cutover.sql').read_text().strip().removesuffix(';')
     snapshot = json.loads(sql(f"select row_to_json(target) from ({snapshot_query}) target;"))
     source = {"schema": "bigbounce/review-cutover/v1", "fence": {"state": "fenced", "epoch": 1}}
@@ -139,6 +139,7 @@ def guarded_activation(sql, connection):
 
     assert sql(transaction).splitlines() == ['convex', f"supabase|1|1|{receipt['supabase_scope_sha256']}"]
     check_direct_denials()
+    check_import(False)
     try:
         sql(transaction)
     except RuntimeError as error:
@@ -154,6 +155,7 @@ def guarded_activation(sql, connection):
     else:
         raise AssertionError("Activation replayed a file prepared before rollback.")
     check_direct_denials()
+    check_import(False)
     fresh = json.loads(sql(f"select row_to_json(target) from ({snapshot_query}) target;"))
     source['fence']['epoch'] = 3
     after_rollback = compare(source, fresh, 3)
@@ -280,6 +282,8 @@ def main():
                 assert 'Unexpected residual grant for authenticated' in str(error)
             else:
                 raise AssertionError('Missed inherited archive column grant')
+            sql("create table activity_feed(convex_id text primary key, label text not null);"
+                "grant select, insert, update on activity_feed to service_role;")
             log = (temp / 'rest.log').open('w')
             server = subprocess.Popen([REST], stdout=log, stderr=log, env={
                 **os.environ, 'PGRST_DB_URI': f'postgresql://authenticator@127.0.0.1:{db_port}/postgres',
@@ -295,6 +299,35 @@ def main():
                     time.sleep(.1)
             else:
                 raise RuntimeError('PostgREST did not become ready.')
+
+            # An earlier alphabetic table must stay untouched on mixed import refusal.
+            importer = temp / 'import.mjs'
+            shutil.copyfile(ROOT / 'site/scripts/supabase/import.mjs', importer)
+            (temp / 'snapshot').mkdir()
+            for table in ('papers', 'readiness_metrics'):
+                (temp / 'snapshot' / f'{table}.json').write_text('[]')
+
+            sentinel = temp / 'snapshot/activity_feed.json'
+            sentinel.write_text('[{"_id":"canary","label":"fixture"}]')
+
+            def check_import(initial, role='service_role', tables='activity_feed,papers, readiness_metrics', failure='authority'):
+                env = {**os.environ, 'SUPABASE_REST_URL': f'http://127.0.0.1:{rest_port}',
+                       'SUPABASE_SERVICE_ROLE_KEY': token(secret, role),
+                       'IMPORT_ONLY': tables}
+                result = subprocess.run(['node', importer], env=env, text=True, capture_output=True, timeout=8)
+                if initial:
+                    assert result.returncode == 0 and 'activity_feed: 1' in result.stdout, result.stderr
+                    assert sql('select label from activity_feed;') == 'fixture'
+                    sql('truncate activity_feed;')
+                else:
+                    assert result.returncode != 0 and failure in result.stderr, result.stderr
+                    assert sql('select count(*) from activity_feed;') == '0'
+
+            check_import(True)
+            check_import(False, 'anon')
+            sentinel.write_text('[{"_id":"invalid"}]')
+            check_import(False, tables='activity_feed', failure='activity_feed [0]: 400')
+            sentinel.write_text('[{"_id":"canary","label":"fixture"}]')
 
             class Proxy(BaseHTTPRequestHandler):
                 def log_message(self, *args):
@@ -347,7 +380,8 @@ def main():
                     run(ok=False)
                     assert sql(before)=='2'
                     guarded_activation(sql, [str(PG/'psql'), '-h', '127.0.0.1', '-p', str(db_port),
-                                               '-U', 'postgres', '-XqAtv', 'ON_ERROR_STOP=1'])
+                                               '-U', 'postgres', '-XqAtv', 'ON_ERROR_STOP=1'], check_import)
+                    check_import(True, tables='activity_feed')
                     for role in ('anon','authenticated'):
                         run(role=role,ok=False)
                     assert sql(before)=='2'
@@ -543,6 +577,7 @@ def main():
                              'default_authority_refused':True,'guarded_activation_rejects_concurrent_scope_change':True,
                              'guarded_activation_rejects_replay_after_rollback':True,
                              'guarded_activation_requires_writer_grants':True,
+                             'snapshot_refused_after_activation_and_rollback':True,
                              'unexpected_executor_and_search_path_refused':True,
                              'inherited_cap_update_aborts_activation':True,
                              'service_direct_writes_denied_after_switch_and_return':True,

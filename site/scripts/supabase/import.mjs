@@ -20,7 +20,8 @@ if (!REST) { console.error("Set SUPABASE_REST_URL or SUPABASE_URL"); process.exi
 const KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
 const H = { "content-type": "application/json", ...(KEY ? { apikey: KEY, authorization: `Bearer ${KEY}` } : {}) };
 const SNAP = join(dirname(fileURLToPath(import.meta.url)), "snapshot");
-const only = process.env.IMPORT_ONLY?.split(",");
+const only = process.env.IMPORT_ONLY?.split(",").map(t => t.trim());
+if (only?.some(t => !/^[a-z][a-z0-9_]*$/.test(t))) throw new Error("Invalid IMPORT_ONLY table list.");
 if (only?.includes("rigor_events")) {
   console.error("Rigor events require a reconciled migration snapshot or the fenced event writer.");
   process.exit(1);
@@ -60,10 +61,25 @@ if (reviewArchive && (!only || only.includes("papers_external_reviews"))) {
 }
 
 
+// Direct snapshot upserts are bootstrap-only. Check the entire selection
+// before any POST, even for mixed imports or a switch back to Convex.
+const scoped = ["papers", "readiness_metrics", "papers_external_reviews"];
+if (!only || only.some(table => scoped.includes(table))) {
+  const response = await fetch(`${REST}/review_write_authority?select=singleton,backend,generation`, { headers: H });
+  if (!response.ok) throw new Error(`Cannot verify review authority (HTTP ${response.status}).`);
+  const state = await response.json();
+  if (!Array.isArray(state) || state.length !== 1 || state[0]?.singleton !== true ||
+      state[0].backend !== "convex" || state[0].generation !== 0) {
+    throw new Error("Snapshot import requires initial Convex authority at generation zero. Exclude review tables with IMPORT_ONLY.");
+  }
+}
+
 const snake = (k) => k.replace(/([a-z0-9])([A-Z])/g, "$1_$2").toLowerCase();
 
 // Real column sets from PostgREST's OpenAPI document (so unknown fields are dropped, not fatal).
-const spec = await (await fetch(`${REST}/`, { headers: { ...H, accept: "application/openapi+json" } })).json();
+const schema = await fetch(`${REST}/`, { headers: { ...H, accept: "application/openapi+json" } });
+if (!schema.ok) throw new Error(`Schema read failed (HTTP ${schema.status}).`);
+const spec = await schema.json();
 const cols = (t) => new Set(Object.keys(spec.definitions?.[t]?.properties ?? {}));
 
 async function upsert(table, rows, onConflict) {
@@ -76,12 +92,18 @@ async function upsert(table, rows, onConflict) {
       headers: { ...H, prefer: "resolution=merge-duplicates,return=minimal" },
       body: JSON.stringify(body),
     });
-    if (!res.ok) throw new Error(`${table} [${i}]: ${res.status} ${(await res.text()).slice(0, 300)}`);
+    if (!res.ok) throw new Error(`${table} [${i}]: ${res.status}`);
   }
 }
 
 const counts = {};
 const files = (await readdir(SNAP)).filter((f) => f.endsWith(".json") && !f.startsWith("_"));
+const selected = only ?? files.map(f => f.slice(0, -5)).filter(t =>
+  t !== "rigor_events" && (t !== "papers_external_reviews" || reviewRows));
+for (const table of selected) {
+  if (table !== "paper_lineup" && !files.includes(`${table}.json`)) throw new Error(`Missing snapshot for ${table}`);
+  if (!cols(table).size) throw new Error(`Missing schema for ${table}`);
+}
 for (const f of files) {
   const table = f.replace(/\.json$/, "");
   if (only && !only.includes(table)) continue;
@@ -93,7 +115,6 @@ for (const f of files) {
   const rows = table === "papers_external_reviews" ? reviewRows : JSON.parse(await readFile(join(SNAP, f), "utf8"));
   if (!rows.length) { counts[table] = 0; continue; }
   const allowed = cols(table);
-  if (!allowed.size) { console.error(`SKIP ${table}: not in schema`); continue; }
   const dropped = new Set();
   const mapped = rows.map((r) => {
     const o = {};
@@ -110,11 +131,9 @@ for (const f of files) {
     }
     return o;
   });
-  try {
-    await upsert(table, mapped, "convex_id");
-    counts[table] = mapped.length;
-    if (dropped.size) console.warn(`  ${table}: dropped unknown fields ${[...dropped].join(",")}`);
-  } catch (e) { console.error(`FAILED ${e.message}`); counts[table] = `FAILED`; }
+  await upsert(table, mapped, "convex_id");
+  counts[table] = mapped.length;
+  if (dropped.size) console.warn(`  ${table}: dropped unknown fields ${[...dropped].join(",")}`);
 }
 
 // ── paper_lineup seed (approved 2026-11-30) ──
@@ -134,7 +153,7 @@ const lineup = [
   { slug: "paper-3", rank: null, role: "retired", venue: null, verdict: "retired as standalone", next_step: "content lives in the lineup above" },
 ].map((r) => ({ decided_at: D, decision_source: SRC, updated_at: new Date().toISOString(), ...r }));
 if (!only || only.includes("paper_lineup")) {
-  try { await upsert("paper_lineup", lineup, "slug"); counts.paper_lineup = lineup.length; }
-  catch (e) { console.error(`FAILED ${e.message}`); counts.paper_lineup = "FAILED"; }
+  await upsert("paper_lineup", lineup, "slug");
+  counts.paper_lineup = lineup.length;
 }
 console.log(counts);

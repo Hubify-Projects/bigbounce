@@ -54,10 +54,12 @@ def test_import_archive(rows):
             pass
 
         def do_GET(self):
-            assert self.path == "/"
+            assert self.path in ("/", "/review_write_authority?select=singleton,backend,generation")
             payload = {"definitions": {"papers_external_reviews": {
                 "properties": {key: {} for key in expected}
             }}}
+            if self.path != "/":
+                payload = [{"singleton": True, "backend": "convex", "generation": 0}]
             self.send_response(200)
             self.send_header("Content-Type", "application/json")
             self.end_headers()

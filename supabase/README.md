@@ -14,8 +14,18 @@ site/scripts/supabase/local-down.sh
 
 ## Hosted project
 The production site reads hosted Supabase. The public papers API identifies the source for each paper under `live.source`. For an explicitly authorized new deployment:
-`supabase link --project-ref <ref> && supabase db push`  (or `psql "$DB_URL" -f migrations/20261130000000_init.sql`),
+`supabase link --project-ref <ref> && supabase db push`,
 then run `import.mjs` with `SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY`.
+
+The local launcher uses `~/Code/.bigbounce-local/pg` unless BB_LOCAL_DIR is set.
+It stages the review authority and generation on the throwaway database.
+Full imports and selections containing papers, readiness metrics or external
+reviews require exactly one readable authority row at Convex generation zero.
+A rollback does not reopen this path. For an unrelated subset, select tables
+explicitly with e.g. `IMPORT_ONLY=activity_feed`. This also skips lineup seeding.
+A failed request stops the process with a nonzero exit. Completed batches are
+durable, so reconcile them before retrying. Never overlap imports and cutover.
+A checked-in snapshot is a bootstrap fixture and may lag live publications.
 
 ## Env vars
 - `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` — site reads
