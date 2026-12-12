@@ -122,3 +122,40 @@ def site_versions(text):
             raise ValueError("ambiguous site version")
         result[slug] = values[0]
     return result
+
+
+def last_review(directory):
+    """Use completed review receipts only. A checkout's mtime is not a review."""
+    latest, source = None, ""
+    for path in sorted(Path(directory).rglob("manifest.jsonl")):
+        date = re.search(r"\d{4}-\d\d-\d\d", str(path.parent.relative_to(directory)))
+        for line in path.read_text().splitlines():
+            if not line.strip():
+                continue
+            row = json.loads(line)
+            status = str(row.get("status") or "").strip().lower()
+            verdict = str(row.get("verdict") or "").strip().lower()
+            if status not in {"harvested", "harvested-legacy", "harvested-recovered", "complete"}:
+                if status or not verdict.startswith(("accept", "major", "minor", "reject")):
+                    continue
+            event = None
+            for key in ("harvested_at", "harvested", "ts", "timestamp", "date"):
+                value = row.get(key)
+                if not isinstance(value, str) or not re.match(r"^\d{4}-", value):
+                    continue
+                event = datetime.fromisoformat(value.replace("Z", "+00:00"))
+                if event.tzinfo is None:
+                    if len(value) != 10:
+                        raise ValueError("unqualified review time")
+                    event = event.replace(tzinfo=timezone.utc)
+                event = event.astimezone(timezone.utc)
+                break
+            if event is None:
+                if not date:
+                    raise ValueError("undated review")
+                event = stamp(date.group())
+            if event > datetime.now(timezone.utc):
+                raise ValueError("future review")
+            if latest is None or event > latest:
+                latest, source = event, str(path)
+    return latest, source

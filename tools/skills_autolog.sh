@@ -36,8 +36,8 @@ set -uo pipefail
 # ---------------------------------------------------------------------------
 # Config
 # ---------------------------------------------------------------------------
-REPO="/Users/houstongolden/Desktop/CODE_YOU/bigbounce"
-SCISTACK="$HOME/.claude/scistack"
+REPO="${BIGBOUNCE_REPO:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
+SCISTACK="$HOME/Code/scistack"
 REVIEW_TIMELINE="$REPO/site/src/data/reviewTimeline.ts"
 GH_BASE="https://github.com/Hubify-Projects/bigbounce"
 
@@ -179,21 +179,11 @@ SC_COMMITS="$(collect_commits "$SCISTACK" "scistack" "astrostack/")"
 ALL_COMMITS_RAW="$(printf '%s\n%s\n' "$BB_COMMITS" "$SC_COMMITS" | grep -v '^[[:space:]]*$' || true)"
 
 # ---------------------------------------------------------------------------
-# De-duplicate and sort via python3 (use a temp file to avoid stdin conflict
-# between the pipe and the heredoc — python3 reads the data file, the script
-# is supplied as the heredoc via process substitution).
-# ---------------------------------------------------------------------------
-_TMPRAW="$(mktemp /tmp/skills_autolog_raw.XXXXXX)"
-printf '%s\n' "$ALL_COMMITS_RAW" > "$_TMPRAW"
-COMMITS_DEDUPED="$(python3 <<PY
-import sys, os
-
-raw_path = "$_TMPRAW"
-try:
-    with open(raw_path) as fh:
-        raw = fh.read()
-except Exception:
-    raw = ""
+# Keep commit text on a separate input descriptor from the Python source.
+COMMITS_DEDUPED="$(python3 3<<<"$ALL_COMMITS_RAW" <<'PY'
+import os
+with os.fdopen(3) as source:
+    raw = source.read()
 
 seen = {}
 lines = []
@@ -209,10 +199,10 @@ for line in raw.splitlines():
         seen[sha] = True
         lines.append(line)
 lines.sort(key=lambda l: l.split(None, 3)[2])
-print("\\n".join(lines))
+print("\n".join(lines))
 PY
 )"
-rm -f "$_TMPRAW"
+
 
 BB_COUNT="$(printf '%s\n' "$ALL_COMMITS_RAW" | grep -c 'bigbounce' 2>/dev/null | tr -dc '0-9' || true)"
 BB_COUNT="${BB_COUNT:-0}"

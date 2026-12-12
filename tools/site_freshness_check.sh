@@ -31,7 +31,7 @@ LIVE_STATUS="$REPO/site/src/data/live-status.ts"
 REVIEW_TIMELINE="$REPO/site/src/data/reviewTimeline.ts"
 EXT_REAL="$REPO/project-context/peer-reviews/EXT_real"
 HELPERS="$(cd "$(dirname "$0")" && pwd)" || exit 2
-SCISTACK="$HOME/.claude/scistack"
+SCISTACK="$HOME/Code/scistack"
 SKILL_MD_REL="astrostack/bigbounce-r-round/SKILL.md"
 
 REPORT=0
@@ -46,7 +46,7 @@ done
 HEARTBEAT="$REPO/project-context/LOOP_HEARTBEAT.json"
 PAPERS_TS="$REPO/site/src/data/papers.ts"
 PYOUT="$(python3 -IB - "$LIVE_STATUS" "$REVIEW_TIMELINE" "$EXT_REAL" "$HELPERS" "$SCISTACK/$SKILL_MD_REL" "$REPO" "$HEARTBEAT" "$PAPERS_TS" <<'PY'
-import sys, os, re, json, subprocess, glob
+import sys, os, re, json, subprocess
 from datetime import datetime, timezone
 
 live_status, review_timeline, ext_real, helpers, skill_md, repo, heartbeat, papers_ts = sys.argv[1:9]
@@ -126,7 +126,7 @@ rt_text = read(review_timeline)
 # Archive failures do not establish whether the site is stale.
 sys.path.insert(0, helpers)
 try:
-    from freshness_archive import public_reader, read_archive, site_versions, matches_pdf
+    from freshness_archive import public_reader, read_archive, site_versions, matches_pdf, last_review
     archive, newest_wave = read_archive(public_reader())
     versions = {slug: r["version"] for slug, r in archive.items()}
     displayed = site_versions(ls_text)
@@ -136,43 +136,14 @@ except Exception as exc:
           % type(exc).__name__, file=sys.stderr)
     sys.exit(2)
 
-# newest harvested manifest row: use directory-name date + file mtime as the
-# freshness signal (manifest rows have inconsistent per-row date fields).
-newest_harvest = None
-newest_harvest_src = ""
-for mf in glob.glob(os.path.join(ext_real, "**", "manifest.jsonl"), recursive=True):
-    # any row with a harvested-ish status counts; else fall back to file mtime.
-    has_harvest = False
-    try:
-        for line in open(mf):
-            line = line.strip()
-            if not line:
-                continue
-            try:
-                r = json.loads(line)
-            except Exception:
-                continue
-            st = str(r.get("status", "")).lower()
-            if "harvest" in st or r.get("verdict"):
-                has_harvest = True
-                break
-    except Exception:
-        pass
-    # date from the directory name (…/LABEL_YYYY-MM-DD/…)
-    dm = re.search(r'(\d{4}-\d{2}-\d{2})', mf)
-    dir_date = parse_iso(dm.group(1)) if dm else None
-    mtime = datetime.fromtimestamp(os.path.getmtime(mf), tz=timezone.utc)
-    cand = mtime if not dir_date else max(dir_date, mtime) if False else mtime
-    # use file mtime (real harvest write time) when the row is harvested;
-    # else the directory date (submission day).
-    cand = mtime if has_harvest else (dir_date or mtime)
-    if cand and (newest_harvest is None or cand > newest_harvest):
-        newest_harvest = cand
-        newest_harvest_src = os.path.relpath(mf, repo)
+# Count actual review receipts, independently of checkout time.
+try:
+    newest_harvest, path = last_review(ext_real)
+    newest_harvest_src = os.path.relpath(path, repo) if path else ""
+except (OSError, ValueError, TypeError, AttributeError):
+    print("UNAVAILABLE: invalid or undated review manifest", file=sys.stderr)
+    sys.exit(2)
 
-# ---------------------------------------------------------------------------
-# 1. BANNER
-# ---------------------------------------------------------------------------
 # The exported liveStatus overrides historicalLiveStatus, so the LIVE banner
 # is the newest lastUpdatedISO in the file — not the first match (2026-07-16
 # fix: first-match parsing false-flagged a fresh banner as stale).
@@ -200,7 +171,7 @@ else:
         overall_fail = True
     else:
         results.append(("FRESH", "banner",
-            "banner %s within 6h of newest %s (%s; lag %.1fh)" %
+            "banner %s no more than 6h behind newest %s (%s; lag %.1fh)" %
             (banner.isoformat(), na_src, newest_activity.isoformat(), lag)))
 
 # ---------------------------------------------------------------------------
@@ -253,34 +224,9 @@ board_block = slice_array(rt_text, "externalVerdictRounds")
 board_dates = [parse_iso(x) for x in re.findall(r'dateISO:\s*"([0-9-]+)"', board_block)]
 board_dates = [d for d in board_dates if d]
 last_board = max(board_dates) if board_dates else None
-# newest harvested round: use the directory-date of any manifest that has a
-# harvested row (a submitted round with results the board must reflect).
-newest_harvested_round = None
-nhr_src = ""
-for mf in glob.glob(os.path.join(ext_real, "**", "manifest.jsonl"), recursive=True):
-    harvested = False
-    try:
-        for line in open(mf):
-            line = line.strip()
-            if not line:
-                continue
-            try:
-                r = json.loads(line)
-            except Exception:
-                continue
-            st = str(r.get("status", "")).lower()
-            if "harvest" in st or r.get("verdict"):
-                harvested = True
-                break
-    except Exception:
-        pass
-    if not harvested:
-        continue
-    dm = re.search(r'(\d{4}-\d{2}-\d{2})', mf)
-    dd = parse_iso(dm.group(1)) if dm else None
-    if dd and (newest_harvested_round is None or dd > newest_harvested_round):
-        newest_harvested_round = dd
-        nhr_src = os.path.relpath(mf, repo)
+# Use the same completed-review evidence as the banner.
+newest_harvested_round = newest_harvest
+nhr_src = newest_harvest_src
 if last_board is None:
     results.append(("STALE", "board", "no externalVerdictRounds dates found"))
     overall_fail = True

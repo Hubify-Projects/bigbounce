@@ -45,6 +45,23 @@ class Archive(unittest.TestCase):
             self.assertFalse(archive.matches_pdf(directory, "/papers/sample.pdf", expected))
             self.assertFalse(archive.matches_pdf(directory, "/papers/../sample.pdf", expected))
 
+    def test_review_receipts_ignore_checkout_time(self):
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory(dir=Path.home()/"Code") as directory:
+            path = Path(directory)/"H17_2026-07-10/retest/manifest.jsonl"
+            path.parent.mkdir(parents=True)
+            path.write_text('{"status":"submitted-unharvested","verdict":"pending"}\n')
+            self.assertEqual(archive.last_review(directory), (None, ""))
+            path.write_text('{"status":"harvested","ts":"2026-07-16T06:41:11-07:00"}\n')
+            os.utime(path, (0, 0))
+            self.assertEqual(archive.last_review(directory)[0], archive.stamp("2026-07-16T13:41:11Z"))
+            path.write_text('{"verdict":"MINOR REVISIONS"}\n')
+            self.assertEqual(archive.last_review(directory)[0], archive.stamp("2026-07-10"))
+            for invalid in ('{"status":"harvested","ts":"2999-01-01"}', '{'):
+                path.write_text(invalid)
+                with self.assertRaises(ValueError):
+                    archive.last_review(directory)
+
     def test_scope(self):
         src = 'slug: "paper-1a",\nversion: "v1",\n},\nslug: "paper-2",\nversion: "v11",\n},'
         self.assertEqual(archive.site_versions(src), {"paper-1a":"v1", "paper-2":"v11"})
