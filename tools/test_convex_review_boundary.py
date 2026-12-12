@@ -159,12 +159,14 @@ def test_write_authority(origin, key, env, review_args, original):
                    check=True, timeout=30, capture_output=True)
     transition = "reviewWriteAuthority:transition"
     read_fence = "reviewWriteAuthority:read"
+    read_snapshot = "reviewWriteAuthority:snapshot"
     initially_open = {"state": "open", "epoch": 0}
     closed = {"state": "fenced", "epoch": 1}
     fence_args = {"expectedEpoch": 0, "state": "fenced"}
     assert send(origin, read_fence)["status"] == "error"
     assert send(origin, transition, fence_args, method="mutation")["status"] == "error"
     assert send(origin, read_fence, key=key)["value"] == initially_open
+    assert send(origin, read_snapshot, {"expectedEpoch": 0}, key)["status"] == "error"
 
     # Read review IDs inside the fence transaction to pin its serialization point.
     with ThreadPoolExecutor(max_workers=12) as workers:
@@ -189,6 +191,15 @@ def test_write_authority(origin, key, env, review_args, original):
                 assert response["value"] in fenced_ids
         assert {row["_id"] for row in reader.call("externalReviews:operatorArchive", {})["rows"]} == fenced_ids
 
+    assert send(origin, read_snapshot, {"expectedEpoch": 1})["status"] == "error"
+    assert send(origin, read_snapshot, {"expectedEpoch": 0}, key)["status"] == "error"
+    snapshot = send(origin, read_snapshot, {"expectedEpoch": 1}, key)["value"]
+    assert snapshot["schema"] == "bigbounce/review-cutover/v1" and snapshot["fence"] == closed
+    assert {row["_id"] for row in snapshot["reviews"]} == fenced_ids
+    assert snapshot["waves"] == send(origin, "readinessMetrics:listWaves")["value"]
+    assert snapshot["events"] == original_events
+    assert snapshot["caps"] == [{"_id": after["_id"], "readinessCap": 74, "slug": slug}]
+
     assert send(origin, transition, fence_args, key)["value"] == closed
     assert send(origin, transition, {"expectedEpoch": 0, "state": "open"}, key)["status"] == "error"
     assert send(origin, transition, {"expectedEpoch": 1.5, "state": "open"}, key)["status"] == "error"
@@ -204,11 +215,14 @@ def test_write_authority(origin, key, env, review_args, original):
     ):
         assert_fenced(path, args)
     assert send(origin, "papers:upsert", metadata, key)["status"] == "success"
+    assert_fenced("papers:upsert", {**metadata, "slug": "new-during-closed-epoch"})
 
     # Roll back only in this disposable backend, where Supabase never owned writes.
     restore = {"expectedEpoch": 1, "state": "open"}
     reopened = {"state": "open", "epoch": 2}
     assert send(origin, transition, restore, key)["value"] == reopened
+    assert send(origin, read_snapshot, {"expectedEpoch": 2}, key)["status"] == "error"
+    assert send(origin, "papers:upsert", {**metadata, "slug": "new-during-open-epoch"}, key)["status"] == "success"
     assert send(origin, transition, restore, key)["value"] == reopened
     assert send(origin, transition, fence_args, key)["status"] == "error"
     assert send(origin, "externalReviews:remove", {"id": original["_id"]}, key)["status"] == "success"

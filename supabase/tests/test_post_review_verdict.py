@@ -12,6 +12,7 @@ import secrets
 import select
 import shutil
 import socket
+import struct
 import subprocess
 import sys
 import tempfile
@@ -25,6 +26,9 @@ PG = Path(os.environ.get('POSTGRES_BIN', ''))
 REST = os.environ.get('POSTGREST', 'postgrest')
 MIGRATIONS = ROOT / 'supabase/migrations'
 BASELINE = (MIGRATIONS / '20261130000000_init.sql').read_text()
+
+sys.path.insert(0, str(ROOT / 'tools'))
+from verify_review_cutover import activation_sql, compare, FIELDS
 
 
 def available_port():
@@ -46,6 +50,78 @@ def token(secret, role):
 def pg_schema(table):
     start = BASELINE.index(f'create table {table} (')
     return BASELINE[start:BASELINE.index('\ncreate index ', start)]
+
+
+def guarded_activation(sql, connection):
+    snapshot_query = (ROOT/'tools/verify_review_cutover.sql').read_text().strip().removesuffix(';')
+    snapshot = json.loads(sql(f"select row_to_json(target) from ({snapshot_query}) target;"))
+    source = {"schema": "bigbounce/review-cutover/v1", "fence": {"state": "fenced", "epoch": 1}}
+    for (table, columns), rows in zip(FIELDS.items(), json.loads(snapshot['scope']), strict=True):
+        source[table] = [
+            {field: struct.unpack(">d", bytes.fromhex(row[column]))[0] if kind and row[column] is not None
+             else row[column] for column, field, kind in columns}
+            for row in rows
+        ]
+    receipt = compare(source, snapshot, 1)
+    transaction = activation_sql(receipt)
+
+    with subprocess.Popen(connection, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True) as editor:
+        editor.stdin.write("begin; update rigor_events set description='Concurrent correction'; select 'held';\n")
+        editor.stdin.flush()
+        assert select.select([editor.stdout], [], [], 4)[0]
+        assert editor.stdout.readline().strip() == 'held'
+        with ThreadPoolExecutor(max_workers=1) as workers:
+            activation = workers.submit(sql, transaction)
+            try:
+                until = time.monotonic() + 4
+                while not sql("select exists(select from pg_stat_activity "
+                              "where wait_event_type='Lock' and query like 'lock table public.papers,%');") == 't':
+                    assert time.monotonic() < until
+                    time.sleep(.03)
+            finally:
+                editor.stdin.write("commit;\n")
+                editor.stdin.flush()
+                editor.stdin.close()
+            try:
+                activation.result(timeout=8)
+            except RuntimeError as error:
+                assert 'scope changed after parity' in str(error)
+            else:
+                raise AssertionError("Activation accepted a concurrent scope change.")
+        editor.wait(timeout=4)
+    assert sql("select backend from review_write_authority where singleton;") == 'convex'
+    sql("update rigor_events set description='Operator adjudication';")
+    sql("revoke execute on function record_rigor_event(jsonb,boolean,double precision) from service_role;")
+    try:
+        sql(transaction)
+    except RuntimeError as error:
+        assert 'writer entry points are not staged' in str(error)
+    else:
+        raise AssertionError("Activation accepted a missing writer grant.")
+    assert sql("select backend from review_write_authority where singleton;") == 'convex'
+    sql("grant execute on function record_rigor_event(jsonb,boolean,double precision) to service_role;")
+    assert sql(transaction).splitlines() == ['convex', f"supabase|1|1|{receipt['supabase_scope_sha256']}"]
+    try:
+        sql(transaction)
+    except RuntimeError as error:
+        assert 'writer is not closed' in str(error)
+    else:
+        raise AssertionError("Activation accepted a stale authority.")
+    assert sql("update review_write_authority set backend='convex' returning generation;") == '2'
+    assert sql("update review_write_authority set backend='convex' returning generation;") == '2'
+    try:
+        sql(transaction)
+    except RuntimeError as error:
+        assert 'generation changed' in str(error)
+    else:
+        raise AssertionError("Activation replayed a file prepared before rollback.")
+    fresh = json.loads(sql(f"select row_to_json(target) from ({snapshot_query}) target;"))
+    source['fence']['epoch'] = 3
+    after_rollback = compare(source, fresh, 3)
+    assert after_rollback['supabase_scope_sha256'] == receipt['supabase_scope_sha256']
+    assert sql(activation_sql(after_rollback)).splitlines() == [
+        'convex', f"supabase|3|3|{receipt['supabase_scope_sha256']}"
+    ]
 
 
 def main():
@@ -81,9 +157,11 @@ def main():
             sql((MIGRATIONS / '20261206015733_stage_bulk_review_writer.sql').read_text())
             sql('grant select,insert,update,delete,truncate on public.rigor_events to service_role;')
             sql((MIGRATIONS / '20261211115300_stage_rigor_event_writer.sql').read_text())
+            sql((MIGRATIONS / '20261211124012_stage_review_authority_generation.sql').read_text())
             for privilege in ('INSERT', 'UPDATE', 'DELETE', 'TRUNCATE'):
                 assert sql(f"select has_table_privilege('service_role','public.rigor_events','{privilege}');") == 'f'
             assert sql("select has_column_privilege('service_role','public.review_write_authority','backend','UPDATE');")=='f'
+            assert sql("select has_column_privilege('service_role','public.review_write_authority','generation','UPDATE');")=='f'
             sql("""grant select, insert, update on public.papers, public.papers_external_reviews,
                   public.readiness_metrics to service_role;
                 grant usage, select on all sequences in schema public to service_role;
@@ -100,6 +178,9 @@ def main():
                 insert into readiness_metrics (paper_slug,paper_id,wave_label,date_iso,seq,genuinely_new_count,
                   clean_wave_streak,open_compute_count,open_venue_count,verdicts,created_at)
                 values ('paper-4','P4','Rich','2026-12-04',1,5,7,2,9,'[{"reviewer":"legacy"}]',1);
+                update papers set convex_id = 'paper-fixture-' || id;
+                update papers_external_reviews set convex_id = 'review-fixture-' || id;
+                update readiness_metrics set convex_id = 'wave-fixture-' || id;
             """)
             log = (temp / 'rest.log').open('w')
             server = subprocess.Popen([REST], stdout=log, stderr=log, env={
@@ -167,7 +248,8 @@ def main():
                     assert sql(before)=='2'
                     run(ok=False)
                     assert sql(before)=='2'
-                    sql("update review_write_authority set backend='supabase';")
+                    guarded_activation(sql, [str(PG/'psql'), '-h', '127.0.0.1', '-p', str(db_port),
+                                               '-U', 'postgres', '-XqAtv', 'ON_ERROR_STOP=1'])
                     for role in ('anon','authenticated'):
                         run(role=role,ok=False)
                     assert sql(before)=='2'
@@ -360,7 +442,10 @@ def main():
                     assert request(backfill).returncode != 0
                     assert event_request({'label':'Rejected after rollback'}).returncode != 0
                     receipt={'checked_at':datetime.now(timezone.utc).isoformat(),'normal_shell_through_postgrest':True,
-                             'default_authority_refused':True,'public_roles_denied':True,'rich_wave_preserved':True,
+                             'default_authority_refused':True,'guarded_activation_rejects_concurrent_scope_change':True,
+                             'guarded_activation_rejects_replay_after_rollback':True,
+                             'guarded_activation_requires_writer_grants':True,
+                             'public_roles_denied':True,'rich_wave_preserved':True,
                              'existing_identity_updated':True,'repeat_no_row_churn':True,'same_key_race_serialized':True,
                              'pending_wave_skipped':True,'missing_clock_refused':True,'late_failure_rolled_back':True,
                              'explicit_wave_failed_leg_preserved':True,'wave_backfill_preserved_adjudication':True,
