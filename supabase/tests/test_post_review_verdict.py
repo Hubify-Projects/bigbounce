@@ -28,7 +28,8 @@ MIGRATIONS = ROOT / 'supabase/migrations'
 BASELINE = (MIGRATIONS / '20261130000000_init.sql').read_text()
 
 sys.path.insert(0, str(ROOT / 'tools'))
-from verify_review_cutover import activation_sql, compare, FIELDS
+from verify_review_cutover import activation_sql, compare, FIELDS, prepare_activation, reader
+from unittest.mock import patch
 
 
 def available_port():
@@ -64,6 +65,35 @@ def guarded_activation(sql, connection, check_import):
         ]
     receipt = compare(source, snapshot, 1)
     transaction = activation_sql(receipt)
+    with patch.object(reader, "call", return_value=source) as fetch:
+        assert prepare_activation(receipt, snapshot, 1) == transaction
+        fetch.assert_called_once_with("reviewWriteAuthority:snapshot", {"expectedEpoch": 1})
+        with patch.object(reader, "ENDPOINT", "https://wrong.example/api/function"):
+            try:
+                prepare_activation(receipt, snapshot, 1)
+            except ValueError as error:
+                assert "deployment" in str(error)
+            else:
+                raise AssertionError("Allowed a different deployment")
+            assert fetch.call_count == 1
+        try:
+            prepare_activation({**receipt, "supabase_generation": 2}, snapshot, 1)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("Allowed mismatched target generation")
+        for changed in (
+            {**source, "fence": {"state": "fenced", "epoch": 3}},
+            {**source, "fence": {"state": "open", "epoch": 1}},
+            {**source, "caps": [{**row, "readinessCap": 99} for row in source["caps"]]},
+        ):
+            fetch.return_value = changed
+            try:
+                prepare_activation(receipt, snapshot, 1)
+            except ValueError:
+                pass
+            else:
+                raise AssertionError("Allowed stale source state")
 
     with subprocess.Popen(connection, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True) as editor:
         editor.stdin.write("begin; update rigor_events set description='Concurrent correction'; select 'held';\n")

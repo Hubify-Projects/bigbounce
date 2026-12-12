@@ -377,6 +377,14 @@ differences and 2 for an invalid snapshot or fence state.
 
 During the coordinated activation window, use the same command with
 `--activation-sql <new operator SQL file>` to prepare the transaction.
+For this mode only, provide `BIGBOUNCE_REVIEW_OPERATOR_KEY` through the
+private operator environment. The verifier re-reads the closed snapshot
+from the pinned site-serving endpoint and compares it to the same target
+before creating a file. A missing operator function, changed epoch, wrong
+endpoint or mismatch stops preparation. Plain snapshot comparison remains
+offline. A provider-default production selection points to a different
+deployment. Never substitute it for the site-serving endpoint.
+
 Preparation requires the staged Supabase authority-generation migration
 and parity at the expected closed epoch. The script
 binds the transaction to a digest of the exact scope text the verifier

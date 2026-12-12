@@ -10,7 +10,8 @@ from pathlib import Path
 import re
 import struct
 
-from backfill_review_source_time import COLUMNS as REVIEW_COLUMNS
+from backfill_review_source_time import COLUMNS as REVIEW_COLUMNS, DEPLOYMENT
+import convex_review_reader as reader
 
 WAVE_FIELDS = (
     ("paper_slug", "paperSlug", None),
@@ -286,6 +287,17 @@ commit;
 """
 
 
+def prepare_activation(receipt, target, epoch):
+    """Require a fresh read at the serving deployment before producing operator SQL."""
+    transaction = activation_sql(receipt)
+    if reader.ENDPOINT != f"https://{DEPLOYMENT}.convex.cloud/api/function":
+        raise ValueError("Unexpected serving deployment.")
+    fresh = reader.call("reviewWriteAuthority:snapshot", {"expectedEpoch": epoch})
+    if compare(fresh, target, epoch) != receipt:
+        raise ValueError("The live closed source no longer matches the target.")
+    return transaction
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("convex", type=Path)
@@ -304,7 +316,8 @@ def main():
             raise ValueError("The Supabase query must return exactly one snapshot row.")
         receipt = compare(json.loads(convex), target[0], args.expected_epoch)
         if args.activation_sql:
-            transaction = activation_sql(receipt)
+            transaction = prepare_activation(receipt, target[0], args.expected_epoch)
+            receipt["confirmed_serving_deployment"] = DEPLOYMENT
             with args.activation_sql.open("x", encoding="utf-8") as output:
                 output.write(transaction)
     except (ValueError, OSError):

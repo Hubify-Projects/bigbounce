@@ -217,6 +217,7 @@ def test_write_authority(origin, key, env, review_args, original):
     assert send(origin, read_snapshot, {"expectedEpoch": 1})["status"] == "error"
     assert send(origin, read_snapshot, {"expectedEpoch": 0}, key)["status"] == "error"
     snapshot = send(origin, read_snapshot, {"expectedEpoch": 1}, key)["value"]
+    assert reader.call(read_snapshot, {"expectedEpoch": 1}) == snapshot
     assert snapshot["schema"] == "bigbounce/review-cutover/v1" and snapshot["fence"] == closed
     assert {row["_id"] for row in snapshot["reviews"]} == fenced_ids
     assert snapshot["waves"] == send(origin, "readinessMetrics:listWaves")["value"]
