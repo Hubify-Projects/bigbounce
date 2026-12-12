@@ -12234,7 +12234,7 @@ export const skillsSeries: SkillsPoint[] = [
     patterns: 79,
     promptRules: 42,
     tooling: 47,
-    note: "Two release checks bring the documented tooling count from 45 to 47. One resolves candidate versions from PostgreSQL history (15c171ce2). The other checks each paper card against its linked PDF before publication (9e2f0ffe6). The scheduler tests cover isolated launches (7fc43e1c1), recovery receipts (e18eeae89), all twelve paper histories (bd04f9163) review dates (a9a92625b) and same-day history (f449a9396). These tests do not count as new research findings or additional tools.",
+    note: "Two release checks bring the documented tooling count from 45 to 47. One resolves candidate versions from PostgreSQL history (15c171ce2). The other checks each paper card against its linked PDF before publication (9e2f0ffe6). The scheduler tests cover isolated launches (7fc43e1c1), recovery receipts (e18eeae89), all twelve paper histories (bd04f9163) review dates (a9a92625b) same-day history (f449a9396) and the distinction between a paused review and a live heartbeat (a0cdf9386). These tests do not count as new research findings or additional tools.",
   },
 ];
 
