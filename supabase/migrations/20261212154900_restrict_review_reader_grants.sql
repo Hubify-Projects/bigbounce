@@ -9,8 +9,17 @@ declare
   reader text;
   target regclass;
 begin
+  -- PostgreSQL 17 added MAINTAIN. Older servers reject the privilege name.
+  if current_setting('server_version_num')::integer >= 170000 then
+    execute 'revoke maintain on table public.papers, public.readiness_metrics from public, anon, authenticated';
+  end if;
   foreach reader in array array['anon', 'authenticated'] loop
     foreach target in array array['public.papers'::regclass, 'public.readiness_metrics'::regclass] loop
+      if current_setting('server_version_num')::integer >= 170000 then
+        if has_table_privilege(reader, target, 'MAINTAIN') then
+          raise exception 'Unexpected residual grant for % on % (MAINTAIN)', reader, target;
+        end if;
+      end if;
       if has_table_privilege(reader, target, 'DELETE, TRUNCATE, TRIGGER')
          or has_any_column_privilege(reader, target, 'INSERT, UPDATE, REFERENCES') then
         raise exception 'Unexpected residual grant for % on %', reader, target;

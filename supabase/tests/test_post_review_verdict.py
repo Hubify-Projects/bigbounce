@@ -185,9 +185,17 @@ def main():
             # Reproduce the hosted table grants before restricting both browser roles.
             sql('grant select, delete, truncate, references, trigger on papers, readiness_metrics '
                 'to anon, authenticated; grant insert, update on papers, readiness_metrics to authenticated;')
+            maintain = int(sql("show server_version_num;")) >= 170000
+            if maintain:
+                sql("grant maintain on papers, readiness_metrics to anon, authenticated;")
+                assert sql("select has_table_privilege('anon','papers','maintain');") == 't'
             restriction = (MIGRATIONS / '20261212154900_restrict_review_reader_grants.sql').read_text()
             for _ in range(2):
                 sql(restriction)
+                if maintain:
+                    assert sql("""select bool_and(not has_table_privilege(r,t,'maintain'))
+                        from unnest(array['anon','authenticated']) r
+                        cross join unnest(array['public.papers','public.readiness_metrics']) t;""") == 't'
                 assert sql("""select bool_and(
                     has_table_privilege(r,t,'select')
                     and not has_table_privilege(r,t,'delete,truncate,trigger')
@@ -201,6 +209,15 @@ def main():
                 assert 'Unexpected residual grant for anon' in str(error)
             else:
                 raise AssertionError('Missed inherited column grant')
+            if maintain:
+                try:
+                    sql('begin; create role fixture_maintainer; grant maintain on readiness_metrics '
+                        'to fixture_maintainer; grant fixture_maintainer to authenticated; '
+                        + restriction + ' rollback;')
+                except RuntimeError as error:
+                    assert 'Unexpected residual grant for authenticated' in str(error) and 'MAINTAIN' in str(error)
+                else:
+                    raise AssertionError('Missed inherited maintenance grant')
             log = (temp / 'rest.log').open('w')
             server = subprocess.Popen([REST], stdout=log, stderr=log, env={
                 **os.environ, 'PGRST_DB_URI': f'postgresql://authenticator@127.0.0.1:{db_port}/postgres',

@@ -442,7 +442,9 @@ The scheduled review template calls the same operator entry points.
 
 Apply migration `20261212154900` in one transaction before the authority
 switch. It removes browser mutation and table administration grants on
-`papers` and `readiness_metrics`. Existing reads, row policies and service
+`papers` and `readiness_metrics`. On PostgreSQL 17 and later this includes
+`MAINTAIN`, even when the role can only read rows under RLS. The migration
+aborts if an inherited grant remains. Existing reads, row policies and service
 writers are unchanged. No authority or generation change occurs.
 
 If the effective privilege check fails, roll back the transaction and inspect
