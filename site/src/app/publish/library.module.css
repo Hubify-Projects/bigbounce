@@ -1,0 +1,13 @@
+.library :global(.page-header) { padding: 0; }
+.library :global(.page-header-title) { letter-spacing: normal; }
+.library :global(.page-header-actions), .library :global(.row-list) > * + * { border: 0; }
+.library :global(.page-header-actions) { margin-top: 0; }
+.library h2::after { display: none; }
+.library h2 { margin: 28px 0 4px; font-size: 20px; }
+.library :global(.row-purpose) { color: var(--ink-2); overflow-wrap: anywhere; }
+.library :global(.row-title) { color: var(--accent-ink); overflow-wrap: anywhere; }
+.library a:hover :global(.row-title) { text-decoration: underline; text-underline-offset: 4px; }
+.library :global(.row) { padding: 10px 0; }
+.notes { margin-top: 20px; max-width: 72ch; overflow-wrap: anywhere; }
+.notes summary { color: var(--accent-ink); cursor: pointer; }
+.notes p { margin: 10px 0; color: var(--ink-2); line-height: 1.6; }

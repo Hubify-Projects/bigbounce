@@ -1,0 +1,37 @@
+[
+  {
+    "work": "Algebraic Cartan Elimination in Minimal Einstein–Cartan–Holst Gravity: Spin-Sourced Contact and Zero-Spin Scalar Branches",
+    "slug": "paper-1a",
+    "version": "1A.0.124",
+    "link": "https://doi.org/10.5281/zenodo.21481838",
+    "concept": "10.5281/zenodo.21481837"
+  },
+  {
+    "work": "namaster-proof: Exact pseudo-Cl window inference and content-bound validation for reproducible spin-2 analyses",
+    "slug": "paper-1b",
+    "version": "2B.0.12",
+    "link": "https://doi.org/10.5281/zenodo.21481842",
+    "concept": "10.5281/zenodo.21481841"
+  },
+  {
+    "work": "The Exact Matter-Contraction Non-Gaussian Amplitude: Four-Vertex Derivation and Conditional Large-Scale-Structure Mapping",
+    "slug": "paper-2",
+    "version": "1.7.125",
+    "link": "https://doi.org/10.5281/zenodo.21461881",
+    "concept": "10.5281/zenodo.21461880"
+  },
+  {
+    "work": "Public-ID Recovery for a Historical DESI DR1 Anomaly List: 170 High-Coordinate-Consistency Core and 11 Lower-Confidence Positional Associations",
+    "slug": "paper-3",
+    "version": "3.2.0-r10",
+    "link": "https://doi.org/10.5281/zenodo.21461888",
+    "concept": "10.5281/zenodo.21461887"
+  },
+  {
+    "work": "An Observed-Label Chirality-Dipole Null in 949,584 High-Confidence DESI Spirals and an 8.5-Million-Galaxy Catalog",
+    "slug": "paper-4",
+    "version": "1.0.268",
+    "link": "https://doi.org/10.5281/zenodo.21461899",
+    "concept": "10.5281/zenodo.21461898"
+  }
+]
