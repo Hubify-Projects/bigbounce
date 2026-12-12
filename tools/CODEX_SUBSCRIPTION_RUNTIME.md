@@ -143,6 +143,26 @@ for termination. If recovery fails, check the timestamp of the last good
 diagnostic and the newest watchdog log entry. The one-hour cooldown starts
 when the attempt is recorded. A successful diagnostic never refreshes cron.
 
+### Public archive check
+
+Run `tools/site_freshness_check.sh --report` from a complete checkout.
+Provide the BigBounce project’s public `sb_publishable_` key through
+`NEXT_PUBLIC_SUPABASE_ANON_KEY` or a single-line file at
+`~/Code/bigbounce-runtime/publishable-key`. Keep the key out of Git.
+Service keys and JWTs are rejected. Only the pinned public Supabase
+project receives requests. Reinstall the updated pre-push hook together
+with the helper when using this gate.
+
+Exit 0 means the checked surfaces matched, 1 identifies stale content
+and 2 means the checker could not establish freshness. A missing history,
+ambiguous current version or incomplete response prevents a pass. Update
+the explicit slug inventory when the public portfolio changes. Current
+versions are selected by parsed date, then creation time. The linked local
+PDF must match the winning record's historical MD5 consistency field.
+This check does not authenticate the author or download a hosted file. The wave
+date and version checks use sequential public reads. They cannot prove
+transactional parity, writer authority or the existence of active runs.
+
 ## Rollback
 
 1. Stop and disable the selected LaunchAgents and verify that their children
