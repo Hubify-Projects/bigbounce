@@ -97,6 +97,11 @@ PY
 )"
 
 # ---------------------------------------------------------------------------
+# Date-only Git filters inherit the time of day. Include the full local day.
+if [[ "$SINCE" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
+  SINCE="$SINCE 00:00:00"
+fi
+
 # Read last skillsSeries counters (patterns, promptRules, tooling)
 # ---------------------------------------------------------------------------
 LAST_COUNTERS="$(python3 - "$REVIEW_TIMELINE" <<'PY'
@@ -244,7 +249,7 @@ if [ "$CHECK_MODE" -eq 1 ]; then
     [ -z "$line" ] && continue
     SHA="$(echo "$line" | awk '{print $1}')"
     if [ -z "$SHA" ]; then continue; fi
-    if ! printf '%s' "$TIMELINE_TEXT" | grep -qF "$SHA"; then
+    if [[ "$TIMELINE_TEXT" != *"$SHA"* ]]; then
       UNLOGGED_COUNT=$(( UNLOGGED_COUNT + 1 ))
     fi
   done <<EOF

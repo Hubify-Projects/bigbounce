@@ -383,7 +383,7 @@ if [ -x "$SKILLSLOG_SH" ]; then
   if [ "$SKILLSLOG_RC" -eq 2 ]; then
     SKILLSLOG_ROW="WARN	skillslog	${SKILLSLOG_MSG:-unlogged skill/process improvements found}"
   elif [ "$SKILLSLOG_RC" -eq 0 ]; then
-    SKILLSLOG_ROW="FRESH	skillslog	all skill/process improvements logged in reviewTimeline.ts"
+    SKILLSLOG_ROW="FRESH	skillslog	no uncited changes found since the latest skills entry"
   else
     SKILLSLOG_ROW="WARN	skillslog	skills_autolog --check error (rc=$SKILLSLOG_RC): ${SKILLSLOG_MSG}"
   fi
