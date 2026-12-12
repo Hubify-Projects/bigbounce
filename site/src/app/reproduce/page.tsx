@@ -1,3 +1,4 @@
+import deposits from "@/data/paper-deposits.json";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { reproPrograms, type ReproExperiment } from "@/data/repro";
@@ -37,14 +38,10 @@ interface ReleaseRow {
 // ANOMALY_CATALOGUE_RELEASE_v2_2026-09-03.md (HF/B2 mirrors), and
 // project-context/SSOT/paper-a3m/status.md (NANOGrav KDE HF mirror).
 const RELEASES: ReleaseRow[] = [
-  {
-    work: "Galaxy chirality catalog (8.47M DESI Legacy DR8 galaxies)",
-    slug: "paper-4p",
-    kind: "Zenodo dataset",
-    host: "Zenodo",
-    link: "https://doi.org/10.5281/zenodo.21461899",
-    note: "concept DOI 10.5281/zenodo.21461898 · CC-BY-4.0",
-  },
+  ...deposits.map(({ work, slug, version, link, concept }) => ({
+    work, slug, link, host: "Zenodo", kind: "Paper archive",
+    note: `v${version} · concept DOI ${concept}`,
+  })),
   {
     work: "Galaxy chirality catalog — HuggingFace mirror",
     slug: "paper-4p",
@@ -54,44 +51,12 @@ const RELEASES: ReleaseRow[] = [
     note: "bamfai/galaxy-chirality-catalog",
   },
   {
-    work: "ECH Note (torsion no-go) — archival record",
-    slug: "paper-1n",
-    kind: "Zenodo archive",
-    host: "Zenodo",
-    link: "https://doi.org/10.5281/zenodo.21481838",
-    note: "concept DOI 10.5281/zenodo.21481837 · CC-BY-4.0",
-  },
-  {
-    work: "namaster-proof — paper archival record",
-    slug: "paper-1b",
-    kind: "Zenodo archive",
-    host: "Zenodo",
-    link: "https://doi.org/10.5281/zenodo.21481842",
-    note: "concept DOI 10.5281/zenodo.21481841",
-  },
-  {
     work: "namaster-proof — software release v0.1.7",
     slug: "paper-1b",
     kind: "Software archive",
     host: "Zenodo",
     link: "https://doi.org/10.5281/zenodo.21481753",
     note: "commit-pinned source",
-  },
-  {
-    work: "f_NL forecast — archival record",
-    slug: "paper-2",
-    kind: "Zenodo archive",
-    host: "Zenodo",
-    link: "https://doi.org/10.5281/zenodo.21461881",
-    note: "concept DOI 10.5281/zenodo.21461880",
-  },
-  {
-    work: "Multi-survey anomaly engine — archival record",
-    slug: "paper-3",
-    kind: "Zenodo archive",
-    host: "Zenodo",
-    link: "https://doi.org/10.5281/zenodo.21461888",
-    note: "concept DOI 10.5281/zenodo.21461887",
   },
   {
     work: "DESI DR1 anomaly-score candidate catalogue (v2, 1,244 objects)",

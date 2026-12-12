@@ -88,7 +88,7 @@ export function Footer() {
         <div className="site-footer-bottom mono">
           <span>Houston Golden · houston@hubify.com</span>
           <span className="site-footer-honesty">
-            Nulls are published as nulls; readiness is read live from Convex.
+            Readiness sources are listed on each work page.
           </span>
           <span className="site-footer-stamp">{liveStatus.lastUpdatedDisplay}</span>
         </div>

@@ -305,5 +305,350 @@
     },
     "report": "https://github.com/Hubify-Projects/bigbounce/blob/5f4b896aea6b40d0810d15b91ad4f4fd2957174b/research/desi_tagged_mesh_20261205/precision/results.md",
     "data": "https://raw.githubusercontent.com/Hubify-Projects/bigbounce/5f4b896aea6b40d0810d15b91ad4f4fd2957174b/research/desi_tagged_mesh_20261205/precision/results.json"
+  },
+  {
+    "id": "desi-los-before-interlacing",
+    "title": "Line-of-sight weighting before interlacing",
+    "result": "The candidate passed the whole-cell boundary control. Across 647 matched draws the 96³-to-128³ change in the QSO-first minus LRG-first quadrupole was +0.00456 percentage points of the fixed native 96³ peak, with an approximate 95% interval of [+0.00222, +0.00690]. All three alternate origins stayed inside the ±0.01-point tolerance.",
+    "scope": "Southern low-latitude selection in public DESI development mock 1. The comparison covers the fixed 0.018–0.020 h/Mpc shell. The full survey window and held-out validation remain open.",
+    "figure": {
+      "width": 1600,
+      "height": 880,
+      "alt": "Native and candidate grid changes and uncertainty intervals inside the fixed ±0.01-point tolerance.",
+      "src": "/images/desi-weighted-interlace.png"
+    },
+    "table": {
+      "caption": "The two original-origin rows use nominal 95% intervals. The candidate’s alternate-origin intervals account for three comparisons.",
+      "columns": [
+        "Check",
+        "Result"
+      ],
+      "rows": [
+        [
+          "Corrected grid change",
+          "[+0.00222, +0.00690] percentage points"
+        ],
+        [
+          "Alternate origins inside tolerance",
+          "3 of 3"
+        ],
+        [
+          "Synthetic marginal 95% coverage",
+          "94.1% to 95.0%"
+        ]
+      ]
+    },
+    "report": "https://github.com/Hubify-Projects/bigbounce/blob/c1d29bbd83c5ebaadc745c6681c660efa90d5c0f/research/desi_tagged_mesh_20261205/los-before-interlacing/results.md",
+    "data": "https://raw.githubusercontent.com/Hubify-Projects/bigbounce/c1d29bbd83c5ebaadc745c6681c660efa90d5c0f/research/desi_tagged_mesh_20261205/los-before-interlacing/summary.json"
+  },
+  {
+    "id": "desi-crossed-radial-seeds",
+    "figure": {
+      "src": "/images/desi-crossed-radial-seeds.png",
+      "width": 1800,
+      "height": 846,
+      "alt": "The counts-minus-FKP contrast decreases in magnitude across nine shells. At the marked shell, the LRG-only term is −197.50 points and QSO draws account for 99.97% of estimated numerical variance."
+    },
+    "title": "LRG drives the DESI shift and QSO drives its numerical error",
+    "result": "The total shift is −229.96 ± 6.29 points of the native peak. QSO draws account for 99.97% of estimated numerical variance at that shell.",
+    "scope": "One released DESI mock and 16 radial draws per tracer. The uncertainty is conditional on this fixed catalogue.",
+    "table": {
+      "caption": "Counts minus FKP at k = 0.00316 h/Mpc. Values are relative to the native peak.",
+      "columns": [
+        "Contribution",
+        "Shift (points)"
+      ],
+      "rows": [
+        [
+          "QSO-only",
+          "−1.42"
+        ],
+        [
+          "LRG-only",
+          "−197.50"
+        ],
+        [
+          "Interaction",
+          "−31.05"
+        ],
+        [
+          "Total",
+          "−229.96"
+        ]
+      ]
+    },
+    "report": "https://github.com/Hubify-Projects/bigbounce/blob/c379c411194e6544b091c0e01150f85eb35a3690/research/desi-crossed-radial-seeds-20261206/README.md",
+    "data": "https://raw.githubusercontent.com/Hubify-Projects/bigbounce/c379c411194e6544b091c0e01150f85eb35a3690/research/desi-crossed-radial-seeds-20261206/summary.json"
+  },
+  {
+    "id": "desi-radial-minimax",
+    "title": "The 48/24 DESI split narrowly missed the northern target",
+    "result": "The frozen split lowered first-shell Monte Carlo error by 4.91% in the north and 18.86% in the south. All nine shells improved in both footprints at lower painting time. The northern first shell missed the 5% target.",
+    "scope": "Two high-latitude footprints of the same public DESI development mock. The test holds catalogs, weights and radial curves fixed. Keep 32/32 as the reference for independent-mock validation.",
+    "figure": {
+      "src": "/images/desi-radial-painting-budget.png",
+      "width": 1815,
+      "height": 759,
+      "alt": "Standard-error ratios fell below one in all nine shells. The northern first-shell ratio is 0.95085. Summed painting time is lower in both footprints."
+    },
+    "table": {
+      "caption": "48 QSO / 24 LRG draws compared with 32 QSO / 32 LRG.",
+      "columns": [
+        "Measure",
+        "North",
+        "South"
+      ],
+      "rows": [
+        [
+          "First-shell ratio (≤0.95)",
+          "0.95085",
+          "0.81135"
+        ],
+        [
+          "Highest shell ratio (≤1.05)",
+          "0.96447",
+          "0.85459"
+        ],
+        [
+          "Painting time saved",
+          "1.70%",
+          "0.94%"
+        ]
+      ]
+    },
+    "report": "https://github.com/houstongolden/bigbounce/blob/f293b97a8b12442080ac3082fe03af71ef0ccd8c/research/desi-cross-footprint-budget-20261206/RESULTS.md",
+    "data": "https://raw.githubusercontent.com/houstongolden/bigbounce/f293b97a8b12442080ac3082fe03af71ef0ccd8c/research/desi-cross-footprint-budget-20261206/summary.json"
+  },
+  {
+    "id": "desi-paired-prefix-reliability",
+    "title": "Does the 48/24 DESI split hold up on fresh draws?",
+    "result": "The 48/24 split failed the all-shell gate in the seventh pair. Southern shell 8 reached 1.07978 against a ceiling of 1.05.",
+    "scope": "Each pair used fresh draws on two footprints of one mock. Certification required 59 passing pairs and stopped at the first valid failure. Keep 32/32 as the independent-mock reference.",
+    "figure": {
+      "src": "/images/paired-prefix-stop.png",
+      "width": 1750,
+      "height": 665,
+      "alt": "The seventh trial crosses the 1.05 ceiling in the South. Shell 8 is the only southern shell above the ceiling in that trial."
+    },
+    "table": {
+      "caption": "Standard-error ratios compare 48 QSO / 24 LRG with 32 QSO / 32 LRG on public DESI EZmock 1.",
+      "columns": [
+        "Measure",
+        "North",
+        "South"
+      ],
+      "rows": [
+        [
+          "Passing footprint trials",
+          "7 of 7",
+          "6 of 7"
+        ],
+        [
+          "First-shell error reduction",
+          "9.83–25.81%",
+          "16.76–26.66%"
+        ],
+        [
+          "Worst shell in trial 7",
+          "0.82117",
+          "1.07978"
+        ]
+      ]
+    },
+    "report": "https://github.com/houstongolden/bigbounce/blob/d5d0f4ebf6726fd1db9c0ac0aaa833e349bed4a6/research/desi-cross-footprint-budget-20261206/paired-prefix-futility/checkpoint-05/REPORT.md",
+    "data": "https://raw.githubusercontent.com/houstongolden/bigbounce/d5d0f4ebf6726fd1db9c0ac0aaa833e349bed4a6/research/desi-cross-footprint-budget-20261206/paired-prefix-futility/checkpoint-05/summary.json",
+    "followUp": {
+      "url": "https://github.com/houstongolden/bigbounce/blob/bc618742aa3aaa294fc72f376393895c0f74116e/research/desi-cross-footprint-budget-20261206/paired-prefix-futility/paired-mean/RESULTS.md",
+      "label": "Read the paired-error derivation"
+    }
+  },
+  {
+    "id": "desi-repeat-paint-methods",
+    "title": "Heavy tails change the DESI repeat-paint forecast",
+    "result": "Under Gaussian assumptions, 615 independent North–South repeat pairs give a conservative 80% joint-power bound across 18 shell decisions. At the observed painting rate, that is 43.7 serial CPU hours before catalogue I/O and queueing.",
+    "scope": "The forecast used one public development mock. The Student t₅ stress test used synthetic repeats at the 615-pair planning point. Studentization brought false approvals close to the 5% target and lowered power below the 98.89% per-decision target used in the Gaussian forecast. The stopped 48/24 trial still leaves 32/32 as the reference.",
+    "figure": {
+      "src": "/images/desi-repeat-paint-stress.png",
+      "width": 1984,
+      "height": 768,
+      "alt": "Four synthetic error distributions compare false approval and power. For Student t₅ errors, studentization brings false approval near 5% and lowers power."
+    },
+    "table": {
+      "caption": "Synthetic Student t₅ errors in South shell 9. Rates use 32,768 simulations per setting.",
+      "columns": [
+        "Measure",
+        "Gaussian test",
+        "Studentized test"
+      ],
+      "rows": [
+        [
+          "False approval at 1.05",
+          "14.26%",
+          "5.01%"
+        ],
+        [
+          "Power at 0.96006",
+          "93.25%",
+          "84.16%"
+        ]
+      ]
+    },
+    "references": [
+      {
+        "url": "https://doi.org/10.1093/biomet/31.1-2.13",
+        "label": "Gaussian paired variance test"
+      },
+      {
+        "url": "https://doi.org/10.1080/01621459.2016.1202117",
+        "label": "Studentized correlation methods"
+      }
+    ]
+  },
+  {
+    "id": "desi-north-south-calibration",
+    "title": "DESI repeat paints leave 32/32 as the reference",
+    "result": "In shell 9, the 48/24-to-32/32 standard deviation ratio was 1.010 in the North and 0.894 in the South. Both 95% intervals cross the 1.05 planning benchmark.",
+    "scope": "Each cap uses 40 verified paint banks on fixed public EZmock 1. The exploratory North/South ratio of ratios includes equality. Independent mock transfer remains open.",
+    "figure": {
+      "src": "/images/desi-cap-comparison.png",
+      "width": 1800,
+      "height": 1200,
+      "alt": "Shell 9 interval plot. Both caps cross the 1.05 planning benchmark, and the exploratory North/South ratio-of-ratios interval crosses 1.00."
+    },
+    "table": {
+      "caption": "Shell 9 estimates and 95% percentile intervals on one mock.",
+      "columns": [
+        "Measure",
+        "Estimate",
+        "95% interval"
+      ],
+      "rows": [
+        [
+          "North SD ratio",
+          "1.010",
+          "[0.850, 1.180]"
+        ],
+        [
+          "South SD ratio",
+          "0.894",
+          "[0.760, 1.060]"
+        ],
+        [
+          "North/South ratio of ratios",
+          "1.130",
+          "[0.890, 1.421]"
+        ]
+      ]
+    },
+    "references": [
+      {
+        "url": "https://github.com/houstongolden/bigbounce/blob/15b0ace8708e6e92eab806bfa21f848c46a2352d/research/desi-cross-footprint-budget-20261206/independent-repeat-power/correlation-calibration/north-tranche/REPORT.md",
+        "label": "Verified North report"
+      },
+      {
+        "url": "https://github.com/houstongolden/bigbounce/blob/15b0ace8708e6e92eab806bfa21f848c46a2352d/research/desi-cross-footprint-budget-20261206/independent-repeat-power/correlation-calibration/north-tranche/CAP-CONTRAST.md",
+        "label": "Exploratory cap contrast"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/houstongolden/bigbounce/15b0ace8708e6e92eab806bfa21f848c46a2352d/research/desi-cross-footprint-budget-20261206/independent-repeat-power/correlation-calibration/north-tranche/cap-comparison.png",
+        "label": "Download the figure"
+      },
+      {
+        "url": "https://github.com/houstongolden/bigbounce/blob/15b0ace8708e6e92eab806bfa21f848c46a2352d/research/desi-cross-footprint-budget-20261206/independent-repeat-power/correlation-calibration/north-tranche/plot-cap-comparison.py",
+        "label": "Plotting code"
+      }
+    ]
+  },
+  {
+    "id": "desi-empirical-paint-noise",
+    "title": "How closely does Gaussian noise match the DESI paint banks?",
+    "result": "At ten banks per batch, resampling gave 16.6% less paint variance than predicted in North and 0.6% more in South. Both comparisons used the Gaussian model matched to the observed correlation.",
+    "scope": "Shell 9 of one released EZmock realization. Each cap uses 40 archived paired banks. The bars show how the estimate shifts when one bank is omitted and both estimates are recomputed. The eight-mock pilot still requires approved inputs.",
+    "figure": {
+      "src": "/images/desi-empirical-paint-noise.png",
+      "alt": "At ten and twenty banks per batch, North resampled variance is below the Gaussian prediction and South is close to it. Lines show the range after deleting a single bank and recomputing both estimates.",
+      "width": 1440,
+      "height": 792
+    },
+    "table": {
+      "caption": "Resampled variance relative to the matched Gaussian variance. A ratio of 1 means the two estimates agree.",
+      "columns": [
+        "Footprint",
+        "10 banks",
+        "20 banks"
+      ],
+      "rows": [
+        [
+          "North",
+          "0.834",
+          "0.851"
+        ],
+        [
+          "South",
+          "1.006",
+          "0.949"
+        ]
+      ]
+    },
+    "references": [
+      {
+        "url": "https://github.com/houstongolden/bigbounce/blob/3be89bb0a0bce1a8af1d774c62da5ea827837239/research/desi-cross-footprint-budget-20261206/independent-repeat-power/correlation-calibration/blind-intake/EMPIRICAL-PAINT-NOISE.md",
+        "label": "Methods and sensitivity checks"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/houstongolden/bigbounce/3be89bb0a0bce1a8af1d774c62da5ea827837239/research/desi-cross-footprint-budget-20261206/independent-repeat-power/correlation-calibration/blind-intake/empirical-paint-noise.json",
+        "label": "Numerical results"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/houstongolden/bigbounce/3be89bb0a0bce1a8af1d774c62da5ea827837239/research/desi-cross-footprint-budget-20261206/independent-repeat-power/correlation-calibration/blind-intake/empirical_paint_noise.py",
+        "label": "Replay code"
+      }
+    ]
+  },
+  {
+    "id": "desi-south-public-tranche",
+    "title": "Forty repeat banks calibrate DESI’s public South benchmark",
+    "result": "All 40 paired paint banks were verified on one fixed public EZmock 1 in the high-latitude South Galactic Cap. The shell 9 paired correlation was 0.84008. The standard deviation ratio for 48/24 versus 32/32 was 0.89394.",
+    "scope": "The paired interval for the standard deviation ratio spans the prior 1.05 ceiling. The earlier stop decision keeps 32/32 as the operational reference. The intervals measure repeat variation within this one mock. Transfer to independent mocks remains open.",
+    "figure": {
+      "src": "/images/desi-south-repeat-calibration.png",
+      "width": 1800,
+      "height": 945,
+      "alt": "Paired correlation and standard deviation ratio by radial shell, with paired bootstrap intervals. The shell 9 standard deviation ratio interval crosses the prior 1.05 ceiling."
+    },
+    "table": {
+      "caption": "South shell 9 estimates and 95% paired bootstrap intervals.",
+      "columns": [
+        "Measure",
+        "Estimate",
+        "95% interval"
+      ],
+      "rows": [
+        [
+          "Paired correlation",
+          "0.84008",
+          "[0.74004, 0.90911]"
+        ],
+        [
+          "Standard deviation ratio",
+          "0.89394",
+          "[0.75988, 1.05981]"
+        ]
+      ]
+    },
+    "references": [
+      {
+        "url": "https://github.com/houstongolden/bigbounce/blob/3f8231d22a90fd574a18723f9c44b69eb0aab3be/research/desi-cross-footprint-budget-20261206/independent-repeat-power/correlation-calibration/public-tranche/REPORT.md",
+        "label": "South benchmark report"
+      },
+      {
+        "url": "https://github.com/houstongolden/bigbounce/blob/3f8231d22a90fd574a18723f9c44b69eb0aab3be/research/desi-cross-footprint-budget-20261206/independent-repeat-power/correlation-calibration/public-tranche/public-tranche-reduction.json",
+        "label": "Full reduction"
+      },
+      {
+        "url": "https://github.com/houstongolden/bigbounce/blob/3f8231d22a90fd574a18723f9c44b69eb0aab3be/research/desi-cross-footprint-budget-20261206/independent-repeat-power/correlation-calibration/public-tranche/public-tranche-banks.tar.gz",
+        "label": "Bank receipts and raw data"
+      }
+    ]
   }
 ]
