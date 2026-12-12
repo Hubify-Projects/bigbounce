@@ -26,6 +26,8 @@
 set -euo pipefail
 
 CONVEX_MUT="https://brilliant-panther-471.convex.cloud/api/mutation"
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+SOURCE="${BIGBOUNCE_REVIEW_WRITE_SOURCE:-convex}"
 die() { echo "FAIL: $*" >&2; exit 1; }
 
 [ $# -ge 8 ] || die "usage: tools/record_wave.sh <paper> <waveLabel> <dateISO> <genuinelyNew> <cleanStreak> <openCompute> <openVenue> <verdicts> [note]"
@@ -38,7 +40,13 @@ case "$PAPER" in
   P3)  PID="P3";  SLUG="paper-3" ;;
   P4)  PID="P4";  SLUG="paper-4" ;;
   P5)  PID="P5";  SLUG="paper-5" ;;
-  *)   die "unknown paper '$PAPER'" ;;
+  *)
+    if [ "$SOURCE" = "supabase" ] && [[ "$PAPER" =~ ^paper-[a-z0-9]+$ ]]; then
+      PID=""; SLUG="$PAPER"
+    else
+      die "unknown paper '$PAPER'"
+    fi
+    ;;
 esac
 
 PAYLOAD="$(python3 - "$SLUG" "$PID" "$WAVE" "$DATE" "$GNEW" "$STREAK" "$OCOMP" "$OVEN" "$VERDICTS" "$NOTE" <<'PY'
@@ -73,6 +81,15 @@ if note:
 print(json.dumps({"path": "readinessMetrics:recordWave", "args": args, "format": "json"}))
 PY
 )"
+
+case "$SOURCE" in
+  supabase)
+    printf '%s\n' "$PAYLOAD" | python3 "$SCRIPT_DIR/post_review_wave.py"
+    exit
+    ;;
+  convex) ;;
+  *) die "unknown review write source" ;;
+esac
 
 echo "=== record_wave :: $PID / $WAVE ($DATE) ==="
 RESP="$(curl -sS -X POST "$CONVEX_MUT" -H 'Content-Type: application/json' -d "$PAYLOAD")"

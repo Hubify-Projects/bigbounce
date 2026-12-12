@@ -1,3 +1,8 @@
+# Historical research recipe
+
+Retained as a record of the original operation.
+
+~~~~js
 /**
  * H17 Grok RE-TEST harvest → Convex.
  * Records the 5 Grok retest verdicts (post-H17-closure re-test, Grok-only leg;
@@ -79,3 +84,4 @@ for (const [slug, cap] of Object.entries(CAPS)) {
   console.log(`  ✔ ${slug.padEnd(12)} cap=${cap}`);
 }
 console.log("\nDone.");
+~~~~

@@ -20,14 +20,20 @@
  */
 import fs from "node:fs";
 import path from "node:path";
-import { ConvexHttpClient } from "convex/browser";
-import { api } from "../convex/_generated/api.js";
+import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 
-const client = new ConvexHttpClient(
-  process.env.CONVEX_URL || "https://brilliant-panther-471.convex.cloud"
-);
+const writeSource = process.env.BIGBOUNCE_REVIEW_WRITE_SOURCE || "convex";
+if (!["convex", "supabase"].includes(writeSource)) throw new Error("Unknown review write source.");
 
-const REPO_ROOT = "/Users/houstongolden/Desktop/CODE_2025/bigbounce";
+const arguments_ = process.argv.slice(2);
+if (arguments_.some((arg) => !["--dry-run", "--replace-existing"].includes(arg))) {
+  throw new Error("Usage: seed_external_reviews.mjs [--dry-run] [--replace-existing]");
+}
+if (arguments_.includes("--replace-existing") && writeSource !== "supabase") {
+  throw new Error("--replace-existing is available on the Supabase writer.");
+}
+const REPO_ROOT = fileURLToPath(new URL("../", import.meta.url));
 const ARCHIVE_DIR = path.join(REPO_ROOT, "project-context/peer-reviews/findings-archive");
 const EXTERNAL_DIR = path.join(REPO_ROOT, "project-context/peer-reviews/external");
 
@@ -105,7 +111,7 @@ for (const filename of archiveFiles) {
     // when no audit is recorded.
     let blockers = countByVerdict(reviewers, "BLOCKER");
     let majors = countByVerdict(reviewers, "MAJOR");
-    let minors = countByVerdict(reviewers, "MINOR") + countByVerdict(reviewers, "MINOR");
+    let minors = countByVerdict(reviewers, "MINOR");
     let usedRaw = false;
     if (!paperData.summary?.by_audit_verdict) {
       blockers = countByRawClassification(reviewers, "BLOCKER");
@@ -184,19 +190,46 @@ for (const filename of externalFiles) {
   });
 }
 
-// ── Push to Convex ───────────────────────────────────────────────────
+if (writeSource === "supabase") {
+  const canonical = new Map();
+  for (const row of rows) {
+    const key = JSON.stringify([row.paperSlug, row.reviewerLabel, row.receivedAt]);
+    const other = canonical.get(key);
+    if (other && JSON.stringify(row) !== JSON.stringify(other)) {
+      throw new Error("Conflicting historical review identities. Reconcile the source files before seeding.");
+    }
+    canonical.set(key, row);
+  }
+  const batch = [...canonical.values()];
+  if (arguments_.includes("--dry-run")) {
+    console.log(JSON.stringify({ candidateRows: batch.length, wrote: false }));
+    process.exit(0);
+  }
+  const helper = fileURLToPath(new URL("./seed_external_reviews_supabase.py", import.meta.url));
+  const outcome = spawnSync("python3", [helper, ...arguments_], {
+    input: JSON.stringify(batch), encoding: "utf8", timeout: 60_000, maxBuffer: 32_768,
+  });
+  if (outcome.status !== 0) throw new Error(outcome.stderr?.trim() || "Supabase review seed failed.");
+  console.log(outcome.stdout.trim());
+  process.exit(0);
+}
+if (arguments_.includes("--dry-run")) {
+  console.log(JSON.stringify({ candidateRows: rows.length, wrote: false }));
+  process.exit(0);
+}
+
+const { ConvexHttpClient } = await import("convex/browser");
+const { api } = await import("../convex/_generated/api.js");
+const client = new ConvexHttpClient(process.env.CONVEX_URL || "https://brilliant-panther-471.convex.cloud");
 let pushed = 0;
 for (const row of rows) {
   await client.mutation(api.externalReviews.upsertByLabelDate, row);
   pushed++;
 }
-console.log(`✔ ${pushed} external-review rows seeded across ${rows.length} candidate rows`);
+console.log(`Seeded ${pushed} external-review rows across ${rows.length} candidates`);
 
-// Verify
 const grouped = await client.query(api.externalReviews.listAll);
 console.log("\nPost-seed counts per paper:");
-const allSlugs = ["paper-1a", "paper-1b", "paper-2", "paper-3", "paper-4", "paper-5"];
-for (const slug of allSlugs) {
-  const rs = grouped[slug] ?? [];
-  console.log(`  ${slug.padEnd(12)} ${rs.length} reviews`);
+for (const slug of Object.values(SLUG_MAP)) {
+  console.log(`  ${slug.padEnd(12)} ${(grouped[slug] ?? []).length} reviews`);
 }
