@@ -394,7 +394,7 @@ Preparation requires the staged Supabase authority-generation migration
 and parity at the expected closed epoch. The script
 binds the transaction to a digest of the exact scope text the verifier
 compared and the captured Supabase authority generation. The operator SQL
-contains the digest, generation and epoch, without review contents.
+contains both digests, generation and epoch, without review contents.
 Immediately before executing it,
 re-read the live Convex fence and confirm the same epoch is closed. The
 single writer coordinator must keep it closed throughout the operation.
@@ -424,8 +424,13 @@ Version publication remains independent of review authority. The version
 procedure can still lock the paper, append a child, set its PDF pointer and
 record the request atomically. Retrying an identical request returns the same
 handle. The service role cannot update the PDF pointer separately. Audit all
-existing versions, receipts and PDF pointers before activation. The extra locks
-serialize the grant change but do not add version history to the parity digest.
+existing versions, receipts and PDF pointers before activation. Use the v3
+target query for that audit and discard earlier activation files. Reconcile
+its publication fingerprint with the audited snapshot. The query hashes
+complete binary rows of papers, paper_versions and bump_receipts in key order,
+including local IDs and timestamps. This detects changes within Supabase
+between capture and activation. Cross-provider parity still covers only the
+reviews, waves, events and caps. Verify PDF bytes separately.
 Any inherited residual direct grant aborts activation.
 A later switch back to Convex leaves these restrictions in place. Recheck direct denials and procedure refusal before
 reopening the source. This check does not inventory other privileged functions,
@@ -433,9 +438,9 @@ operator accounts or external workers.
 
 The transaction locks the Supabase authority row, waits for writes to
 drain, and holds write-conflicting locks on the four scoped tables and both version tables while
-recomputing the digest. It checks that all four writer procedures are
+recomputing both digests. It checks that all four writer procedures are
 available to the service role and that legacy direct rigor-event writes
-are fenced. It changes authority only if the digest, generation and
+are fenced. It changes authority only if both digests, generation and
 previous authority still match. The database advances its generation on
 each authority change, including rollback, so a saved activation file
 expires after either transition. Check that the transaction committed and

@@ -87,6 +87,12 @@ def index_rows(rows, columns, unique_key, *, source):
     return indexed
 
 
+def publication_digest(value):
+    if not isinstance(value, str) or not re.fullmatch("[0-9a-f]{64}", value):
+        raise ValueError("Missing or invalid Supabase publication digest.")
+    return value
+
+
 def compare(source, target, expected_epoch):
     expected_source_schema = "bigbounce/review-cutover/v1" if expected_epoch is not None else "bigbounce/review-cutover-preflight/v1"
     if not isinstance(source, dict) or source.get("schema") != expected_source_schema:
@@ -96,7 +102,7 @@ def compare(source, target, expected_epoch):
         if (not isinstance(fence, dict) or type(fence.get("epoch")) is not int
                 or fence != {"state": "fenced", "epoch": expected_epoch}):
             raise ValueError("The source snapshot does not match the expected closed epoch.")
-    if not isinstance(target, dict) or target.get("schema") != "bigbounce/review-cutover-target/v2":
+    if not isinstance(target, dict) or target.get("schema") != "bigbounce/review-cutover-target/v3":
         raise ValueError("Use the exact-byte Supabase snapshot query.")
     if target.get("authority") != "convex":
         raise ValueError("The Supabase writer must be closed during reconciliation.")
@@ -146,12 +152,14 @@ def compare(source, target, expected_epoch):
         "supabase_generation": generation,
         "supabase_observed_at": observed.astimezone(timezone.utc).isoformat(),
         "supabase_scope_sha256": hashlib.sha256(scope.encode("utf-8")).hexdigest(),
+        "supabase_publication_sha256": publication_digest(target.get("publication_sha256")),
         "equal": equal,
         "tables": summary,
     }
 
 
 def activation_sql(receipt):
+    publication = publication_digest(receipt.get("supabase_publication_sha256"))
     epoch = receipt["convex_epoch"]
     generation = receipt["supabase_generation"]
     digest = receipt["supabase_scope_sha256"]
@@ -171,6 +179,7 @@ lock table public.papers, public.papers_external_reviews, public.readiness_metri
 do $review_cutover$
 declare
   actual text;
+  actual_publication text;
   previous_backend text;
   previous_generation bigint;
   next_generation bigint;
@@ -237,12 +246,16 @@ begin
   if has_table_privilege('service_role','public.rigor_events','INSERT, UPDATE, DELETE, TRUNCATE') then
     raise exception 'Supabase review writer entry points are not staged with the required permissions';
   end if;
-  select encode(sha256(convert_to(target.scope, 'UTF8')), 'hex') into strict actual
+  select encode(sha256(convert_to(target.scope, 'UTF8')), 'hex'), target.publication_sha256
+    into strict actual, actual_publication
   from (
 {snapshot}
   ) as target;
   if actual is distinct from '{digest}' then
     raise exception 'Supabase review scope changed after parity verification';
+  end if;
+  if actual_publication is distinct from '{publication}' then
+    raise exception 'Supabase publication data changed after parity verification';
   end if;
   -- Preserve service reads. Disable table writes, including changes to
   -- paper identities and caps, in the same transaction as activation.

@@ -65,6 +65,20 @@ def guarded_activation(sql, connection, check_import):
         ]
     receipt = compare(source, snapshot, 1)
     transaction = activation_sql(receipt)
+    assert sql("set timezone='America/Los_Angeles'; set datestyle='SQL, DMY'; set extra_float_digits=0;"
+               f"select publication_sha256 from ({snapshot_query}) target;") == receipt["supabase_publication_sha256"]
+    for bad in (None, 42, "0" * 63, "0" * 63 + "'"):
+        for verify, args in (
+            (compare, (source, dict(snapshot, publication_sha256=bad), 1)),
+            (activation_sql, (dict(receipt, supabase_publication_sha256=bad),)),
+        ):
+            try:
+                verify(*args)
+            except ValueError as error:
+                assert "publication digest" in str(error)
+            else:
+                raise AssertionError("Allowed malformed publication digest")
+
     with patch.object(reader, "call", return_value=source) as fetch:
         assert prepare_activation(receipt, snapshot, 1) == transaction
         fetch.assert_called_once_with("reviewWriteAuthority:snapshot", {"expectedEpoch": 1})
@@ -137,6 +151,22 @@ def guarded_activation(sql, connection, check_import):
             assert reason in str(error), str(error)
         else:
             raise AssertionError(f"Expected refusal for {reason}")
+
+    sql("update papers set site_pdf_path='replaced.pdf' where slug='paper-2';")
+    rejected(transaction, 'publication data changed')
+    sql("update papers set site_pdf_path='pdf' where slug='paper-2';")
+    sql("""insert into paper_versions
+        (paper_slug,version,datestamp,tex_commit,pdf_md5,pdf_pages,pdf_size_bytes,changelog,created_at)
+        values ('paper-2','publication-drift','2026-12-12','fixture','fixture',1,10,'fixture',42);""")
+    rejected(transaction, 'publication data changed')
+    revised = json.loads(sql(f"select row_to_json(target) from ({snapshot_query}) target;"))
+    with_version = activation_sql(compare(source, revised, 1))
+    sql("""insert into paper_version_ops.bump_receipts(paper_slug,version,version_id,request)
+        select paper_slug,version,id,'{}'::jsonb from paper_versions where version='publication-drift';""")
+    rejected(with_version, 'publication data changed')
+    sql("delete from paper_version_ops.bump_receipts where version='publication-drift';"
+        "delete from paper_versions where version='publication-drift';")
+    assert sql("select backend from review_write_authority where singleton;") == 'convex'
 
     wave = 'public.record_review_wave(jsonb,boolean)'
     sql('create role fixture_cap_editor;')
@@ -664,6 +694,7 @@ def main():
                              'direct_pdf_version_and_receipt_changes_denied':True,
                              'version_helper_timezone_drift_refused':True,
                              'mixed_version_import_preflight':True,
+                             'activation_rejects_pdf_version_and_receipt_drift':True,
                              'native_release_blocks_paper_snapshot_at_generation_zero':True,
                              'unexpected_executor_and_search_path_refused':True,
                              'inherited_cap_update_aborts_activation':True,
