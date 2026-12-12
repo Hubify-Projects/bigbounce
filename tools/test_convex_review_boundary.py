@@ -255,6 +255,21 @@ def test_write_authority(origin, key, env, review_args, original):
     updated, versions = publication_state()
     assert updated["sitePdfPath"] == "/new.pdf" and updated["title"] == "Edited"
     assert len(versions) == 1 and versions[0]["datestamp"] == "2026-06-10"
+    # Restored versions may predate receipts. Never accept duplicate labels
+    # on the same paper or let a delayed retry overwrite the current PDF.
+    for retry in (version, {**version, "sitePdfPath": "/stale.pdf", "pdfMd5": "changed"}):
+        result = send(origin, "paperVersions:bump", retry, key)
+        assert result["status"] == "error" and "Version already recorded" in str(result), result["status"]
+        assert publication_state() == (updated, versions)
+    other = {**version, "paperSlug": "new-during-open-epoch"}
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        attempts = list(pool.map(lambda _: send(origin, "paperVersions:bump", other, key), range(4)))
+    assert sum(r["status"] == "success" for r in attempts) == 1
+    assert sum("Version already recorded" in str(r) for r in attempts) == 3
+    other_rows = send(origin, "paperVersions:listForPaper", {"paperSlug": other["paperSlug"]})["value"]
+    assert len(other_rows) == 1
+    other_id = other_rows[0]["_id"]
+    print("Publication retry: duplicate and pointer drift denied, one of four concurrent bumps accepted.")
     corrected = {**event, "description": "after reopen"}
     assert send(origin, "readinessMetrics:recordRigorEvent", corrected, key)["status"] == "success"
     restored = send(origin, "readinessMetrics:listRigorEvents")["value"]
@@ -275,7 +290,7 @@ def test_write_authority(origin, key, env, review_args, original):
         captured = send(origin, "fixtureReviewFence:closeWithSnapshot",
                         {"expectedEpoch": 2, "state": "fenced"}, key)["value"]
         assert captured["fence"] == {"state": "fenced", "epoch": 3}
-        accepted = {versions[0]["_id"]}
+        accepted = {versions[0]["_id"], other_id}
         for future in pending:
             response = future.result(timeout=10)
             if response["status"] == "success":
@@ -284,12 +299,12 @@ def test_write_authority(origin, key, env, review_args, original):
                 assert "does not own BigBounce review writes" in str(response)
         assert accepted == set(captured["versionIds"])
         current, history = publication_state()
-        assert {v["_id"] for v in history} == accepted
+        assert {v["_id"] for v in history} == accepted - {other_id}
         assert current["sitePdfPath"] == captured["pointers"][slug]
         assert current["sitePdfPath"] in {"/new.pdf"} | {
             f"/{v['version']}.pdf" for v in history if v["version"].startswith("race-")
         }
-        print(f"Publication race: {len(accepted)-1} of 8 committed before close, history and pointer matched.")
+        print(f"Publication race: {len(accepted)-2} of 8 committed before close, history and pointer matched.")
     check_publication_closed()
     # A restore that omits the singleton must not quietly give Convex authority.
     assert send(origin, "fixtureReviewFence:omitForRestore", key=key)["status"] == "success"

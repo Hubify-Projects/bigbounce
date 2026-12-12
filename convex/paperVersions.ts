@@ -67,6 +67,17 @@ export const bump = mutation({
   },
   handler: async (ctx, args) => {
     await requireConvexReviewWriter(ctx);
+    // Read in the insert transaction so simultaneous retries serialize.
+    // Restored versions lack Convex request receipts and historical labels
+    // can repeat. A match cannot safely authorize republishing the PDF.
+    const existing = await ctx.db
+      .query("paper_versions")
+      .withIndex("by_paper", (q) => q.eq("paperSlug", args.paperSlug))
+      .filter((q) => q.eq(q.field("version"), args.version))
+      .first();
+    if (existing) {
+      throw new Error("Version already recorded for this paper. Verify history and the current PDF before retrying.");
+    }
     const { sitePdfPath, ...versionFields } = args;
     const versionId = await ctx.db.insert("paper_versions", {
       ...versionFields,

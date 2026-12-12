@@ -334,6 +334,15 @@ PDF bytes. The review snapshot still covers only the paper IDs, slugs and
 caps alongside reviews, waves and rigor events. Before reopening Convex,
 reconcile any Supabase changes to all these records, including versions.
 
+After reopening, Convex `paperVersions:bump` rejects an existing exact
+paper slug and version pair with `Version already recorded`, including
+identical retries. Existing duplicate rows stay intact. A rejected bump
+leaves history and the PDF pointer unchanged. After a lost response,
+read `paperVersions:listForPaper` and `papers:getBySlug` and verify the
+intended record and current PDF before proceeding. Resolve ambiguous
+matches using record IDs and checksums. Supabase keeps its own receipt
+semantics and returns the original handle for an exact replay.
+
 During an approved operator window, stop legacy automation and confirm the
 transactional fence on the named serving deployment. Reconcile the frozen
 archive, readiness caps, wave history and rigor events before granting Supabase authority.
