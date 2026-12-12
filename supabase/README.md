@@ -389,21 +389,31 @@ jobs that edit papers, external reviews or readiness metrics. In particular,
 a mixed snapshot. Keep those tables out of subsequent imports. Confirm a
 separate operator path for paper metadata changes before switching.
 
-Review the generated SQL as a privilege change. It checks the four function
-signatures, owners, body hashes, search paths and execution grants before
-running them as their PostgreSQL owner. It removes the service role's direct
-review writes and its authority lock column grant.
-The independent version writer locks the paper row and may
-update its PDF pointer. The transaction retains UPDATE on site_pdf_path only
-when already granted. The service role can therefore still edit that pointer
-directly. It cannot edit the slug or readiness cap. Audit PDF changes and
-version receipts separately. Inherited residual writes abort activation.
+Review the generated SQL as a privilege change. The four review writers,
+`public.bump_working_paper_version(jsonb)` and its timestamp parser must match
+the pinned signatures, owners, source digests, settings and execution grants.
+Before changing an invoker version procedure, the transaction checks for the
+existing service schema usage, PDF update and both insert grants. Missing
+grants abort the switch. The five writer procedures run as their PostgreSQL
+owner after activation.
+The parser retains its existing execution mode. The service role loses direct
+writes to the review tables, paper metadata, version history and version receipts.
+Stop legacy PDF and version upserts before activation. Mixed snapshot imports
+including `paper_versions` require generation zero and Convex authority.
+
+Version publication remains independent of review authority. The version
+procedure can still lock the paper, append a child, set its PDF pointer and
+record the request atomically. Retrying an identical request returns the same
+handle. The service role cannot update the PDF pointer separately. Audit all
+existing versions, receipts and PDF pointers before activation. The extra locks
+serialize the grant change but do not add version history to the parity digest.
+Any inherited residual direct grant aborts activation.
 A later switch back to Convex leaves these restrictions in place. Recheck direct denials and procedure refusal before
 reopening the source. This check does not inventory other privileged functions,
 operator accounts or external workers.
 
 The transaction locks the Supabase authority row, waits for writes to
-drain, and holds a write-conflicting lock on the four scoped tables while
+drain, and holds write-conflicting locks on the four scoped tables and both version tables while
 recomputing the digest. It checks that all four writer procedures are
 available to the service role and that legacy direct rigor-event writes
 are fenced. It changes authority only if the digest, generation and

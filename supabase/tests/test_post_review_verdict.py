@@ -138,12 +138,30 @@ def guarded_activation(sql, connection, check_import):
         assert result[2] == '/papers/fixture.pdf'
 
     check_version_writer()
+    sql("revoke insert on paper_version_ops.bump_receipts from service_role;")
+    rejected(transaction, 'Existing version publication grants missing')
+    sql("grant insert on paper_version_ops.bump_receipts to service_role;")
+    sql("alter function paper_version_ops.stamp(text) set timezone='America/Los_Angeles';")
+    rejected(transaction, 'writer entry points are not staged')
+    sql("alter function paper_version_ops.stamp(text) set timezone='UTC';")
+    sql("grant update(version) on public.paper_versions to fixture_cap_editor;"
+        "grant fixture_cap_editor to service_role;")
+    rejected(transaction, 'Residual direct review writer privileges')
+    assert sql("select prosecdef from pg_proc where oid="
+               "'public.bump_working_paper_version(jsonb)'::regprocedure;") == 'f'
+    sql("revoke fixture_cap_editor from service_role;")
 
     def check_direct_denials():
         check_version_writer()
+        for table in ('public.paper_versions', 'paper_version_ops.bump_receipts'):
+            assert sql(f"select has_any_column_privilege('service_role','{table}','INSERT, UPDATE');") == 'f'
         for command in (
             'update public.papers set readiness_cap=readiness_cap',
             'update public.papers set slug=slug',
+            'update public.papers set site_pdf_path=site_pdf_path',
+            'update public.paper_versions set version=version',
+            'delete from public.paper_versions',
+            'delete from paper_version_ops.bump_receipts',
             'update public.review_write_authority set singleton=singleton',
             'delete from public.papers_external_reviews',
             'delete from public.readiness_metrics',
@@ -155,6 +173,7 @@ def guarded_activation(sql, connection, check_import):
     assert sql(transaction).splitlines() == ['convex', f"supabase|1|1|{receipt['supabase_scope_sha256']}"]
     check_direct_denials()
     check_import(False)
+    check_import(False, tables="activity_feed,paper_versions")
     try:
         sql(transaction)
     except RuntimeError as error:
@@ -171,6 +190,7 @@ def guarded_activation(sql, connection, check_import):
         raise AssertionError("Activation replayed a file prepared before rollback.")
     check_direct_denials()
     check_import(False)
+    check_import(False, tables="activity_feed,paper_versions")
     fresh = json.loads(sql(f"select row_to_json(target) from ({snapshot_query}) target;"))
     source['fence']['epoch'] = 3
     after_rollback = compare(source, fresh, 3)
@@ -327,7 +347,7 @@ def main():
             importer = temp / 'import.mjs'
             shutil.copyfile(ROOT / 'site/scripts/supabase/import.mjs', importer)
             (temp / 'snapshot').mkdir()
-            for table in ('papers', 'readiness_metrics'):
+            for table in ('papers', 'readiness_metrics', 'paper_versions'):
                 (temp / 'snapshot' / f'{table}.json').write_text('[]')
 
             sentinel = temp / 'snapshot/activity_feed.json'
@@ -347,6 +367,7 @@ def main():
                     assert sql('select count(*) from activity_feed;') == '0'
 
             check_import(True)
+            check_import(True, tables='activity_feed,paper_versions')
             check_import(False, 'anon')
             sentinel.write_text('[{"_id":"invalid"}]')
             check_import(False, tables='activity_feed', failure='activity_feed [0]: 400')
@@ -602,7 +623,9 @@ def main():
                              'guarded_activation_requires_writer_grants':True,
                              'snapshot_refused_after_activation_and_rollback':True,
                              'version_lock_pointer_and_replay_preserved':True,
-                             'no_new_pdf_permission':True,
+                             'direct_pdf_version_and_receipt_changes_denied':True,
+                             'version_helper_timezone_drift_refused':True,
+                             'mixed_version_import_preflight':True,
                              'unexpected_executor_and_search_path_refused':True,
                              'inherited_cap_update_aborts_activation':True,
                              'service_direct_writes_denied_after_switch_and_return':True,

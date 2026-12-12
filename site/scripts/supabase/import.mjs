@@ -63,14 +63,14 @@ if (reviewArchive && (!only || only.includes("papers_external_reviews"))) {
 
 // Direct snapshot upserts are bootstrap-only. Check the entire selection
 // before any POST, even for mixed imports or a switch back to Convex.
-const scoped = ["papers", "readiness_metrics", "papers_external_reviews"];
+const scoped = ["papers", "paper_versions", "readiness_metrics", "papers_external_reviews"];
 if (!only || only.some(table => scoped.includes(table))) {
   const response = await fetch(`${REST}/review_write_authority?select=singleton,backend,generation`, { headers: H });
   if (!response.ok) throw new Error(`Cannot verify review authority (HTTP ${response.status}).`);
   const state = await response.json();
   if (!Array.isArray(state) || state.length !== 1 || state[0]?.singleton !== true ||
       state[0].backend !== "convex" || state[0].generation !== 0) {
-    throw new Error("Snapshot import requires initial Convex authority at generation zero. Exclude review tables with IMPORT_ONLY.");
+    throw new Error("Snapshot import requires initial Convex authority at generation zero. Exclude review and version tables with IMPORT_ONLY.");
   }
 }
 

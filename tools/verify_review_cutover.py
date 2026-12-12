@@ -166,7 +166,7 @@ set local statement_timeout = '30s';
 -- Take locks in the order used by the Supabase review writers.
 select backend from public.review_write_authority where singleton for update;
 lock table public.papers, public.papers_external_reviews, public.readiness_metrics,
-  public.rigor_events in share mode;
+  public.rigor_events, public.paper_versions, paper_version_ops.bump_receipts in share mode;
 do $review_cutover$
 declare
   actual text;
@@ -175,7 +175,6 @@ declare
   next_generation bigint;
   writer record;
   target_table regclass;
-  retain_pdf_update boolean;
 begin
   select backend, generation into previous_backend, previous_generation
     from public.review_write_authority where singleton;
@@ -185,7 +184,7 @@ begin
   if previous_generation is distinct from {generation} then
     raise exception 'Supabase review authority generation changed';
   end if;
-  -- The four reviewed functions are the only application write path.
+  -- Check the review and version writers, including the version date parser.
   -- Pin their bodies and configuration before changing execution context.
   for writer in select * from (values
       ('public.post_review_verdict(text,text,text,date,text,double precision,double precision,text,text)',
@@ -195,7 +194,11 @@ begin
       ('public.seed_external_reviews(jsonb,boolean)',
        '0c1cd34f173e4bdeed3bf6c728aa5cedffbc0cf03ef55cf70b15e8403812f840'),
       ('public.record_rigor_event(jsonb,boolean,double precision)',
-       '10fafeafe0941d2dc6f04054d27b3fcfec88c7d6fd2c5ea819e43a06f83fb719')
+       '10fafeafe0941d2dc6f04054d27b3fcfec88c7d6fd2c5ea819e43a06f83fb719'),
+      ('public.bump_working_paper_version(jsonb)',
+       'ef787328bd31f312d2105a231e4ba710892bc3ead8fc5921d80f3863ca1b4874'),
+      ('paper_version_ops.stamp(text)',
+       '2ae6a6a343c74045305102b68442fd72478e73aa131f93fecf1ea534aebcddc1')
     ) as expected(signature, body_hash)
   loop
     if not exists (
@@ -203,7 +206,9 @@ begin
       where p.oid = to_regprocedure(writer.signature)
         and p.proowner = 'postgres'::regrole
         and p.prolang = (select oid from pg_language where lanname = 'plpgsql')
-        and p.proconfig = array['search_path=""']
+        and p.proconfig = case when writer.signature = 'paper_version_ops.stamp(text)'
+          then array['search_path=""','TimeZone=UTC','DateStyle=ISO, MDY']
+          else array['search_path=""'] end
         and encode(sha256(convert_to(p.prosrc, 'UTF8')), 'hex') = writer.body_hash
         and has_function_privilege('service_role', p.oid, 'EXECUTE')
         and not has_function_privilege('anon', p.oid, 'EXECUTE')
@@ -217,6 +222,17 @@ begin
       raise exception 'Supabase review writer entry points are not staged with the required permissions or definitions';
     end if;
   end loop;
+  -- Do not silently re-enable a disabled version publisher on first switch.
+  if not (select prosecdef from pg_proc
+          where oid = 'public.bump_working_paper_version(jsonb)'::regprocedure)
+     and not (
+       has_schema_privilege('service_role','paper_version_ops','USAGE')
+       and has_column_privilege('service_role','public.papers','site_pdf_path','UPDATE')
+       and has_table_privilege('service_role','public.paper_versions','INSERT')
+       and has_table_privilege('service_role','paper_version_ops.bump_receipts','INSERT')
+     ) then
+    raise exception 'Existing version publication grants missing';
+  end if;
   if has_table_privilege('service_role','public.rigor_events','INSERT, UPDATE, DELETE, TRUNCATE') then
     raise exception 'Supabase review writer entry points are not staged with the required permissions';
   end if;
@@ -234,16 +250,17 @@ begin
   alter function public.record_review_wave(jsonb,boolean) security definer;
   alter function public.seed_external_reviews(jsonb,boolean) security definer;
   alter function public.record_rigor_event(jsonb,boolean,double precision) security definer;
-  retain_pdf_update := has_column_privilege('service_role','public.papers','site_pdf_path','UPDATE');
+  alter function public.bump_working_paper_version(jsonb) security definer;
   revoke insert,update,delete,truncate,references,trigger
-    on public.papers, public.papers_external_reviews, public.readiness_metrics, public.rigor_events
-    from service_role;
+    on public.papers, public.papers_external_reviews, public.readiness_metrics, public.rigor_events,
+       public.paper_versions, paper_version_ops.bump_receipts from service_role;
   if current_setting('server_version_num')::int >= 170000 then
-    execute 'revoke maintain on public.papers, public.papers_external_reviews, public.readiness_metrics, public.rigor_events from service_role';
+    execute 'revoke maintain on public.papers, public.papers_external_reviews, public.readiness_metrics, public.rigor_events, public.paper_versions, paper_version_ops.bump_receipts from service_role';
   end if;
   revoke update(singleton) on public.review_write_authority from service_role;
   foreach target_table in array array['public.papers'::regclass,'public.papers_external_reviews'::regclass,
-      'public.readiness_metrics'::regclass,'public.rigor_events'::regclass,'public.review_write_authority'::regclass]
+      'public.readiness_metrics'::regclass,'public.rigor_events'::regclass,'public.review_write_authority'::regclass,
+      'public.paper_versions'::regclass,'paper_version_ops.bump_receipts'::regclass]
   loop
     if current_setting('server_version_num')::int >= 170000 then
       if has_table_privilege('service_role',target_table,'MAINTAIN') then
@@ -255,11 +272,6 @@ begin
       raise exception 'Residual direct review writer privileges on %',target_table;
     end if;
   end loop;
-  -- The invoker version writer locks papers and can update the PDF pointer.
-  -- Only restore this pre-existing permission after checking all residual grants.
-  if retain_pdf_update then
-    grant update(site_pdf_path) on public.papers to service_role;
-  end if;
   update public.review_write_authority set backend = 'supabase'
     where singleton and backend = 'convex' and generation = {generation}
     returning generation into next_generation;
