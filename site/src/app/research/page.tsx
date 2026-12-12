@@ -1,11 +1,67 @@
+import scalarCutoffEvidence from "@/data/p1a-compact-cutoff-evidence.json";
+import vectorRoutingEvidence from "@/data/p1a-vector-routing-evidence.json";
+import axialAuxiliaryEvidence from "@/data/p1a-axial-auxiliary-evidence.json";
+import alpMassAngleScan from "@/data/alp-mass-angle-scan-evidence.json";
+import alpFittedRotation from "@/data/alp-fitted-rotation-evidence.json";
+import alpLensingJointEvidence from "@/data/alp-lensing-joint-refit-evidence.json";
+import alpRotationHistoryEvidence from "@/data/alp-rotation-history-evidence.json";
+import alpSupernovaRefitEvidence from "@/data/alp-supernova-refit-evidence.json";
+import alpJointEvidence from "@/data/alp-joint-evidence.json";
+import alpRadiationEvidence from "@/data/alp-radiation-evidence.json";
+import cmbWeightEvidence from "@/data/cmb-weight-evidence.json";
+import { ResearchEvidence } from "@/components/research-evidence";
 import desiMatchedEvidence from "@/data/desi-matched-evidence.json";
+import dhostStabilityEvidence from "@/data/dhost-stability-evidence.json";
+import dhostStyles from "./dhost-exhibits.module.css";
+import tensorPhase from "@/data/dhost-tensor-phase.json";
+import { TensorPhaseExplorer } from "./tensor-phase-explorer";
+import { retardedEvidence, retardedWindows } from "./retarded-evidence";
+import { RetardedWindowExplorer } from "./retarded-window-explorer";
+import { entrySliceEvidence } from "./entry-slice-evidence";
+import { stateTransportEvidence } from "./state-transport-evidence";
+import { smoothBridgeEvidence } from "./smooth-bridge-evidence";
+import { cubicPreparationEvidence } from "./cubic-preparation-evidence";
+import { cubicBoundaryEvidence } from "./cubic-boundary-evidence";
+import { cubicIncomingEvidence } from "./cubic-incoming-evidence";
+import { cubicEndpointEvidence } from "./cubic-endpoint-evidence";
+import { bridgeScaleEvidence } from "./bridge-scale-evidence";
+import { BridgeScaleFigure } from "./bridge-scale-figure";
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Band, PageHeader, EvidenceChip, RowList } from "@/components/primitives";
 import { MathText } from "@/components/MathText";
 import { tracks, contributions } from "@/data/tracks";
 import { getPaperBySlug } from "@/data/papers";
 import { getLivePapers, displayVersion } from "@/lib/livePapers";
 import { CONTRIBUTION_TYPE_LABEL, CONTRIBUTION_TYPE_HINT } from "@/lib/contributionTypes";
+
+const phaseSource =
+  "https://github.com/houstongolden/bigbounce/blob/b530c2fde79dc01bdbb6f9babc484b80b4a7dc8b/research/stewards_validation/bianchi-dhost-axial/";
+const phaseEvidence = {
+  id: "dhost-tensor-phase",
+  title: "When does the tensor correction cancel at an antinode?",
+  result: "On the cubic DHOST branch with 1% incoming shear, the outgoing fundamental and third harmonic nearly cancel at an antinode for displacement-only input. For velocity-only input they reinforce, even at the same initial quadratic energy.",
+  scope: "At incoming K / |H| = 0.50, velocity-only input gives an antinode correction of +1.6747e−10 per cubed reference amplitude with zero incoming cubic canonical momentum. Setting the incoming cubic coordinate velocity to zero instead gives −1.0874e−8. These are finite-time standing-wave responses on this background. A physical scattering cutoff remains open.",
+  figure: {
+    src: "/images/dhost-tensor-phase.png",
+    width: 1440,
+    height: 1584,
+    alt: "The two outgoing harmonics nearly cancel over much of the phase range. The remaining antinode correction peaks away from zero phase.",
+  },
+  table: {
+    caption: "Largest outgoing antinode correction across incoming phases at fixed quadratic energy.",
+    columns: ["Incoming K / |H|", "Phase θ / π", "Absolute correction"],
+    rows: tensorPhase.cases.map(({entry_ratio, outgoing_antinode_maximum: best}) => [
+      entry_ratio.toFixed(2), best.theta_over_pi.toFixed(5), Math.abs(best.coefficient).toExponential(4),
+    ]),
+  },
+  references: [
+    { url: "/images/dhost-tensor-phase.png", label: "Full phase-scan figure" },
+    { url: phaseSource + "TENSOR-PHASE-SCAN.md", label: "Derivation and boundary conditions" },
+    { url: phaseSource + "tensor-phase-scan.json", label: "Numerical records" },
+    { url: phaseSource + "tensor_phase_scan.py", label: "Replay code" },
+  ],
+};
 
 export const metadata: Metadata = {
   title: "Research",
@@ -69,6 +125,67 @@ export default async function ResearchPage() {
                 }))}
               />
             </div>
+            {track.slug === "track-a" && (
+              <div className={dhostStyles.exhibits}>
+                <ResearchEvidence evidence={bridgeScaleEvidence} heading="h4">
+                  <BridgeScaleFigure />
+                </ResearchEvidence>
+                <ResearchEvidence evidence={cubicEndpointEvidence} heading="h4">
+                  <a href={cubicEndpointEvidence.figure.src} aria-label="Open the full-size endpoint matching figure">
+                    <Image {...cubicEndpointEvidence.figure} alt={cubicEndpointEvidence.figure.alt} unoptimized loading="lazy"
+                      style={{ display: "block", width: "100%", height: "auto" }} />
+                  </a>
+                </ResearchEvidence>
+                <ResearchEvidence evidence={cubicIncomingEvidence} heading="h4">
+                  <a href={cubicIncomingEvidence.figure.src} aria-label="Open the full-size incoming-slice figure">
+                    <Image {...cubicIncomingEvidence.figure} unoptimized loading="lazy"
+                      style={{ display: "block", width: "100%", height: "auto" }} />
+                  </a>
+                </ResearchEvidence>
+                {dhostStabilityEvidence.map((evidence) => (
+                  <ResearchEvidence key={evidence.id} evidence={evidence} heading="h4" />
+                ))}
+                <ResearchEvidence evidence={phaseEvidence} heading="h4">
+                  <TensorPhaseExplorer cases={tensorPhase.cases.map(({ entry_ratio, coefficients, max_interpolation_error }) => ({
+                    entry_ratio,
+                    antinodeDisplayFloor: max_interpolation_error[0] + max_interpolation_error[1],
+                    coefficients: coefficients.map(row => row.slice(0, 2)),
+                  }))} />
+                </ResearchEvidence>
+                <ResearchEvidence evidence={retardedEvidence} heading="h4">
+                  <RetardedWindowExplorer windows={retardedWindows} />
+                  <a href={retardedEvidence.figure.src} aria-label="Open the full-size curvature source figure">
+                    <Image {...retardedEvidence.figure} unoptimized loading="lazy"
+                      style={{ display: "block", width: "100%", height: "auto" }} />
+                  </a>
+                </ResearchEvidence>
+                <ResearchEvidence evidence={entrySliceEvidence} heading="h4">
+                  <a href={entrySliceEvidence.figure.src} aria-label="Open the full-size preparation figure">
+                    <Image {...entrySliceEvidence.figure} unoptimized loading="lazy"
+                      style={{ display: "block", width: "100%", height: "auto" }} />
+                  </a>
+                </ResearchEvidence>
+                <ResearchEvidence evidence={stateTransportEvidence} heading="h4">
+                  <a href={stateTransportEvidence.figure.src} aria-label="Open the full-size state transport figure">
+                    <Image {...stateTransportEvidence.figure} unoptimized loading="lazy"
+                      style={{ display: "block", width: "100%", height: "auto" }} />
+                  </a>
+                </ResearchEvidence>
+                <ResearchEvidence evidence={smoothBridgeEvidence} heading="h4">
+                  <a href={smoothBridgeEvidence.figure.src} aria-label="Open the full-size smooth exterior figure">
+                    <Image {...smoothBridgeEvidence.figure} unoptimized loading="lazy"
+                      style={{ display: "block", width: "100%", height: "auto" }} />
+                  </a>
+                </ResearchEvidence>
+                <ResearchEvidence evidence={cubicPreparationEvidence} heading="h4">
+                  <a href={cubicPreparationEvidence.figure.src} aria-label="Open the full-size cubic preparation figure">
+                    <Image {...cubicPreparationEvidence.figure} unoptimized loading="lazy"
+                      style={{ display: "block", width: "100%", height: "auto" }} />
+                  </a>
+                </ResearchEvidence>
+                <ResearchEvidence evidence={cubicBoundaryEvidence} heading="h4" />
+              </div>
+            )}
             {track.slug === "track-a" && (
               <figure id="curvaton-decay" style={{ margin: "24px 0", maxWidth: "70ch" }}>
                 <h4>When does curvaton decay change the predicted sign?</h4>
@@ -215,30 +332,8 @@ export default async function ResearchPage() {
                     <p>The same spectra, four survey windows and fitting weights enter both calculations. Two optimizers agreed. One mock cannot determine the spread of this effect or its significance in the observed sky.</p>
                     <p><a href="https://raw.githubusercontent.com/houstongolden/bigbounce/d97b113fa3e60b8b20fa3855af0b9e3fd235c58b/research/stewards_validation/desi/public-cap-control/shell-averaging/survey-window/measured.json">Measured fits and uncertainty limits</a>{" · "}<a href="https://github.com/houstongolden/bigbounce/tree/d97b113fa3e60b8b20fa3855af0b9e3fd235c58b/research/stewards_validation/desi/public-cap-control/shell-averaging/survey-window/">Protocol, inputs and replay</a></p>
                   </section>
-                  {desiMatchedEvidence.map(({ id, title, result, scope, figure, table, report, data }) => (
-                    <section id={id} key={id} aria-labelledby={`${id}-title`} style={{ scrollMarginTop: 88 }}>
-                      <h5 id={`${id}-title`}>{title}</h5>
-                      <p>{result}</p>
-                      <a href={figure.src} aria-label={`Open the full-size figure for ${title}`}>
-                        <img src={figure.src} width={figure.width} height={figure.height} alt={figure.alt}
-                          loading="lazy" style={{ display: "block", width: "100%", height: "auto" }} />
-                      </a>
-                      <p>{scope}</p>
-                      <div style={{ overflowX: "auto", maxWidth: "100%" }}>
-                        <table style={{ width: "100%", fontVariantNumeric: "tabular-nums" }}>
-                          <caption>{table.caption}</caption>
-                          <thead><tr>{table.columns.map((column) => <th key={column} scope="col">{column}</th>)}</tr></thead>
-                          <tbody>
-                            {table.rows.map(([label, ...values]) => (
-                              <tr key={label}><th scope="row">{label}</th>
-                                {values.map((value, index) => <td key={table.columns[index + 1]}>{value}</td>)}
-                              </tr>
-                            ))}
-                          </tbody>
-                        </table>
-                      </div>
-                      <p><a href={report}>Methods and replay</a>{" · "}<a href={data}>Download results</a></p>
-                    </section>
+                  {desiMatchedEvidence.map((evidence) => (
+                    <ResearchEvidence key={evidence.id} evidence={evidence} heading="h5" />
                   ))}
                   <section id="desi-covariance-minima" aria-labelledby="desi-covariance-minima-title" style={{ scrollMarginTop: 88 }}>
                     <h5 id="desi-covariance-minima-title">Can covariance noise switch the fitted DESI contrast?</h5>
@@ -424,6 +519,25 @@ export default async function ResearchPage() {
                     {" · "}<a href="https://arxiv.org/pdf/1111.3535#page=15">Original scalar constraints</a></p>
                 </figcaption>
               </figure>
+            )}
+            {track.slug === "track-a" && (
+              <>
+                <ResearchEvidence evidence={cmbWeightEvidence} heading="h4" />
+                <ResearchEvidence evidence={alpRadiationEvidence} heading="h4" />
+                <ResearchEvidence evidence={alpJointEvidence} heading="h4" />
+                <ResearchEvidence evidence={alpSupernovaRefitEvidence} heading="h4" />
+                <ResearchEvidence evidence={alpMassAngleScan} heading="h4" />
+                <ResearchEvidence evidence={alpFittedRotation} heading="h4" />
+                <ResearchEvidence evidence={alpLensingJointEvidence} heading="h4" />
+                <ResearchEvidence evidence={alpRotationHistoryEvidence} heading="h4" />
+              </>
+            )}
+            {track.slug === "track-b" && (
+              <>
+                <ResearchEvidence evidence={scalarCutoffEvidence} heading="h4" />
+                <ResearchEvidence evidence={vectorRoutingEvidence} heading="h4" />
+                <ResearchEvidence evidence={axialAuxiliaryEvidence} heading="h4" />
+              </>
             )}
             {track.slug === "track-b" && (
               <section id="bianchi-curvature-envelope" aria-labelledby="bianchi-curvature-envelope-title"

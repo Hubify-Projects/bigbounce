@@ -1,45 +1,68 @@
+import styles from "./library.module.css";
+import deposits from "@/data/paper-deposits.json";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { papers, researchPrograms } from "@/data/papers";
 import { publicationArchitecture, publicationExecution, publicationMap } from "@/data/publish";
-import { Band, PageHeader, RowList, DataTable, EvidenceChip } from "@/components/primitives";
+import { Band, PageHeader, RowList, DataTable } from "@/components/primitives";
 
 export const metadata: Metadata = {
-  title: "Portfolio Decisions",
+  title: "Papers and public records",
   description:
-    "Approved research-program publication architecture, portfolio roles, and candidate-package evidence for BigBounce.",
+    "Read BigBounce research drafts, find archived papers on Zenodo and check the evidence behind each version.",
 };
+
+const draftRoot = "https://github.com/houstongolden/bigbounce/tree/7198aeb0a22228c76333c3e62c6cb852f2b0ba1c/papers";
 
 export default function PublishPage() {
   return (
     <>
-      <Band>
+      <Band innerClassName={styles.library}>
         <PageHeader
-          eyebrow={`Publication architecture · updated ${publicationArchitecture.lastUpdatedDisplay}`}
-          title="Choose the science before the submission sequence"
-          lead={publicationArchitecture.headline}
+          title="Papers and public records"
+          lead="Read the drafts or cite a version archived on Zenodo. Journal review status is unverified."
+          actions={[
+            { label: "Data and code", href: "/reproduce#releases" },
+            { label: "Review status", href: "/status#signoff" },
+          ]}
         />
-        <p className="row-purpose">
-          <strong>Execution order:</strong> {publicationExecution.selectedOrder.join(" → ")}. The
-          anomaly rerun proceeds in parallel; its flagship is drafted only if its regenerated
-          evidence is scientifically and reproducibly strong enough.{" "}
-          <Link href="/status#signoff">Review the sign-off gates for every work →</Link>
-        </p>
+        <h2>Working drafts</h2>
+        <RowList items={[
+          { title: "Axial constraint transfer", purpose: "How an incoming perturbation changes across a model bounce", href: draftRoot + "/axial-constraint-transfer", external: true },
+          { title: "Cubic boundary response", purpose: "How the initial wave changes the outgoing curvature signal", href: draftRoot + "/cubic-boundary-response", external: true },
+        ]} />
+        <h2>July 2026 archive</h2>
+        <RowList items={deposits.map((paper) => ({
+          title: paper.work,
+          purpose: `Zenodo · v${paper.version} · ${paper.link.replace("https://doi.org/", "")}`,
+          href: paper.link,
+          external: true,
+        }))} />
       </Band>
 
       <Band tone="alt">
-        <PageHeader level="h2" eyebrow="01" title="Research tracks" lead="Each program starts with its question, lead result, and boundary." />
+        <PageHeader level="h2" eyebrow="01" title="Research tracks" lead="Open a track to read its lead manuscript." />
         <RowList
           items={researchPrograms.map((program) => {
             const lead = program.leadSlug ? papers.find((paper) => paper.slug === program.leadSlug) : undefined;
             return {
               title: program.title,
-              purpose: `Q: ${program.question} — ${program.result}`,
+              purpose: program.question,
               href: lead ? `/papers/${lead.slug}` : "/research",
-              right: <EvidenceChip grade="open" label={program.status} />,
             };
           })}
         />
+        <details className={styles.notes}>
+          <summary>Track results and review limits</summary>
+          {researchPrograms.map(program => (
+            <section key={program.id}>
+              <h3>{program.title}</h3>
+              <p>{program.result}</p>
+              <p>{program.limitation}</p>
+              <p>{program.status}</p>
+            </section>
+          ))}
+        </details>
       </Band>
 
       <Band>
@@ -68,8 +91,8 @@ export default function PublishPage() {
       <Band tone="alt">
         <PageHeader level="h2"
           eyebrow="03"
-          title="Approved portfolio decisions"
-          lead="These decisions settle what each output is for. The remaining work is manuscript review, then the separate endorsement and submission phase."
+          title="Portfolio decisions"
+          lead={`The ${publicationArchitecture.lastUpdatedDisplay} plan listed ${publicationExecution.selectedOrder.join(" → ")}. This historical order may differ from current work.`}
         />
         <RowList
           items={publicationArchitecture.decisions.map((hold) => ({

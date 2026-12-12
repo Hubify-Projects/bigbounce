@@ -1,0 +1,35 @@
+{
+  "id": "p1a-vector-routing",
+  "title": "Does a momentum cutoff create a vector response in Paper 1A?",
+  "result": "A fixed canonical four-ball cutoff gives a nonzero log-determinant Hessian of Λ²/(16π²) per Weyl block at zero shift. With equal kinetic cutoffs the determinant difference vanishes exactly, giving zero Hessian.",
+  "scope": "Constant real vector and axial-vector shifts for massless fermions on flat, infinite-volume Euclidean space, with commuting flavor sources within each chirality. Establishing a homogeneous torsion phase requires a matched physical stability criterion.",
+  "figure": {
+    "src": "/images/p1a-vector-routing.png",
+    "width": 1550,
+    "height": 643,
+    "alt": "Two plots compare the determinant difference and the normalized shift response as the momentum shift grows. With a fixed canonical cutoff, the difference rises and the response falls from one. Both equal kinetic curves stay at zero."
+  },
+  "table": {
+    "caption": "Zero-shift log-determinant curvature per Weyl block. Λ is the momentum cutoff.",
+    "columns": [
+      "Cutoff prescription",
+      "Hessian coefficient"
+    ],
+    "rows": [
+      [
+        "Fixed canonical",
+        "Λ²/(16π²)"
+      ],
+      [
+        "Equal kinetic",
+        "0"
+      ]
+    ]
+  },
+  "report": "https://github.com/houstongolden/bigbounce/blob/0c3d4de7208e272ba29ed61889b59ffbf92576ee/research/p1a-vector-routing-20261207/REPORT.md",
+  "data": "https://raw.githubusercontent.com/houstongolden/bigbounce/0c3d4de7208e272ba29ed61889b59ffbf92576ee/research/p1a-vector-routing-20261207/result.json",
+  "followUp": {
+    "url": "https://github.com/houstongolden/bigbounce/blob/19c99e627796d3dad51ed747807770eec5f4b70b/research/p1a-vector-routing-20261207/spatial-cutoff/REPORT.md",
+    "label": "Sharp spatial cutoff control"
+  }
+}

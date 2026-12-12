@@ -111,7 +111,7 @@ export function BounceSim() {
         </button>
       </div>
       <input
-        className="bb-range"
+        className="bb-range bb-range--bounce"
         type="range"
         min={-T}
         max={T}
@@ -122,7 +122,6 @@ export function BounceSim() {
           setT(Number(e.target.value));
         }}
         aria-label="Time through the bounce"
-        style={{ marginTop: 8 }}
       />
     </div>
   );

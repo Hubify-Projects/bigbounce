@@ -40,7 +40,9 @@ function applyTheme(theme: Theme) {
 export function Topbar() {
   const pathname = usePathname();
   const [theme, setTheme] = useState<Theme>("light");
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [menuPath, setMenuPath] = useState<string | null>(null);
+  const mobileOpen = menuPath === pathname;
+  if (menuPath !== null && !mobileOpen) setMenuPath(null);
   const headerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -50,19 +52,15 @@ export function Topbar() {
   }, []);
 
   useEffect(() => {
-    setMobileOpen(false);
-  }, [pathname]);
-
-  useEffect(() => {
     if (!mobileOpen) return;
 
     function handleKeydown(event: KeyboardEvent) {
-      if (event.key === "Escape") setMobileOpen(false);
+      if (event.key === "Escape") setMenuPath(null);
     }
 
     function handlePointerDown(event: PointerEvent) {
       if (headerRef.current && !headerRef.current.contains(event.target as Node)) {
-        setMobileOpen(false);
+        setMenuPath(null);
       }
     }
 
@@ -90,6 +88,7 @@ export function Topbar() {
   return (
     <header className="topbar topbar-slim" ref={headerRef}>
       <Link href="/" className="topbar-wordmark">
+        <span className="topbar-bounce-mark" aria-hidden="true" />
         bigbounce
       </Link>
       <nav className="topbar-nav" aria-label="Primary">
@@ -130,7 +129,7 @@ export function Topbar() {
         </button>
         <button
           className="topbar-mobile-toggle"
-          onClick={() => setMobileOpen((v) => !v)}
+          onClick={() => setMenuPath(mobileOpen ? null : pathname)}
           aria-label={mobileOpen ? "Close menu" : "Menu"}
           aria-expanded={mobileOpen}
           aria-controls="topbar-mobile-nav"
