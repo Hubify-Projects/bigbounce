@@ -145,11 +145,32 @@ def test_write_authority(origin, key, env, review_args, original):
     assert send(origin, "readinessMetrics:listWaves")["value"] == original_wave
     assert send(origin, "papers:getBySlug", {"slug": slug})["value"]["readinessCap"] == 73
 
-    metadata = {**paper, "title": "Metadata change during fence"}
+    metadata = {**paper, "title": "Edited", "sitePdfPath": "/edited.pdf"}
     del metadata["readinessCap"]
-    assert send(origin, "papers:upsert", metadata, key)["status"] == "success"
-    after = send(origin, "papers:getBySlug", {"slug": slug})["value"]
-    assert after["title"] == metadata["title"] and after["readinessCap"] == 73
+    version = dict(paperSlug=slug, version="fixture", datestamp="2026-06-11", texCommit="fixture",
+                   pdfMd5="fixture", pdfPages=1, pdfSizeBytes=100, changelog="fixture", sitePdfPath="/new.pdf")
+    publication = (
+        ("papers:upsert", metadata),
+        ("papers:setStatus", {"slug": slug, "status": "in-revision"}),
+        ("papers:setNovelty", {"slug": slug, "novelty": "N2"}),
+        ("papers:setHoustonSignOff", {"slug": slug, "signOffDate": "2026-12-12"}),
+        ("paperVersions:bump", version),
+        ("paperVersions:patchUtcLeakedDates", {}),
+    )
+
+    def publication_state():
+        return (send(origin, "papers:getBySlug", {"slug": slug})["value"],
+                send(origin, "paperVersions:listForPaper", {"paperSlug": slug})["value"])
+
+    def check_publication_closed():
+        before = publication_state()
+        for path, args in publication:
+            assert_fenced(path, args)
+        assert publication_state() == before
+
+    check_publication_closed()
+    after, versions = publication_state()
+    assert after["title"] == paper["title"] and after["readinessCap"] == 73 and not versions
     assert send(origin, "readinessMetrics:listRigorEvents")["value"] == original_events
 
     set_authority("unknown-owner")
@@ -216,7 +237,7 @@ def test_write_authority(origin, key, env, review_args, original):
         ("readinessMetrics:recordRigorEvent", {**event, "description": "fenced"}),
     ):
         assert_fenced(path, args)
-    assert send(origin, "papers:upsert", metadata, key)["status"] == "success"
+    check_publication_closed()
     assert_fenced("papers:upsert", {**metadata, "slug": "new-during-closed-epoch"})
 
     # Roll back only in this disposable backend, where Supabase never owned writes.
@@ -228,20 +249,57 @@ def test_write_authority(origin, key, env, review_args, original):
     assert send(origin, transition, restore, key)["value"] == reopened
     assert send(origin, transition, fence_args, key)["status"] == "error"
     assert send(origin, "externalReviews:remove", {"id": original["_id"]}, key)["status"] == "success"
+    for path, args in publication:
+        assert send(origin, path, args, key)["status"] == "success", path
+    updated, versions = publication_state()
+    assert updated["sitePdfPath"] == "/new.pdf" and updated["title"] == "Edited"
+    assert len(versions) == 1 and versions[0]["datestamp"] == "2026-06-10"
     corrected = {**event, "description": "after reopen"}
     assert send(origin, "readinessMetrics:recordRigorEvent", corrected, key)["status"] == "success"
     restored = send(origin, "readinessMetrics:listRigorEvents")["value"]
     assert len(restored) == 1 and restored[0]["_id"] == original_events[0]["_id"]
     assert restored[0]["description"] == corrected["description"]
+    # Race version/PDF publication against a second close. The snapshot is
+    # fixture-only, read in the transaction that serializes the transition.
+    with ThreadPoolExecutor(max_workers=8) as workers:
+        barrier = threading.Barrier(9)
+
+        def publish(i):
+            barrier.wait(timeout=8)
+            return send(origin, "paperVersions:bump",
+                        {**version, "version": f"race-{i}", "sitePdfPath": f"/race-{i}.pdf"}, key)
+
+        pending = [workers.submit(publish, i) for i in range(8)]
+        barrier.wait(timeout=8)
+        captured = send(origin, "fixtureReviewFence:closeWithSnapshot",
+                        {"expectedEpoch": 2, "state": "fenced"}, key)["value"]
+        assert captured["fence"] == {"state": "fenced", "epoch": 3}
+        accepted = {versions[0]["_id"]}
+        for future in pending:
+            response = future.result(timeout=10)
+            if response["status"] == "success":
+                accepted.add(response["value"])
+            else:
+                assert "does not own BigBounce review writes" in str(response)
+        assert accepted == set(captured["versionIds"])
+        current, history = publication_state()
+        assert {v["_id"] for v in history} == accepted
+        assert current["sitePdfPath"] == captured["pointers"][slug]
+        assert current["sitePdfPath"] in {"/new.pdf"} | {
+            f"/{v['version']}.pdf" for v in history if v["version"].startswith("race-")
+        }
+        print(f"Publication race: {len(accepted)-1} of 8 committed before close, history and pointer matched.")
+    check_publication_closed()
     # A restore that omits the singleton must not quietly give Convex authority.
     assert send(origin, "fixtureReviewFence:omitForRestore", key=key)["status"] == "success"
     assert send(origin, read_fence, key=key)["value"] is None
     assert_fenced("externalReviews:add", review_args)
     assert_fenced("readinessMetrics:recordRigorEvent", event)
+    check_publication_closed()
     assert send(origin, transition, restore, key)["status"] == "error"
     assert send(origin, "reviewWriteAuthority:bootstrap", key=key)["status"] == "error"
     print("Transaction fence: private controls, transaction-snapshot race, exact retry, stale epochs, reopen, and missing-row refusal passed.")
-    print("Loopback Convex write fence: review, readiness, and rigor writers denied, reads and unrelated writes preserved, rollback restored writes.")
+    print("Loopback Convex write fence: review, readiness, rigor, metadata and version writers denied, reads preserved, rollback restored writes.")
 
 
 def run():
@@ -270,7 +328,14 @@ export const closeWithSnapshot = internalMutation({
   handler: async (ctx, args) => {
     const fence = await transitionReviewWriteFence(ctx, args);
     const reviews = await ctx.db.query("papers_externalReviews").collect();
-    return { fence, reviewIds: reviews.map((review) => review._id) };
+    const versions = await ctx.db.query("paper_versions").collect();
+    const papers = await ctx.db.query("papers").collect();
+    return {
+      fence,
+      reviewIds: reviews.map((review) => review._id),
+      versionIds: versions.map((version) => version._id),
+      pointers: Object.fromEntries(papers.map((paper) => [paper.slug, paper.sitePdfPath])),
+    };
   },
 });
 """)

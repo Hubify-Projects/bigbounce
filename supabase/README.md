@@ -319,9 +319,15 @@ exact transition is safe. A stale epoch cannot change the current state.
 
 The environment flag `BIGBOUNCE_REVIEW_WRITE_AUTHORITY` remains a separate
 stop control. Unset or `convex` permits a write only when the transactional
-fence is also open. Other flag values deny writes. Metadata updates on
-existing papers without a cap remain available. New paper registrations
-read the fence within their transaction to keep snapshot membership stable.
+fence is also open. Other flag values deny writes.
+The same transaction check covers all paper upserts, status, novelty,
+sign-off, readiness caps, version bumps (including PDF pointer changes)
+and version date repairs. Missing fence state stops those writes too.
+Initialize the fence on the scoped deployment before resuming publication.
+During closure, independently compare paper metadata, version history and
+PDF bytes. The review snapshot still covers only the paper IDs, slugs and
+caps alongside reviews, waves and rigor events. Before reopening Convex,
+reconcile any Supabase changes to all these records, including versions.
 
 During an approved operator window, stop legacy automation and confirm the
 transactional fence on the named serving deployment. Reconcile the frozen
