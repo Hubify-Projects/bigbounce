@@ -146,7 +146,12 @@ and the served files byte for byte.
 
 The repair retains the original Git release dates, records the pinned
 commits, updates the three PDF pointers, and leaves earlier versions in
-history. These rows have no Convex ID. The publication board still requires
+history. These rows have no Convex ID. Even before the authority switch,
+the bootstrap importer refuses any selection containing `papers` if such
+rows exist. Otherwise the older snapshot could rewind the live PDF pointers.
+Exclude `papers` from unrelated imports and reconcile metadata separately
+with publishers stopped. This preflight does not lock concurrent publishers.
+The publication board still requires
 independent exact-version review and sign-off evidence. Research tracks
 display the recorded release beside each paper. The Status page carries the
 separate readiness estimates.

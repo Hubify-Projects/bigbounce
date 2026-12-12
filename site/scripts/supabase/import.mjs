@@ -74,6 +74,18 @@ if (!only || only.some(table => scoped.includes(table))) {
   }
 }
 
+// Generation zero can already contain Git-only releases. A legacy papers
+// upsert would silently rewind their site_pdf_path despite the review gate.
+if (!only || only.includes("papers")) {
+  const response = await fetch(`${REST}/paper_versions?select=id&convex_id=is.null&limit=1`,
+    { headers: H, redirect: "error" });
+  if (!response.ok) throw new Error(`Cannot check native paper versions (HTTP ${response.status}).`);
+  const native = await response.json();
+  if (!Array.isArray(native) || native.length !== 0) {
+    throw new Error("Reconcile native paper versions before importing papers. Exclude papers with IMPORT_ONLY.");
+  }
+}
+
 const snake = (k) => k.replace(/([a-z0-9])([A-Z])/g, "$1_$2").toLowerCase();
 
 // Real column sets from PostgREST's OpenAPI document (so unknown fields are dropped, not fatal).

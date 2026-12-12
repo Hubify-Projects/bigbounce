@@ -398,6 +398,14 @@ def main():
 
             check_import(True)
             check_import(True, tables='activity_feed,paper_versions')
+            # A Git-only release can exist even while the review generation
+            # is zero. An old snapshot must not rewind its PDF or write the sentinel.
+            sql("""insert into paper_versions
+                (paper_slug,version,datestamp,tex_commit,pdf_md5,pdf_pages,pdf_size_bytes,changelog,created_at)
+                values ('paper-2','git-only','2026-12-12','fixture','fixture',1,10,'fixture',42);""")
+            check_import(False, tables='activity_feed,papers', failure='native paper versions')
+            check_import(True, tables='activity_feed')
+            sql("delete from paper_versions where version='git-only';")
             check_import(False, 'anon')
             sentinel.write_text('[{"_id":"invalid"}]')
             check_import(False, tables='activity_feed', failure='activity_feed [0]: 400')
@@ -656,6 +664,7 @@ def main():
                              'direct_pdf_version_and_receipt_changes_denied':True,
                              'version_helper_timezone_drift_refused':True,
                              'mixed_version_import_preflight':True,
+                             'native_release_blocks_paper_snapshot_at_generation_zero':True,
                              'unexpected_executor_and_search_path_refused':True,
                              'inherited_cap_update_aborts_activation':True,
                              'service_direct_writes_denied_after_switch_and_return':True,
