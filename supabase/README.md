@@ -391,10 +391,14 @@ separate operator path for paper metadata changes before switching.
 
 Review the generated SQL as a privilege change. It checks the four function
 signatures, owners, body hashes, search paths and execution grants before
-running them as their PostgreSQL owner. It removes direct service writes on
-the four scoped tables and the authority lock column. Inherited write access
-aborts the whole transaction. A later switch back to Convex leaves these
-restrictions in place. Recheck direct denials and procedure refusal before
+running them as their PostgreSQL owner. It removes the service role's direct
+review writes and its authority lock column grant.
+The independent version writer locks the paper row and may
+update its PDF pointer. The transaction retains UPDATE on site_pdf_path only
+when already granted. The service role can therefore still edit that pointer
+directly. It cannot edit the slug or readiness cap. Audit PDF changes and
+version receipts separately. Inherited residual writes abort activation.
+A later switch back to Convex leaves these restrictions in place. Recheck direct denials and procedure refusal before
 reopening the source. This check does not inventory other privileged functions,
 operator accounts or external workers.
 

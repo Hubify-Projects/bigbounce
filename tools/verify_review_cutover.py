@@ -175,6 +175,7 @@ declare
   next_generation bigint;
   writer record;
   target_table regclass;
+  retain_pdf_update boolean;
 begin
   select backend, generation into previous_backend, previous_generation
     from public.review_write_authority where singleton;
@@ -233,6 +234,7 @@ begin
   alter function public.record_review_wave(jsonb,boolean) security definer;
   alter function public.seed_external_reviews(jsonb,boolean) security definer;
   alter function public.record_rigor_event(jsonb,boolean,double precision) security definer;
+  retain_pdf_update := has_column_privilege('service_role','public.papers','site_pdf_path','UPDATE');
   revoke insert,update,delete,truncate,references,trigger
     on public.papers, public.papers_external_reviews, public.readiness_metrics, public.rigor_events
     from service_role;
@@ -253,6 +255,11 @@ begin
       raise exception 'Residual direct review writer privileges on %',target_table;
     end if;
   end loop;
+  -- The invoker version writer locks papers and can update the PDF pointer.
+  -- Only restore this pre-existing permission after checking all residual grants.
+  if retain_pdf_update then
+    grant update(site_pdf_path) on public.papers to service_role;
+  end if;
   update public.review_write_authority set backend = 'supabase'
     where singleton and backend = 'convex' and generation = {generation}
     returning generation into next_generation;

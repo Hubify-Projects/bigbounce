@@ -126,9 +126,24 @@ def guarded_activation(sql, connection, check_import):
     sql("revoke fixture_cap_editor from service_role;")
     assert sql("select has_table_privilege('service_role','public.papers','UPDATE');") == 't'
 
+    def check_version_writer():
+        request = json.dumps(dict(paperSlug="paper-2", version="fixture-release", datestamp="2026-12-12",
+            texCommit="fixture", pdfMd5="fixture", pdfPages=1, pdfSizeBytes=10, changelog="fixture",
+            expectedParentId=None, sitePdfPath="/papers/fixture.pdf"))
+        # Exercise the staged function, including the row lock, replay and PDF pointer.
+        call = f"select public.bump_working_paper_version('{request}'::jsonb);"
+        result = sql("begin; set local role service_role;" + call + call +
+                     "select site_pdf_path from public.papers where slug='paper-2'; rollback;").splitlines()
+        assert result[0].startswith('sql-paper-version:') and result[0] == result[1]
+        assert result[2] == '/papers/fixture.pdf'
+
+    check_version_writer()
+
     def check_direct_denials():
+        check_version_writer()
         for command in (
             'update public.papers set readiness_cap=readiness_cap',
+            'update public.papers set slug=slug',
             'update public.review_write_authority set singleton=singleton',
             'delete from public.papers_external_reviews',
             'delete from public.readiness_metrics',
@@ -160,9 +175,16 @@ def guarded_activation(sql, connection, check_import):
     source['fence']['epoch'] = 3
     after_rollback = compare(source, fresh, 3)
     assert after_rollback['supabase_scope_sha256'] == receipt['supabase_scope_sha256']
+    # An installation that already removed the PDF grant must never gain it.
+    sql('revoke update(site_pdf_path) on public.papers from service_role;')
+    rehearsal = activation_sql(after_rollback).rstrip().removesuffix('commit;')
+    assert sql(rehearsal + "select has_any_column_privilege('service_role',"
+               "'public.papers','UPDATE'); rollback;").splitlines()[-1] == 'f'
+    sql('grant update(site_pdf_path) on public.papers to service_role;')
     assert sql(activation_sql(after_rollback)).splitlines() == [
         'convex', f"supabase|3|3|{receipt['supabase_scope_sha256']}"
     ]
+    check_direct_denials()
 
 
 def main():
@@ -192,6 +214,7 @@ def main():
             sql('create role anon; create role authenticated; create role service_role bypassrls;'
                 'create role authenticator login noinherit; grant anon, authenticated, service_role to authenticator;'
                 + '\n'.join(pg_schema(t) for t in ('papers', 'papers_external_reviews', 'readiness_metrics', 'rigor_events', 'paper_versions')))
+            sql((MIGRATIONS / '20261204220000_stage_paper_version_bump.sql').read_text())
             sql((MIGRATIONS / '20261206013035_review_source_creation_time.sql').read_text())
             sql((MIGRATIONS / '20261206015730_stage_review_verdict_writer.sql').read_text())
             sql((MIGRATIONS / '20261206015731_stage_review_wave_writer.sql').read_text())
@@ -578,6 +601,8 @@ def main():
                              'guarded_activation_rejects_replay_after_rollback':True,
                              'guarded_activation_requires_writer_grants':True,
                              'snapshot_refused_after_activation_and_rollback':True,
+                             'version_lock_pointer_and_replay_preserved':True,
+                             'no_new_pdf_permission':True,
                              'unexpected_executor_and_search_path_refused':True,
                              'inherited_cap_update_aborts_activation':True,
                              'service_direct_writes_denied_after_switch_and_return':True,
