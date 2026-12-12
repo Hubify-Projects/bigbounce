@@ -352,6 +352,33 @@ checks that disabling waits, then confirms that subsequent writes fail.
 The fence epoch guards against stale operations. It does not attest to cross-provider
 reconciliation or authorize a production transition.
 
+#### Rehearse the Supabase restore
+
+Keep the backup private. With all writers stopped, take a consistent database
+backup including sequences, roles and permissions. Restore to an isolated
+instance. Check the complete rows of `papers`, `paper_versions`,
+`paper_version_ops.bump_receipts`, `papers_external_reviews`,
+`readiness_metrics`, `rigor_events` and `review_write_authority`. Compare
+each table in primary key order, including local IDs and insertion times.
+For the same schema and compatible PostgreSQL versions, a per-row check is
+`encode(sha256(record_send(t)), 'hex')` with `t` the table alias.
+
+For a supplemental JSON extract, use `SET LOCAL extra_float_digits = 3`
+inside the same read-only transaction before serializing. Transport the
+aggregate as text and validate the restored binary values. A management
+session with zero extra digits rounded review creation clocks even when
+the JSON was transported as text. Reject a mismatch and recapture. Keep
+the exact-byte review comparison below as an independent check.
+
+For each identity column, resolve the sequence with
+`pg_get_serial_sequence`. Record its increment, cache, cycle, `last_value`
+and `is_called` during the write freeze. Sequence changes can outlive a
+rolled-back transaction, so the largest row ID cannot reconstruct the
+counter. Compare sequence state before testing inserts. Exercise the next
+allocation only in the disposable restore. Check that activation closes
+direct writes, rollback advances the generation, replay of the old activation
+fails and the data hashes still match after a no-write round trip.
+
 #### Verify the closed review scope
 
 Keep the Supabase authority on `convex` and use the named Convex serving
