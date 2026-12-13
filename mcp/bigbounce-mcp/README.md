@@ -101,3 +101,26 @@ Set both `REVIEW_OPERATION_SOURCE` and `PAPER_VERSION_WRITE_SOURCE` to `supabase
 4. Call `bigbounce_upsert_caveat` with `label`, `description` and `status` (open or deferred). It returns the row ID. To change an existing caveat include `expectedRevision` from the list tool. Use the separate closure tool for evidence and closure. Closed items stay closed.
 
 Treat descriptions, claims, proposed fixes and reviewer names as public content. Keep private material outside these tables. Preserve unmatched historic versions and missing completion times until independent evidence resolves them.
+
+### Import an explicitly reviewed round
+
+With both SQL providers selected, run from the repository root using the same operator credentials as above.
+
+```sh
+python3 tools/seed_findings_from_round.py R2 paper-1b --reviewed v1 reviewed.json
+```
+
+Example fixture for a database with this version registered
+
+```json
+{
+  "roundLabel": "R2", "paperSlug": "paper-1b", "paperVersionReviewed": "v1",
+  "source": "direct", "vendors": ["fixture"],
+  "findings": [
+    { "reviewerName": "fixture", "findingId": "F1", "classification": "MINOR",
+      "location": "Figure 1", "claim": "Axis unit missing", "proposedFix": "Add the unit" }
+  ]
+}
+```
+
+The script checks the three identity arguments against the file and calls `stage_review_operation` with `import_round`. The RPC requires both create grants and accepts a nonempty array of findings from listed reviewers. The server supplies the common paper and round. It rejects repeated reviewer and finding labels within the file and rolls back the transaction on any rejected item. The receipt gives the round ID and the number of accepted inputs, including replays. After a lost response inspect the stored rows and retry the same manifest. Verify coverage before completing the round separately. The SQL path never scans Markdown or guesses the reviewed version. The two-argument Convex parser remains legacy only. Keep it paused during migration.

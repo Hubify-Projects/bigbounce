@@ -1,3 +1,4 @@
+import { writeFile, unlink } from "node:fs/promises";
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
 import { execFile } from "node:child_process";
@@ -27,7 +28,7 @@ const server = createServer(async (req, res) => {
     const { operation, args } = JSON.parse(Buffer.concat(chunks));
     assert.ok(
       [
-        "create_round", "complete_round", "create_finding", "upsert_caveat",
+        "import_round", "create_round", "complete_round", "create_finding", "upsert_caveat",
         "audit",
         "close_finding",
         "close_caveat",
@@ -241,6 +242,33 @@ try {
   assert.equal(await call(8, { ...caveat, expectedRevision, status: "deferred" }), cid);
   await call(8, { ...caveat, expectedRevision }, true);
   assert.equal((await readC()).status, "deferred");
+  const { roundId: ignoredRound, paperSlug: ignoredSlug, ...item } = finding;
+  const manifest = { ...round, roundLabel: "batch",
+    findings: [item, { ...item, findingId: "F4" }] };
+  const seed = async (data, overrides = {}) => {
+    const path = "review-fixture-" + process.pid + ".json";
+    await writeFile(path, JSON.stringify(data), { flag: "wx", mode: 0o600 });
+    try {
+      const { stdout } = await psql("python3", ["../../tools/seed_findings_from_round.py",
+        "batch", paperSlug, "--reviewed", "v1", path], { env: {
+          PATH: process.env.PATH, SUPABASE_URL: origin, CONVEX_URL: origin,
+          REVIEW_OPERATION_SOURCE: "supabase", PAPER_VERSION_WRITE_SOURCE: "supabase",
+          REVIEW_OPERATOR_JWT: "local-operator", SUPABASE_ANON_KEY: "anon", ...overrides,
+        } });
+      return JSON.parse(stdout);
+    } finally { await unlink(path); }
+  };
+  await assert.rejects(seed(manifest, { REVIEW_OPERATOR_JWT: "read-only" }));
+  await assert.rejects(seed(manifest, { REVIEW_OPERATION_SOURCE: "convex" }));
+  await assert.rejects(seed({ ...manifest, paperVersionReviewed: "v2" }));
+  await assert.rejects(seed({ ...manifest, findings: [item, item] }));
+  await assert.rejects(seed({ ...manifest, findings: [item, { ...item, findingId: "bad", claim: "" }] }));
+  assert.equal((await admin("select count(*) from r_rounds where round_label='batch'")).stdout.trim(), "0");
+  const receipt = await seed(manifest);
+  assert.equal(receipt.count, 2);
+  assert.deepEqual(await seed(manifest), receipt);
+  assert.equal((await call(0, { paperSlug })).filter(x => x.roundId === receipt.roundId).length, 2);
+  console.log("Python import passed atomic rollback, version, scope, retry and no-fallback checks.");
   await admin("update review_write_authority set backend='convex'");
   await call(5, round, true);
   console.log("Four intake operations passed scoped writes, concurrent retries and closure checks.");

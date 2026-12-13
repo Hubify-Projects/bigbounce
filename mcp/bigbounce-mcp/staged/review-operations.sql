@@ -11,7 +11,7 @@ create function public.stage_review_operation(operation text, args jsonb)
 returns jsonb language plpgsql security definer set search_path='' set timezone='UTC' as $$
 <<stage_review_operation_scope>>
 declare
-  required_keys text[]; paper_id bigint; rr public.r_rounds%rowtype;
+  batch_item jsonb; required_keys text[]; paper_id bigint; rr public.r_rounds%rowtype;
   operator_subject uuid; f public.findings%rowtype; c public.pathc_caveats%rowtype;
   target text:=args->>'findingId'; slug text:=args->>'paperSlug'; target_label text:=args->>'label';
   stamp text; expected text:=args->>'expectedRevision'; result jsonb; k text;
@@ -26,7 +26,7 @@ begin
     perform 1 from public.review_write_authority a
       join paper_version_ops.review_operators o on o.generation=a.generation
       where a.singleton and a.backend='supabase' and o.subject=operator_subject
-        and o.capability=operation for share of a,o;
+        and o.capability=case when operation='import_round' then 'create_round' else operation end for share of a,o;
   end if;
   if not found then
     raise exception 'Current review operator grant required' using errcode='42501';
@@ -50,6 +50,23 @@ begin
       on t.paper_slug=slug and coalesce(t.convex_id,'sql-paper-caveat:'||t.id)=item->>'_id';
     end if;
     return result;
+  end if;
+  if operation='import_round' then
+    -- Keep all inserts in one transaction. Each nested call also checks
+    -- its own grant. Completion remains a separate verification step.
+    if jsonb_typeof(args->'findings') is distinct from 'array' or jsonb_array_length(args->'findings')=0
+      or exists(select from jsonb_array_elements(args->'findings') item
+                where jsonb_typeof(item)<>'object' or item ?| array['paperSlug','roundId']
+                   or not ((args->'vendors') ? (item->>'reviewerName')))
+      or exists(select from jsonb_array_elements(args->'findings') item
+                group by item->>'reviewerName',item->>'findingId' having count(*)>1)
+      then raise exception 'Invalid or ambiguous findings batch'; end if;
+    result:=public.stage_review_operation('create_round',args-'findings');
+    for batch_item in select value from jsonb_array_elements(args->'findings') loop
+      perform public.stage_review_operation('create_finding',batch_item ||
+        jsonb_build_object('paperSlug',slug,'roundId',result));
+    end loop;
+    return jsonb_build_object('roundId',result,'count',jsonb_array_length(args->'findings'));
   end if;
   if operation in ('create_round','complete_round','create_finding','upsert_caveat') then
     -- Serialize intake for one paper, including first inserts where no
