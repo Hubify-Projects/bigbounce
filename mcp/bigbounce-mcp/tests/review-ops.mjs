@@ -42,7 +42,7 @@ const server = createServer(async (req, res) => {
       "-v",
       "ON_ERROR_STOP=1",
       "-c",
-      `set role authenticated;set request.jwt.claims='{"sub":"${who}"}';select stage_review_operation('${operation}',convert_from(decode('${data}','hex'),'UTF8')::jsonb);`,
+      `set role authenticated;set request.jwt.claims='{"sub":"${who}","session_id":"${who}"}';select stage_review_operation('${operation}',convert_from(decode('${data}','hex'),'UTF8')::jsonb);`,
     ]);
     res.end(stdout);
   } catch {

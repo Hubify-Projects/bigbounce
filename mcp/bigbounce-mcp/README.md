@@ -128,3 +128,12 @@ The script checks the three identity arguments against the file and calls `stage
 ### Legacy round metadata
 
 `rRounds:listForPaper`, `rRounds:getByLabel` and `papers:getPaperState.lastRRound` omit `promptText`. Existing IDs, timestamps, ordering, nulls and other metadata are preserved. This restriction applies to those queries even if called with administrator credentials. Use a private, authorized database export for reconciliation. The staged epoch-bound workflow snapshot also retains the original prompt. Never publish private exports or credentials.
+
+### Private operator enrollment rehearsal
+
+The staged review RPC requires an approved BigBounce Supabase Auth session. Hubify's own GitHub login establishes lab ownership in a different application. A Hubify cookie, a matching email or a GitHub handle cannot authorize review operations.
+
+1. Independently verify the intended numeric GitHub account against the lab owner. Confirm the actual BigBounce [Auth identity](https://supabase.com/docs/guides/auth/identities) has provider `github` and the matching `provider_id`. Verify the [session](https://supabase.com/docs/guides/auth/sessions) belongs to that same subject. Enrollment requires a verified sign-in. Do not manufacture a user, link by email or mint a replacement token.
+2. A trusted database administrator records that subject, numeric GitHub ID and approved session UUID in the private `review_bindings` table. Provision each authorized capability separately in `review_operators`. Keep both empty until reconciliation and authorization are complete.
+3. The gateway validates the JWT. The RPC checks the subject and session against the private binding and current Auth records on each call. The account must be active and non-anonymous, and the GitHub identity must remain linked. This verifies a linked account and enrolled session. It does not independently attest which login method initiated the session.
+4. Delete the private binding to revoke all its grants. A binding cannot be edited in place. A new session requires fresh enrollment and grants. A writer generation change still invalidates previous write grants. Test both approved and unapproved subjects through the actual gateway before enabling any hosted writer.

@@ -73,11 +73,47 @@ with tempfile.TemporaryDirectory(dir=pkg) as tmp:
         for name in ['20261206015730_stage_review_verdict_writer.sql',
                      '20261211124012_stage_review_authority_generation.sql']:
             run((migrations/name).read_text())
+        run("""create schema auth;
+          create table auth.users(id uuid primary key, deleted_at timestamptz, banned_until timestamptz, is_anonymous boolean default false);
+          create table auth.identities(user_id uuid, provider text, provider_id text);
+          create table auth.sessions(id uuid, user_id uuid, not_after timestamptz);
+          insert into auth.users(id) values ('00000000-0000-4000-8000-000000000001'),('00000000-0000-4000-8000-000000000003');
+          insert into auth.identities select id,'github',case when id::text like '%1' then '1001' else '1003' end from auth.users;
+          insert into auth.sessions select id,id,null from auth.users;""")
         run((pkg/'staged/review-operations.sql').read_text())
+        subject = '00000000-0000-4000-8000-000000000001'
+        claims = json.dumps(dict(sub=subject,session_id=subject))
+        def read_as(token):
+            return f"set role authenticated;set request.jwt.claims='{token}';select stage_review_operation('findings','{{}}')"
+        run("""insert into paper_version_ops.review_bindings(subject,github_id,session_id)
+               select user_id,provider_id,user_id from auth.identities""")
         run("""insert into paper_version_ops.review_operators select '00000000-0000-4000-8000-000000000001',cap,case when cap='read' then null else 1 end from unnest(array['read','audit','close_finding','close_caveat']) cap;
           insert into paper_version_ops.review_operators values('00000000-0000-4000-8000-000000000003','read',null);
           insert into findings(convex_id,round_id,paper_slug,reviewer_name,finding_id,classification,location,claim,proposed_fix,closure_status)
           values('old-fixture-finding','fixture-round','fixture','fixture','F1','MAJOR','p1','claim','fix','open');""")
+        assert 'old-fixture-finding' in run(read_as(claims))
+        for token in [json.dumps(dict(sub=subject)), json.dumps(dict(sub=subject, session_id=subject[:-1]+'3'))]:
+            assert 'Verified operator session required' in run(read_as(token),False)
+        for change in [
+            "update auth.identities set provider_id='1009'",
+            "update auth.identities set provider='email'",
+            "delete from auth.sessions",
+            "update auth.sessions set not_after=now()-interval '1 hour'",
+            "update auth.users set banned_until=now()+interval '1 hour'",
+            "update auth.users set deleted_at=now()",
+            "update auth.users set is_anonymous=true",
+            "delete from paper_version_ops.review_bindings"
+        ]:
+            assert 'Verified operator session required' in run(f"begin;{change};"+read_as(claims),False)
+        for role in ['anon','authenticated','service_role']:
+            assert 'permission denied' in run(f"set role {role};select * from paper_version_ops.review_bindings",False)
+        assert 'Revoke the previous' in run("update paper_version_ops.review_bindings set session_id=gen_random_uuid()",False)
+        assert run(f"""begin;
+          delete from paper_version_ops.review_bindings where subject='{subject}';
+          insert into paper_version_ops.review_bindings values('{subject}','1001',gen_random_uuid());
+          select count(*) from paper_version_ops.review_operators where subject='{subject}';
+          rollback;""") == '0'
+        print("Verified operator binding, session, provider and revocation checks passed.")
         for role in ['anon','service_role']:
             assert 'permission denied' in run(f"set role {role};select stage_review_operation('findings','{{}}')",False)
         subprocess.run(['node','tests/review-ops.mjs'],cwd=pkg,env=env,check=True)

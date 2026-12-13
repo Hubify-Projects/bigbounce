@@ -1,7 +1,26 @@
 -- Staged only. The operator list starts empty; no identity or JWT is issued.
 begin;
+-- A verified BigBounce Auth session must be enrolled separately from
+-- capabilities. A Hubify cookie or a new login cannot carry old grants.
+create table paper_version_ops.review_bindings (
+  subject uuid primary key,
+  github_id text unique not null check (github_id ~ '^[1-9][0-9]{0,19}$'),
+  session_id uuid unique not null
+);
+revoke all on paper_version_ops.review_bindings from public, anon, authenticated, service_role;
+-- Replacing a binding requires deleting it and explicitly granting again.
+create function paper_version_ops.reject_review_rebinding() returns trigger
+language plpgsql set search_path='' as $$
+begin
+  raise exception 'Revoke the previous operator session before enrollment';
+end $$;
+revoke all on function paper_version_ops.reject_review_rebinding() from public, anon, authenticated, service_role;
+create trigger prevent_review_rebinding before update on paper_version_ops.review_bindings
+  for each row execute function paper_version_ops.reject_review_rebinding();
+
 create table paper_version_ops.review_operators (
-  subject uuid not null, capability text not null check (capability in ('read','create_round','complete_round','create_finding','upsert_caveat','audit','close_finding','close_caveat')),
+  subject uuid not null references paper_version_ops.review_bindings(subject) on delete cascade,
+  capability text not null check (capability in ('read','create_round','complete_round','create_finding','upsert_caveat','audit','close_finding','close_caveat')),
   generation bigint check (generation >= 0),
   check ((capability='read') = (generation is null)),
   primary key (subject,capability)
@@ -17,6 +36,19 @@ declare
   stamp text; expected text:=args->>'expectedRevision'; result jsonb; k text;
 begin
   operator_subject:=(nullif(current_setting('request.jwt.claims',true),'')::jsonb->>'sub')::uuid;
+  perform 1 from paper_version_ops.review_bindings b
+    join auth.users u on u.id=b.subject
+    join auth.identities i on i.user_id=u.id and i.provider='github' and i.provider_id=b.github_id
+    join auth.sessions s on s.user_id=u.id and s.id=b.session_id
+    where b.subject=operator_subject
+      and b.session_id=(nullif(current_setting('request.jwt.claims',true),'')::jsonb->>'session_id')::uuid
+      and u.deleted_at is null and u.is_anonymous is false
+      and (u.banned_until is null or u.banned_until<=statement_timestamp())
+      and (s.not_after is null or s.not_after>statement_timestamp())
+    for share of b;
+  if not found then
+    raise exception 'Verified operator session required' using errcode='42501';
+  end if;
   -- Hold the authority and capability rows through commit. A rollback waits
   -- for in-flight decisions and cannot re-enable an earlier write grant.
   if operation in ('findings','caveats') then
