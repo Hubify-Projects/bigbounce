@@ -1,3 +1,4 @@
+import { publicRound } from "./rRounds";
 import { mutation, query } from "./_generated/server";
 import { v } from "convex/values";
 import { requireConvexReviewWriter } from "./reviewWriteAuthority";
@@ -220,7 +221,7 @@ export const getPaperState = query({
       .withIndex("by_paper", (q) => q.eq("paperSlug", args.slug))
       .collect();
     rRounds.sort((a, b) => b.dispatchedAt - a.dispatchedAt);
-    const lastRRound = rRounds[0] ?? null;
+    const lastRRound = rRounds[0] ? publicRound(rRounds[0]) : null;
 
     // Computed readiness — the source of truth that the site reads.
     // Formula: ceiling - penalties (96 in D-round), capped at an optional manual override (readinessCap).
