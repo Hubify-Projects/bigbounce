@@ -126,6 +126,27 @@ with tempfile.TemporaryDirectory(dir=pkg) as tmp:
         assert denied in run(rebind + read_as(claims), False)
         assert 'Current review' in run(rebind + read_as(fresh), False)
         assert 'old-fixture-finding' in run(grant_read + read_as(fresh) + ';rollback;')
+        # Only use fixture constants in these prepared statement executions.
+        def reader_sql(name, session=sid, github='1001', paper='fixture'):
+            statement=(pkg/'staged'/name).read_text()
+            return (f"prepare reader(uuid,uuid,text,text) as {statement}"
+                    f"execute reader('{subject}','{session}','{github}','{paper}');")
+        def enroll(**kw):
+            return reader_sql('enroll-paper-reader.sql',**kw)
+        def ready(**kw):
+            return reader_sql('paper-reader-ready.sql',**kw)
+        unbound=login+f"delete from paper_version_ops.review_bindings where subject='{subject}';"
+        assert run(ready(session=subject))=='f'  # unrestricted operator
+        assert run(login+enroll()+'rollback;')=='f'  # never replace a binding
+        for mismatch in [dict(session=subject[:-1]+'3'),dict(github='9999'),dict(paper='absent')]:
+            assert run(unbound+enroll(**mismatch)+'rollback;')=='f'
+        reader=unbound+enroll()+'deallocate reader;'
+        assert run(reader+ready()+'rollback;')=='t\nt'
+        for mismatch in [dict(session=subject),dict(github='9999'),dict(paper='bulk')]:
+            assert run(reader+ready(**mismatch)+'rollback;')=='t\nf'
+        extra=f"insert into paper_version_ops.review_operators values('{subject}','audit',1);"
+        assert run(reader+extra+ready()+'rollback;')=='t\nf'
+        print('Single-paper enrollment and exact readiness passed')
         # A scoped binding can never be broadened by a query or a write grant.
         scoped = login + f"""
           delete from paper_version_ops.review_bindings where subject='{subject}';
