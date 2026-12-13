@@ -12,6 +12,8 @@ export const metadata: Metadata = {
     "Read BigBounce research drafts, find archived papers on Zenodo and check the evidence behind each version.",
 };
 
+const review = "https://raw.githubusercontent.com/houstongolden/bigbounce/9e2734e9329b48cb8523b2963c099b71653bc20c/research/stewards_validation/manuscript-replay";
+const kit = "https://raw.githubusercontent.com/houstongolden/bigbounce/ff9052fbdf77a00efde33e93df54cf2418512d20/research/stewards_validation/manuscript-replay/margin-pair.zip";
 const draftRoot = "https://github.com/houstongolden/bigbounce/tree/7198aeb0a22228c76333c3e62c6cb852f2b0ba1c/papers";
 
 export default function PublishPage() {
@@ -26,7 +28,15 @@ export default function PublishPage() {
             { label: "Review status", href: "/status#signoff" },
           ]}
         />
-        <h2>Working drafts</h2>
+        <h2>Review proposals · December 13, 2026</h2>
+        <RowList items={[
+          { title: "Axial transfer and clock choice", purpose: "What survives a constraint crossing? · PDF", href: review + "/axial-margin.pdf", external: true },
+          { title: "Cubic curvature harmonic", purpose: "How does preparation affect the result? · PDF", href: review + "/cubic-margin.pdf", external: true },
+          { title: "Figure 7 · Tidal signs", purpose: "Cubic draft · Page 12", href: review + "/cubic-margin.pdf#page=12", external: true },
+          { title: "Figure 8 · Phase loops", purpose: "Cubic draft · Page 14", href: review + "/cubic-margin.pdf#page=14", external: true },
+          { title: "Download the review kit", purpose: "Both proposals and supporting files · ZIP", href: kit, external: true },
+        ]} />
+        <h2>Historical source folders · 7198aeb0</h2>
         <RowList items={[
           { title: "Axial constraint transfer", purpose: "How an incoming perturbation changes across a model bounce", href: draftRoot + "/axial-constraint-transfer", external: true },
           { title: "Cubic boundary response", purpose: "How the initial wave changes the outgoing curvature signal", href: draftRoot + "/cubic-boundary-response", external: true },
