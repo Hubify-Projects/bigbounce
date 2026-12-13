@@ -113,6 +113,24 @@ with tempfile.TemporaryDirectory(dir=pkg) as tmp:
           insert into paper_version_ops.review_bindings values('{subject}','1001',gen_random_uuid());
           select count(*) from paper_version_ops.review_operators where subject='{subject}';
           rollback;""") == '0'
+        # A new login by the same human must not inherit the old grants.
+        sid = '22222222-2222-4222-8222-222222222222'
+        fresh = json.dumps(dict(sub=subject, session_id=sid))
+        login = f"begin; insert into auth.sessions values ('{sid}','{subject}',null);"
+        rebind = login + f"""
+          delete from paper_version_ops.review_bindings where subject='{subject}';
+          insert into paper_version_ops.review_bindings values('{subject}','1001','{sid}');"""
+        grant_read = rebind + f"insert into paper_version_ops.review_operators values('{subject}','read',null);"
+        denied = 'Verified operator session required'
+        assert denied in run(login + read_as(fresh), False)
+        assert denied in run(rebind + read_as(claims), False)
+        assert 'Current review' in run(rebind + read_as(fresh), False)
+        assert 'old-fixture-finding' in run(grant_read + read_as(fresh) + ';rollback;')
+        audit = read_as(fresh).replace("'findings'", "'audit'")
+        assert 'Current review' in run(grant_read + audit, False)
+        revoke = grant_read + f"delete from auth.sessions where id='{sid}';"
+        assert denied in run(revoke + read_as(fresh), False)
+        assert 'old-fixture-finding' in run(read_as(claims))
         print("Verified operator binding, session, provider and revocation checks passed.")
         for role in ['anon','service_role']:
             assert 'permission denied' in run(f"set role {role};select stage_review_operation('findings','{{}}')",False)
