@@ -134,6 +134,15 @@ anonymous API readback, then site release verification at `/activity`.
 
 ### Git-backed paper release imports
 
+The private recovery table `paper_version_ops.source_snapshots` retains
+complete Convex `paper_versions` exports as UTF-8 JSON arrays ordered by
+source ID. Key each capture by the SHA-256 of its exact payload. Use the
+named serving deployment and include every slug. A per-paper query misses
+historical spellings. Keep original IDs, creation clocks and conflicting
+versions unchanged. Never insert these aliases into the publication list
+or use an archive to select a current PDF. The three application roles
+have no privileges on this table. Keep exports and operator SQL private.
+
 Three public paper releases were registered from the canonical Git bundles. Their
 release PDFs matched the pinned source commits, the deployed repository revision,
 and the served files byte for byte.
