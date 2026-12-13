@@ -70,9 +70,12 @@ with tempfile.TemporaryDirectory(dir=pkg) as tmp:
             assert run("select has_table_privilege('service_role','r_rounds','insert')") == 't'
         assert 'Unexpected residual grant' in run(
             "create role round_editor; grant round_editor to authenticated; grant update(prompt_text) on r_rounds to round_editor; " + rounds, False)
+        for name in ['20261206015730_stage_review_verdict_writer.sql',
+                     '20261211124012_stage_review_authority_generation.sql']:
+            run((migrations/name).read_text())
         run((pkg/'staged/review-operations.sql').read_text())
-        run("""insert into paper_version_ops.review_operators select '00000000-0000-4000-8000-000000000001',cap from unnest(array['read','audit','close_finding','close_caveat']) cap;
-          insert into paper_version_ops.review_operators values('00000000-0000-4000-8000-000000000003','read');
+        run("""insert into paper_version_ops.review_operators select '00000000-0000-4000-8000-000000000001',cap,case when cap='read' then null else 1 end from unnest(array['read','audit','close_finding','close_caveat']) cap;
+          insert into paper_version_ops.review_operators values('00000000-0000-4000-8000-000000000003','read',null);
           insert into findings(convex_id,round_id,paper_slug,reviewer_name,finding_id,classification,location,claim,proposed_fix,closure_status)
           values('old-fixture-finding','fixture-round','fixture','fixture','F1','MAJOR','p1','claim','fix','open');""")
         for role in ['anon','service_role']:

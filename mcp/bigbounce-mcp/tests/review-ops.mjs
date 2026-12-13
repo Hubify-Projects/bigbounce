@@ -109,6 +109,11 @@ try {
   );
   await call(1, { ...audit, evidence: " \n\t" }, true);
   assert.deepEqual((await call(0, { findingId: fid }))[0], f);
+  const admin = async (sql) => psql("psql", ["-XqAt", "-v", "ON_ERROR_STOP=1", "-c", sql]);
+  // A valid operator alone cannot claim the writer.
+  await call(1, audit, true);
+  assert.deepEqual((await call(0, { findingId: fid }))[0], f);
+  await admin("update review_write_authority set backend='supabase'");
   await call(1, audit);
   await call(1, audit);
   assert.deepEqual(await call(0, { paperSlug: "fixture" }), []);
@@ -125,6 +130,12 @@ try {
   await call(2, { ...close, closureNote: " " }, true);
   await call(2, { ...close, closureNote: undefined }, true);
   assert.deepEqual((await call(0, { findingId: fid }))[0], current);
+  await admin("update review_write_authority set backend='convex'");
+  await call(2, close, true);
+  await admin("update review_write_authority set backend='supabase'");
+  await call(2, close, true);
+  assert.deepEqual((await call(0, { findingId: fid }))[0], current);
+  await admin("update paper_version_ops.review_operators set generation=3 where capability='close_finding'");
   const race = await Promise.all(
     [close, { ...close, closureNote: "different decision" }].map((arguments_) =>
       c.callTool({ name: names[2], arguments: arguments_ }),
@@ -144,6 +155,8 @@ try {
     closureArtifact: "proof",
   };
   await call(4, cc, true, denied);
+  await call(4, cc, true);
+  await admin("update paper_version_ops.review_operators set generation=3 where capability='close_caveat'");
   await call(4, { ...cc, closureMethod: "real-computation", closureArtifact: undefined }, true);
   await call(4, { ...cc, closureArtifact: "  " }, true);
   await call(4, { ...cc, closureArtifact: undefined, closureNote: "no artifact" }, true);
@@ -155,6 +168,7 @@ try {
   assert.equal(final.status, "closed");
   await call(4, { ...cc, closureArtifact: "overwrite" }, true);
   // Positive controls distinguish a verified refusal from a broken endpoint.
+  await admin("update paper_version_ops.review_operators set generation=3 where capability='audit'");
   for (const [index, verdict] of ["FALSIFIED","STALE","OPINION","OUT-OF-SCOPE"].entries()) {
     const findingId = `rebuttal-${index}`;
     await psql("psql", ["-XqAt", "-v", "ON_ERROR_STOP=1", "-c", `

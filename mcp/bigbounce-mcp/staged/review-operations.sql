@@ -2,6 +2,8 @@
 begin;
 create table paper_version_ops.review_operators (
   subject uuid not null, capability text not null check (capability in ('read','audit','close_finding','close_caveat')),
+  generation bigint check (generation >= 0),
+  check ((capability='read') = (generation is null)),
   primary key (subject,capability)
 );
 revoke all on paper_version_ops.review_operators from public, anon, authenticated, service_role;
@@ -13,9 +15,19 @@ declare
   stamp text; expected text:=args->>'expectedRevision'; result jsonb; k text;
 begin
   operator_subject:=(nullif(current_setting('request.jwt.claims',true),'')::jsonb->>'sub')::uuid;
-  if not exists(select from paper_version_ops.review_operators o where o.subject=operator_subject and
-    o.capability=case when operation in ('findings','caveats') then 'read' else operation end) then
-    raise exception 'Review operator grant required' using errcode='42501';
+  -- Hold the authority and capability rows through commit. A rollback waits
+  -- for in-flight decisions and cannot re-enable an earlier write grant.
+  if operation in ('findings','caveats') then
+    perform 1 from paper_version_ops.review_operators o
+      where o.subject=operator_subject and o.capability='read' for share;
+  else
+    perform 1 from public.review_write_authority a
+      join paper_version_ops.review_operators o on o.generation=a.generation
+      where a.singleton and a.backend='supabase' and o.subject=operator_subject
+        and o.capability=operation for share of a,o;
+  end if;
+  if not found then
+    raise exception 'Current review operator grant required' using errcode='42501';
   end if;
   if jsonb_typeof(args) is distinct from 'object' then raise exception 'Expected review arguments'; end if;
   if operation in ('findings','caveats') then
