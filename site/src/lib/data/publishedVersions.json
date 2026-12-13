@@ -25,5 +25,48 @@
       "changelog": "Records the DAF-19-corrected taxonomy and findings closed after the review of vAF.0.7. This revision has no confirmation board in the release record.",
       "createdAt": 1790078113000
     }
+  ],
+  "paper-a3m": [
+    {
+      "version": "v3M.1.2",
+      "date": "December 3, 2026",
+      "pages": 14,
+      "changelog": "Science ledger row 28 integrated: new Appendix C derives f_NL^after = -5/4 exactly for the isosceles squeezed configuration on any time-symmetric bounce with a time-symmetric continuation (dilation, time reversal, short-leg exchange). Stays numerical: the angular term -5/4 + (5/4) I mu^2, the LQC insensitivity to a time-asymmetric continuation, the finite-T compensation. 14 pp, 0 undefined references.",
+      "createdAt": 1796351192826
+    },
+    {
+      "version": "v3M.1.1",
+      "date": "2026-11-30",
+      "pages": 13,
+      "changelog": "Science ledger row 24 closed by computation: the raw cubic in-in integral carried through the two smooth zeros of H-dot on the LQC and polynomial backgrounds. The integrand has a double pole there, so the value is a Hadamard finite part. f_NL after the bounce = -1.2497 (LQC), -1.2496 (polynomial): -1.25 on all three backgrounds. Independent of the time-symmetric continuation parameter (under 7e-4 while the linear transfer alone runs -2.5 to -0.4); a time-asymmetric continuation leaves LQC unchanged and moves the polynomial value by 0.38 per unit. Gates: Quintin value reproduced to 2e-7; smoothed-jump limit returns it to 2e-5. Table II, Sec. III C, abstract, limitations updated. 13 pp, 0 undefined references. No review board on this version. (Convex was not written for v3M.0.27 to v3M.1.0.)",
+      "createdAt": 1796095265079
+    }
+  ],
+  "paper-2": [
+    {
+      "version": "v1.7.131",
+      "date": "2026-12-03",
+      "pages": 12,
+      "changelog": "Record v1.7.131 (served bytes) in Convex; mirrors byte-identical.",
+      "createdAt": 1796348457085
+    }
+  ],
+  "paper-su": [
+    {
+      "version": "v1S.0.13",
+      "date": "December 3, 2026",
+      "pages": 8,
+      "changelog": "Gates S13 and S15 (linear) integrated: flat-initial-slice convention, b-dependent USR lambda, derived lambda_g = 1 - eps g/3 (nonlinear delta-N check <= 7e-5). Open: independent K_c check.",
+      "createdAt": 1796351189691
+    }
+  ],
+  "paper-1b": [
+    {
+      "version": "v2B.0.25",
+      "date": "2026-12-03",
+      "pages": 18,
+      "changelog": "Batch-3 results presented without past-error narration (directive Q1).",
+      "createdAt": 1796348456760
+    }
   ]
 }
