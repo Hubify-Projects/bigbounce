@@ -25,7 +25,6 @@ REMOTE="${BIGBOUNCE_LEASE_REMOTE:-origin}"
 BRANCH="${BIGBOUNCE_LEASE_BRANCH:-main}"
 BRANCH_REF="refs/heads/$BRANCH"
 REMOTE_REF="refs/remotes/$REMOTE/$BRANCH"
-CONVEX_MUTATION_URL="https://brilliant-panther-471.convex.cloud/api/mutation"
 
 TMP_DIR="$(mktemp -d "${TMPDIR:-/tmp}/bigbounce-lease.XXXXXX")" || exit 5
 SNAPSHOT="$TMP_DIR/LEASE.remote.json"
@@ -178,23 +177,6 @@ _publish_candidate() { # commit message; return 0 pushed, 1 CAS lost/error
     -- "$REMOTE" "$commit:$BRANCH_REF" >/dev/null 2>&1
 }
 
-_convex_note() {
-  [ "${BIGBOUNCE_LEASE_CONVEX_NOTE:-1}" = "1" ] || return 0
-  command -v curl >/dev/null 2>&1 || return 0
-  local payload
-  payload="$(python3 - "$1" "$2" "$(now_iso)" <<'PY' 2>/dev/null
-import json, sys
-title, body, iso = sys.argv[1:4]
-print(json.dumps({"path":"activityFeed:add","args":{"type":"ops","date":iso,
-  "title":title,"body":body,"tags":[{"label":"lab-lease","kind":"info"}]},
-  "format":"json"}))
-PY
-)"
-  [ -n "$payload" ] || return 0
-  curl -sS -m 8 -X POST "$CONVEX_MUTATION_URL" \
-    -H 'Content-Type: application/json' -d "$payload" >/dev/null 2>&1 || true
-}
-
 cmd="${1:-status}"
 [ "$#" -gt 0 ] && shift
 
@@ -212,7 +194,6 @@ case "$cmd" in
     _render_candidate "$MACHINE_ID" "$TTL" "claim" || _closed "cannot render lease candidate"
     if _publish_candidate "chore(lab-lease): $MACHINE_ID claim ttl=${TTL}m"; then
       echo "CLAIMED: $MACHINE_ID holds the lab lease for ${TTL}m."
-      _convex_note "Lab lease claimed" "$MACHINE_ID is now the single lab driver (ttl ${TTL}m)."
       exit 0
     fi
     _remote_snapshot >/dev/null 2>&1 || _closed "claim CAS failed and the winning lease cannot be read"
@@ -250,7 +231,6 @@ case "$cmd" in
     _render_candidate "" 0 "release by $MACHINE_ID" || _closed "cannot render release candidate"
     if _publish_candidate "chore(lab-lease): $MACHINE_ID release"; then
       echo "RELEASED: lab lease is FREE."
-      _convex_note "Lab lease released" "$MACHINE_ID released the lab lease."
       exit 0
     fi
     _remote_snapshot >/dev/null 2>&1 || _closed "release CAS failed and the winning lease cannot be read"

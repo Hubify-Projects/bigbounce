@@ -15,11 +15,10 @@
 #   - if the heartbeat is FRESH (<75min): log one PASS line, exit 0 (silent).
 #   - if the heartbeat is STALE (>=75min), the loop is considered DOWN:
 #       (a) macOS notification: "bigbounce $EXPECTED_ROLE cron DOWN — last tick <age>"
-#       (b) POST a Convex activityFeed:add alert row so the live site shows it
-#       (c) RECOVERY: launch ONE lease-free, read-only `codex exec` diagnostic.
+#       (b) RECOVERY: launch ONE lease-free, read-only `codex exec` diagnostic.
 #           It runs site_freshness_check read-only and reports pending raw harvests
 #           without harvesting, adjudicating, editing, browsing, or writing state.
-#       RECOVERY CAP: if a recovery ran <60min ago, only notify+alert (don't stack).
+#       RECOVERY CAP: if a recovery ran <60min ago, only notify locally (don't stack).
 #       => a closed session gets ~hourly headless recovery ticks.
 #   - observer logs stay in the runtime directory.
 #
@@ -46,13 +45,11 @@ HEARTBEAT="$REPO/project-context/$HEARTBEAT_NAME"
 RECOVERY_HEARTBEAT="$RUNTIME_DIR/LOOP_WATCHDOG_HEARTBEAT.json"
 WATCHDOG_LOG_RUNTIME="$RUNTIME_DIR/LOOP_WATCHDOG_LOG.md"
 WATCHDOG_LOG="$REPO/project-context/LOOP_WATCHDOG_LOG.md"      # repo mirror
-CONVEX_MUTATION_URL="https://brilliant-panther-471.convex.cloud/api/mutation"
 STALE_SECONDS=$((75 * 60))  # Hourly cron plus 15 minutes of tolerance.
 RECOVERY_COOLDOWN_SECONDS=$((60 * 60))
 # marker file records the epoch of the last recovery launch (recovery cap)
 RECOVERY_MARKER="${BIGBOUNCE_WATCHDOG_RECOVERY_MARKER:-/tmp/bigbounce_watchdog_last_recovery}"
 RECOVERY_LOG="${BIGBOUNCE_WATCHDOG_RECOVERY_LOG:-/tmp/bigbounce_watchdog_recovery.log}"
-CONVEX_ALERTS="${BIGBOUNCE_WATCHDOG_CONVEX_ALERTS:-1}"
 CODEX_ENABLED="${BIGBOUNCE_CODEX_SUBSCRIPTION_ENABLED:-1}"
 CODEX_BIN="${BIGBOUNCE_CODEX_BIN:-$(command -v codex 2>/dev/null || { [ -x /opt/homebrew/bin/codex ] && printf '%s' /opt/homebrew/bin/codex; })}"
 CODEX_MODEL="${BIGBOUNCE_CODEX_MODEL:-gpt-5.6-sol}"
@@ -64,13 +61,12 @@ MACHINE_ID="${BIGBOUNCE_MACHINE_ID:-$(hostname -s 2>/dev/null | tr -d '\n' | tr 
 NOW_EPOCH="$(date -u +%s)"
 NOW_ISO="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 
-case "$CONVEX_ALERTS" in 0|1) ;; *) echo "FAIL: BIGBOUNCE_WATCHDOG_CONVEX_ALERTS must be 0 or 1" >&2; exit 1 ;; esac
 case "$CODEX_ENABLED" in 0|1) ;; *) echo "FAIL: BIGBOUNCE_CODEX_SUBSCRIPTION_ENABLED must be 0 or 1" >&2; exit 1 ;; esac
 case "$CODEX_EFFORT" in minimal|low|medium|high|xhigh|max|ultra) ;; *) echo "FAIL: BIGBOUNCE_CODEX_EFFORT must be minimal|low|medium|high|xhigh|max|ultra" >&2; exit 1 ;; esac
 case "$CODEX_TIMEOUT_SECONDS" in ''|*[!0-9]*) echo "FAIL: BIGBOUNCE_WATCHDOG_CODEX_TIMEOUT_SECONDS must be a positive integer" >&2; exit 1 ;; 0*) echo "FAIL: BIGBOUNCE_WATCHDOG_CODEX_TIMEOUT_SECONDS must be >0" >&2; exit 1 ;; esac
 
 # True no-launch/no-state validation path: no mkdir, log append, notification,
-# Convex mutation, marker write, heartbeat write, or agent session.
+# marker write, heartbeat write, or agent session.
 if [ "${BIGBOUNCE_WATCHDOG_DRY_RUN:-0}" = "1" ]; then
   LOGIN="unavailable"
   if [ -n "$CODEX_BIN" ]; then LOGIN="$(env -u OPENAI_API_KEY -u CODEX_API_KEY -u ANTHROPIC_API_KEY "$CODEX_BIN" login status 2>&1 || true)"; fi
@@ -150,37 +146,6 @@ notify() {
   /usr/bin/osascript -e "display notification \"$1\" with title \"bigbounce watchdog\"" >/dev/null 2>&1 || true
 }
 
-convex_alert() {
-  [ "$CONVEX_ALERTS" = 1 ] || return 0
-  # POST an activityFeed:add alert row so the live site surfaces the outage.
-  # Best-effort — a network failure must not abort the watchdog.
-  local body_title="$1" body_text="$2"
-  local payload
-  payload="$(python3 - "$body_title" "$body_text" "$NOW_ISO" <<'PY' 2>/dev/null
-import sys, json
-title, body, iso = sys.argv[1], sys.argv[2], sys.argv[3]
-print(json.dumps({
-  "path": "activityFeed:add",
-  "args": {
-    "type": "alert",
-    "date": iso,
-    "title": title,
-    "body": body,
-    "tags": [
-      {"label": "watchdog", "kind": "alert"},
-      {"label": "loop-down", "kind": "alert"},
-    ],
-  },
-  "format": "json",
-}))
-PY
-)"
-  [ -z "$payload" ] && return 0
-  curl -sS -X POST "$CONVEX_MUTATION_URL" \
-    -H "Content-Type: application/json" \
-    -d "$payload" >/dev/null 2>&1 || true
-}
-
 recovery_last_epoch() {
   [ -f "$RECOVERY_MARKER" ] || { echo 0; return; }
   cat "$RECOVERY_MARKER" 2>/dev/null | tr -dc '0-9' || echo 0
@@ -243,7 +208,6 @@ if [ -z "$HB_EPOCH" ]; then
   # No parseable heartbeat at all — treat as DOWN.
   log_line "DOWN   $EXPECTED_ROLE heartbeat missing/unparseable — recovery requested"
   notify "bigbounce $EXPECTED_ROLE cron DOWN — no heartbeat"
-  convex_alert "bigbounce loop DOWN" "Watchdog found no parseable $EXPECTED_ROLE cron heartbeat at $NOW_ISO. Launching recovery tick."
   REC_LAST="$(recovery_last_epoch)"
   if [ "$((NOW_EPOCH - REC_LAST))" -lt "$RECOVERY_COOLDOWN_SECONDS" ]; then
     log_line "RECOVERY skipped — last recovery <1h ago (notify-only)"
@@ -268,8 +232,6 @@ fi
 
 # STALE — the loop is DOWN
 notify "bigbounce $EXPECTED_ROLE cron DOWN — last tick ${AGE_H} ago"
-convex_alert "bigbounce $EXPECTED_ROLE cron DOWN — last tick ${AGE_H} ago" \
-  "The drive-to-100 loop heartbeat is ${AGE_H} old (threshold 75m) as of ${NOW_ISO}. The OS watchdog is attempting a recovery tick."
 
 REC_LAST="$(recovery_last_epoch)"
 if [ "$((NOW_EPOCH - REC_LAST))" -lt "$RECOVERY_COOLDOWN_SECONDS" ]; then

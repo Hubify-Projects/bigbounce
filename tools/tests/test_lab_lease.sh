@@ -96,7 +96,13 @@ STATUS_BEFORE="$(git -C "$TMP/a" status --porcelain=v1 -uall)"
 INDEX_BEFORE="$(git -C "$TMP/a" write-tree)"
 HEAD_BEFORE="$(git -C "$TMP/a" rev-parse HEAD)"
 
-export BIGBOUNCE_LEASE_CONVEX_NOTE=0
+# Trap curl even in the watchdog, which prepends system binaries to PATH.
+export BIGBOUNCE_HTTP_LOG="$TMP/http.log" BASH_ENV="$TMP/trap-http"
+echo 'curl() { echo "$0" >>"$BIGBOUNCE_HTTP_LOG"; return 99; }' >"$BASH_ENV"
+bash -c 'curl test' || [ "$?" = 99 ]
+[ -s "$BIGBOUNCE_HTTP_LOG" ]
+: >"$BIGBOUNCE_HTTP_LOG"
+unset BIGBOUNCE_LEASE_CONVEX_NOTE BIGBOUNCE_WATCHDOG_CONVEX_ALERTS
 expect_exit 4 "$TMP/a/tools/lab_lease.sh" status
 
 "$TMP/a/tools/lab_lease.sh" claim machine-a 15 >/dev/null
@@ -110,7 +116,28 @@ expect_exit 1 "$TMP/b/tools/lab_lease.sh" claim machine-b 15
 "$TMP/a/tools/lab_lease.sh" renew machine-a 20 >/dev/null
 expect_exit 2 "$TMP/a/tools/lab_lease.sh" claim 'bad id' 15
 expect_exit 2 "$TMP/a/tools/lab_lease.sh" renew machine-a 999
-"$TMP/a/tools/lab_lease.sh" release machine-a >/dev/null
+BIGBOUNCE_LEASE_CONVEX_NOTE=1 "$TMP/a/tools/lab_lease.sh" release machine-a >/dev/null
+
+# An old environment must never reactivate retired writes.
+for flag in unset 0 1 invalid; do
+  if [ "$flag" != unset ]; then export BIGBOUNCE_WATCHDOG_CONVEX_ALERTS="$flag"; fi
+  runtime="$TMP/watch-$flag"
+  mkdir -p "$runtime"
+  date +%s >"$runtime/marker"
+  for state in missing stale; do
+    if [ "$state" = stale ]; then
+      echo '{"source":"cron-tick","lastTickUTC":"2001-01-01T00:00:00Z","machineId":"fixture","role":"lease-free"}' >"$runtime/LOOP_OBSERVER_HEARTBEAT.json"
+    fi
+    BIGBOUNCE_WATCHDOG_EXPECTED_ROLE=lease-free BIGBOUNCE_MACHINE_ID=fixture \
+      BIGBOUNCE_WATCHDOG_NOTIFY=0 BIGBOUNCE_CODEX_SUBSCRIPTION_ENABLED=0 \
+      BIGBOUNCE_RUNTIME_DIR="$runtime" BIGBOUNCE_REPO="$TMP/a" \
+      BIGBOUNCE_WATCHDOG_RECOVERY_MARKER="$runtime/marker" \
+      bash "$SOURCE_ROOT/tools/loop_watchdog.sh"
+  done
+  grep -q 'heartbeat missing' "$runtime/LOOP_WATCHDOG_LOG.md"
+  grep -q 'heartbeat stale' "$runtime/LOOP_WATCHDOG_LOG.md"
+done
+unset BIGBOUNCE_WATCHDOG_CONVEX_ALERTS
 
 # Concurrent contenders: exactly one isolated CAS wins.
 set +e
@@ -170,4 +197,5 @@ grep -F 'PASS   lease-free heartbeat fresh' "$TMP/forced-runtime/LOOP_WATCHDOG_L
 expect_exit 5 env BIGBOUNCE_TEST_REMOTE="$TMP/missing.git" "$TMP/a/tools/lab_lease.sh" holds machine-a
 [ "$(wc -l < "$BIGBOUNCE_TEST_TRANSPORT_LOG")" -eq $((transport_before + 1)) ]
 
-echo "PASS: canonical lease routing, isolated CAS, no-state cron preview, and worktree/index invariance"
+if [ -s "$BIGBOUNCE_HTTP_LOG" ]; then cat "$BIGBOUNCE_HTTP_LOG" >&2; exit 1; fi
+echo "PASS: no HTTP writes, canonical lease routing, isolated CAS, no-state cron preview, and worktree/index invariance"

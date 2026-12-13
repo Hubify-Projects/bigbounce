@@ -111,10 +111,11 @@ readable by launchd. Inspect the installed job configurations on each machine
 before replacing them.
 
 The cron template starts in `BIGBOUNCE_CRON_ROLE_POLICY=lease-free` and skips
-all lease operations. The watchdog template sets
-`BIGBOUNCE_WATCHDOG_CONVEX_ALERTS=0` so it records local diagnostic status without
-posting legacy alerts to Convex. Retained interactive callers default to their
-existing policies. Only switch the designated machine to `auto` after its
+all lease operations. The lease helper records claims and releases in Git. Watchdog
+alerts use local logs and optional macOS notifications. Neither helper posts
+to Convex, even when invoked directly with old alert flags enabled. Keep the
+zero values in both templates for compatibility with older scripts during
+rollback. Direct callers retain their existing role policies. Only switch the designated machine to `auto` after its
 canonical lease destination and active review-writer authority are verified.
 Set that machine's `BIGBOUNCE_WATCHDOG_EXPECTED_ROLE` to `driver` in the same
 maintenance window. The observer template watches its own hourly cron start.
