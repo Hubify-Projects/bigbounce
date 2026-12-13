@@ -130,8 +130,15 @@ def test_write_authority(origin, key, env, review_args, original):
         assert result["status"] == "error" and "does not own BigBounce review writes" in message, path
 
     dispatch = {"paperSlug": slug, "paperVersionReviewed": "v1", "roundLabel": "local",
-                "source": "direct", "vendors": ["fixture"]}
+                "source": "direct", "vendors": ["fixture"], "promptText": "private test prompt"}
     rid = send(origin, "rRounds:create", dispatch, key)["value"]
+    listed = send(origin, "rRounds:listForPaper", {"paperSlug": slug})["value"]
+    single = send(origin, "rRounds:getByLabel", {"roundLabel": "local"})["value"]
+    state = send(origin, "papers:getPaperState", {"slug": slug})["value"]
+    assert listed == [single] and state["lastRRound"] == single and single["_id"] == rid
+    assert single["vendors"] == ["fixture"] and "promptText" not in single
+    assert "private test prompt" not in json.dumps(state)
+    assert send(origin, "rRounds:getByLabel", {"roundLabel": "absent"})["value"] is None
     finding = {"roundId": rid, "paperSlug": slug, "reviewerName": "fixture", "findingId": "F1",
                "classification": "MAJOR", "location": "p1", "claim": "fixture", "proposedFix": "fix"}
     fid = send(origin, "findings:create", finding, key)["value"]
@@ -245,6 +252,7 @@ def test_write_authority(origin, key, env, review_args, original):
     assert send(origin, archive, {"expectedEpoch": 1})["status"] == "error"
     assert send(origin, archive, {"expectedEpoch": 0}, key)["status"] == "error"
     frozen = send(origin, archive, {"expectedEpoch": 1}, key)["value"]
+    assert frozen["rounds"][0]["promptText"] == "private test prompt"
     assert frozen["fence"] == closed
     assert [r["_id"] for r in frozen["rounds"]] == [rid] and "completedAt" not in frozen["rounds"][0]
     assert [f["_id"] for f in frozen["findings"]] == [fid] and frozen["findings"][0]["closureStatus"] == "open"

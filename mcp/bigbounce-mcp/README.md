@@ -124,3 +124,7 @@ Example fixture for a database with this version registered
 ```
 
 The script checks the three identity arguments against the file and calls `stage_review_operation` with `import_round`. The RPC requires both create grants and accepts a nonempty array of findings from listed reviewers. The server supplies the common paper and round. It rejects repeated reviewer and finding labels within the file and rolls back the transaction on any rejected item. The receipt gives the round ID and the number of accepted inputs, including replays. After a lost response inspect the stored rows and retry the same manifest. Verify coverage before completing the round separately. The SQL path never scans Markdown or guesses the reviewed version. The two-argument Convex parser remains legacy only. Keep it paused during migration.
+
+### Legacy round metadata
+
+`rRounds:listForPaper`, `rRounds:getByLabel` and `papers:getPaperState.lastRRound` omit `promptText`. Existing IDs, timestamps, ordering, nulls and other metadata are preserved. This restriction applies to those queries even if called with administrator credentials. Use a private, authorized database export for reconciliation. The staged epoch-bound workflow snapshot also retains the original prompt. Never publish private exports or credentials.
