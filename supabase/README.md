@@ -568,9 +568,20 @@ functions. All three remain dormant under Convex write authority.
 
 ### Historical review replay recipes
 
-The dated H17 retest and three release-specific recipes are retained as
-source text in `tools/historical-review-recipes/`. Their hardcoded versions,
-caps and partial multi-operation sequences describe historical releases.
+The historical release scripts, initial Convex seed, bundle runner and
+H17 retest are retained as source text in `tools/historical-review-recipes/`.
+Old commands for the seed and bundled release exit with a migration notice.
+They no longer send writes. The archive includes obsolete identifiers and
+partial writes. Never replay it against a live deployment.
+
+For a new version, verify the registered slug, parent and actual PDF
+metadata. Follow [the MCP procedure](../mcp/bigbounce-mcp/README.md)
+for each approved record. This does not migrate old history or activate a
+writer. Before switching authority, verify every checkout and hosted
+control, including `reviewWriteAuthority:read` and the epoch-bound snapshot.
+Run `python3 tools/tests/test_retired_publication.py` to check the local
+entry points. Older deployments and independent callers need separate checks.
+
 Use the verdict, wave and bulk-seed commands above for current review work.
 The scheduled review template calls the same operator entry points.
 
