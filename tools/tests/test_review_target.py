@@ -14,7 +14,9 @@ class TargetTest(unittest.TestCase):
                 functionType=kind, visibility=dict(kind='internal'), args=dict(value=dict.fromkeys(fields))))
         self.assertEqual(inspect(baseline, proposed), 'controls absent')
         self.assertEqual(inspect(proposed, proposed), 'contracts match')
-        for wrong in [dict(proposed,url='https://other.convex.cloud'),
+        setup = dict(proposed, functions=proposed['functions'][:3])
+        self.assertEqual(inspect(setup, proposed), 'bootstrap only')
+        for wrong in [dict(proposed, functions=proposed['functions'][:2]),dict(proposed,url='https://other.convex.cloud'),
                       dict(proposed,functions=proposed['functions'][:-1]),
                       dict(proposed,functions=proposed['functions']*2),
                       dict(baseline,functions=[dict(identifier='existing', changed=True)])]:

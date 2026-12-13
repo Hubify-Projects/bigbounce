@@ -32,6 +32,9 @@ def inspect(snapshot, candidate):
     if any(proposed.get(k) != v for k, v in current.items()):
         raise ValueError('Existing contract would change')
     missing = proposed.keys() - current.keys()
+    setup = {'reviewWriteAuthority.js:bootstrap', 'reviewWriteAuthority.js:read'}
+    if missing == controls - setup:
+        return 'bootstrap only'
     if missing and missing != controls:
         raise ValueError('Partial controls or unrelated additions')
     return 'controls absent' if missing else 'contracts match'
@@ -41,4 +44,4 @@ if __name__ == '__main__':
         raise SystemExit('Pass current function-spec JSON and trusted candidate JSON')
     result = inspect(*(json.loads(Path(p).read_text()) for p in sys.argv[1:]))
     print(result)
-    sys.exit(2 if result == 'controls absent' else 0)
+    sys.exit(0 if result == 'contracts match' else 2)
