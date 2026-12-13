@@ -1,0 +1,29 @@
+{
+  "paper-1n": [
+    {
+      "version": "v1N.0.9",
+      "date": "2026-09-22",
+      "pages": 12,
+      "changelog": "Qualifies the Fierz uniqueness claim and records an independent scalar-channel sign verification. Sign-off hold retained.",
+      "createdAt": 1790076060000
+    }
+  ],
+  "paper-4p": [
+    {
+      "version": "v4P.0.12",
+      "date": "2026-09-22",
+      "pages": 16,
+      "changelog": "Replaces a withdrawn out-of-domain dilution bound with an in-domain measurement. The exact revision awaits confirmation review.",
+      "createdAt": 1790069662000
+    }
+  ],
+  "paper-af": [
+    {
+      "version": "vAF.0.8",
+      "date": "2026-09-22",
+      "pages": 19,
+      "changelog": "Records the DAF-19-corrected taxonomy and findings closed after the review of vAF.0.7. This revision has no confirmation board in the release record.",
+      "createdAt": 1790078113000
+    }
+  ]
+}

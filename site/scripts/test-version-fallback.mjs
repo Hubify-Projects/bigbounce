@@ -1,0 +1,32 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { stripTypeScriptTypes } from 'node:module';
+import { test } from 'node:test';
+
+// Load the production reader with Node's JSON import attributes.
+const source = new URL('../src/lib/data/index.ts', import.meta.url);
+const js = stripTypeScriptTypes(readFileSync(source, 'utf8')).replace(
+  /from "([^"]+\.json)";/g,
+  (_, file) => 'from "' + new URL(file, source).href + '" with { type: "json" };',
+);
+process.env.SUPABASE_REST_URL = 'https://example.invalid/rest/v1';
+const { getPaperLive } = await import('data:text/javascript;base64,' + Buffer.from(js).toString('base64'));
+const rows = JSON.parse(readFileSync(new URL('./publishedVersions.json', source)));
+for (const [slug, version] of Object.entries({
+  'paper-1n': 'v1N.0.9', 'paper-4p': 'v4P.0.12', 'paper-af': 'vAF.0.8',
+})) {
+  test(slug + ' preserves the published version on read failure', async (t) => {
+    process.env.DATA_SOURCE = 'supabase';
+    const fetch = t.mock.method(globalThis, 'fetch', async () => { throw Error('offline'); });
+    const result = await getPaperLive(slug);
+    assert.equal(result.source, 'snapshot');
+    assert.equal(result.versions.filter(v => v.version === version).length, 1);
+    assert.deepEqual(result.versions[0], rows[slug][0]);
+    assert.deepEqual(Object.keys(rows[slug][0]).sort(), ['changelog','createdAt','date','pages','version']);
+    fetch.mock.mockImplementation(async () => Response.json([]));
+    assert.deepEqual(await getPaperLive(slug), { source: 'supabase', versions: [], reviews: [] });
+    process.env.DATA_SOURCE = 'snapshot';
+    assert.deepEqual(await getPaperLive(slug), result);
+    assert.deepEqual((await getPaperLive('__proto__')).versions, []);
+  });
+}
