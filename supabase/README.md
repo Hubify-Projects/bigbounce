@@ -309,8 +309,22 @@ time. A populated adjudication stays intact. Read and write access to the
 authority setting are independently granted.
 
 For a disposable test, run `python3 supabase/tests/test_post_review_verdict.py`
-with PostgreSQL and PostgREST on PATH. The existing shell keeps its Convex
-default. `BIGBOUNCE_REVIEW_WRITE_SOURCE=supabase` selects the staged path
+with PostgreSQL and PostgREST on PATH. Both `tools/post_verdict.sh` and `tools/record_wave.sh` require
+an explicit `BIGBOUNCE_REVIEW_WRITE_SOURCE` of `convex` or `supabase`.
+If set, `PAPER_VERSION_WRITE_SOURCE` must agree. Missing, empty, invalid
+or conflicting review settings stop the operation. These checks select a
+client path. The database still enforces the actual authority.
+
+`tools/directive_g.sh` is a legacy Convex mirror. Even verification reads
+Convex, so set `PAPER_VERSION_WRITE_SOURCE=convex` explicitly only while
+that registry holds authority. A conflicting review setting prevents any
+local mirror changes. For Supabase version operations use the
+[staged MCP workflow](../mcp/bigbounce-mcp/README.md) after activation.
+The retired `tools/insert_arxiv_ids.sh` prints a checklist and rejects
+execution because it targets superseded manuscripts. Check these paths
+offline with `python3 tools/tests/test_review_shell_authority.py`.
+
+`BIGBOUNCE_REVIEW_WRITE_SOURCE=supabase` selects the staged path
 with `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`; the database refuses it
 while Convex holds authority. Activating the database path requires
 coordinating the operators, fencing legacy review and readiness writes, and

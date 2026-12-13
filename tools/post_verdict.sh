@@ -50,13 +50,16 @@ if [ -f "$RAW" ]; then
 fi
 NOTES="$(printf '%s | raw: %s' "${VLINE:-$REC}" "$RAW")"
 
-case "${BIGBOUNCE_REVIEW_WRITE_SOURCE:-convex}" in
+case "${BIGBOUNCE_REVIEW_WRITE_SOURCE-}" in
   supabase)
+    [ "${PAPER_VERSION_WRITE_SOURCE-supabase}" = supabase ] || die "conflicting publication authority"
     exec python3 "$SCRIPT_DIR/post_review_verdict.py" "$SLUG" "$RLABEL" "$TODAY_HUMAN" \
       "$(date '+%Y-%m-%d')" "$REC" "$MAJ" "$MIN" "$NOTES" "$RAW"
     ;;
-  convex) ;;
-  *) die "unknown review write source" ;;
+  convex)
+    [ "${PAPER_VERSION_WRITE_SOURCE-convex}" = convex ] || die "conflicting publication authority"
+    ;;
+  *) die "set BIGBOUNCE_REVIEW_WRITE_SOURCE explicitly to convex or supabase" ;;
 esac
 
 # Test the authorized read before the legacy writer can make a partial change.
