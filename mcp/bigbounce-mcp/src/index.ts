@@ -27,7 +27,7 @@ import {
   ListToolsRequestSchema,
 } from "@modelcontextprotocol/sdk/types.js";
 import { ConvexHttpClient } from "convex/browser";
-import { reviewOperation } from "./reviewOps.js";
+import { intakeTools, reviewOperation } from "./reviewOps.js";
 import { readReview } from "./review.js";
 import { bumpPaperVersion, readPaperState } from "./bump.js";
 import { z } from "zod";
@@ -43,10 +43,12 @@ if (!CONVEX_URL) {
 const convex = new ConvexHttpClient(CONVEX_URL);
 
 // ──────────────────────────────────────────────────────────────────────
-// Tool descriptors — the 10 tools per DATA_MODEL_ARCHITECTURE.md Layer 2.
+// Tool descriptors — the tools per DATA_MODEL_ARCHITECTURE.md Layer 2.
 // ──────────────────────────────────────────────────────────────────────
 
 const TOOLS = [
+  ...(process.env.REVIEW_OPERATION_SOURCE === "supabase" &&
+    process.env.PAPER_VERSION_WRITE_SOURCE === "supabase" ? intakeTools : []),
   {
     name: "bigbounce_list_papers",
     description:

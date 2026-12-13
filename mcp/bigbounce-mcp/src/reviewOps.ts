@@ -53,6 +53,52 @@ export async function reviewOperation(
   const value = await res.json();
   if (operation === "findings" || operation === "caveats") {
     if (!Array.isArray(value)) throw new Error("Invalid review readback");
+  } else if (["create_round", "create_finding", "upsert_caveat"].includes(operation)) {
+    if (typeof value !== "string" || !value.trim()) throw new Error("Invalid review ID");
   } else if (value !== null) throw new Error("Invalid review receipt");
   return value;
 }
+
+// SQL-only intake. No fallback to a legacy mutation on a provider mismatch.
+function intakeTool(
+  operation: string,
+  description: string,
+  fields: string[],
+  extra: Record<string, object> = {},
+) {
+  const required = ["paperSlug", ...fields];
+  return {
+    name: "bigbounce_" + operation,
+    description,
+    inputSchema: {
+      type: "object",
+      additionalProperties: false,
+      properties: {
+        ...Object.fromEntries(required.map(k => [k, { type: "string", minLength: 1 }])),
+        ...extra,
+      },
+      required,
+    },
+    handler: (args: Args) => reviewOperation(operation, args, async () => {
+      throw new Error("Intake requires staged Supabase review operations");
+    }),
+  };
+}
+
+export const intakeTools = [
+  intakeTool("create_round", "Record a review for a registered paper version. Returns round ID. Does not contact reviewers or launch compute.",
+    ["paperVersionReviewed", "roundLabel", "source", "vendors"], {
+      source: { enum: ["openrouter", "direct", "subagent", "houston-external"] },
+      vendors: { type: "array", minItems: 1, items: { type: "string", minLength: 1 } },
+    }),
+  intakeTool("complete_round", "Finish recording findings. New findings are then refused.",
+    ["roundId"]),
+  intakeTool("create_finding", "Record an open finding for the specified paper and round. Returns row ID.",
+    ["roundId", "reviewerName", "findingId", "classification", "location", "claim", "proposedFix"],
+    { classification: { enum: ["BLOCKER", "MAJOR", "MINOR", "NIT"] } }),
+  intakeTool("upsert_caveat", "Record a caveat. Changes require the current expectedRevision. Use the closure tool for evidence-backed closure.",
+    ["label", "description", "status"], {
+      status: { enum: ["open", "deferred"] },
+      expectedRevision: { type: "string", pattern: "^[0-9a-f]{32}$" },
+    }),
+];

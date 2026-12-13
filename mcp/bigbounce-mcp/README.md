@@ -4,7 +4,7 @@ Local MCP server exposing Bigbounce paper-orchestration state to Claude Code, Co
 
 ## What it does
 
-The 11 tools use Convex by default. The version writer has a separately staged SQL provider. The public portfolio site reads SQL working state.
+The 11 baseline tools use Convex by default. Four additional tools appear only when both review and version writes select Supabase. The version writer has a separately staged SQL provider. The public portfolio site reads SQL working state.
 
 | Tool | Purpose |
 |---|---|
@@ -16,6 +16,10 @@ The 11 tools use Convex by default. The version writer has a separately staged S
 | `bigbounce_bump_paper_version` | Record working version metadata and optional PDF pointer |
 | `bigbounce_list_pathc_caveats` | Per-paper deferral list |
 | `bigbounce_close_pathc_caveat` | Close a caveat with explicit closureMethod enum (⚠️ flags caveat-as-closure anti-pattern) |
+| `bigbounce_create_round` | Record a review round for an existing version, without sending prompts or launching compute |
+| `bigbounce_complete_round` | Finish intake for a round while preserving the first completion time |
+| `bigbounce_create_finding` | Attach an open finding to its paper and round |
+| `bigbounce_upsert_caveat` | Open or defer a caveat with revision protection |
 | `bigbounce_list_pods` | RunPod lifecycle + cost accounting |
 | `bigbounce_get_external_review_prompt` | Dynamic copy/paste prompt for Houston's external review |
 | `bigbounce_list_tasks` | Cross-paper open work queue |
@@ -81,8 +85,19 @@ The hosted reader roles retain SELECT on review rounds. Migration 20261213011856
 
 **Staged authority.** Apply the review verdict and generation migrations before loading the isolated review SQL. A read grant has a null generation and permits comparison while Convex owns writes. Each write grant must name the current Supabase generation. The RPC takes shared locks on authority and grant rows until commit. Returning to Convex and then Supabase invalidates the earlier write grants. Revalidate the operator identity and each capability before issuing a fresh grant. Keep the operator list empty until the frozen workflow and the SQL copy reconcile.
 
-**Source boundary.** Round creation and completion, finding creation, audit and closure, and caveat upsert and closure all use the review fence. After closing it, an administrator can read `reviewWriteAuthority:workflowSnapshot` with the closed `expectedEpoch`. Preserve this private export separately from public status and the publication snapshot. Verify all round, finding and caveat IDs, linked data and content against the target before changing authority. The staged RPC only covers existing records. Round dispatch, finding creation and caveat upsert still need equivalent destination paths before switching. Keep legacy jobs stopped through reconciliation. On rollback drain SQL writes, reconcile new records back to the source, then reopen only with the expected epoch.
+**Source boundary.** Round creation and completion, finding creation, audit and closure, and caveat upsert and closure all use the review fence. After closing it, an administrator can read `reviewWriteAuthority:workflowSnapshot` with the closed `expectedEpoch`. Preserve this private export separately from public status and the publication snapshot. Verify all round, finding and caveat IDs, linked data and content against the target before changing authority. Before switching, migrate all direct clients including the Python seeder and prove reconciliation of new SQL identities back to the source. Keep legacy jobs stopped through reconciliation. On rollback drain SQL writes, reconcile new records back to the source, then reopen only with the expected epoch.
 
 First read the row's opaque revision. Global open findings include in-progress rows; the legacy paper-scoped query returns only open rows. With the review flag enabled, pass `findingId` to the same list tool to retrieve a single row after audit or closure. Caveats are retrieved by paper. Submit `expectedRevision` with the desired mutation. An identical already-applied state is acknowledged without changing its timestamp. A differing stale request fails. Audits and finding closures require nonblank audit evidence. The legacy `closed-by-truth-audit-falsification` status groups four verdicts. Read `truthAuditVerdict` to distinguish `FALSIFIED`, `STALE`, `OPINION` and `OUT-OF-SCOPE`. Only the first counts as a falsification. Cite the earlier fix for stale findings. A `VERIFIED` finding cannot use this status. Artifact verification requires a nonblank `closureArtifact` for both findings and caveats. Real actions and computations require a commit, artifact or note describing the work. The operator remains responsible for checking the referenced content. Omit unused optional fields instead of sending whitespace. Finding closure requires an in-progress audited row; a historical closed finding cannot be reopened through the staged audit. Caveat closures retain the original method, artifact, commit and note and reject contradictory retries. The legacy numeric creation time is absent from the imported SQL records; the CAS revision is additional.
 
 For rollback before any SQL write, remove the review override; remove the paper provider override as well to restore Convex review reads and writes together. After any real SQL write, fence the direct Convex and SQL writers, reconcile revision evidence, IDs and closure timestamps, and confirm readback before changing provider. Production adoption requires an explicit mapping from existing authenticated subjects to the individual authorized review capabilities and a source fence. No identities or grants are populated by the staged SQL.
+
+### Staged review intake
+
+Set both `REVIEW_OPERATION_SOURCE` and `PAPER_VERSION_WRITE_SOURCE` to `supabase` in an isolated rehearsal with the operator credentials described above. Each tool needs its own generation-bound capability named by removing `bigbounce_` from the tool name. Each requires `paperSlug`. The authenticated RPC serializes intake for the same paper. It rejects unknown fields and ambiguous keys.
+
+1. Call `bigbounce_create_round` with `roundLabel`, `paperVersionReviewed`, `source` and a nonempty `vendors` array. Use a registered version exactly. Never include prompt text. The round label must identify one round within the paper. Identical retries return the same ID.
+2. Pass that ID as `roundId` with `reviewerName`, `findingId`, `classification`, `location`, `claim` and `proposedFix` to `bigbounce_create_finding`. Within one round and reviewer the finding label must be unique. Save the returned row ID for audit. A conflicting retry or duplicate historical label requires reconciliation by row ID.
+3. Send `roundId` to `bigbounce_complete_round` after verifying all findings. It returns null. A completed round accepts only exact replays of existing findings. Completion says nothing about scientific validity.
+4. Call `bigbounce_upsert_caveat` with `label`, `description` and `status` (open or deferred). It returns the row ID. To change an existing caveat include `expectedRevision` from the list tool. Use the separate closure tool for evidence and closure. Closed items stay closed.
+
+Treat descriptions, claims, proposed fixes and reviewer names as public content. Keep private material outside these tables. Preserve unmatched historic versions and missing completion times until independent evidence resolves them.

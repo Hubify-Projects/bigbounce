@@ -1,7 +1,7 @@
 -- Staged only. The operator list starts empty; no identity or JWT is issued.
 begin;
 create table paper_version_ops.review_operators (
-  subject uuid not null, capability text not null check (capability in ('read','audit','close_finding','close_caveat')),
+  subject uuid not null, capability text not null check (capability in ('read','create_round','complete_round','create_finding','upsert_caveat','audit','close_finding','close_caveat')),
   generation bigint check (generation >= 0),
   check ((capability='read') = (generation is null)),
   primary key (subject,capability)
@@ -9,7 +9,9 @@ create table paper_version_ops.review_operators (
 revoke all on paper_version_ops.review_operators from public, anon, authenticated, service_role;
 create function public.stage_review_operation(operation text, args jsonb)
 returns jsonb language plpgsql security definer set search_path='' set timezone='UTC' as $$
+<<stage_review_operation_scope>>
 declare
+  required_keys text[]; paper_id bigint; rr public.r_rounds%rowtype;
   operator_subject uuid; f public.findings%rowtype; c public.pathc_caveats%rowtype;
   target text:=args->>'findingId'; slug text:=args->>'paperSlug'; target_label text:=args->>'label';
   stamp text; expected text:=args->>'expectedRevision'; result jsonb; k text;
@@ -48,6 +50,78 @@ begin
       on t.paper_slug=slug and coalesce(t.convex_id,'sql-paper-caveat:'||t.id)=item->>'_id';
     end if;
     return result;
+  end if;
+  if operation in ('create_round','complete_round','create_finding','upsert_caveat') then
+    -- Serialize intake for one paper, including first inserts where no
+    -- round or caveat row exists yet. Ambiguous historical keys fail closed.
+    required_keys:=array['paperSlug'] || case operation
+      when 'create_round' then array['paperVersionReviewed','roundLabel','source']
+      when 'complete_round' then array['roundId']
+      when 'create_finding' then array['roundId','reviewerName','findingId','classification','location','claim','proposedFix']
+      else array['label','description','status'] end;
+    foreach k in array required_keys loop
+      if jsonb_typeof(args->k) is distinct from 'string' or args->>k !~ '[^[:space:]]'
+        then raise exception 'Missing or invalid field %', k; end if;
+    end loop;
+    if args - required_keys - (case operation when 'create_round' then array['vendors']
+        when 'upsert_caveat' then array['expectedRevision'] else array[]::text[] end) <> '{}'::jsonb
+      then raise exception 'Unexpected intake fields'; end if;
+    select id into strict paper_id from public.papers where papers.slug=stage_review_operation_scope.slug for update;
+    if operation='create_round' then
+      if jsonb_typeof(args->'vendors') is distinct from 'array' or args->'vendors'='[]'::jsonb
+        or exists(select from jsonb_array_elements(args->'vendors') v
+                  where jsonb_typeof(v)<>'string' or v#>>'{}' !~ '[^[:space:]]')
+        then raise exception 'Expected reviewer names'; end if;
+      perform 1 from public.paper_versions v where v.paper_slug=slug and v.version=args->>'paperVersionReviewed' for share;
+      if not found then raise exception 'Unknown reviewed version'; end if;
+      begin
+        select * into strict rr from public.r_rounds t where t.paper_slug=slug and t.round_label=args->>'roundLabel' for update;
+        if row(rr.paper_version_reviewed,rr.source,rr.vendors) is distinct from
+           row(args->>'paperVersionReviewed',args->>'source',args->'vendors')
+          then raise exception 'Conflicting round'; end if;
+      exception when no_data_found then
+        insert into public.r_rounds(paper_slug,paper_version_reviewed,round_label,source,vendors,dispatched_at)
+          values(slug,args->>'paperVersionReviewed',args->>'roundLabel',args->>'source',args->'vendors',
+                 floor(extract(epoch from clock_timestamp())*1000)) returning * into rr;
+      end;
+      return to_jsonb(coalesce(rr.convex_id,'sql-r-round:'||rr.id));
+    elsif operation='upsert_caveat' then
+      if args->>'status' not in ('open','deferred') then raise exception 'Use close_caveat for closure'; end if;
+      begin
+        select * into strict c from public.pathc_caveats t where t.paper_slug=slug and t.label=target_label for update;
+        if c.status='closed' then raise exception 'Closed caveat'; end if;
+        if row(c.description,c.status) is distinct from row(args->>'description',args->>'status') then
+          if jsonb_typeof(args->'expectedRevision') is distinct from 'string' or expected<>md5(to_jsonb(c)::text)
+            then raise exception 'Stale caveat'; end if;
+          update public.pathc_caveats set description=args->>'description',status=args->>'status' where id=c.id;
+        end if;
+      exception when no_data_found then
+        if args ? 'expectedRevision' then raise exception 'Missing caveat'; end if;
+        insert into public.pathc_caveats(paper_slug,label,description,status)
+          values(slug,target_label,args->>'description',args->>'status') returning * into c;
+      end;
+      return to_jsonb(coalesce(c.convex_id,'sql-paper-caveat:'||c.id));
+    end if;
+    select * into strict rr from public.r_rounds t where t.paper_slug=slug
+      and coalesce(t.convex_id,'sql-r-round:'||t.id)=args->>'roundId' for update;
+    if operation='complete_round' then
+      update public.r_rounds set completed_at=floor(extract(epoch from clock_timestamp())*1000)
+        where id=rr.id and completed_at is null;
+      return 'null';
+    end if;
+    begin
+      select * into strict f from public.findings t where t.round_id=args->>'roundId'
+        and t.reviewer_name=args->>'reviewerName' and t.finding_id=target for update;
+      if row(f.paper_slug,f.classification,f.location,f.claim,f.proposed_fix) is distinct from
+         row(slug,args->>'classification',args->>'location',args->>'claim',args->>'proposedFix')
+        then raise exception 'Conflicting finding'; end if;
+    exception when no_data_found then
+      if rr.completed_at is not null then raise exception 'Completed round'; end if;
+      insert into public.findings(round_id,paper_slug,reviewer_name,finding_id,classification,location,claim,proposed_fix,closure_status)
+        values(args->>'roundId',slug,args->>'reviewerName',target,args->>'classification',args->>'location',
+               args->>'claim',args->>'proposedFix','open') returning * into f;
+    end;
+    return to_jsonb(coalesce(f.convex_id,'sql-finding:'||f.id));
   end if;
   if jsonb_typeof(args->'expectedRevision') is distinct from 'string' or expected !~ '^[0-9a-f]{32}$' then raise exception 'Expected current revision'; end if;
   if operation='audit' or operation='close_finding' then
