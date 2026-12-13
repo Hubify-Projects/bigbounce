@@ -43,7 +43,8 @@ begin
     stamp:=md5(to_jsonb(f)::text);
     if operation='audit' then
       if args->>'verdict' is null or args->>'verdict' not in ('VERIFIED','FALSIFIED','STALE','OUT-OF-SCOPE','OPINION')
-          or jsonb_typeof(args->'evidence') is distinct from 'string' then raise exception 'Missing audit verdict/evidence'; end if;
+          or jsonb_typeof(args->'evidence') is distinct from 'string'
+          or args->>'evidence' !~ '[^[:space:]]' then raise exception 'Missing audit verdict/evidence'; end if;
       if f.closure_status='in-progress' and f.truth_audit_verdict=args->>'verdict' and f.truth_audit_evidence=args->>'evidence' then return 'null'; end if;
       if stamp<>expected or f.closure_status not in ('open','in-progress') then raise exception 'Stale or closed finding'; end if;
       update public.findings set truth_audit_verdict=args->>'verdict',truth_audit_evidence=args->>'evidence',closure_status='in-progress' where id=f.id;
@@ -56,9 +57,28 @@ begin
     if args->>'closureMethod' is null or args->>'closureMethod' not in ('real-computation','artifact-verification','truth-audit-falsification','text-only-no-real-action') then raise exception 'Invalid closure method'; end if;
   else raise exception 'Unknown review operation'; end if;
   foreach k in array array['closureCommit','closureArtifact','closureNote'] loop
-    if args ? k and jsonb_typeof(args->k)<>'string' then raise exception 'Invalid closure field'; end if;
+    if args ? k and (jsonb_typeof(args->k)<>'string' or args->>k !~ '[^[:space:]]') then
+      raise exception 'Invalid closure field';
+    end if;
   end loop;
+  if (operation='close_finding' and args->>'closureStatus'='closed-by-real-action'
+      or operation='close_caveat' and args->>'closureMethod'='real-computation')
+      and not (args ?| array['closureCommit','closureArtifact','closureNote']) then
+    raise exception 'Describe or reference the completed work';
+  end if;
+  if (operation='close_finding' and args->>'closureStatus'='closed-by-artifact-verification'
+      or operation='close_caveat' and args->>'closureMethod'='artifact-verification')
+      and not (args ? 'closureArtifact') then
+    raise exception 'Artifact verification requires an artifact reference';
+  end if;
   if operation='close_finding' then
+    if coalesce(f.truth_audit_evidence,'') !~ '[^[:space:]]' then
+      raise exception 'Finding closure requires audit evidence';
+    end if;
+    if args->>'closureStatus'='closed-by-truth-audit-falsification'
+        and f.truth_audit_verdict is distinct from 'FALSIFIED' then
+      raise exception 'Falsification closure requires a FALSIFIED audit';
+    end if;
     if f.closure_status=args->>'closureStatus' and row(f.closure_commit,f.closure_artifact,f.closure_note) is not distinct from row(args->>'closureCommit',args->>'closureArtifact',args->>'closureNote') then return 'null'; end if;
     if stamp<>expected or f.truth_audit_verdict is null or f.closure_status<>'in-progress' then raise exception 'Stale or unaudited finding'; end if;
     update public.findings set closure_status=args->>'closureStatus',closure_commit=args->>'closureCommit',closure_artifact=args->>'closureArtifact',closure_note=args->>'closureNote',closed_at=floor(extract(epoch from clock_timestamp())*1000) where id=f.id;

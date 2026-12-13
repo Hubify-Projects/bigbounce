@@ -107,6 +107,8 @@ try {
     },
     true,
   );
+  await call(1, { ...audit, evidence: " \n\t" }, true);
+  assert.deepEqual((await call(0, { findingId: fid }))[0], f);
   await call(1, audit);
   await call(1, audit);
   assert.deepEqual(await call(0, { paperSlug: "fixture" }), []);
@@ -118,6 +120,11 @@ try {
     closureStatus: "closed-by-real-action",
     closureNote: "source fixed",
   };
+  await call(2, { ...close, closureStatus: "closed-by-artifact-verification" }, true);
+  await call(2, { ...close, closureStatus: "closed-by-truth-audit-falsification" }, true);
+  await call(2, { ...close, closureNote: " " }, true);
+  await call(2, { ...close, closureNote: undefined }, true);
+  assert.deepEqual((await call(0, { findingId: fid }))[0], current);
   const race = await Promise.all(
     [close, { ...close, closureNote: "different decision" }].map((arguments_) =>
       c.callTool({ name: names[2], arguments: arguments_ }),
@@ -137,12 +144,29 @@ try {
     closureArtifact: "proof",
   };
   await call(4, cc, true, denied);
+  await call(4, { ...cc, closureMethod: "real-computation", closureArtifact: undefined }, true);
+  await call(4, { ...cc, closureArtifact: "  " }, true);
+  await call(4, { ...cc, closureArtifact: undefined, closureNote: "no artifact" }, true);
+  assert.deepEqual((await call(3, { paperSlug: "bulk" }))[0], cv);
   await call(4, cc);
   const final = (await call(3, { paperSlug: "bulk" }))[0];
   await call(4, cc);
   assert.deepEqual((await call(3, { paperSlug: "bulk" }))[0], final);
   assert.equal(final.status, "closed");
   await call(4, { ...cc, closureArtifact: "overwrite" }, true);
+  // Positive controls distinguish a verified refusal from a broken endpoint.
+  await psql("psql", ["-XqAt", "-v", "ON_ERROR_STOP=1", "-c", `
+    insert into findings(convex_id,round_id,paper_slug,reviewer_name,finding_id,classification,location,claim,proposed_fix,closure_status)
+    values ('rebuttal','fixture-round','fixture','fixture','F2','MAJOR','p2','claim','fix','open');
+  `]);
+  const rebuttal = (await call(0, { findingId: "rebuttal" }))[0];
+  await call(1, { findingId: "rebuttal", expectedRevision: rebuttal.revision,
+    verdict: "FALSIFIED", evidence: "Counterexample in fixture table 2" });
+  const audited = (await call(0, { findingId: "rebuttal" }))[0];
+  await call(2, { findingId: "rebuttal", expectedRevision: audited.revision,
+    closureStatus: "closed-by-truth-audit-falsification" });
+  assert.equal((await call(0, { findingId: "rebuttal" }))[0].closureStatus,
+    "closed-by-truth-audit-falsification");
   assert.equal(legacyHits,0);
   const old=await open("unused","convex");
   try {
