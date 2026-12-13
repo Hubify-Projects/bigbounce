@@ -107,7 +107,7 @@ export const works: Work[] = [
     pdf: "/papers/a3_multichannel_arxiv_v3M.1.2.pdf",
     sourcePath: "research/track_a3_multichannel/paper/main.tex",
     oneLiner:
-      "A universe that shrank like dust before bouncing predicts a lopsidedness of exactly −35/16. Every version that survives today's gravitational-wave limits hides that signal.",
+      "The matter-contraction calculation gives an intrinsic amplitude of −35/16 before the bounce. What observers could measure depends on how the model produces the final perturbations.",
     plain: [
       "If the universe contracted before it expanded, the ripples that later grew into galaxies should be slightly lopsided in a specific way. Theory fixes the size: f_NL = −35/16, about −2.19. The simplest inflation model predicts nearly zero.",
       "The paper re-derives that number vertex by vertex and confirms it is half the value printed in the famous 2009 calculation. It then follows the signal through three explicit bounce models: on one it comes out at −1.25, on the other two only a range is known so far.",
@@ -117,7 +117,7 @@ export const works: Work[] = [
       "SPHEREx is measuring f_NL now and nothing has been published yet. Knowing which bounce models SPHEREx can separate from inflation turns a vague bet into a test with a date on it.",
     known: [
       "The corrected squeezed amplitude is −35/16 (three independent routes agree).",
-      "The simplest single-field matter bounce at constant sound speed overproduces gravitational waves.",
+      "Tensor limits exclude the constant-sound-speed model where the calculation is reliable.",
       "A curvaton-type repair dilutes the signal by (r/24)², roughly one millionth.",
       "After the bounce the amplitude is −1.25 on all three backgrounds studied; on two of them it is a finite part of a divergent integral.",
     ],
@@ -248,7 +248,7 @@ export const works: Work[] = [
       "Among 887,472 spirals in the primary test, the observed classifier labels showed no significant dipole.",
     plain: [
       "One bounce idea says our universe formed inside a spinning black hole, so galaxies should slightly prefer one spin direction along one line in the sky. A few researchers report seeing this, including in 2025 James Webb images.",
-      "The lab labelled 8.47 million DESI Legacy galaxies by computer and tested the 887,472 clearest spirals. No preferred direction, and no difference between galaxies in voids and elsewhere. This agrees with two independent teams.",
+      "The lab labelled 8.47 million DESI Legacy galaxies by computer and tested the 887,472 clearest spirals. The classifier labels showed no significant directional pattern (one-sided p = 0.238) or difference between voids and other regions. This agrees with two independent teams.",
       "Turn an image upside down and the classifier changes its handedness label about a third of the time, among high-confidence objects called spirals in both views. That measures disagreement between views. The error rate in the original view and the physical dipole sensitivity remain open.",
     ],
     whyItMatters:
@@ -553,12 +553,14 @@ export const getWork = (slug: string) => works.find((w) => w.slug === slug);
 export const programSummary = {
   question: "Did the universe begin at the Big Bang, or did it shrink first and bounce back?",
   established: [
-    "The corrected amplitude is −35/16 (about −2.2).",
-    "The simplest bounce models are ruled out, and the standard repair hides the signal.",
-    "No preferred galaxy spin direction larger than roughly 1 to 2 percent.",
+    "The matter-contraction calculation gives an intrinsic amplitude of −35/16 before the bounce.",
+    "Tensor limits exclude the constant-sound-speed model where the calculation is reliable. A curvaton can dilute the signal.",
+    "Among 887,472 spirals, we found no significant directional pattern in the classifier labels (one-sided p = 0.238).",
     "Minimal torsion does not give dark energy, within the cases examined.",
   ],
   notEstablished: [
+    "The observable amplitude. The calculation loses reliability at very small sound speeds, leaving that region open.",
+    "A universal limit on physical galaxy spins. The test detected a simulated 0.98% dipole in the observed labels with 95% power.",
     "That the universe bounced. Nothing here is evidence for a bounce.",
     "That it did not. Nothing here rules a bounce out either.",
     "That any bounce model surviving today's limits makes a prediction SPHEREx can test. That is the next calculation.",
