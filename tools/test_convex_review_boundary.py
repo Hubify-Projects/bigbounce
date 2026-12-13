@@ -302,6 +302,8 @@ def test_write_authority(origin, key, env, review_args, original):
             else:
                 assert "does not own BigBounce review writes" in str(response)
         assert accepted == set(captured["versionIds"])
+        closed_history = send(origin, read_snapshot, {"expectedEpoch": 3}, key)["value"]["versions"]
+        assert {v["_id"] for v in closed_history} == accepted
         current, history = publication_state()
         assert {v["_id"] for v in history} == accepted - {other_id}
         assert current["sitePdfPath"] == captured["pointers"][slug]

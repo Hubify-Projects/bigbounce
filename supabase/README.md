@@ -346,8 +346,8 @@ sign-off, readiness caps, version bumps (including PDF pointer changes)
 and version date repairs. Missing fence state stops those writes too.
 Initialize the fence on the scoped deployment before resuming publication.
 During closure, independently compare paper metadata, version history and
-PDF bytes. The review snapshot still covers only the paper IDs, slugs and
-caps alongside reviews, waves and rigor events. Before reopening Convex,
+PDF bytes. The closed snapshot includes every version, plus paper IDs, slugs, caps,
+reviews, waves and rigor events. Before reopening Convex,
 reconcile any Supabase changes to all these records, including versions.
 
 After reopening, Convex `paperVersions:bump` rejects an existing exact
@@ -409,13 +409,20 @@ fails and the data hashes still match after a no-write round trip.
 Keep the Supabase authority on `convex` and use the named Convex serving
 deployment. After closing the initialized Convex fence, read its returned
 epoch. Call `reviewWriteAuthority:snapshot` with that epoch using the
-authorized Convex CLI. It reads reviews, readiness waves, rigor events and
+authorized Convex CLI. It reads reviews, readiness waves, rigor events, all versions and
 paper caps in one transaction and rejects an open or different epoch.
 Suspend administrative imports and Supabase paper registration through
 the parity check and authority transition. Those operations use separate
 permissions from the application writer fences.
 Write the JSON under the owner-only `~/Code/.bigbounce-private` directory
 using `umask 077`. The snapshot includes private review contents.
+
+Confirm the newest private source archive matches the entire closed
+version table, including historical aliases. The verifier checks unique
+source IDs, original clocks and every field against the stored JSON.
+If history changed, retain the old snapshot and insert a new verified
+capture before retrying. The operator transaction locks the archive and
+rechecks the selected digest. Preflight alone cannot authorize transfer.
 
 Run `tools/verify_review_cutover.sql` as one SELECT against the independently
 verified linked BigBounce Supabase project, using

@@ -30,6 +30,9 @@ select
 select
   'bigbounce/review-cutover-target/v3' as schema,
   statement_timestamp() as observed_at,
+  (select json_build_object('sha256', s.sha256, 'payload', s.payload)
+     from paper_version_ops.source_snapshots s
+     order by s.archived_at desc, s.sha256 limit 1) as version_archive,
   (select backend from public.review_write_authority where singleton) as authority,
   (select to_jsonb(a)->>'generation' from public.review_write_authority a where singleton) as generation,
   -- Same-target drift only. Hash each complete binary row in stable key order.

@@ -30,15 +30,18 @@ export const snapshot = internalQuery({
     if (!fence || fence.state !== "fenced" || fence.epoch !== expectedEpoch) {
       throw new Error("The requested BigBounce review fence is not closed");
     }
-    const [reviews, waves, events, papers] = await Promise.all([
+    const [reviews, waves, events, papers, versions] = await Promise.all([
       ctx.db.query("papers_externalReviews").collect(),
       ctx.db.query("readinessMetrics").collect(),
       ctx.db.query("rigorEvents").collect(),
       ctx.db.query("papers").collect(),
+      // A slug-filtered export loses historical aliases and conflicts.
+      ctx.db.query("paper_versions").collect(),
     ]);
     return {
       schema: "bigbounce/review-cutover/v1",
       fence: { state: fence.state, epoch: fence.epoch },
+      versions,
       reviews,
       waves,
       events,

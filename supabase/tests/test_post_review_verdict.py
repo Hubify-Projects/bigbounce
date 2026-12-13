@@ -54,6 +54,11 @@ def pg_schema(table):
 
 
 def guarded_activation(sql, connection, check_import):
+    versions = [{"_id": "historical", "paperSlug": "p5", "_creationTime": 1, "version": "old"}]
+    payload = json.dumps(versions)
+    seed = ("insert into paper_version_ops.source_snapshots(sha256,source_deployment,row_count,payload)"
+            f" values ('{hashlib.sha256(payload.encode()).hexdigest()}','brilliant-panther-471',1,'{payload}');")
+    sql(seed)
     snapshot_query = (ROOT/'tools/verify_review_cutover.sql').read_text().strip().removesuffix(';')
     snapshot = json.loads(sql(f"select row_to_json(target) from ({snapshot_query}) target;"))
     source = {"schema": "bigbounce/review-cutover/v1", "fence": {"state": "fenced", "epoch": 1}}
@@ -63,6 +68,15 @@ def guarded_activation(sql, connection, check_import):
              else row[column] for column, field, kind in columns}
             for row in rows
         ]
+    source["versions"] = [{**versions[0], "_creationTime": 1.0}]
+    for bad in ([], versions * 2, [{**versions[0], "paperSlug": "paper-5"}],
+                [{**versions[0], "_creationTime": True}], [{**versions[0], "version": "rewritten"}]):
+        try:
+            compare(dict(source, versions=bad), snapshot, 1)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("Allowed incomplete or altered source history")
     receipt = compare(source, snapshot, 1)
     transaction = activation_sql(receipt)
     def with_epoch(value):
@@ -170,6 +184,9 @@ def guarded_activation(sql, connection, check_import):
         else:
             raise AssertionError(f"Expected refusal for {reason}")
 
+    sql("delete from paper_version_ops.source_snapshots;")
+    rejected(transaction, 'Private version archive changed')
+    sql(seed)
     sql("update papers set site_pdf_path='replaced.pdf' where slug='paper-2';")
     rejected(transaction, 'publication data changed')
     sql("update papers set site_pdf_path='pdf' where slug='paper-2';")
@@ -313,6 +330,7 @@ def main():
                 'create role authenticator login noinherit; grant anon, authenticated, service_role to authenticator;'
                 + '\n'.join(pg_schema(t) for t in ('papers', 'papers_external_reviews', 'readiness_metrics', 'rigor_events', 'paper_versions')))
             sql((MIGRATIONS / '20261204220000_stage_paper_version_bump.sql').read_text())
+            sql((MIGRATIONS / '20261213001956_private_paper_version_source_snapshots.sql').read_text())
             sql((MIGRATIONS / '20261206013035_review_source_creation_time.sql').read_text())
             sql((MIGRATIONS / '20261206015730_stage_review_verdict_writer.sql').read_text())
             sql((MIGRATIONS / '20261206015731_stage_review_wave_writer.sql').read_text())

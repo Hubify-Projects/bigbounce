@@ -93,6 +93,37 @@ def publication_digest(value):
     return value
 
 
+def verified_archive(versions, archive):
+    if not isinstance(archive, dict) or not isinstance(archive.get("payload"), str):
+        raise ValueError("Missing private version archive.")
+    payload = archive["payload"]
+    digest = hashlib.sha256(payload.encode("utf-8")).hexdigest()
+    if digest != archive.get("sha256"):
+        raise ValueError("Version archive digest mismatch.")
+
+    def by_id(rows):
+        if not isinstance(rows, list) or not rows:
+            raise ValueError("Empty version history.")
+        result = {}
+        for row in rows:
+            key = row.get("_id") if isinstance(row, dict) else None
+            if not isinstance(key, str) or not key or key in result:
+                raise ValueError("Missing or duplicate version identity.")
+            # The CLI uses integers for whole JS numbers. The HTTP reader
+            # uses doubles. Normalize only exact, safe integer values.
+            record = {}
+            for field, value in row.items():
+                if type(value) is float and value.is_integer() and abs(value) < 2**53:
+                    value = int(value)
+                record[field] = value
+            result[key] = json.dumps(record, sort_keys=True, allow_nan=False)
+        return result
+
+    if by_id(versions) != by_id(json.loads(payload)):
+        raise ValueError("Closed version history differs from private archive.")
+    return digest
+
+
 def compare(source, target, expected_epoch):
     expected_source_schema = "bigbounce/review-cutover/v1" if expected_epoch is not None else "bigbounce/review-cutover-preflight/v1"
     if not isinstance(source, dict) or source.get("schema") != expected_source_schema:
@@ -151,6 +182,8 @@ def compare(source, target, expected_epoch):
     return {
         "mode": "fenced" if expected_epoch is not None else "preflight",
         "convex_epoch": expected_epoch,
+        "version_archive_sha256": (verified_archive(source.get("versions"), target.get("version_archive"))
+                                   if expected_epoch is not None else None),
         "supabase_authority": target["authority"],
         "supabase_generation": generation,
         "supabase_observed_at": observed.astimezone(timezone.utc).isoformat(),
@@ -163,6 +196,9 @@ def compare(source, target, expected_epoch):
 
 def activation_sql(receipt):
     publication = publication_digest(receipt.get("supabase_publication_sha256"))
+    archive = receipt.get("version_archive_sha256")
+    if not isinstance(archive, str) or not re.fullmatch("[0-9a-f]{64}", archive):
+        raise ValueError("A verified version archive is required.")
     epoch = receipt["convex_epoch"]
     generation = receipt["supabase_generation"]
     digest = receipt["supabase_scope_sha256"]
@@ -178,11 +214,13 @@ set local statement_timeout = '30s';
 -- Take locks in the order used by the Supabase review writers.
 select backend from public.review_write_authority where singleton for update;
 lock table public.papers, public.papers_external_reviews, public.readiness_metrics,
-  public.rigor_events, public.paper_versions, paper_version_ops.bump_receipts in share mode;
+  public.rigor_events, public.paper_versions, paper_version_ops.bump_receipts,
+  paper_version_ops.source_snapshots in share mode;
 do $review_cutover$
 declare
   actual text;
   actual_publication text;
+  actual_archive text;
   previous_backend text;
   previous_generation bigint;
   next_generation bigint;
@@ -249,11 +287,15 @@ begin
   if has_table_privilege('service_role','public.rigor_events','INSERT, UPDATE, DELETE, TRUNCATE') then
     raise exception 'Supabase review writer entry points are not staged with the required permissions';
   end if;
-  select encode(sha256(convert_to(target.scope, 'UTF8')), 'hex'), target.publication_sha256
-    into strict actual, actual_publication
+  select encode(sha256(convert_to(target.scope, 'UTF8')), 'hex'), target.publication_sha256,
+         target.version_archive->>'sha256'
+    into strict actual, actual_publication, actual_archive
   from (
 {snapshot}
   ) as target;
+  if actual_archive is distinct from '{archive}' then
+    raise exception 'Private version archive changed after parity verification';
+  end if;
   if actual is distinct from '{digest}' then
     raise exception 'Supabase review scope changed after parity verification';
   end if;
