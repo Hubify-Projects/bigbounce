@@ -50,6 +50,27 @@ export const snapshot = internalQuery({
   },
 });
 
+// Keep private review content separate from the publication snapshot.
+export const workflowSnapshot = internalQuery({
+  args: { expectedEpoch: v.number() },
+  handler: async (ctx, { expectedEpoch }) => {
+    const fence = await readFence(ctx);
+    if (!fence || fence.state !== "fenced" || fence.epoch !== expectedEpoch) {
+      throw new Error("The requested BigBounce review fence is not closed");
+    }
+    const [rounds, findings, caveats] = await Promise.all([
+      ctx.db.query("r_rounds").collect(),
+      ctx.db.query("findings").collect(),
+      ctx.db.query("pathc_caveats").collect(),
+    ]);
+    return {
+      schema: "bigbounce/review-workflow/v1",
+      fence: { state: fence.state, epoch: fence.epoch },
+      rounds, findings, caveats,
+    };
+  },
+});
+
 export const bootstrap = internalMutation({
   args: { startFenced: v.optional(v.literal(true)) },
   handler: async (ctx, { startFenced }) => {

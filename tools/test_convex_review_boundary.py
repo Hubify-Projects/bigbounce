@@ -129,7 +129,29 @@ def test_write_authority(origin, key, env, review_args, original):
         message = result.get("message") or result.get("errorMessage") or ""
         assert result["status"] == "error" and "does not own BigBounce review writes" in message, path
 
+    dispatch = {"paperSlug": slug, "paperVersionReviewed": "v1", "roundLabel": "local",
+                "source": "direct", "vendors": ["fixture"]}
+    rid = send(origin, "rRounds:create", dispatch, key)["value"]
+    finding = {"roundId": rid, "paperSlug": slug, "reviewerName": "fixture", "findingId": "F1",
+               "classification": "MAJOR", "location": "p1", "claim": "fixture", "proposedFix": "fix"}
+    fid = send(origin, "findings:create", finding, key)["value"]
+    caveat = {"paperSlug": slug, "label": "C1", "description": "fixture", "status": "open"}
+    cid = send(origin, "pathcCaveats:upsert", caveat, key)["value"]
+    workflow = [
+        ("rRounds:create", dispatch),
+        ("rRounds:markComplete", {"roundId": rid}),
+        ("findings:create", finding),
+        ("findings:truthAudit", {"findingId": fid, "verdict": "VERIFIED", "evidence": "p1"}),
+        ("findings:close", {"findingId": fid, "closureStatus": "closed-by-real-action", "closureNote": "fixed"}),
+        ("pathcCaveats:upsert", {**caveat, "description": "changed"}),
+        ("pathcCaveats:close", {"paperSlug": slug, "label": "C1", "closureMethod": "real-computation"}),
+    ]
+    def check_workflow_closed():
+        for path, args in workflow:
+            assert_fenced(path, args)
+
     set_authority("supabase")
+    check_workflow_closed()
     bootstrap = "reviewWriteAuthority:bootstrap"
     closed_start = {"startFenced": True}
     assert send(origin, bootstrap, closed_start, key)["status"] == "error"
@@ -218,6 +240,17 @@ def test_write_authority(origin, key, env, review_args, original):
                 assert response["value"] in fenced_ids
         assert {row["_id"] for row in reader.call("externalReviews:operatorArchive", {})["rows"]} == fenced_ids
 
+    check_workflow_closed()
+    archive = "reviewWriteAuthority:workflowSnapshot"
+    assert send(origin, archive, {"expectedEpoch": 1})["status"] == "error"
+    assert send(origin, archive, {"expectedEpoch": 0}, key)["status"] == "error"
+    frozen = send(origin, archive, {"expectedEpoch": 1}, key)["value"]
+    assert frozen["fence"] == closed
+    assert [r["_id"] for r in frozen["rounds"]] == [rid] and "completedAt" not in frozen["rounds"][0]
+    assert [f["_id"] for f in frozen["findings"]] == [fid] and frozen["findings"][0]["closureStatus"] == "open"
+    assert [c["_id"] for c in frozen["caveats"]] == [cid]
+    assert frozen["caveats"][0]["description"] == "fixture" and frozen["caveats"][0]["status"] == "open"
+    print("Seven workflow mutations fenced by both controls. Private epoch-bound snapshot verified.")
     assert send(origin, read_snapshot, {"expectedEpoch": 1})["status"] == "error"
     assert send(origin, read_snapshot, {"expectedEpoch": 0}, key)["status"] == "error"
     snapshot = send(origin, read_snapshot, {"expectedEpoch": 1}, key)["value"]

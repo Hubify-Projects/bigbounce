@@ -1,3 +1,4 @@
+import { requireConvexReviewWriter } from "./reviewWriteAuthority";
 import { mutation, query } from "./_generated/server";
 import { v } from "convex/values";
 
@@ -40,6 +41,7 @@ export const create = mutation({
     promptText: v.optional(v.string()),
   },
   handler: async (ctx, args) => {
+    await requireConvexReviewWriter(ctx);
     return await ctx.db.insert("r_rounds", {
       ...args,
       dispatchedAt: Date.now(),
@@ -50,6 +52,7 @@ export const create = mutation({
 export const markComplete = mutation({
   args: { roundId: v.id("r_rounds") },
   handler: async (ctx, args) => {
+    await requireConvexReviewWriter(ctx);
     await ctx.db.patch(args.roundId, { completedAt: Date.now() });
   },
 });
