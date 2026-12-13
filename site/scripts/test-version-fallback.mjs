@@ -13,6 +13,7 @@ process.env.SUPABASE_REST_URL = 'https://example.invalid/rest/v1';
 const { getPaperLive } = await import('data:text/javascript;base64,' + Buffer.from(js).toString('base64'));
 const rows = JSON.parse(readFileSync(new URL('./publishedVersions.json', source)));
 for (const [slug, version] of Object.entries({
+  'paper-a3m': 'v3M.1.2', 'paper-2': 'v1.7.131', 'paper-su': 'v1S.0.13', 'paper-1b': 'v2B.0.25',
   'paper-1n': 'v1N.0.9', 'paper-4p': 'v4P.0.12', 'paper-af': 'vAF.0.8',
 })) {
   test(slug + ' preserves the published version on read failure', async (t) => {
@@ -21,7 +22,9 @@ for (const [slug, version] of Object.entries({
     const result = await getPaperLive(slug);
     assert.equal(result.source, 'snapshot');
     assert.equal(result.versions.filter(v => v.version === version).length, 1);
-    assert.deepEqual(result.versions[0], rows[slug][0]);
+    assert.deepEqual(result.versions.slice(0, rows[slug].length), rows[slug]);
+    if (slug === 'paper-a3m') assert.equal(result.versions[1].version, 'v3M.1.1');
+    assert.ok(result.versions.length <= 12);
     assert.deepEqual(Object.keys(rows[slug][0]).sort(), ['changelog','createdAt','date','pages','version']);
     fetch.mock.mockImplementation(async () => Response.json([]));
     assert.deepEqual(await getPaperLive(slug), { source: 'supabase', versions: [], reviews: [] });

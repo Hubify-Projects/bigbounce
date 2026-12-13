@@ -121,7 +121,7 @@ async function fromConvex(slug: string): Promise<PaperLive> {
 
 function fromSnapshot(slug: string): PaperLive {
   const v = (versionsSnap as Raw[]).filter((x) => x.paperSlug === slug).map(toVersion);
-  // Supabase-only releases from /api/papers. Keep these public display fields
+  // Releases absent from the snapshot from /api/papers. Keep these public display fields
   // separate from the Convex import. A refreshed source row takes precedence.
   const additions: Record<string, VersionRow[]> = publishedVersions;
   if (Object.prototype.hasOwnProperty.call(additions, slug)) {
