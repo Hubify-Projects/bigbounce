@@ -135,5 +135,61 @@ with tempfile.TemporaryDirectory(dir=pkg) as tmp:
         for role in ['anon','service_role']:
             assert 'permission denied' in run(f"set role {role};select stage_review_operation('findings','{{}}')",False)
         subprocess.run(['node','tests/review-ops.mjs'],cwd=pkg,env=env,check=True)
+        # The stdio suite leaves Convex at generation 4. Exercise real
+        # transaction contention on a new synthetic finding before teardown.
+        run(f"delete from paper_version_ops.review_operators where subject='{subject}' and capability='audit'")
+        run('''insert into findings(convex_id,round_id,paper_slug,reviewer_name,finding_id,classification,location,claim,proposed_fix,closure_status)
+          values('rollback-fixture','fixture-round','fixture','fixture','F99','MAJOR','p1','claim','fix','open')''')
+        def switch(name):
+            return "update public.review_write_authority set backend='"+name+"' returning generation"
+        def grant(g):
+            run(f"insert into paper_version_ops.review_operators values('{subject}','audit',{g})")
+        def read():
+            rows=json.loads(run(read_as(claims)))
+            return next(r for r in rows if r['_id']=='rollback-fixture')
+        def audit(stamp,evidence):
+            args=dict(findingId='rollback-fixture',verdict='VERIFIED',evidence=evidence,expectedRevision=stamp)
+            return read_as(claims).replace("'findings','{}'", "'audit','"+json.dumps(args)+"'")
+        initial=read()
+        first=audit(initial['revision'],'synthetic one')
+        assert run("select backend,generation from review_write_authority")=='convex|4'
+        assert 'Current review operator grant' in run(first,False)
+        assert run(switch('supabase'))=='5'
+        grant(5)
+        assert run(switch('supabase'))=='5'
+        assert run('begin;'+first+';rollback')=='null'
+        assert read()==initial
+        with subprocess.Popen(['psql','-XqAt','-v','ON_ERROR_STOP=1'],env=env,stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True) as tx:
+            try:
+                tx.stdin.write("set statement_timeout='5s'; set idle_in_transaction_session_timeout='15s'; begin;"+first+';\n\\echo HELD\n')
+                tx.stdin.flush()
+                assert tx.stdout.readline().strip()=='null'
+                assert tx.stdout.readline().strip()=='HELD'
+                assert read()==initial
+                for change in [switch('convex'),f"delete from paper_version_ops.review_operators where subject='{subject}' and capability='audit'"]:
+                    assert 'lock timeout' in run("set lock_timeout='250ms';"+change,False)
+                tx.stdin.write('commit;\n\\q\n')
+                tx.stdin.flush()
+                assert tx.wait(timeout=5)==0
+            finally:
+                if tx.poll() is None: tx.terminate()
+        after=read()
+        assert after['truthAuditEvidence']=='synthetic one' and after['revision']!=initial['revision']
+        assert run(switch('convex'))=='6'
+        assert read()==after
+        second=audit(after['revision'],'synthetic two')
+        assert 'Current review operator grant' in run(second,False)
+        assert run(switch('supabase'))=='7'
+        assert 'Current review operator grant' in run(second,False)
+        assert read()==after
+        run(f"delete from paper_version_ops.review_operators where subject='{subject}' and capability='audit'")
+        grant(7)
+        assert 'Stale or closed' in run(audit(initial['revision'],'synthetic two'),False)
+        assert run(second)=='null'
+        assert read()['truthAuditEvidence']=='synthetic two'
+        assert run(switch('convex'))=='8'
+        assert read()['truthAuditEvidence']=='synthetic two'
+        run(f"delete from paper_version_ops.review_operators where subject='{subject}' and capability='audit'")
+        print('PASS aborted write, two lock conflicts, committed evidence, generations 4-8, stale grant and stale revision')
         print('Passed stdio dispatch, idempotence, expected-parent race, role denials, legacy collision, identity collision, rollback and mixed dates.')
     finally: subprocess.run(['pg_ctl','-D',root/'db','-m','fast','-w','stop'],check=True,stdout=subprocess.DEVNULL)
