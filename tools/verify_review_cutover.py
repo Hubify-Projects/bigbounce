@@ -99,7 +99,10 @@ def compare(source, target, expected_epoch):
         raise ValueError("The source snapshot has the wrong mode or schema.")
     if expected_epoch is not None:
         fence = source.get("fence")
-        if (not isinstance(fence, dict) or type(fence.get("epoch")) is not int
+        # Convex serializes its JS numbers as doubles, including epochs.
+        # Compare without rounding. Only the validated integer enters the receipt.
+        if (type(expected_epoch) is not int or not 1 <= expected_epoch <= 2**53 - 1
+                or not isinstance(fence, dict) or type(fence.get("epoch")) not in (int, float)
                 or fence != {"state": "fenced", "epoch": expected_epoch}):
             raise ValueError("The source snapshot does not match the expected closed epoch.")
     if not isinstance(target, dict) or target.get("schema") != "bigbounce/review-cutover-target/v3":
@@ -164,7 +167,7 @@ def activation_sql(receipt):
     generation = receipt["supabase_generation"]
     digest = receipt["supabase_scope_sha256"]
     if (receipt["mode"] != "fenced" or receipt["equal"] is not True
-            or type(epoch) is not int or epoch < 1
+            or type(epoch) is not int or not 1 <= epoch <= 2**53 - 1
             or type(generation) is not int or not 0 <= generation < (1 << 63)-1
             or not re.fullmatch("[0-9a-f]{64}", digest)):
         raise ValueError("Activation requires a matching closed epoch, scope and authority generation.")

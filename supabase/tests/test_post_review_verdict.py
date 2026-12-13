@@ -65,6 +65,24 @@ def guarded_activation(sql, connection, check_import):
         ]
     receipt = compare(source, snapshot, 1)
     transaction = activation_sql(receipt)
+    def with_epoch(value):
+        return {**source, "fence": {"state": "fenced", "epoch": value}}
+
+    epoch = 1797120519161
+    wire = with_epoch(float(epoch))
+    verified = compare(wire, snapshot, epoch)
+    assert type(verified["convex_epoch"]) is int
+    with patch.object(reader, "call", return_value=wire):
+        assert prepare_activation(verified, snapshot, epoch) == activation_sql(verified)
+    for value, expected in ((True, 1), ("1", 1), (1.5, 1), (1.0, True), (1.0, 1.0),
+                            (0, 0), (2**53, 2**53), (float("nan"), 1), (float("inf"), 1)):
+        try:
+            compare(with_epoch(value), snapshot, expected)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("Invalid fence epoch accepted")
+
     assert sql("set timezone='America/Los_Angeles'; set datestyle='SQL, DMY'; set extra_float_digits=0;"
                f"select publication_sha256 from ({snapshot_query}) target;") == receipt["supabase_publication_sha256"]
     for bad in (None, 42, "0" * 63, "0" * 63 + "'"):
