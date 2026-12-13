@@ -76,8 +76,8 @@ begin
       raise exception 'Finding closure requires audit evidence';
     end if;
     if args->>'closureStatus'='closed-by-truth-audit-falsification'
-        and f.truth_audit_verdict is distinct from 'FALSIFIED' then
-      raise exception 'Falsification closure requires a FALSIFIED audit';
+        and coalesce(f.truth_audit_verdict,'') not in ('FALSIFIED','STALE','OPINION','OUT-OF-SCOPE') then
+      raise exception 'Audit-only closure requires a non-VERIFIED verdict';
     end if;
     if f.closure_status=args->>'closureStatus' and row(f.closure_commit,f.closure_artifact,f.closure_note) is not distinct from row(args->>'closureCommit',args->>'closureArtifact',args->>'closureNote') then return 'null'; end if;
     if stamp<>expected or f.truth_audit_verdict is null or f.closure_status<>'in-progress' then raise exception 'Stale or unaudited finding'; end if;

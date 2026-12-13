@@ -155,18 +155,21 @@ try {
   assert.equal(final.status, "closed");
   await call(4, { ...cc, closureArtifact: "overwrite" }, true);
   // Positive controls distinguish a verified refusal from a broken endpoint.
-  await psql("psql", ["-XqAt", "-v", "ON_ERROR_STOP=1", "-c", `
-    insert into findings(convex_id,round_id,paper_slug,reviewer_name,finding_id,classification,location,claim,proposed_fix,closure_status)
-    values ('rebuttal','fixture-round','fixture','fixture','F2','MAJOR','p2','claim','fix','open');
-  `]);
-  const rebuttal = (await call(0, { findingId: "rebuttal" }))[0];
-  await call(1, { findingId: "rebuttal", expectedRevision: rebuttal.revision,
-    verdict: "FALSIFIED", evidence: "Counterexample in fixture table 2" });
-  const audited = (await call(0, { findingId: "rebuttal" }))[0];
-  await call(2, { findingId: "rebuttal", expectedRevision: audited.revision,
-    closureStatus: "closed-by-truth-audit-falsification" });
-  assert.equal((await call(0, { findingId: "rebuttal" }))[0].closureStatus,
-    "closed-by-truth-audit-falsification");
+  for (const [index, verdict] of ["FALSIFIED","STALE","OPINION","OUT-OF-SCOPE"].entries()) {
+    const findingId = `rebuttal-${index}`;
+    await psql("psql", ["-XqAt", "-v", "ON_ERROR_STOP=1", "-c", `
+      insert into findings(convex_id,round_id,paper_slug,reviewer_name,finding_id,classification,location,claim,proposed_fix,closure_status)
+      values ('${findingId}','fixture-round','fixture','fixture','F${index+2}','MAJOR','p2','claim','fix','open');
+    `]);
+    const read = async () => (await call(0, { findingId }))[0];
+    await call(1, { findingId, expectedRevision: (await read()).revision,
+      verdict, evidence: "Fixture table 2, commit 123abcd" });
+    const closureStatus = "closed-by-truth-audit-falsification";
+    await call(2, { findingId, expectedRevision: (await read()).revision, closureStatus });
+    const closed = await read();
+    assert.equal(closed.closureStatus, closureStatus);
+    assert.equal(closed.truthAuditVerdict, verdict);
+  }
   assert.equal(legacyHits,0);
   const old=await open("unused","convex");
   try {
