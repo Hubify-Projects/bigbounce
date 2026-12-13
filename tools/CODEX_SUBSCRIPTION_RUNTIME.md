@@ -70,7 +70,7 @@ starting an agent:
 BIGBOUNCE_INT_WAVE_DRY_RUN=1 tools/int_wave.sh P1U
 BIGBOUNCE_INT_WAVE_DRY_RUN=1 tools/int_wave_apjs.sh
 BIGBOUNCE_CRON_DRY_RUN=1 tools/bigbounce_cron_tick.sh
-BIGBOUNCE_CRON_DRY_RUN=1 BIGBOUNCE_CRON_DRY_RUN_ROLE=driver tools/bigbounce_cron_tick.sh
+BIGBOUNCE_CRON_ROLE_POLICY=auto BIGBOUNCE_REVIEW_WRITE_SOURCE=supabase PAPER_VERSION_WRITE_SOURCE=supabase BIGBOUNCE_CRON_DRY_RUN=1 BIGBOUNCE_CRON_DRY_RUN_ROLE=driver tools/bigbounce_cron_tick.sh
 BIGBOUNCE_WATCHDOG_DRY_RUN=1 tools/loop_watchdog.sh
 ```
 
@@ -115,7 +115,12 @@ all lease operations. The lease helper records claims and releases in Git. Watch
 alerts use local logs and optional macOS notifications. Neither helper posts
 to Convex, even when invoked directly with old alert flags enabled. Keep the
 zero values in both templates for compatibility with older scripts during
-rollback. Direct callers retain their existing role policies. Only switch the designated machine to `auto` after its
+rollback. Direct calls default to read-only observation.
+For `auto`, explicitly set both `BIGBOUNCE_REVIEW_WRITE_SOURCE` and
+`PAPER_VERSION_WRITE_SOURCE` to the same active backend (`convex` or
+`supabase`). Missing or conflicting values stop the tick before lease
+acquisition. Matching settings do not establish database authority.
+Only switch the designated machine to `auto` after its
 canonical lease destination and active review-writer authority are verified.
 Set that machine's `BIGBOUNCE_WATCHDOG_EXPECTED_ROLE` to `driver` in the same
 maintenance window. The observer template watches its own hourly cron start.

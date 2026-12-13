@@ -154,14 +154,24 @@ set -e
 
 # Preview mode only reports the configured role. It never claims a lease or
 # creates state, even when displaying the driver command.
+unset BIGBOUNCE_REVIEW_WRITE_SOURCE PAPER_VERSION_WRITE_SOURCE BIGBOUNCE_CRON_ROLE_POLICY
 cron_common=(env BIGBOUNCE_CRON_DRY_RUN=1 BIGBOUNCE_REPO="$TMP/a"
   BIGBOUNCE_CODEX_BIN="$TMP/no-codex" BIGBOUNCE_LOGDIR="$TMP/cron-logs"
   BIGBOUNCE_RUNTIME_DIR="$TMP/runtime" BIGBOUNCE_CRON_LOCK="$TMP/cron.lock")
 transport_before="$(wc -l < "$BIGBOUNCE_TEST_TRANSPORT_LOG")"
 lease_free_out="$("${cron_common[@]}" "$TMP/a/tools/bigbounce_cron_tick.sh")"
 [[ "$lease_free_out" == *"role=lease-free"* && "$lease_free_out" == *"no_state=1"* ]]
-driver_out="$("${cron_common[@]}" BIGBOUNCE_CRON_DRY_RUN_ROLE=driver "$TMP/a/tools/bigbounce_cron_tick.sh")"
-[[ "$driver_out" == *"role=driver"* && "$driver_out" == *"no_state=1"* ]]
+auto_preview=("${cron_common[@]}" BIGBOUNCE_CRON_ROLE_POLICY=auto BIGBOUNCE_CRON_DRY_RUN_ROLE=driver)
+cron="$TMP/a/tools/bigbounce_cron_tick.sh"
+expect_exit 1 "${auto_preview[@]}" "$cron"
+expect_exit 1 "${auto_preview[@]}" BIGBOUNCE_REVIEW_WRITE_SOURCE=supabase "$cron"
+expect_exit 1 "${auto_preview[@]}" BIGBOUNCE_REVIEW_WRITE_SOURCE=convex PAPER_VERSION_WRITE_SOURCE=supabase "$cron"
+expect_exit 1 "${auto_preview[@]}" BIGBOUNCE_REVIEW_WRITE_SOURCE=supabase PAPER_VERSION_WRITE_SOURCE=convex "$cron"
+expect_exit 1 "${auto_preview[@]}" BIGBOUNCE_REVIEW_WRITE_SOURCE=invalid PAPER_VERSION_WRITE_SOURCE=invalid "$cron"
+for source in convex supabase; do
+  driver_out="$("${auto_preview[@]}" BIGBOUNCE_REVIEW_WRITE_SOURCE="$source" PAPER_VERSION_WRITE_SOURCE="$source" "$cron")"
+  [[ "$driver_out" == *"role=driver"* && "$driver_out" == *"no_state=1"* ]]
+done
 expect_exit 1 "${cron_common[@]}" BIGBOUNCE_CRON_ROLE_POLICY=lease-free BIGBOUNCE_CRON_DRY_RUN_ROLE=driver "$TMP/a/tools/bigbounce_cron_tick.sh"
 cat > "$TMP/fixture-codex" <<'SH'
 #!/bin/bash
@@ -175,7 +185,7 @@ SH
 chmod +x "$TMP/fixture-codex"
 export BIGBOUNCE_TEST_CODEX_ARGS="$TMP/codex-args"
 mkdir -p "$TMP/a/project-context"
-env BIGBOUNCE_CRON_ROLE_POLICY=lease-free BIGBOUNCE_REPO="$TMP/a" \
+env BIGBOUNCE_REPO="$TMP/a" \
   BIGBOUNCE_CODEX_BIN="$TMP/fixture-codex" BIGBOUNCE_LOGDIR="$TMP/forced-logs" \
   BIGBOUNCE_RUNTIME_DIR="$TMP/forced-runtime" BIGBOUNCE_CRON_LOCK="$TMP/forced.lock" \
   "$TMP/a/tools/bigbounce_cron_tick.sh"

@@ -5,7 +5,7 @@
 #
 # The lease is checked before work starts. One machine becomes DRIVER and may
 # adjudicate/write verdicts or use the headed browser. Every other machine runs
-# a lease-free INT/compute lane only. The lease helper never touches this
+# a read-only observer. The lease helper never touches this
 # checkout's worktree or index.
 
 set -uo pipefail
@@ -14,7 +14,7 @@ export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:$HOM
 REPO="${BIGBOUNCE_REPO:-$HOME/Code/bigbounce}"
 LOGDIR="${BIGBOUNCE_LOGDIR:-$REPO/project-context/cron-logs}"
 RUNTIME_DIR="${BIGBOUNCE_RUNTIME_DIR:-$HOME/Library/Application Support/bigbounce}"
-ROLE_POLICY="${BIGBOUNCE_CRON_ROLE_POLICY:-auto}"
+ROLE_POLICY="${BIGBOUNCE_CRON_ROLE_POLICY:-lease-free}"
 LOCK="${BIGBOUNCE_CRON_LOCK:-/tmp/bigbounce-cron.lock}"
 CODEX_ENABLED="${BIGBOUNCE_CODEX_SUBSCRIPTION_ENABLED:-1}"
 CODEX_BIN="${BIGBOUNCE_CODEX_BIN:-$(command -v codex 2>/dev/null || { [ -x /opt/homebrew/bin/codex ] && printf '%s' /opt/homebrew/bin/codex; })}"
@@ -28,6 +28,13 @@ MACHINE_ID="${BIGBOUNCE_MACHINE_ID:-$(hostname -s 2>/dev/null | tr -d '\n' | tr 
 TS="$(date +%Y%m%d-%H%M%S)"
 
 case "$ROLE_POLICY" in auto|lease-free) ;; *) echo "FAIL: BIGBOUNCE_CRON_ROLE_POLICY must be auto or lease-free" >&2; exit 1 ;; esac
+# Reject ambiguous writer routing before login, lock, lease or heartbeat.
+if [ "$ROLE_POLICY" = auto ]; then
+  case "${BIGBOUNCE_REVIEW_WRITE_SOURCE-}:${PAPER_VERSION_WRITE_SOURCE-}" in
+    convex:convex|supabase:supabase) ;;
+    *) echo "FAIL: auto requires explicit matching review and version sources" >&2; exit 1 ;;
+  esac
+fi
 case "$CODEX_ENABLED" in 0|1) ;; *) echo "FAIL: BIGBOUNCE_CODEX_SUBSCRIPTION_ENABLED must be 0 or 1" >&2; exit 1 ;; esac
 case "$EFFORT" in minimal|low|medium|high|xhigh|max|ultra) ;; *) echo "FAIL: BIGBOUNCE_CODEX_EFFORT must be minimal|low|medium|high|xhigh|max|ultra" >&2; exit 1 ;; esac
 case "$DRIVER_SANDBOX" in workspace-write|danger-full-access) ;; *) echo "FAIL: BIGBOUNCE_CRON_DRIVER_SANDBOX must be workspace-write or danger-full-access" >&2; exit 1 ;; esac
@@ -136,7 +143,7 @@ if [ "$ROLE" = driver ]; then
 fi
 
 if [ "$ROLE" = "driver" ]; then
-  ROLE_PROMPT="DRIVER MODE: machine $MACHINE_ID holds the fresh lab lease. You may harvest, truth-audit/adjudicate, write verdict/ledger/Convex state, and commit the same-commit site mirror. Drive EXT only if the visible gstack browser is already healthy and reports Mode: headed; never substitute headless. Renew the lease before any additional long driver phase."
+  ROLE_PROMPT="DRIVER MODE: machine $MACHINE_ID holds the fresh lab lease. Configured review and version source: $BIGBOUNCE_REVIEW_WRITE_SOURCE. Verify live authority and the current lease before any write. Stop on mismatch, closed or unknown authority. Never switch backends on failure. Use only the authorized review and version workflows. Do not publish papers or spend funds. Drive EXT only if the visible gstack browser is already healthy and reports Mode: headed; never substitute headless. Renew the lease before any additional long driver phase."
 else
   ROLE_PROMPT="LEASE-FREE MODE: machine $MACHINE_ID does NOT hold the driver lease. This Codex run is READ-ONLY. Do not drive any browser, launch reviews or compute, adjudicate findings, edit files, write verdict/ledger/Convex/review state, or commit/push anything. Inspect current status and report exactly one bounded recommended next action for the lease holder. Re-check the lease next tick."
 fi
@@ -145,7 +152,7 @@ PROMPT="Bigbounce durable loop tick. Repo: $REPO.
 
 $ROLE_PROMPT
 
-Read ops/RUNBOOK.md, CLAUDE.md directives I and J-M, and canonical SSOT first. Perform ONE atomic, idempotent increment in the allowed role. Never fake ACCEPT, fabricate science, or record a verdict without complete raw text and screenshot. All paper changes require directive-G PDF hygiene and same-commit site/SSOT/Convex sync. Report exactly what advanced and stop."
+Read ops/RUNBOOK.md, CLAUDE.md directives I and J-M, and canonical SSOT first. Perform ONE atomic, idempotent increment in the allowed role. Never fake ACCEPT, fabricate science, or record a verdict without complete raw text and screenshot. Verify PDF provenance and reconcile the site and research record with the active registry. The legacy directive-G mirror is Convex-only. Report exactly what advanced and stop."
 
 if [ "$ROLE" = "driver" ]; then
   SANDBOX="$DRIVER_SANDBOX"
