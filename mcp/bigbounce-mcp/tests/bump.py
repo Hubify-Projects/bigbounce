@@ -126,6 +126,34 @@ with tempfile.TemporaryDirectory(dir=pkg) as tmp:
         assert denied in run(rebind + read_as(claims), False)
         assert 'Current review' in run(rebind + read_as(fresh), False)
         assert 'old-fixture-finding' in run(grant_read + read_as(fresh) + ';rollback;')
+        # A scoped binding can never be broadened by a query or a write grant.
+        scoped = login + f"""
+          delete from paper_version_ops.review_bindings where subject='{subject}';
+          insert into paper_version_ops.review_bindings(subject,github_id,session_id,read_only_paper)
+            values('{subject}','1001','{sid}','fixture');
+          insert into paper_version_ops.review_operators values('{subject}','read',null);
+          insert into findings(convex_id,round_id,paper_slug,reviewer_name,finding_id,classification,location,claim,proposed_fix,closure_status)
+            values('other-finding','fixture-round','bulk','fixture','F2','MAJOR','p2','claim','fix','open');"""
+        def scoped_call(op, args):
+            return f"set role authenticated;set request.jwt.claims='{fresh}';select stage_review_operation('{op}','{json.dumps(args)}')"
+        for op in ('findings','caveats'):
+            for args in ({}, {'paperSlug':None}, {'paperSlug':'bulk'}, {'paperSlug':['fixture']}):
+                assert denied in run(scoped + scoped_call(op,args),False)
+            result = json.loads(run(scoped + scoped_call(op,{'paperSlug':'fixture'}) + ';rollback;'))
+            if op=='findings':
+                assert [row['_id'] for row in result]==['old-fixture-finding']
+        foreign = scoped_call('findings',{'paperSlug':'fixture','findingId':'other-finding'})
+        assert run(scoped + foreign + ';rollback;')=='[]'
+        with_write = scoped + f"""
+          update public.review_write_authority set backend='supabase';
+          insert into paper_version_ops.review_operators
+            select '{subject}','audit',generation from public.review_write_authority;"""
+        assert denied in run(with_write + scoped_call('audit',{'paperSlug':'fixture'}),False)
+        expired = scoped + f"delete from auth.sessions where id='{sid}';"
+        assert denied in run(expired + scoped_call('findings',{'paperSlug':'fixture'}),False)
+        revoked = scoped + f"delete from paper_version_ops.review_operators where subject='{subject}';"
+        assert 'Current review' in run(revoked + scoped_call('findings',{'paperSlug':'fixture'}),False)
+        print('Scoped binding, two papers, omitted scope, cross-paper ID and revocation passed')
         audit = read_as(fresh).replace("'findings'", "'audit'")
         assert 'Current review' in run(grant_read + audit, False)
         revoke = grant_read + f"delete from auth.sessions where id='{sid}';"

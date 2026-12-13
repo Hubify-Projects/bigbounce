@@ -5,7 +5,9 @@ begin;
 create table paper_version_ops.review_bindings (
   subject uuid primary key,
   github_id text unique not null check (github_id ~ '^[1-9][0-9]{0,19}$'),
-  session_id uuid unique not null
+  session_id uuid unique not null,
+  -- Existing unrestricted operators retain their explicit capability checks.
+  read_only_paper text check (read_only_paper = btrim(read_only_paper) and read_only_paper <> '')
 );
 revoke all on paper_version_ops.review_bindings from public, anon, authenticated, service_role;
 -- Replacing a binding requires deleting it and explicitly granting again.
@@ -41,6 +43,11 @@ begin
     join auth.identities i on i.user_id=u.id and i.provider='github' and i.provider_id=b.github_id
     join auth.sessions s on s.user_id=u.id and s.id=b.session_id
     where b.subject=operator_subject
+      and (b.read_only_paper is null or (
+        operation in ('findings','caveats')
+        and jsonb_typeof(args->'paperSlug')='string'
+        and b.read_only_paper=slug
+      ))
       and b.session_id=(nullif(current_setting('request.jwt.claims',true),'')::jsonb->>'session_id')::uuid
       and u.deleted_at is null and u.is_anonymous is false
       and (u.banned_until is null or u.banned_until<=statement_timestamp())
