@@ -48,17 +48,24 @@ export const snapshot = internalQuery({
 });
 
 export const bootstrap = internalMutation({
-  args: {},
-  handler: async (ctx) => {
-    if (process.env.BIGBOUNCE_REVIEW_WRITE_AUTHORITY !== "convex") {
-      throw new Error("Explicit Convex authority is required to initialize the review fence");
+  args: { startFenced: v.optional(v.literal(true)) },
+  handler: async (ctx, { startFenced }) => {
+    const owner = process.env.BIGBOUNCE_REVIEW_WRITE_AUTHORITY;
+    if (startFenced ? owner !== "supabase" : owner !== "convex") {
+      throw new Error("Explicit matching authority is required to initialize the review fence");
     }
     const existing = await readFence(ctx);
     if (existing) {
+      if (startFenced && existing.state !== "fenced") {
+        throw new Error("Use an epoch-checked transition to close the existing review fence");
+      }
       return { state: existing.state, epoch: existing.epoch };
     }
-    await ctx.db.insert("reviewWriteFence", { name: "reviews", ...initial });
-    return initial;
+    // A first cutover can stay closed even while the environment is changed.
+    // Avoid reusing the ordinary epoch-1 close token after a missing-row restore.
+    const first = startFenced ? { state: "fenced" as const, epoch: Date.now() } : initial;
+    await ctx.db.insert("reviewWriteFence", { name: "reviews", ...first });
+    return first;
   },
 });
 

@@ -130,6 +130,10 @@ def test_write_authority(origin, key, env, review_args, original):
         assert result["status"] == "error" and "does not own BigBounce review writes" in message, path
 
     set_authority("supabase")
+    bootstrap = "reviewWriteAuthority:bootstrap"
+    closed_start = {"startFenced": True}
+    assert send(origin, bootstrap, closed_start, key)["status"] == "error"
+    assert send(origin, "reviewWriteAuthority:read", key=key)["value"] == {"state": "open", "epoch": 0}
     for path, args in (
         ("externalReviews:add", review_args),
         ("externalReviews:upsertByLabelDate", review_args),
@@ -314,6 +318,22 @@ def test_write_authority(origin, key, env, review_args, original):
     check_publication_closed()
     assert send(origin, transition, restore, key)["status"] == "error"
     assert send(origin, "reviewWriteAuthority:bootstrap", key=key)["status"] == "error"
+    assert send(origin, bootstrap, closed_start, key)["status"] == "error"
+    set_authority("supabase")
+    assert send(origin, bootstrap, closed_start, method="mutation")["status"] == "error"
+    assert send(origin, bootstrap, key=key)["status"] == "error"
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        starts = list(pool.map(lambda _: send(origin, bootstrap, closed_start, key)["value"], range(3)))
+    first = starts[0]
+    assert first["state"] == "fenced" and first["epoch"] > 3 and starts == [first] * 3
+    assert send(origin, read_snapshot, {"expectedEpoch": first["epoch"]}, key)["value"]["fence"] == first
+    set_authority("convex")
+    assert send(origin, bootstrap, closed_start, key)["status"] == "error"
+    assert send(origin, bootstrap, key=key)["value"] == first
+    assert send(origin, transition, restore, key)["status"] == "error"
+    assert_fenced("externalReviews:add", review_args)
+    check_publication_closed()
+    print("Closed initialization: three callers converged, stale reopen rejected, publication still denied.")
     print("Transaction fence: private controls, transaction-snapshot race, exact retry, stale epochs, reopen, and missing-row refusal passed.")
     print("Loopback Convex write fence: review, readiness, rigor, metadata and version writers denied, reads preserved, rollback restored writes.")
 

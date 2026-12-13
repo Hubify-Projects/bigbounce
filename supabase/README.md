@@ -311,10 +311,17 @@ reconciling fresh review ordering first.
 
 Review additions, updates and removals, readiness-cap changes, wave
 adjudication, and rigor events read the same Convex fence within their write transaction. The
-fence is closed to writes until it has a record. In a coordinated rollout,
-initialize the fence at epoch 0 while the operator has explicitly set legacy
-authority to Convex. An authorized re-initialization attempt returns the
-existing fence and preserves its state. A missing fence after restore
+fence is closed to writes until it has a record. For initial cutover, stop the clients first. Set
+`BIGBOUNCE_REVIEW_WRITE_AUTHORITY=supabase` on the serving Convex instance
+to disable legacy writes. This flag does not authorize Supabase writes.
+After deploying the controls, call the internal `reviewWriteAuthority:bootstrap`
+with `{"startFenced":true}`. Record the returned positive millisecond epoch
+and confirm the closed snapshot at that exact epoch. Retrying preserves the
+closed record. An existing open record requires an epoch-checked transition.
+
+Only when intentionally retaining Convex writes, the empty argument form
+requires explicit `convex` and creates an open fence at epoch 0 if absent.
+It preserves an existing fence. A missing fence after restore
 blocks mutations and state transitions until an operator reconciles
 authority. A privileged transition to `fenced` advances the epoch. A review
 transaction that read the old fence can commit
