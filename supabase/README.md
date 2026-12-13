@@ -605,3 +605,12 @@ Migration `20261212170300` applies the same browser restrictions to
 and the existing procedure-only path for rigor writes. Apply it in a
 separate transaction. Compare the archived version hashes, event contents,
 reader roles and service privileges before and after application.
+
+### Legacy scheduler cutoff
+
+The old `scripts/bigbounce-cron-tick.sh` bypassed the shared lease.
+It now exits before starting an agent or writing a heartbeat. Check installed
+copies separately, including launchd jobs that reference copied scripts.
+Keep the job disabled throughout cutover. Verify the canonical
+`tools/bigbounce_cron_tick.sh` revision and observer configuration on each
+machine before enabling one designated scheduler.
