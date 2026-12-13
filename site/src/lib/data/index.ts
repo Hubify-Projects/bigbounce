@@ -10,6 +10,7 @@
  *   NEXT_PUBLIC_SUPABASE_ANON_KEY
  *   SUPABASE_REST_URL            direct PostgREST URL override (local dev)
  */
+import publishedVersions from "./publishedVersions.json";
 import versionsSnap from "../../../scripts/supabase/snapshot/paper_versions.json";
 import reviewsSnap from "../../../scripts/supabase/snapshot/papers_external_reviews.json";
 
@@ -120,6 +121,14 @@ async function fromConvex(slug: string): Promise<PaperLive> {
 
 function fromSnapshot(slug: string): PaperLive {
   const v = (versionsSnap as Raw[]).filter((x) => x.paperSlug === slug).map(toVersion);
+  // Supabase-only releases from /api/papers. Keep these public display fields
+  // separate from the Convex import. A refreshed source row takes precedence.
+  const additions: Record<string, VersionRow[]> = publishedVersions;
+  if (Object.prototype.hasOwnProperty.call(additions, slug)) {
+    for (const row of additions[slug]) {
+      if (!v.some((existing) => existing.version === row.version)) v.push(row);
+    }
+  }
   const r = (reviewsSnap as Raw[]).filter((row) => row.paperSlug === slug && row.source === AUTOMATED_REVIEW_SOURCE).map(toReview);
   return {
     source: "snapshot",
