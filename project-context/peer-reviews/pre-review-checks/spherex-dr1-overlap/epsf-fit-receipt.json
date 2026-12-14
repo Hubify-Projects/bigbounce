@@ -1,0 +1,80 @@
+{
+  "targetid": "39627568986458862",
+  "fits_sha256": "6b41a5e64847d0425f9f2503988ac78d4d495aeb084480aad498d9ac5ae8866b",
+  "x_y": [
+    5.585788937481109,
+    5.11750894560188
+  ],
+  "parent_x_y": [
+    701.5857889374811,
+    656.1175089456019
+  ],
+  "epsf_zone": [
+    7,
+    6
+  ],
+  "amplitude_unit": "sum of native pixel surface brightness (MJy/sr)",
+  "constant_background": {
+    "amplitude": 0.10607558660767867,
+    "diagonal_sigma": 0.039249962707291565,
+    "chi2": 193.52315518624948,
+    "dof": 139,
+    "pixels": 141,
+    "condition": 23.71762734531155
+  },
+  "planar_background": {
+    "amplitude": 0.10383016468274398,
+    "diagonal_sigma": 0.03925985636639786,
+    "chi2": 184.6030955038482,
+    "dof": 137,
+    "pixels": 141,
+    "condition": 23.748153748439112
+  },
+  "excluding_source_flag": {
+    "amplitude": -6.090478711480483,
+    "diagonal_sigma": 7.034613608250839,
+    "chi2": 64.95939358241007,
+    "dof": 94,
+    "pixels": 98,
+    "condition": 3556.811350822
+  },
+  "position_offsets": {
+    "+0.25,+0.00": {
+      "amplitude": 0.07860847972287824,
+      "diagonal_sigma": 0.035167536804197305,
+      "chi2": 186.60110927788614,
+      "dof": 137,
+      "pixels": 141,
+      "condition": 21.272737880811214
+    },
+    "-0.25,+0.00": {
+      "amplitude": 0.09310513425017998,
+      "diagonal_sigma": 0.03738264952782552,
+      "chi2": 185.39440672830096,
+      "dof": 137,
+      "pixels": 141,
+      "condition": 22.61271394074146
+    },
+    "+0.00,+0.25": {
+      "amplitude": 0.08975890911910922,
+      "diagonal_sigma": 0.044450638351993005,
+      "chi2": 187.51993431908386,
+      "dof": 137,
+      "pixels": 141,
+      "condition": 26.888007033675066
+    },
+    "+0.00,-0.25": {
+      "amplitude": 0.12028179045041208,
+      "diagonal_sigma": 0.03959048166286852,
+      "chi2": 182.3671321397737,
+      "dof": 137,
+      "pixels": 141,
+      "condition": 23.948251902611542
+    }
+  },
+  "synthetic_trials": 2000,
+  "injection_amplitude": 0.11777956909919357,
+  "injection_normalized_bias": 0.008596634737674545,
+  "injection_one_sigma_coverage": 0.6985,
+  "injection_into_real_cutout_increment": 0.11777956909919396
+}

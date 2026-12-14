@@ -1,0 +1,575 @@
+{
+  "payload_bytes": 59313600,
+  "measurements": [
+    {
+      "targetid": "39627568986458862",
+      "position_deg": [
+        55.97391707935291,
+        -8.980595831413059
+      ],
+      "obs_id": "2025W32_1A_0051_1",
+      "publisher_did": "ivo://irsa.ipac/spherex_dr1?2025W32_1A_0051_1/D1",
+      "archive_selection_sha256": "a8f0dd7927589b12c0a7fe2321606d3e13ff635388ebecaa7ffbe3284b9d0521",
+      "filename": "39627568986458862-0.fits",
+      "url": "https://irsa.ipac.caltech.edu/ibe/data/spherex/dr1/level2/2025W32_1A/l2b-v27-2026-226/1/level2_2025W32_1A_0051_1D1_spx_l2b-v27-2026-226.fits?center=55.97391707935291%2C-8.980595831413059&size=0.02",
+      "fits_sha256": "6b41a5e64847d0425f9f2503988ac78d4d495aeb084480aad498d9ac5ae8866b",
+      "bytes": 3954240,
+      "midpoint_mjd": 60891.219788828,
+      "target_x_y": [
+        5.585788937481109,
+        5.11750894560188
+      ],
+      "parent_x_y": [
+        701.5857889374811,
+        656.1175089456019
+      ],
+      "wavelength_um": 0.9758950458007023,
+      "bandwidth_um": 0.02524581853006171,
+      "zone": [
+        7,
+        6
+      ],
+      "usable_pixels": 141,
+      "source_pixels": 43,
+      "condition": 23.748153748439112,
+      "fit_status": "fit",
+      "amplitude": 0.10383016468274381,
+      "diagonal_sigma": 0.03925985636639786,
+      "chi2": 184.60309550384824,
+      "dof": 137
+    },
+    {
+      "targetid": "39627568986458862",
+      "position_deg": [
+        55.97391707935291,
+        -8.980595831413059
+      ],
+      "obs_id": "2025W32_1A_0245_2",
+      "publisher_did": "ivo://irsa.ipac/spherex_dr1?2025W32_1A_0245_2/D1",
+      "archive_selection_sha256": "a8f0dd7927589b12c0a7fe2321606d3e13ff635388ebecaa7ffbe3284b9d0521",
+      "filename": "39627568986458862-1.fits",
+      "url": "https://irsa.ipac.caltech.edu/ibe/data/spherex/dr1/level2/2025W32_1A/l2b-v27-2026-226/1/level2_2025W32_1A_0245_2D1_spx_l2b-v27-2026-226.fits?center=55.97391707935291%2C-8.980595831413059&size=0.02",
+      "fits_sha256": "af94504d548f977100e0dc3c7e855fc12f604b628862e5c271d5ae7bc5cacfd3",
+      "bytes": 3954240,
+      "midpoint_mjd": 60892.103967405,
+      "target_x_y": [
+        5.81477485976038,
+        5.527139841005622
+      ],
+      "parent_x_y": [
+        1207.8147748597603,
+        1521.5271398410057
+      ],
+      "wavelength_um": 0.8169549239539297,
+      "bandwidth_um": 0.020300118187773223,
+      "zone": [
+        12,
+        15
+      ],
+      "usable_pixels": 143,
+      "source_pixels": 40,
+      "condition": 25.891147325907983,
+      "fit_status": "fit",
+      "amplitude": 0.09926566596076802,
+      "diagonal_sigma": 0.04171441171354716,
+      "chi2": 206.9162338011085,
+      "dof": 139
+    },
+    {
+      "targetid": "39627568986458862",
+      "position_deg": [
+        55.97391707935291,
+        -8.980595831413059
+      ],
+      "obs_id": "2025W33_2C_0065_1",
+      "publisher_did": "ivo://irsa.ipac/spherex_dr1?2025W33_2C_0065_1/D1",
+      "archive_selection_sha256": "a8f0dd7927589b12c0a7fe2321606d3e13ff635388ebecaa7ffbe3284b9d0521",
+      "filename": "39627568986458862-2.fits",
+      "url": "https://irsa.ipac.caltech.edu/ibe/data/spherex/dr1/level2/2025W33_2C/l2b-v27-2026-228/1/level2_2025W33_2C_0065_1D1_spx_l2b-v27-2026-228.fits?center=55.97391707935291%2C-8.980595831413059&size=0.02",
+      "fits_sha256": "1fd597bf7c7290eb6ae344da8eb6c73b01196f8b7b710140d32c79769800267a",
+      "bytes": 3954240,
+      "midpoint_mjd": 60901.752869314,
+      "target_x_y": [
+        5.5360054041000115,
+        5.7398812599045534
+      ],
+      "parent_x_y": [
+        1202.5360054041,
+        1406.7398812599045
+      ],
+      "wavelength_um": 0.8365410599437461,
+      "bandwidth_um": 0.020969464191774083,
+      "zone": [
+        12,
+        14
+      ],
+      "usable_pixels": 132,
+      "source_pixels": 39,
+      "condition": 25.289419221367147,
+      "fit_status": "fit",
+      "amplitude": 0.12435231740026204,
+      "diagonal_sigma": 0.041096657722264326,
+      "chi2": 157.66856091294014,
+      "dof": 128
+    },
+    {
+      "targetid": "39627568986458862",
+      "position_deg": [
+        55.97391707935291,
+        -8.980595831413059
+      ],
+      "obs_id": "2026W06_2A_0649_4",
+      "publisher_did": "ivo://irsa.ipac/spherex_dr1?2026W06_2A_0649_4/D1",
+      "archive_selection_sha256": "a8f0dd7927589b12c0a7fe2321606d3e13ff635388ebecaa7ffbe3284b9d0521",
+      "filename": "39627568986458862-3.fits",
+      "url": "https://irsa.ipac.caltech.edu/ibe/data/spherex/dr1/level2/2026W06_2A/l2b-v27-2026-222/1/level2_2026W06_2A_0649_4D1_spx_l2b-v27-2026-222.fits?center=55.97391707935291%2C-8.980595831413059&size=0.02",
+      "fits_sha256": "fc767ee1ce9f8a95eb0e529dbaacbeac2c1c65c4e67f54485f7e26e1b79865fa",
+      "bytes": 3954240,
+      "midpoint_mjd": 61079.645844499,
+      "target_x_y": [
+        5.662737367142978,
+        5.381268035404037
+      ],
+      "parent_x_y": [
+        1548.6627373671429,
+        534.381268035404
+      ],
+      "wavelength_um": 1.0024493677154205,
+      "bandwidth_um": 0.026526601198532243,
+      "zone": [
+        15,
+        5
+      ],
+      "usable_pixels": 140,
+      "source_pixels": 38,
+      "condition": 26.890814376992427,
+      "fit_status": "fit",
+      "amplitude": 0.14721592235162864,
+      "diagonal_sigma": 0.04059283481504968,
+      "chi2": 161.30981731184508,
+      "dof": 136
+    },
+    {
+      "targetid": "39627568986458862",
+      "position_deg": [
+        55.97391707935291,
+        -8.980595831413059
+      ],
+      "obs_id": "2026W07_2A_0595_2",
+      "publisher_did": "ivo://irsa.ipac/spherex_dr1?2026W07_2A_0595_2/D1",
+      "archive_selection_sha256": "a8f0dd7927589b12c0a7fe2321606d3e13ff635388ebecaa7ffbe3284b9d0521",
+      "filename": "39627568986458862-4.fits",
+      "url": "https://irsa.ipac.caltech.edu/ibe/data/spherex/dr1/level2/2026W07_2A/l2b-v27-2026-226/1/level2_2026W07_2A_0595_2D1_spx_l2b-v27-2026-226.fits?center=55.97391707935291%2C-8.980595831413059&size=0.02",
+      "fits_sha256": "d6d0231dbabf20d660c0c718937beebbc634106c482da3d5eb98de8b2fa91088",
+      "bytes": 3954240,
+      "midpoint_mjd": 61086.705329071,
+      "target_x_y": [
+        5.843721697485271,
+        5.166155335915574
+      ],
+      "parent_x_y": [
+        288.84372169748525,
+        1404.1661553359156
+      ],
+      "wavelength_um": 0.8417813686356591,
+      "bandwidth_um": 0.021271531831220138,
+      "zone": [
+        2,
+        14
+      ],
+      "usable_pixels": 138,
+      "source_pixels": 38,
+      "condition": 21.04857025754351,
+      "fit_status": "fit",
+      "amplitude": 0.08465978049602998,
+      "diagonal_sigma": 0.032784512302041276,
+      "chi2": 150.08555029240176,
+      "dof": 134
+    },
+    {
+      "targetid": "39627568986459672",
+      "position_deg": [
+        56.00664834901275,
+        -9.03619539429192
+      ],
+      "obs_id": "2025W32_1A_0051_1",
+      "publisher_did": "ivo://irsa.ipac/spherex_dr1?2025W32_1A_0051_1/D1",
+      "archive_selection_sha256": "9012d5749c9a80489456b534b492e103449a8beec749e8cc2050824be0272d71",
+      "filename": "39627568986459672-0.fits",
+      "url": "https://irsa.ipac.caltech.edu/ibe/data/spherex/dr1/level2/2025W32_1A/l2b-v27-2026-226/1/level2_2025W32_1A_0051_1D1_spx_l2b-v27-2026-226.fits?center=56.00664834901275%2C-9.03619539429192&size=0.02",
+      "fits_sha256": "51e0aa67868679bb174902ab4072f2a0b6a6f490283783251bda2336b717edce",
+      "bytes": 3954240,
+      "midpoint_mjd": 60891.219788828,
+      "target_x_y": [
+        5.00760508351361,
+        5.270144439667494
+      ],
+      "parent_x_y": [
+        692.0076050835136,
+        619.2701444396675
+      ],
+      "wavelength_um": 0.983350289216852,
+      "bandwidth_um": 0.025591627216623922,
+      "zone": [
+        7,
+        6
+      ],
+      "usable_pixels": 134,
+      "source_pixels": 9,
+      "condition": 21.35328566173676,
+      "fit_status": "fit",
+      "amplitude": 0.03487076187557402,
+      "diagonal_sigma": 0.03584069262674759,
+      "chi2": 140.54555332966413,
+      "dof": 130
+    },
+    {
+      "targetid": "39627568986459672",
+      "position_deg": [
+        56.00664834901275,
+        -9.03619539429192
+      ],
+      "obs_id": "2025W32_1A_0245_2",
+      "publisher_did": "ivo://irsa.ipac/spherex_dr1?2025W32_1A_0245_2/D1",
+      "archive_selection_sha256": "9012d5749c9a80489456b534b492e103449a8beec749e8cc2050824be0272d71",
+      "filename": "39627568986459672-1.fits",
+      "url": "https://irsa.ipac.caltech.edu/ibe/data/spherex/dr1/level2/2025W32_1A/l2b-v27-2026-226/1/level2_2025W32_1A_0245_2D1_spx_l2b-v27-2026-226.fits?center=56.00664834901275%2C-9.03619539429192&size=0.02",
+      "fits_sha256": "1c3894ab247e985556720ff79c7342998657d8d930f9dfd98f034ab43f552d72",
+      "bytes": 3954240,
+      "midpoint_mjd": 60892.103967405,
+      "target_x_y": [
+        5.025521205482694,
+        5.902700974818587
+      ],
+      "parent_x_y": [
+        1198.0255212054826,
+        1484.9027009748186
+      ],
+      "wavelength_um": 0.8231914103272745,
+      "bandwidth_um": 0.020520785632938167,
+      "zone": [
+        12,
+        15
+      ],
+      "usable_pixels": 143,
+      "source_pixels": 16,
+      "condition": 18.32224056581139,
+      "fit_status": "fit",
+      "amplitude": 0.026974003322715327,
+      "diagonal_sigma": 0.029475130016201247,
+      "chi2": 410.10147235481446,
+      "dof": 139
+    },
+    {
+      "targetid": "39627568986459672",
+      "position_deg": [
+        56.00664834901275,
+        -9.03619539429192
+      ],
+      "obs_id": "2025W33_2C_0065_1",
+      "publisher_did": "ivo://irsa.ipac/spherex_dr1?2025W33_2C_0065_1/D1",
+      "archive_selection_sha256": "9012d5749c9a80489456b534b492e103449a8beec749e8cc2050824be0272d71",
+      "filename": "39627568986459672-2.fits",
+      "url": "https://irsa.ipac.caltech.edu/ibe/data/spherex/dr1/level2/2025W33_2C/l2b-v27-2026-228/1/level2_2025W33_2C_0065_1D1_spx_l2b-v27-2026-228.fits?center=56.00664834901275%2C-9.03619539429192&size=0.02",
+      "fits_sha256": "905f0717a5e812d913242e4f61c96cd0c9fa5cbcd239a763d1212c727f0becf5",
+      "bytes": 3954240,
+      "midpoint_mjd": 60901.752869314,
+      "target_x_y": [
+        5.745657366065961,
+        5.099114691702542
+      ],
+      "parent_x_y": [
+        1192.7456573660659,
+        1370.0991146917027
+      ],
+      "wavelength_um": 0.8427682914464073,
+      "bandwidth_um": 0.021184514108101817,
+      "zone": [
+        12,
+        14
+      ],
+      "usable_pixels": 135,
+      "source_pixels": 8,
+      "condition": 19.0975426974012,
+      "fit_status": "fit",
+      "amplitude": -0.04664741754151715,
+      "diagonal_sigma": 0.03033278423687275,
+      "chi2": 104.12796838290227,
+      "dof": 131
+    },
+    {
+      "targetid": "39627568986459672",
+      "position_deg": [
+        56.00664834901275,
+        -9.03619539429192
+      ],
+      "obs_id": "2026W06_2A_0649_4",
+      "publisher_did": "ivo://irsa.ipac/spherex_dr1?2026W06_2A_0649_4/D1",
+      "archive_selection_sha256": "9012d5749c9a80489456b534b492e103449a8beec749e8cc2050824be0272d71",
+      "filename": "39627568986459672-3.fits",
+      "url": "https://irsa.ipac.caltech.edu/ibe/data/spherex/dr1/level2/2026W06_2A/l2b-v27-2026-222/1/level2_2026W06_2A_0649_4D1_spx_l2b-v27-2026-222.fits?center=56.00664834901275%2C-9.03619539429192&size=0.02",
+      "fits_sha256": "a4ccdb5e4a4b33a504b6f9d89b065d3d0d2611ffc4a85892a881fd2de05d5c8b",
+      "bytes": 3954240,
+      "midpoint_mjd": 61079.645844499,
+      "target_x_y": [
+        5.579988064171358,
+        5.507580449487957
+      ],
+      "parent_x_y": [
+        1560.5799880641714,
+        570.5075804494879
+      ],
+      "wavelength_um": 0.9953389878152958,
+      "bandwidth_um": 0.026177443343217317,
+      "zone": [
+        16,
+        5
+      ],
+      "usable_pixels": 132,
+      "source_pixels": 11,
+      "condition": 27.34849203820815,
+      "fit_status": "fit",
+      "amplitude": 0.08415032164273184,
+      "diagonal_sigma": 0.04174993277320952,
+      "chi2": 185.18091910297645,
+      "dof": 128
+    },
+    {
+      "targetid": "39627568986459672",
+      "position_deg": [
+        56.00664834901275,
+        -9.03619539429192
+      ],
+      "obs_id": "2026W07_2A_0595_2",
+      "publisher_did": "ivo://irsa.ipac/spherex_dr1?2026W07_2A_0595_2/D1",
+      "archive_selection_sha256": "9012d5749c9a80489456b534b492e103449a8beec749e8cc2050824be0272d71",
+      "filename": "39627568986459672-4.fits",
+      "url": "https://irsa.ipac.caltech.edu/ibe/data/spherex/dr1/level2/2026W07_2A/l2b-v27-2026-226/1/level2_2026W07_2A_0595_2D1_spx_l2b-v27-2026-226.fits?center=56.00664834901275%2C-9.03619539429192&size=0.02",
+      "fits_sha256": "91d0688676d7ab2bc7dd8709faf375b6285318aaa0a4b59dbd0974a6c775be1e",
+      "bytes": 3954240,
+      "midpoint_mjd": 61086.705329071,
+      "target_x_y": [
+        5.6077699620547365,
+        5.146984236876024
+      ],
+      "parent_x_y": [
+        301.60776996205476,
+        1440.146984236876
+      ],
+      "wavelength_um": 0.8354727070142083,
+      "bandwidth_um": 0.021112513142781012,
+      "zone": [
+        3,
+        14
+      ],
+      "usable_pixels": 137,
+      "source_pixels": 16,
+      "condition": 21.31973466513168,
+      "fit_status": "fit",
+      "amplitude": -0.010970995442025287,
+      "diagonal_sigma": 0.032760522208118134,
+      "chi2": 353.28919143397,
+      "dof": 133
+    },
+    {
+      "targetid": "39627568986458540",
+      "position_deg": [
+        55.96212246145067,
+        -8.995954281149391
+      ],
+      "obs_id": "2025W32_1A_0051_1",
+      "publisher_did": "ivo://irsa.ipac/spherex_dr1?2025W32_1A_0051_1/D1",
+      "archive_selection_sha256": "14b744bbf606bf7c6a3cdc7295867a873aa154ea46b37004ef20faebbb41ed85",
+      "filename": "39627568986458540-0.fits",
+      "url": "https://irsa.ipac.caltech.edu/ibe/data/spherex/dr1/level2/2025W32_1A/l2b-v27-2026-226/1/level2_2025W32_1A_0051_1D1_spx_l2b-v27-2026-226.fits?center=55.96212246145067%2C-8.995954281149391&size=0.02",
+      "fits_sha256": "907c95b96c54c7bceee82a7f5d8161c4209f6c9b13749a2c3329303f4ffb404d",
+      "bytes": 3954240,
+      "midpoint_mjd": 60891.219788828,
+      "target_x_y": [
+        5.54997871736201,
+        5.640892713987339
+      ],
+      "parent_x_y": [
+        710.549978717362,
+        649.6408927139873
+      ],
+      "wavelength_um": 0.9771222560639417,
+      "bandwidth_um": 0.02527738960773292,
+      "zone": [
+        7,
+        6
+      ],
+      "usable_pixels": 142,
+      "source_pixels": 67,
+      "condition": 26.85926487695326,
+      "fit_status": "fit",
+      "amplitude": 0.1712067698937444,
+      "diagonal_sigma": 0.04565994889487932,
+      "chi2": 29565.716857192063,
+      "dof": 138
+    },
+    {
+      "targetid": "39627568986458540",
+      "position_deg": [
+        55.96212246145067,
+        -8.995954281149391
+      ],
+      "obs_id": "2025W32_1A_0245_2",
+      "publisher_did": "ivo://irsa.ipac/spherex_dr1?2025W32_1A_0245_2/D1",
+      "archive_selection_sha256": "14b744bbf606bf7c6a3cdc7295867a873aa154ea46b37004ef20faebbb41ed85",
+      "filename": "39627568986458540-1.fits",
+      "url": "https://irsa.ipac.caltech.edu/ibe/data/spherex/dr1/level2/2025W32_1A/l2b-v27-2026-226/1/level2_2025W32_1A_0245_2D1_spx_l2b-v27-2026-226.fits?center=55.96212246145067%2C-8.995954281149391&size=0.02",
+      "fits_sha256": "5bb9410e2752c326749f3b28efde1a21b0e1efb3a27bdc162e59f8e206e9225c",
+      "bytes": 3954240,
+      "midpoint_mjd": 60892.103967405,
+      "target_x_y": [
+        5.717980581839431,
+        5.961279206770716
+      ],
+      "parent_x_y": [
+        1216.7179805818394,
+        1514.9612792067708
+      ],
+      "wavelength_um": 0.8180888583429758,
+      "bandwidth_um": 0.020329927418140843,
+      "zone": [
+        12,
+        15
+      ],
+      "usable_pixels": 138,
+      "source_pixels": 72,
+      "condition": 19.545421595226202,
+      "fit_status": "fit",
+      "amplitude": 0.019842812042729602,
+      "diagonal_sigma": 0.03354548150159676,
+      "chi2": 26637.09381845263,
+      "dof": 134
+    },
+    {
+      "targetid": "39627568986458540",
+      "position_deg": [
+        55.96212246145067,
+        -8.995954281149391
+      ],
+      "obs_id": "2025W33_2C_0065_1",
+      "publisher_did": "ivo://irsa.ipac/spherex_dr1?2025W33_2C_0065_1/D1",
+      "archive_selection_sha256": "14b744bbf606bf7c6a3cdc7295867a873aa154ea46b37004ef20faebbb41ed85",
+      "filename": "39627568986458540-2.fits",
+      "url": "https://irsa.ipac.caltech.edu/ibe/data/spherex/dr1/level2/2025W33_2C/l2b-v27-2026-228/1/level2_2025W33_2C_0065_1D1_spx_l2b-v27-2026-228.fits?center=55.96212246145067%2C-8.995954281149391&size=0.02",
+      "fits_sha256": "4434bf7535288832e1517d3bce51adfcac1d501f6bcc5728a046323b3c5a2d34",
+      "bytes": 3954240,
+      "midpoint_mjd": 60901.752869314,
+      "target_x_y": [
+        5.44410485249943,
+        5.168921446070132
+      ],
+      "parent_x_y": [
+        1211.4441048524993,
+        1400.16892144607
+      ],
+      "wavelength_um": 0.8376849013422748,
+      "bandwidth_um": 0.021003582793779806,
+      "zone": [
+        12,
+        14
+      ],
+      "usable_pixels": 144,
+      "source_pixels": 68,
+      "condition": 23.110314740322107,
+      "fit_status": "fit",
+      "amplitude": 0.05910021366341829,
+      "diagonal_sigma": 0.03752379827519031,
+      "chi2": 27459.379811587565,
+      "dof": 140
+    },
+    {
+      "targetid": "39627568986458540",
+      "position_deg": [
+        55.96212246145067,
+        -8.995954281149391
+      ],
+      "obs_id": "2026W06_2A_0649_4",
+      "publisher_did": "ivo://irsa.ipac/spherex_dr1?2026W06_2A_0649_4/D1",
+      "archive_selection_sha256": "14b744bbf606bf7c6a3cdc7295867a873aa154ea46b37004ef20faebbb41ed85",
+      "filename": "39627568986458540-3.fits",
+      "url": "https://irsa.ipac.caltech.edu/ibe/data/spherex/dr1/level2/2026W06_2A/l2b-v27-2026-222/1/level2_2026W06_2A_0649_4D1_spx_l2b-v27-2026-222.fits?center=55.96212246145067%2C-8.995954281149391&size=0.02",
+      "fits_sha256": "6d8455e18eb3ccf17dfb765dbce676e3cbc847e205d69ceec4d76b0954a24731",
+      "bytes": 3954240,
+      "midpoint_mjd": 61079.645844499,
+      "target_x_y": [
+        5.128451653383013,
+        5.567727712369358
+      ],
+      "parent_x_y": [
+        1540.128451653383,
+        541.5677277123693
+      ],
+      "wavelength_um": 1.0008785308491903,
+      "bandwidth_um": 0.026456814979665306,
+      "zone": [
+        15,
+        5
+      ],
+      "usable_pixels": 144,
+      "source_pixels": 67,
+      "condition": 24.834311769281058,
+      "fit_status": "fit",
+      "amplitude": 0.06751788719123222,
+      "diagonal_sigma": 0.038539676426693,
+      "chi2": 27364.336557065806,
+      "dof": 140
+    },
+    {
+      "targetid": "39627568986458540",
+      "position_deg": [
+        55.96212246145067,
+        -8.995954281149391
+      ],
+      "obs_id": "2026W07_2A_0595_2",
+      "publisher_did": "ivo://irsa.ipac/spherex_dr1?2026W07_2A_0595_2/D1",
+      "archive_selection_sha256": "14b744bbf606bf7c6a3cdc7295867a873aa154ea46b37004ef20faebbb41ed85",
+      "filename": "39627568986458540-4.fits",
+      "url": "https://irsa.ipac.caltech.edu/ibe/data/spherex/dr1/level2/2026W07_2A/l2b-v27-2026-226/1/level2_2026W07_2A_0595_2D1_spx_l2b-v27-2026-226.fits?center=55.96212246145067%2C-8.995954281149391&size=0.02",
+      "fits_sha256": "568327043a0fb6bb1606afb3fa486309c4726f63dd9d293c61985e21ff98a3a2",
+      "bytes": 3954240,
+      "midpoint_mjd": 61086.705329071,
+      "target_x_y": [
+        5.571071982765407,
+        5.337645602125734
+      ],
+      "parent_x_y": [
+        280.57107198276543,
+        1411.3376456021258
+      ],
+      "wavelength_um": 0.8406601534828896,
+      "bandwidth_um": 0.021257568434752645,
+      "zone": [
+        2,
+        14
+      ],
+      "usable_pixels": 141,
+      "source_pixels": 67,
+      "condition": 23.485592926352947,
+      "fit_status": "fit",
+      "amplitude": -0.03620242397268065,
+      "diagonal_sigma": 0.03782408472966379,
+      "chi2": 26983.836441662675,
+      "dof": 137
+    }
+  ],
+  "qualified_candidate_pairs": 1,
+  "disjoint_repeat_pairs": [
+    {
+      "targetid": "39627568986458540",
+      "exposures": [
+        "39627568986458540-2.fits",
+        "39627568986458540-4.fits"
+      ],
+      "wavelength_union_overlap": 0.7531508006388751,
+      "separation_days": 184.95245975700527,
+      "signed_difference": 0.09530263763609895,
+      "diagonal_sigma": 0.05327942213119396,
+      "standardized_difference": 1.78873256923523
+    }
+  ]
+}

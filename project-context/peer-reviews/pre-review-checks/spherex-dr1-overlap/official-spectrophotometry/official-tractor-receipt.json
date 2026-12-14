@@ -1,0 +1,76 @@
+{
+  "targetid": "39627568986458862",
+  "source_file": "spherex-dr1-tractor-d1-dev.tbl",
+  "sha256": "79e376f23da397fd7924e7248ca9ecc73228a300652245aebfbc7b226ea60db4",
+  "bytes": 4966,
+  "provider_rows": 15,
+  "preselected_pairs": [
+    {
+      "exposures": [
+        "2025W32_1A_0245_4",
+        "2025W33_2C_0126_1"
+      ],
+      "matched_rows": [
+        [
+          {
+            "wavelength_um": 0.85595626,
+            "bandwidth_um": 0.019908888,
+            "flux_ujy": 58.729618,
+            "flux_err_ujy": 35.86018,
+            "flags": 2097152,
+            "fit_ql": 0.563276,
+            "mjd": 60892.106969673
+          }
+        ],
+        [
+          {
+            "wavelength_um": 0.85601974,
+            "bandwidth_um": 0.021056578,
+            "flux_ujy": 65.93121,
+            "flux_err_ujy": 33.529377,
+            "flags": 2097152,
+            "fit_ql": 0.77520114,
+            "mjd": 60902.024743909
+          }
+        ]
+      ],
+      "nominal": true,
+      "bandwidth_overlap": 0.9454949422455998,
+      "delta_ujy": 7.201591999999991,
+      "diagonal_sigma_ujy": 49.093498873481494,
+      "standardized_difference": 0.14669135761863628
+    },
+    {
+      "exposures": [
+        "2025W32_1A_0245_3",
+        "2025W33_2C_0065_1"
+      ],
+      "matched_rows": [
+        [
+          {
+            "wavelength_um": 0.8360244,
+            "bandwidth_um": 0.020180194,
+            "flux_ujy": 113.03853,
+            "flux_err_ujy": 36.88613,
+            "flags": 2097152,
+            "fit_ql": 0.710964,
+            "mjd": 60892.105477416
+          }
+        ],
+        [
+          {
+            "wavelength_um": 0.8363195,
+            "bandwidth_um": 0.01993835,
+            "flux_ujy": 112.03517,
+            "flux_err_ujy": 36.39791,
+            "flags": 4565499905,
+            "fit_ql": 0.5703105,
+            "mjd": 60901.752869314
+          }
+        ]
+      ],
+      "nominal": false,
+      "bandwidth_overlap": 0.9710037725555971
+    }
+  ]
+}

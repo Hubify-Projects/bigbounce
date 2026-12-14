@@ -1,0 +1,162 @@
+{
+  "sigma8": [
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1.0
+  ],
+  "seed": 67,
+  "independent_seeds": 1,
+  "results": [
+    {
+      "cut": 1000000000.0,
+      "counts": [
+        525,
+        574,
+        604,
+        636,
+        665
+      ],
+      "decreasing_intervals": [],
+      "narrow": 0.8162616664882388,
+      "wide": 0.9255165248817669,
+      "delta": 0.10925485839352811,
+      "narrow_minus_TNG": 0.10368957935836232,
+      "wide_minus_TNG": -0.36289561979093765
+    },
+    {
+      "cut": 10000000000.0,
+      "counts": [
+        120,
+        149,
+        165,
+        168,
+        176
+      ],
+      "decreasing_intervals": [],
+      "narrow": 0.9551196425829577,
+      "wide": 1.4995029005496971,
+      "delta": 0.5443832579667395,
+      "narrow_minus_TNG": -0.8920661547842131,
+      "wide_minus_TNG": -1.3840549601693208
+    },
+    {
+      "cut": 100000000000.0,
+      "counts": [
+        3,
+        6,
+        10,
+        11,
+        13
+      ],
+      "decreasing_intervals": []
+    }
+  ],
+  "receipts": [
+    {
+      "run": "1P_p2_n2",
+      "url": "https://users.flatironinstitute.org/~camels/FOF_Subfind/SIMBA/L25n256/1P/1P_p2_n2/groups_090.hdf5",
+      "etag": "\"64529784-3a21e08\"",
+      "last_modified": "Wed, 03 May 2023 17:19:00 GMT",
+      "catalog_bytes": 60956168,
+      "range_payload_bytes": 786432,
+      "range_requests": 12,
+      "redshift": 2.220446049250313e-16,
+      "box_ckpc_h": 25000.0,
+      "subhalos": 19441,
+      "h": 0.6711,
+      "omega_m": 0.3,
+      "stellar_mass_Msun_h_le_f64_sha256": "901dff51079ef0d08f0d485aa67a39efd272295ba187fb2820b0f75bf9201a95",
+      "counts": [
+        525,
+        120,
+        3
+      ]
+    },
+    {
+      "run": "1P_p2_n1",
+      "url": "https://users.flatironinstitute.org/~camels/FOF_Subfind/SIMBA/L25n256/1P/1P_p2_n1/groups_090.hdf5",
+      "etag": "\"6508b085-3984310\"",
+      "last_modified": "Mon, 18 Sep 2023 20:18:13 GMT",
+      "catalog_bytes": 60310288,
+      "range_payload_bytes": 720896,
+      "range_requests": 11,
+      "redshift": 2.220446049250313e-16,
+      "box_ckpc_h": 25000.0,
+      "subhalos": 17112,
+      "h": 0.6711,
+      "omega_m": 0.3,
+      "stellar_mass_Msun_h_le_f64_sha256": "6ee625744700dcbdc7c6c7cebc8a80d490e66ebd28afe155711d1acc5a2a55be",
+      "counts": [
+        574,
+        149,
+        6
+      ]
+    },
+    {
+      "run": "1P_p2_0",
+      "url": "https://users.flatironinstitute.org/~camels/FOF_Subfind/SIMBA/L25n256/1P/1P_p2_0/groups_090.hdf5",
+      "etag": "\"64529977-3b0710c\"",
+      "last_modified": "Wed, 03 May 2023 17:27:19 GMT",
+      "catalog_bytes": 61894924,
+      "range_payload_bytes": 720896,
+      "range_requests": 11,
+      "redshift": 2.220446049250313e-16,
+      "box_ckpc_h": 25000.0,
+      "subhalos": 17159,
+      "h": 0.6711,
+      "omega_m": 0.3,
+      "stellar_mass_Msun_h_le_f64_sha256": "d346d3e1f73b4b618e30906ab59882698cc40f6b6a6c953ac1337c198178c36e",
+      "counts": [
+        604,
+        165,
+        10
+      ]
+    },
+    {
+      "run": "1P_p2_1",
+      "url": "https://users.flatironinstitute.org/~camels/FOF_Subfind/SIMBA/L25n256/1P/1P_p2_1/groups_090.hdf5",
+      "etag": "\"6508af54-3b117cc\"",
+      "last_modified": "Mon, 18 Sep 2023 20:13:08 GMT",
+      "catalog_bytes": 61937612,
+      "range_payload_bytes": 655360,
+      "range_requests": 10,
+      "redshift": 2.220446049250313e-16,
+      "box_ckpc_h": 25000.0,
+      "subhalos": 15617,
+      "h": 0.6711,
+      "omega_m": 0.3,
+      "stellar_mass_Msun_h_le_f64_sha256": "f52f560f840642556b792f406e4d87fd1a816ff2897a82541a8487b02ce5fe70",
+      "counts": [
+        636,
+        168,
+        11
+      ]
+    },
+    {
+      "run": "1P_p2_2",
+      "url": "https://users.flatironinstitute.org/~camels/FOF_Subfind/SIMBA/L25n256/1P/1P_p2_2/groups_090.hdf5",
+      "etag": "\"6452a42a-3d78b8c\"",
+      "last_modified": "Wed, 03 May 2023 18:12:58 GMT",
+      "catalog_bytes": 64457612,
+      "range_payload_bytes": 720896,
+      "range_requests": 11,
+      "redshift": 2.220446049250313e-16,
+      "box_ckpc_h": 25000.0,
+      "subhalos": 15719,
+      "h": 0.6711,
+      "omega_m": 0.3,
+      "stellar_mass_Msun_h_le_f64_sha256": "71a202e8d7848ad2607e6fd69cd4010ab2d6052d0cd096d88aa1fc0ff4052e15",
+      "counts": [
+        665,
+        176,
+        13
+      ]
+    }
+  ],
+  "prior_payload_bytes": 47098,
+  "cumulative_HTTP_payload_bytes": 3651578,
+  "seconds": 49.55950775000383,
+  "manifest_sha256": "9e48f7f3f5e6125bb8e5535d98a76a70e5059c40b035bb79555eb62e4dec1045"
+}

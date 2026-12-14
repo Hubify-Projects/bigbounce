@@ -1,0 +1,966 @@
+{
+  "sigma8": 0.8,
+  "records": [
+    {
+      "suite": "IllustrisTNG",
+      "run": "CV_0",
+      "seed": 1,
+      "url": "https://users.flatironinstitute.org/~camels/FOF_Subfind/IllustrisTNG/L25n256/CV/CV_0/groups_090.hdf5",
+      "etag": "\"5f3e8ce6-f8653c\"",
+      "last_modified": "Thu, 20 Aug 2020 14:47:02 GMT",
+      "payload_bytes": 786432,
+      "source_bytes": 16278844,
+      "requests": 12,
+      "mass_field_sha256": "157baedd1fc2321160b317081385e8384401fc8bd8c2bd0fa6ff326e5d390efa",
+      "counts": [
+        387,
+        109,
+        8
+      ]
+    },
+    {
+      "suite": "IllustrisTNG",
+      "run": "CV_1",
+      "seed": 2,
+      "url": "https://users.flatironinstitute.org/~camels/FOF_Subfind/IllustrisTNG/L25n256/CV/CV_1/groups_090.hdf5",
+      "etag": "\"5f3ea9cf-f436b4\"",
+      "last_modified": "Thu, 20 Aug 2020 16:50:23 GMT",
+      "payload_bytes": 720896,
+      "source_bytes": 16004788,
+      "requests": 11,
+      "mass_field_sha256": "3cd176d854f27dd8bf427092aa5ee04520ddcb8f37e2556405d75529b3c33cef",
+      "counts": [
+        417,
+        140,
+        7
+      ]
+    },
+    {
+      "suite": "IllustrisTNG",
+      "run": "CV_2",
+      "seed": 3999666,
+      "url": "https://users.flatironinstitute.org/~camels/FOF_Subfind/IllustrisTNG/L25n256/CV/CV_2/groups_090.hdf5",
+      "etag": "\"63b92320-fabf34\"",
+      "last_modified": "Sat, 07 Jan 2023 07:45:36 GMT",
+      "payload_bytes": 786432,
+      "source_bytes": 16432948,
+      "requests": 12,
+      "mass_field_sha256": "8a4276ac425b38edb01515c2699574005c082a05f8c62b15713e1eaa98f71976",
+      "counts": [
+        401,
+        131,
+        7
+      ]
+    },
+    {
+      "suite": "IllustrisTNG",
+      "run": "CV_3",
+      "seed": 4,
+      "url": "https://users.flatironinstitute.org/~camels/FOF_Subfind/IllustrisTNG/L25n256/CV/CV_3/groups_090.hdf5",
+      "etag": "\"5f3faf46-ebe4a8\"",
+      "last_modified": "Fri, 21 Aug 2020 11:25:58 GMT",
+      "payload_bytes": 720896,
+      "source_bytes": 15459496,
+      "requests": 11,
+      "mass_field_sha256": "6a99fefe578d9731bd8c89483527b3ec0e72b2bba080206929831b1741a31b71",
+      "counts": [
+        343,
+        113,
+        8
+      ]
+    },
+    {
+      "suite": "IllustrisTNG",
+      "run": "CV_4",
+      "seed": 5,
+      "url": "https://users.flatironinstitute.org/~camels/FOF_Subfind/IllustrisTNG/L25n256/CV/CV_4/groups_090.hdf5",
+      "etag": "\"5f3ed3ac-1058a44\"",
+      "last_modified": "Thu, 20 Aug 2020 19:49:00 GMT",
+      "payload_bytes": 786432,
+      "source_bytes": 17140292,
+      "requests": 12,
+      "mass_field_sha256": "bb10048aa3894811cf22e89984c7d3aa0c6061c016f3a8e174b0f683e4f854a5",
+      "counts": [
+        411,
+        120,
+        6
+      ]
+    },
+    {
+      "suite": "IllustrisTNG",
+      "run": "CV_5",
+      "seed": 6,
+      "url": "https://users.flatironinstitute.org/~camels/FOF_Subfind/IllustrisTNG/L25n256/CV/CV_5/groups_090.hdf5",
+      "etag": "\"5f3ef10e-fe3f64\"",
+      "last_modified": "Thu, 20 Aug 2020 21:54:22 GMT",
+      "payload_bytes": 720896,
+      "source_bytes": 16662372,
+      "requests": 11,
+      "mass_field_sha256": "d5aa3b40b4e50873f6ae33b82d3fac01de4ff26968e843c6d2e5faf5b975949c",
+      "counts": [
+        418,
+        126,
+        6
+      ]
+    },
+    {
+      "suite": "IllustrisTNG",
+      "run": "CV_6",
+      "seed": 7,
+      "url": "https://users.flatironinstitute.org/~camels/FOF_Subfind/IllustrisTNG/L25n256/CV/CV_6/groups_090.hdf5",
+      "etag": "\"5f3f5cce-e96d84\"",
+      "last_modified": "Fri, 21 Aug 2020 05:34:06 GMT",
+      "payload_bytes": 720896,
+      "source_bytes": 15297924,
+      "requests": 11,
+      "mass_field_sha256": "3422ce126c66372ab29142dc31e830eabe2b0fa204b42b7faf742686d205b911",
+      "counts": [
+        393,
+        115,
+        10
+      ]
+    },
+    {
+      "suite": "IllustrisTNG",
+      "run": "CV_7",
+      "seed": 8,
+      "url": "https://users.flatironinstitute.org/~camels/FOF_Subfind/IllustrisTNG/L25n256/CV/CV_7/groups_090.hdf5",
+      "etag": "\"5f3f8052-e2b880\"",
+      "last_modified": "Fri, 21 Aug 2020 08:05:38 GMT",
+      "payload_bytes": 720896,
+      "source_bytes": 14858368,
+      "requests": 11,
+      "mass_field_sha256": "78615166652e3ff5a8f415a4deaf57f9ea13030cef01bdb060f5067f3259355e",
+      "counts": [
+        389,
+        121,
+        8
+      ]
+    },
+    {
+      "suite": "IllustrisTNG",
+      "run": "CV_8",
+      "seed": 9999666,
+      "url": "https://users.flatironinstitute.org/~camels/FOF_Subfind/IllustrisTNG/L25n256/CV/CV_8/groups_090.hdf5",
+      "etag": "\"63b93801-100282c\"",
+      "last_modified": "Sat, 07 Jan 2023 09:14:41 GMT",
+      "payload_bytes": 720896,
+      "source_bytes": 16787500,
+      "requests": 11,
+      "mass_field_sha256": "f6903948856c4ed11196cd60bfb147d03cfb5a4117ab8ceb8e69b22c1d854d63",
+      "counts": [
+        387,
+        113,
+        7
+      ]
+    },
+    {
+      "suite": "IllustrisTNG",
+      "run": "CV_9",
+      "seed": 10,
+      "url": "https://users.flatironinstitute.org/~camels/FOF_Subfind/IllustrisTNG/L25n256/CV/CV_9/groups_090.hdf5",
+      "etag": "\"5f3efc57-1089b74\"",
+      "last_modified": "Thu, 20 Aug 2020 22:42:31 GMT",
+      "payload_bytes": 720896,
+      "source_bytes": 17341300,
+      "requests": 11,
+      "mass_field_sha256": "e8e9b417d6f4d617e54ff3e12caea6f51b957b6a1140a8601acd10062fbb95da",
+      "counts": [
+        402,
+        124,
+        3
+      ]
+    },
+    {
+      "suite": "IllustrisTNG",
+      "run": "CV_10",
+      "seed": 11,
+      "url": "https://users.flatironinstitute.org/~camels/FOF_Subfind/IllustrisTNG/L25n256/CV/CV_10/groups_090.hdf5",
+      "etag": "\"5f3ff42d-fd9730\"",
+      "last_modified": "Fri, 21 Aug 2020 16:19:57 GMT",
+      "payload_bytes": 786432,
+      "source_bytes": 16619312,
+      "requests": 12,
+      "mass_field_sha256": "c9148995d19d77d1f1924420f08ea2ea29dc7b417c6885fb97f2ddf4e7383bc9",
+      "counts": [
+        390,
+        100,
+        8
+      ]
+    },
+    {
+      "suite": "IllustrisTNG",
+      "run": "CV_11",
+      "seed": 12,
+      "url": "https://users.flatironinstitute.org/~camels/FOF_Subfind/IllustrisTNG/L25n256/CV/CV_11/groups_090.hdf5",
+      "etag": "\"5f3ef7ec-f91a88\"",
+      "last_modified": "Thu, 20 Aug 2020 22:23:40 GMT",
+      "payload_bytes": 720896,
+      "source_bytes": 16325256,
+      "requests": 11,
+      "mass_field_sha256": "2246eb89b407d512c2ba1dae62274822ceb8a8321e4193af085d3a65c24d6ea4",
+      "counts": [
+        401,
+        129,
+        7
+      ]
+    },
+    {
+      "suite": "IllustrisTNG",
+      "run": "CV_12",
+      "seed": 13,
+      "url": "https://users.flatironinstitute.org/~camels/FOF_Subfind/IllustrisTNG/L25n256/CV/CV_12/groups_090.hdf5",
+      "etag": "\"5f4013f9-ee6ec8\"",
+      "last_modified": "Fri, 21 Aug 2020 18:35:37 GMT",
+      "payload_bytes": 720896,
+      "source_bytes": 15625928,
+      "requests": 11,
+      "mass_field_sha256": "759ace58cf39e93df5e966bfbb93e21dca23aebd6cd41e808c1923f22b97afcc",
+      "counts": [
+        388,
+        121,
+        8
+      ]
+    },
+    {
+      "suite": "IllustrisTNG",
+      "run": "CV_13",
+      "seed": 14,
+      "url": "https://users.flatironinstitute.org/~camels/FOF_Subfind/IllustrisTNG/L25n256/CV/CV_13/groups_090.hdf5",
+      "etag": "\"5f3f4605-10584e4\"",
+      "last_modified": "Fri, 21 Aug 2020 03:56:53 GMT",
+      "payload_bytes": 786432,
+      "source_bytes": 17138916,
+      "requests": 12,
+      "mass_field_sha256": "b94628fe0042092811a5a06204969506f769cb28bc043403261780f41a2e6aba",
+      "counts": [
+        402,
+        113,
+        6
+      ]
+    },
+    {
+      "suite": "IllustrisTNG",
+      "run": "CV_14",
+      "seed": 15,
+      "url": "https://users.flatironinstitute.org/~camels/FOF_Subfind/IllustrisTNG/L25n256/CV/CV_14/groups_090.hdf5",
+      "etag": "\"5f3eefe5-fa6090\"",
+      "last_modified": "Thu, 20 Aug 2020 21:49:25 GMT",
+      "payload_bytes": 720896,
+      "source_bytes": 16408720,
+      "requests": 11,
+      "mass_field_sha256": "a400b45c1390689c8c3b8da624f5c6592c2ca9e87ddae3b34c30ae61602f467e",
+      "counts": [
+        364,
+        116,
+        7
+      ]
+    },
+    {
+      "suite": "IllustrisTNG",
+      "run": "CV_15",
+      "seed": 16,
+      "url": "https://users.flatironinstitute.org/~camels/FOF_Subfind/IllustrisTNG/L25n256/CV/CV_15/groups_090.hdf5",
+      "etag": "\"5f3f324c-f2fd90\"",
+      "last_modified": "Fri, 21 Aug 2020 02:32:44 GMT",
+      "payload_bytes": 786432,
+      "source_bytes": 15924624,
+      "requests": 12,
+      "mass_field_sha256": "1740132534ab21f5ed56da991cfe5d6ec7eeaf3ac2b456dc1dfc927588b75660",
+      "counts": [
+        376,
+        118,
+        11
+      ]
+    },
+    {
+      "suite": "IllustrisTNG",
+      "run": "CV_16",
+      "seed": 17,
+      "url": "https://users.flatironinstitute.org/~camels/FOF_Subfind/IllustrisTNG/L25n256/CV/CV_16/groups_090.hdf5",
+      "etag": "\"5f3f3b86-1013d7c\"",
+      "last_modified": "Fri, 21 Aug 2020 03:12:06 GMT",
+      "payload_bytes": 720896,
+      "source_bytes": 16858492,
+      "requests": 11,
+      "mass_field_sha256": "f9608c082d7ae5cce7859349836489c625fd83b0bdc101f3dc8ce48195a077ec",
+      "counts": [
+        412,
+        126,
+        4
+      ]
+    },
+    {
+      "suite": "IllustrisTNG",
+      "run": "CV_17",
+      "seed": 18999666,
+      "url": "https://users.flatironinstitute.org/~camels/FOF_Subfind/IllustrisTNG/L25n256/CV/CV_17/groups_090.hdf5",
+      "etag": "\"63b94778-f65b00\"",
+      "last_modified": "Sat, 07 Jan 2023 10:20:40 GMT",
+      "payload_bytes": 720896,
+      "source_bytes": 16145152,
+      "requests": 11,
+      "mass_field_sha256": "9d40ba98ed43ff4b869cf2a45904aaf253eb8cf471305d39024176c609c7baeb",
+      "counts": [
+        358,
+        106,
+        4
+      ]
+    },
+    {
+      "suite": "IllustrisTNG",
+      "run": "CV_18",
+      "seed": 19,
+      "url": "https://users.flatironinstitute.org/~camels/FOF_Subfind/IllustrisTNG/L25n256/CV/CV_18/groups_090.hdf5",
+      "etag": "\"5f3ebf1c-10699f0\"",
+      "last_modified": "Thu, 20 Aug 2020 18:21:16 GMT",
+      "payload_bytes": 786432,
+      "source_bytes": 17209840,
+      "requests": 12,
+      "mass_field_sha256": "6cceb0d07b1c94e6bcd1c48c87e5816f51080320e3d97d33591ffd07501e3847",
+      "counts": [
+        403,
+        125,
+        6
+      ]
+    },
+    {
+      "suite": "IllustrisTNG",
+      "run": "CV_19",
+      "seed": 20,
+      "url": "https://users.flatironinstitute.org/~camels/FOF_Subfind/IllustrisTNG/L25n256/CV/CV_19/groups_090.hdf5",
+      "etag": "\"5f3e8a94-102cf4c\"",
+      "last_modified": "Thu, 20 Aug 2020 14:37:08 GMT",
+      "payload_bytes": 786432,
+      "source_bytes": 16961356,
+      "requests": 12,
+      "mass_field_sha256": "4835ab485253fba4f5ba65517f81253ad9e7dea9d1e7dfcddbf9093cd7904c2b",
+      "counts": [
+        394,
+        131,
+        7
+      ]
+    },
+    {
+      "suite": "IllustrisTNG",
+      "run": "CV_20",
+      "seed": 21,
+      "url": "https://users.flatironinstitute.org/~camels/FOF_Subfind/IllustrisTNG/L25n256/CV/CV_20/groups_090.hdf5",
+      "etag": "\"5f3ea1ec-fe7ae8\"",
+      "last_modified": "Thu, 20 Aug 2020 16:16:44 GMT",
+      "payload_bytes": 720896,
+      "source_bytes": 16677608,
+      "requests": 11,
+      "mass_field_sha256": "b381c573fe037195a3f663bd5593cf658976e1512f74cebc4e2121e83656148d",
+      "counts": [
+        414,
+        131,
+        5
+      ]
+    },
+    {
+      "suite": "IllustrisTNG",
+      "run": "CV_21",
+      "seed": 22,
+      "url": "https://users.flatironinstitute.org/~camels/FOF_Subfind/IllustrisTNG/L25n256/CV/CV_21/groups_090.hdf5",
+      "etag": "\"5f3f5b98-f3165c\"",
+      "last_modified": "Fri, 21 Aug 2020 05:28:56 GMT",
+      "payload_bytes": 851968,
+      "source_bytes": 15930972,
+      "requests": 13,
+      "mass_field_sha256": "1a558977d10788b42cb669efb777b0b71adae25cb1d4343b9a7061c27ff19c14",
+      "counts": [
+        377,
+        125,
+        9
+      ]
+    },
+    {
+      "suite": "IllustrisTNG",
+      "run": "CV_22",
+      "seed": 23,
+      "url": "https://users.flatironinstitute.org/~camels/FOF_Subfind/IllustrisTNG/L25n256/CV/CV_22/groups_090.hdf5",
+      "etag": "\"5f3fa2eb-fba7b0\"",
+      "last_modified": "Fri, 21 Aug 2020 10:33:15 GMT",
+      "payload_bytes": 720896,
+      "source_bytes": 16492464,
+      "requests": 11,
+      "mass_field_sha256": "6589ef84cc5b077efb075d8ef92a10070a8c970e8e4423cde46645a8fc6a8f2a",
+      "counts": [
+        406,
+        118,
+        6
+      ]
+    },
+    {
+      "suite": "IllustrisTNG",
+      "run": "CV_23",
+      "seed": 24,
+      "url": "https://users.flatironinstitute.org/~camels/FOF_Subfind/IllustrisTNG/L25n256/CV/CV_23/groups_090.hdf5",
+      "etag": "\"5f3f0093-f6cd58\"",
+      "last_modified": "Thu, 20 Aug 2020 23:00:35 GMT",
+      "payload_bytes": 786432,
+      "source_bytes": 16174424,
+      "requests": 12,
+      "mass_field_sha256": "14db6ec624edceac79034d22e4dcf8db9af79275087b788efc1c1d7bf526c054",
+      "counts": [
+        389,
+        115,
+        12
+      ]
+    },
+    {
+      "suite": "IllustrisTNG",
+      "run": "CV_24",
+      "seed": 25,
+      "url": "https://users.flatironinstitute.org/~camels/FOF_Subfind/IllustrisTNG/L25n256/CV/CV_24/groups_090.hdf5",
+      "etag": "\"5f4213e8-f36794\"",
+      "last_modified": "Sun, 23 Aug 2020 06:59:52 GMT",
+      "payload_bytes": 720896,
+      "source_bytes": 15951764,
+      "requests": 11,
+      "mass_field_sha256": "505d1a3549d6a0eeb8dba4018d9e593a32e83002676e9567043613cefbfaa4ab",
+      "counts": [
+        390,
+        111,
+        7
+      ]
+    },
+    {
+      "suite": "IllustrisTNG",
+      "run": "CV_25",
+      "seed": 26,
+      "url": "https://users.flatironinstitute.org/~camels/FOF_Subfind/IllustrisTNG/L25n256/CV/CV_25/groups_090.hdf5",
+      "etag": "\"5f3fec2d-f75b7c\"",
+      "last_modified": "Fri, 21 Aug 2020 15:45:49 GMT",
+      "payload_bytes": 720896,
+      "source_bytes": 16210812,
+      "requests": 11,
+      "mass_field_sha256": "0db4f8b50d84046ce8624bb61ac49b1d7799be5093029d60ba41b17a961f7d37",
+      "counts": [
+        383,
+        101,
+        5
+      ]
+    },
+    {
+      "suite": "IllustrisTNG",
+      "run": "CV_26",
+      "seed": 27,
+      "url": "https://users.flatironinstitute.org/~camels/FOF_Subfind/IllustrisTNG/L25n256/CV/CV_26/groups_090.hdf5",
+      "etag": "\"5f3f3dab-fbcd6c\"",
+      "last_modified": "Fri, 21 Aug 2020 03:21:15 GMT",
+      "payload_bytes": 720896,
+      "source_bytes": 16502124,
+      "requests": 11,
+      "mass_field_sha256": "554173dc77f88f7ab02ff1e15371b7b0643f9d11c22542eac78b76be72e052b5",
+      "counts": [
+        375,
+        131,
+        7
+      ]
+    },
+    {
+      "suite": "SIMBA",
+      "run": "CV_0",
+      "seed": 1,
+      "url": "https://users.flatironinstitute.org/~camels/FOF_Subfind/SIMBA/L25n256/CV/CV_0/groups_090.hdf5",
+      "etag": "\"6452b9f5-39b4924\"",
+      "last_modified": "Wed, 03 May 2023 19:45:57 GMT",
+      "payload_bytes": 720896,
+      "source_bytes": 60508452,
+      "requests": 11,
+      "mass_field_sha256": "7f7d41b472d34186f50d1824a9029d80fa5b4b0920879db02316de17f3c705de",
+      "counts": [
+        517,
+        133,
+        11
+      ]
+    },
+    {
+      "suite": "SIMBA",
+      "run": "CV_1",
+      "seed": 2,
+      "url": "https://users.flatironinstitute.org/~camels/FOF_Subfind/SIMBA/L25n256/CV/CV_1/groups_090.hdf5",
+      "etag": "\"6452bde1-3ab70d0\"",
+      "last_modified": "Wed, 03 May 2023 20:02:41 GMT",
+      "payload_bytes": 720896,
+      "source_bytes": 61567184,
+      "requests": 11,
+      "mass_field_sha256": "3b81c323175690b38e0364fc7fab6a5df66ac3cd9b900dd2a8fbd30a13a0b1c1",
+      "counts": [
+        554,
+        164,
+        11
+      ]
+    },
+    {
+      "suite": "SIMBA",
+      "run": "CV_2",
+      "seed": 3999666,
+      "url": "https://users.flatironinstitute.org/~camels/FOF_Subfind/SIMBA/L25n256/CV/CV_2/groups_090.hdf5",
+      "etag": "\"6452c02b-3bc7eec\"",
+      "last_modified": "Wed, 03 May 2023 20:12:27 GMT",
+      "payload_bytes": 720896,
+      "source_bytes": 62684908,
+      "requests": 11,
+      "mass_field_sha256": "7fabcc006349290803ee18f810997d2e00b6c677d60735d2b6dd32a7e1e49ec3",
+      "counts": [
+        525,
+        147,
+        11
+      ]
+    },
+    {
+      "suite": "SIMBA",
+      "run": "CV_3",
+      "seed": 4,
+      "url": "https://users.flatironinstitute.org/~camels/FOF_Subfind/SIMBA/L25n256/CV/CV_3/groups_090.hdf5",
+      "etag": "\"6452bf58-3b42818\"",
+      "last_modified": "Wed, 03 May 2023 20:08:56 GMT",
+      "payload_bytes": 720896,
+      "source_bytes": 62138392,
+      "requests": 11,
+      "mass_field_sha256": "bf6d9e738622e26638153364fe8bb82be6c8a31c25927304bf291184b4fe4798",
+      "counts": [
+        469,
+        126,
+        7
+      ]
+    },
+    {
+      "suite": "SIMBA",
+      "run": "CV_4",
+      "seed": 5,
+      "url": "https://users.flatironinstitute.org/~camels/FOF_Subfind/SIMBA/L25n256/CV/CV_4/groups_090.hdf5",
+      "etag": "\"6452bc2e-3a11cb8\"",
+      "last_modified": "Wed, 03 May 2023 19:55:26 GMT",
+      "payload_bytes": 720896,
+      "source_bytes": 60890296,
+      "requests": 11,
+      "mass_field_sha256": "3be92e6a3913d640ccdf315e59114ebdacef783798c170d40022f4b6afde6c28",
+      "counts": [
+        598,
+        136,
+        11
+      ]
+    },
+    {
+      "suite": "SIMBA",
+      "run": "CV_5",
+      "seed": 6,
+      "url": "https://users.flatironinstitute.org/~camels/FOF_Subfind/SIMBA/L25n256/CV/CV_5/groups_090.hdf5",
+      "etag": "\"6452be69-3af66a4\"",
+      "last_modified": "Wed, 03 May 2023 20:04:57 GMT",
+      "payload_bytes": 720896,
+      "source_bytes": 61826724,
+      "requests": 11,
+      "mass_field_sha256": "f0c094439439d9059c5dc189a5a2a7dbb0d118a7addb1998d76c389969800db6",
+      "counts": [
+        571,
+        144,
+        7
+      ]
+    },
+    {
+      "suite": "SIMBA",
+      "run": "CV_6",
+      "seed": 7,
+      "url": "https://users.flatironinstitute.org/~camels/FOF_Subfind/SIMBA/L25n256/CV/CV_6/groups_090.hdf5",
+      "etag": "\"6452c1ef-3b4499c\"",
+      "last_modified": "Wed, 03 May 2023 20:19:59 GMT",
+      "payload_bytes": 720896,
+      "source_bytes": 62146972,
+      "requests": 11,
+      "mass_field_sha256": "5bd1f82960bf7067029ed7e9822a7ab5bda1c44107778593935f99bed8cf3a0f",
+      "counts": [
+        472,
+        106,
+        10
+      ]
+    },
+    {
+      "suite": "SIMBA",
+      "run": "CV_7",
+      "seed": 8,
+      "url": "https://users.flatironinstitute.org/~camels/FOF_Subfind/SIMBA/L25n256/CV/CV_7/groups_090.hdf5",
+      "etag": "\"6452c11e-3bc4ca0\"",
+      "last_modified": "Wed, 03 May 2023 20:16:30 GMT",
+      "payload_bytes": 720896,
+      "source_bytes": 62672032,
+      "requests": 11,
+      "mass_field_sha256": "1782368b7e8be1b329b29a85987dbe51b681393743c481a79ca86a0e8223f788",
+      "counts": [
+        471,
+        116,
+        11
+      ]
+    },
+    {
+      "suite": "SIMBA",
+      "run": "CV_8",
+      "seed": 9999666,
+      "url": "https://users.flatironinstitute.org/~camels/FOF_Subfind/SIMBA/L25n256/CV/CV_8/groups_090.hdf5",
+      "etag": "\"6452bf46-3a2eac0\"",
+      "last_modified": "Wed, 03 May 2023 20:08:38 GMT",
+      "payload_bytes": 720896,
+      "source_bytes": 61008576,
+      "requests": 11,
+      "mass_field_sha256": "3b41357a88aa0f86fe48fcfcb15379881f3d1569c9d74eea9b932f340676f87d",
+      "counts": [
+        545,
+        138,
+        11
+      ]
+    },
+    {
+      "suite": "SIMBA",
+      "run": "CV_9",
+      "seed": 10,
+      "url": "https://users.flatironinstitute.org/~camels/FOF_Subfind/SIMBA/L25n256/CV/CV_9/groups_090.hdf5",
+      "etag": "\"6452c0b8-3b1aaf8\"",
+      "last_modified": "Wed, 03 May 2023 20:14:48 GMT",
+      "payload_bytes": 786432,
+      "source_bytes": 61975288,
+      "requests": 12,
+      "mass_field_sha256": "3b40f5358c455b07b0b8c8736b758afcb8083f411393317748e62b3d6efa378d",
+      "counts": [
+        587,
+        142,
+        7
+      ]
+    },
+    {
+      "suite": "SIMBA",
+      "run": "CV_10",
+      "seed": 11,
+      "url": "https://users.flatironinstitute.org/~camels/FOF_Subfind/SIMBA/L25n256/CV/CV_10/groups_090.hdf5",
+      "etag": "\"6452c4d6-3be607c\"",
+      "last_modified": "Wed, 03 May 2023 20:32:22 GMT",
+      "payload_bytes": 720896,
+      "source_bytes": 62808188,
+      "requests": 11,
+      "mass_field_sha256": "409e2f10cc66d157cd3ab8204acc3a2a661f3e7a85065f64f7525595fa990493",
+      "counts": [
+        486,
+        109,
+        9
+      ]
+    },
+    {
+      "suite": "SIMBA",
+      "run": "CV_11",
+      "seed": 12,
+      "url": "https://users.flatironinstitute.org/~camels/FOF_Subfind/SIMBA/L25n256/CV/CV_11/groups_090.hdf5",
+      "etag": "\"6452c0c9-3a3a878\"",
+      "last_modified": "Wed, 03 May 2023 20:15:05 GMT",
+      "payload_bytes": 720896,
+      "source_bytes": 61057144,
+      "requests": 11,
+      "mass_field_sha256": "17a6b87cbb94debd9eb55f755ebbf7578bdc786c9b6b3b75508910f4b8ae05fe",
+      "counts": [
+        558,
+        136,
+        11
+      ]
+    },
+    {
+      "suite": "SIMBA",
+      "run": "CV_12",
+      "seed": 13,
+      "url": "https://users.flatironinstitute.org/~camels/FOF_Subfind/SIMBA/L25n256/CV/CV_12/groups_090.hdf5",
+      "etag": "\"6452c633-3bf6e54\"",
+      "last_modified": "Wed, 03 May 2023 20:38:11 GMT",
+      "payload_bytes": 720896,
+      "source_bytes": 62877268,
+      "requests": 11,
+      "mass_field_sha256": "3ea6e2f3174e1b2a6d3f17bc27d541926262c4af94f380f9f8d1a72ba0cb3da9",
+      "counts": [
+        510,
+        129,
+        9
+      ]
+    },
+    {
+      "suite": "SIMBA",
+      "run": "CV_13",
+      "seed": 14,
+      "url": "https://users.flatironinstitute.org/~camels/FOF_Subfind/SIMBA/L25n256/CV/CV_13/groups_090.hdf5",
+      "etag": "\"6452c29e-3aa5a48\"",
+      "last_modified": "Wed, 03 May 2023 20:22:54 GMT",
+      "payload_bytes": 720896,
+      "source_bytes": 61495880,
+      "requests": 11,
+      "mass_field_sha256": "c51e3a9252cb20393b2d617de7787002eb09ceec9bf58237c2ed47a9f294f932",
+      "counts": [
+        565,
+        143,
+        8
+      ]
+    },
+    {
+      "suite": "SIMBA",
+      "run": "CV_14",
+      "seed": 15,
+      "url": "https://users.flatironinstitute.org/~camels/FOF_Subfind/SIMBA/L25n256/CV/CV_14/groups_090.hdf5",
+      "etag": "\"6452c447-3ad44cc\"",
+      "last_modified": "Wed, 03 May 2023 20:29:59 GMT",
+      "payload_bytes": 720896,
+      "source_bytes": 61686988,
+      "requests": 11,
+      "mass_field_sha256": "598fcdf72cc8f1460177979ac95e95e1c7513eac8fda3030c0e68e343894f1e8",
+      "counts": [
+        500,
+        126,
+        9
+      ]
+    },
+    {
+      "suite": "SIMBA",
+      "run": "CV_15",
+      "seed": 16,
+      "url": "https://users.flatironinstitute.org/~camels/FOF_Subfind/SIMBA/L25n256/CV/CV_15/groups_090.hdf5",
+      "etag": "\"6452c485-3b24c28\"",
+      "last_modified": "Wed, 03 May 2023 20:31:01 GMT",
+      "payload_bytes": 655360,
+      "source_bytes": 62016552,
+      "requests": 10,
+      "mass_field_sha256": "d891b076d6309030ef668fbc501657625e7ee6c3fbfd1f4bff411aa1370c74da",
+      "counts": [
+        497,
+        128,
+        14
+      ]
+    },
+    {
+      "suite": "SIMBA",
+      "run": "CV_16",
+      "seed": 17,
+      "url": "https://users.flatironinstitute.org/~camels/FOF_Subfind/SIMBA/L25n256/CV/CV_16/groups_090.hdf5",
+      "etag": "\"6452c307-3ab69f0\"",
+      "last_modified": "Wed, 03 May 2023 20:24:39 GMT",
+      "payload_bytes": 720896,
+      "source_bytes": 61565424,
+      "requests": 11,
+      "mass_field_sha256": "9f91b534798c35c1d5084846f81e66aaf66d1fcf52cc4d3313b2d066cf084642",
+      "counts": [
+        560,
+        134,
+        8
+      ]
+    },
+    {
+      "suite": "SIMBA",
+      "run": "CV_17",
+      "seed": 18999666,
+      "url": "https://users.flatironinstitute.org/~camels/FOF_Subfind/SIMBA/L25n256/CV/CV_17/groups_090.hdf5",
+      "etag": "\"6452c996-3d905bc\"",
+      "last_modified": "Wed, 03 May 2023 20:52:38 GMT",
+      "payload_bytes": 720896,
+      "source_bytes": 64554428,
+      "requests": 11,
+      "mass_field_sha256": "62f4535af7b0db6070d9702b9917ed47a8fa6f1df0498961f4718c71ea25eb34",
+      "counts": [
+        490,
+        121,
+        9
+      ]
+    },
+    {
+      "suite": "SIMBA",
+      "run": "CV_18",
+      "seed": 19,
+      "url": "https://users.flatironinstitute.org/~camels/FOF_Subfind/SIMBA/L25n256/CV/CV_18/groups_090.hdf5",
+      "etag": "\"6452c436-3a1d064\"",
+      "last_modified": "Wed, 03 May 2023 20:29:42 GMT",
+      "payload_bytes": 720896,
+      "source_bytes": 60936292,
+      "requests": 11,
+      "mass_field_sha256": "3c6390d7922b4c4b35aa1608de9170139c59ffb23c443ba4f27251aa34e85de2",
+      "counts": [
+        574,
+        158,
+        12
+      ]
+    },
+    {
+      "suite": "SIMBA",
+      "run": "CV_19",
+      "seed": 20,
+      "url": "https://users.flatironinstitute.org/~camels/FOF_Subfind/SIMBA/L25n256/CV/CV_19/groups_090.hdf5",
+      "etag": "\"6452c68b-39d9e14\"",
+      "last_modified": "Wed, 03 May 2023 20:39:39 GMT",
+      "payload_bytes": 786432,
+      "source_bytes": 60661268,
+      "requests": 12,
+      "mass_field_sha256": "41dc152cbe9e03399bec9bac8da77a0f4beceec08ae68b6056a4f0563794f7a1",
+      "counts": [
+        528,
+        149,
+        8
+      ]
+    },
+    {
+      "suite": "SIMBA",
+      "run": "CV_20",
+      "seed": 21,
+      "url": "https://users.flatironinstitute.org/~camels/FOF_Subfind/SIMBA/L25n256/CV/CV_20/groups_090.hdf5",
+      "etag": "\"6452c6b6-394668c\"",
+      "last_modified": "Wed, 03 May 2023 20:40:22 GMT",
+      "payload_bytes": 720896,
+      "source_bytes": 60057228,
+      "requests": 11,
+      "mass_field_sha256": "87d741d44642e36e13f98b3fe9b13e9823317c4509958904fd4f6e2fa4d8994a",
+      "counts": [
+        583,
+        159,
+        12
+      ]
+    },
+    {
+      "suite": "SIMBA",
+      "run": "CV_21",
+      "seed": 22,
+      "url": "https://users.flatironinstitute.org/~camels/FOF_Subfind/SIMBA/L25n256/CV/CV_21/groups_090.hdf5",
+      "etag": "\"6452c8d4-3b58914\"",
+      "last_modified": "Wed, 03 May 2023 20:49:24 GMT",
+      "payload_bytes": 720896,
+      "source_bytes": 62228756,
+      "requests": 11,
+      "mass_field_sha256": "a66c41a3a0d4ccb26ce282e47c5f0d607a946281c9ae58921491c42dfabf56c1",
+      "counts": [
+        528,
+        141,
+        9
+      ]
+    },
+    {
+      "suite": "SIMBA",
+      "run": "CV_22",
+      "seed": 23,
+      "url": "https://users.flatironinstitute.org/~camels/FOF_Subfind/SIMBA/L25n256/CV/CV_22/groups_090.hdf5",
+      "etag": "\"6452c844-3c18c40\"",
+      "last_modified": "Wed, 03 May 2023 20:47:00 GMT",
+      "payload_bytes": 720896,
+      "source_bytes": 63016000,
+      "requests": 11,
+      "mass_field_sha256": "2c600434fdf76724c54841cccd0b8f9ab41f750e58ac254ffa61a056f9b22b6c",
+      "counts": [
+        579,
+        136,
+        8
+      ]
+    },
+    {
+      "suite": "SIMBA",
+      "run": "CV_23",
+      "seed": 24,
+      "url": "https://users.flatironinstitute.org/~camels/FOF_Subfind/SIMBA/L25n256/CV/CV_23/groups_090.hdf5",
+      "etag": "\"6452c9a6-3ac1738\"",
+      "last_modified": "Wed, 03 May 2023 20:52:54 GMT",
+      "payload_bytes": 720896,
+      "source_bytes": 61609784,
+      "requests": 11,
+      "mass_field_sha256": "e7939d8217615b491120c6623a0507b32471795d32ab732f546378752f356f34",
+      "counts": [
+        539,
+        131,
+        11
+      ]
+    },
+    {
+      "suite": "SIMBA",
+      "run": "CV_24",
+      "seed": 25,
+      "url": "https://users.flatironinstitute.org/~camels/FOF_Subfind/SIMBA/L25n256/CV/CV_24/groups_090.hdf5",
+      "etag": "\"6452c9f9-3ccc6f0\"",
+      "last_modified": "Wed, 03 May 2023 20:54:17 GMT",
+      "payload_bytes": 655360,
+      "source_bytes": 63751920,
+      "requests": 10,
+      "mass_field_sha256": "08f2db80108e8128cbd2a584ae301d4fe54c2202f0f266b94ae0d8168ec09cf6",
+      "counts": [
+        512,
+        108,
+        8
+      ]
+    },
+    {
+      "suite": "SIMBA",
+      "run": "CV_25",
+      "seed": 26,
+      "url": "https://users.flatironinstitute.org/~camels/FOF_Subfind/SIMBA/L25n256/CV/CV_25/groups_090.hdf5",
+      "etag": "\"6452cbfa-3cc1564\"",
+      "last_modified": "Wed, 03 May 2023 21:02:50 GMT",
+      "payload_bytes": 720896,
+      "source_bytes": 63706468,
+      "requests": 11,
+      "mass_field_sha256": "db118cdb9f5bd8f56183b998e783ec929c0c2417545b29a38ec327207f763992",
+      "counts": [
+        522,
+        115,
+        12
+      ]
+    },
+    {
+      "suite": "SIMBA",
+      "run": "CV_26",
+      "seed": 27,
+      "url": "https://users.flatironinstitute.org/~camels/FOF_Subfind/SIMBA/L25n256/CV/CV_26/groups_090.hdf5",
+      "etag": "\"6452ca4a-3a64cdc\"",
+      "last_modified": "Wed, 03 May 2023 20:55:38 GMT",
+      "payload_bytes": 720896,
+      "source_bytes": 61230300,
+      "requests": 11,
+      "mass_field_sha256": "363fca0d263a8164b9e8794ebcc80df767dc0d88c80b24700a3adc73675e73d0",
+      "counts": [
+        538,
+        146,
+        9
+      ]
+    }
+  ],
+  "paired_seed_summary": [
+    {
+      "cut": 1000000000.0,
+      "n_seeds": 27,
+      "tng_mean": 391.48148148148147,
+      "simba_mean": 532.5185185185185,
+      "tng_sd": 18.088182224378883,
+      "simba_sd": 37.95986784686647,
+      "delta_mean": 141.03703703703704,
+      "delta_sd": 27.685710673532938,
+      "covariance": 500.81766381766386,
+      "tng_below_20": 0,
+      "simba_below_20": 0
+    },
+    {
+      "cut": 10000000000.0,
+      "n_seeds": 27,
+      "tng_mean": 119.5925925925926,
+      "simba_mean": 134.11111111111111,
+      "tng_sd": 9.767525705344132,
+      "simba_sd": 15.315485711008403,
+      "delta_mean": 14.518518518518519,
+      "delta_sd": 9.935834022405855,
+      "covariance": 115.62393162393161,
+      "tng_below_20": 0,
+      "simba_below_20": 0
+    },
+    {
+      "cut": 100000000000.0,
+      "n_seeds": 27,
+      "tng_mean": 7.0,
+      "simba_mean": 9.74074074074074,
+      "tng_sd": 2.019139192062567,
+      "simba_sd": 1.8311953345496361,
+      "delta_mean": 2.740740740740741,
+      "delta_sd": 2.2117273547473912,
+      "covariance": 1.2692307692307694,
+      "tng_below_20": 27,
+      "simba_below_20": 27
+    }
+  ],
+  "payload_bytes": 39649280,
+  "seconds": 473.7701958749967
+}

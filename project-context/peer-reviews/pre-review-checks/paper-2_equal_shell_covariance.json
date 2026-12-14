@@ -1,0 +1,40 @@
+{
+  "fisher": [
+    [
+      2.5127865051368765,
+      -5.178093686296253,
+      0.02279407048538342
+    ],
+    [
+      -5.178093686296253,
+      10.887077626997648,
+      -0.04050546623390165
+    ],
+    [
+      0.02279407048538342,
+      -0.04050546623390165,
+      0.001137350691068439
+    ]
+  ],
+  "group_order": {
+    "1": {
+      "cross_contractions": 4686,
+      "dense_cross_error_in_geometric_norm_units": 1.6738542064217446e-09,
+      "max_relative_derivative_asymmetry": 0.0,
+      "projector_rank": 125
+    },
+    "2": {
+      "cross_contractions": 8574,
+      "dense_cross_error_in_geometric_norm_units": 2.042425869935445e-11,
+      "max_relative_derivative_asymmetry": 3.5085993376997485e-16,
+      "projector_rank": 75
+    },
+    "6": {
+      "cross_contractions": 720,
+      "dense_cross_error_in_geometric_norm_units": 6.717458070358043e-10,
+      "max_relative_derivative_asymmetry": 3.8029441433949905e-16,
+      "projector_rank": 35
+    }
+  },
+  "triangle_bins": 2330
+}

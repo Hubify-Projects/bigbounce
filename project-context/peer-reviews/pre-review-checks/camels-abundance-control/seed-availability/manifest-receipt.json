@@ -1,0 +1,65 @@
+{
+  "IllustrisTNG": {
+    "1P": {
+      "sha256": "ae868e16b03422e39a9c497dfddd4d313d24fe8c279a0bf711f259bd41e0be1b",
+      "bytes": 26199,
+      "rows": 140,
+      "distinct_seeds": 1,
+      "distinct_amplitudes": 5,
+      "fixed_parameter_seed_blocks_with_amplitude_variation": 1,
+      "full_matched_five_amplitude_seeds": [
+        67
+      ]
+    },
+    "CV": {
+      "sha256": "bff95c3405c3beb3c17df317f7385b13662a10de2057c7a4636d1c4e9d7a4d7b",
+      "bytes": 1635,
+      "rows": 27,
+      "distinct_seeds": 27,
+      "distinct_amplitudes": 1,
+      "fixed_parameter_seed_blocks_with_amplitude_variation": 0,
+      "full_matched_five_amplitude_seeds": []
+    },
+    "LH": {
+      "sha256": "8c85e4e26ebd510b28cc13a358256cf1d70185e7862cba730fb9eca0cc34221c",
+      "bytes": 58950,
+      "rows": 1000,
+      "distinct_seeds": 1000,
+      "distinct_amplitudes": 1000,
+      "fixed_parameter_seed_blocks_with_amplitude_variation": 0,
+      "full_matched_five_amplitude_seeds": []
+    }
+  },
+  "SIMBA": {
+    "1P": {
+      "sha256": "9e48f7f3f5e6125bb8e5535d98a76a70e5059c40b035bb79555eb62e4dec1045",
+      "bytes": 47018,
+      "rows": 140,
+      "distinct_seeds": 1,
+      "distinct_amplitudes": 5,
+      "fixed_parameter_seed_blocks_with_amplitude_variation": 1,
+      "full_matched_five_amplitude_seeds": [
+        67
+      ]
+    },
+    "CV": {
+      "sha256": "bff95c3405c3beb3c17df317f7385b13662a10de2057c7a4636d1c4e9d7a4d7b",
+      "bytes": 1635,
+      "rows": 27,
+      "distinct_seeds": 27,
+      "distinct_amplitudes": 1,
+      "fixed_parameter_seed_blocks_with_amplitude_variation": 0,
+      "full_matched_five_amplitude_seeds": []
+    },
+    "LH": {
+      "sha256": "323329dad9ebafd8bdb0406d5af177609231ac9c7c5abc22333d370f66671ceb",
+      "bytes": 60365,
+      "rows": 1000,
+      "distinct_seeds": 1000,
+      "distinct_amplitudes": 1000,
+      "fixed_parameter_seed_blocks_with_amplitude_variation": 0,
+      "full_matched_five_amplitude_seeds": []
+    }
+  },
+  "common_cv_seed_count": 27
+}
