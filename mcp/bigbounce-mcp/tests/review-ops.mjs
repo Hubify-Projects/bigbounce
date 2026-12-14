@@ -231,6 +231,14 @@ try {
     insert into paper_version_ops.review_artifacts values(80002,repeat('b',64))`);
   await call(5, { ...round, roundLabel: "duplicate", pdfSha256: "b".repeat(64) }, true);
   assert.equal((await admin("select count(*) from r_rounds where round_label='duplicate'")).stdout.trim(), "0");
+  const selected = { ...round, roundLabel: "selected", pdfSha256: "b".repeat(64), paperVersionId: "80002" };
+  for (const paperVersionId of [null, 80002, "080002", "10001", "999999", " 80002"]) {
+    await call(5, { ...selected, paperVersionId }, true);
+  }
+  const selectedId = await twice(5, selected);
+  await call(5, { ...selected, paperVersionId: "80001" }, true);
+  assert.equal((await admin("select version_id from paper_version_ops.round_artifacts where round_id=" +
+    selectedId.split(":")[1])).stdout.trim(), "80002");
   assert.match(roundId, /^sql-r-round:[0-9]+$/);
   await call(5, { ...round, source: "subagent" }, true);
   const finding = { paperSlug, roundId, reviewerName: "reviewer", findingId: "F2",
@@ -281,9 +289,12 @@ try {
   await assert.rejects(seed({ ...manifest, findings: [item, item] }));
   await assert.rejects(seed({ ...manifest, findings: [item, { ...item, findingId: "bad", claim: "" }] }));
   assert.equal((await admin("select count(*) from r_rounds where round_label='batch'")).stdout.trim(), "0");
-  const receipt = await seed(manifest);
+  const pinned = { ...manifest, roundLabel: "batch", pdfSha256: "b".repeat(64), paperVersionId: "80001" };
+  await assert.rejects(seed({ ...pinned, paperVersionId: "10001" }));
+  const receipt = await seed(pinned);
+  await assert.rejects(seed({ ...pinned, paperVersionId: "80002" }));
   assert.equal(receipt.count, 2);
-  assert.deepEqual(await seed(manifest), receipt);
+  assert.deepEqual(await seed(pinned), receipt);
   assert.equal((await call(0, { paperSlug })).filter(x => x.roundId === receipt.roundId).length, 2);
   console.log("Python import passed atomic rollback, version, scope, retry and no-fallback checks.");
   await admin("update review_write_authority set backend='convex'");

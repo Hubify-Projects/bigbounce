@@ -134,7 +134,7 @@ begin
       if jsonb_typeof(args->k) is distinct from 'string' or args->>k !~ '[^[:space:]]'
         then raise exception 'Missing or invalid field %', k; end if;
     end loop;
-    if args - required_keys - (case operation when 'create_round' then array['vendors']
+    if args - required_keys - (case operation when 'create_round' then array['vendors','paperVersionId']
         when 'upsert_caveat' then array['expectedRevision'] else array[]::text[] end) <> '{}'::jsonb
       then raise exception 'Unexpected intake fields'; end if;
     select id into strict paper_id from public.papers where papers.slug=stage_review_operation_scope.slug for update;
@@ -143,9 +143,13 @@ begin
         or exists(select from jsonb_array_elements(args->'vendors') v
                   where jsonb_typeof(v)<>'string' or v#>>'{}' !~ '[^[:space:]]')
         then raise exception 'Expected reviewer names'; end if;
+      if args ? 'paperVersionId' and (jsonb_typeof(args->'paperVersionId') is distinct from 'string'
+          or args->>'paperVersionId' !~ '^[1-9][0-9]{0,18}$')
+        then raise exception 'Expected canonical paper version ID'; end if;
       select v.id into strict artifact_id
         from public.paper_versions v join paper_version_ops.review_artifacts a on a.version_id=v.id
         where v.paper_slug=slug and v.version=args->>'paperVersionReviewed'
+          and (not (args ? 'paperVersionId') or v.id::text=args->>'paperVersionId')
           and a.sha256=args->>'pdfSha256' for share of v,a;
       begin
         select * into strict rr from public.r_rounds t where t.paper_slug=slug and t.round_label=args->>'roundLabel' for update;
