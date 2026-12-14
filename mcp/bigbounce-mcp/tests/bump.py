@@ -1,7 +1,7 @@
 """Disposable PostgreSQL and built MCP stdio acceptance. Run from the MCP package."""
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
-import json,os,subprocess,tempfile
+import hashlib,json,os,subprocess,tempfile
 pkg=Path(__file__).resolve().parents[1]
 migrations=pkg.parents[1]/'supabase/migrations'
 with tempfile.TemporaryDirectory(dir=pkg) as tmp:
@@ -81,6 +81,23 @@ with tempfile.TemporaryDirectory(dir=pkg) as tmp:
           insert into auth.identities select id,'github',case when id::text like '%1' then '1001' else '1003' end from auth.users;
           insert into auth.sessions select id,id,null from auth.users;""")
         run((pkg/'staged/review-operations.sql').read_text())
+        # Synthetic bytes only. The actual operator uses binary protocol parameters.
+        digest = hashlib.sha256(b'%PDF-test').hexdigest()
+        prepare = 'prepare enroll(bigint,text,text,bytea,text) as ' + (pkg/'staged/register-review-artifact.sql').read_text()
+        seed = """begin;
+            insert into paper_versions(id,paper_slug,version,datestamp,tex_commit,pdf_md5,pdf_pages,pdf_size_bytes,changelog,created_at)
+            overriding system value values(98001,'archive','test','July 1, 2026','abc',md5('%PDF-test'),1,9,'test',1);"""
+        enroll = f"execute enroll(98001,'archive','test','%PDF-test','{digest}');"
+        for invalid in (enroll.replace('archive','other'),enroll.replace(digest,'0'*64),
+                        enroll.replace('%PDF-test','%PDF-fake'),enroll.replace('98001','98002')):
+            assert run(seed+prepare+invalid+'rollback;')==''
+        for change in ("pdf_size_bytes=8","pdf_md5='abc'"):
+            assert run(seed+f"update paper_versions set {change} where id=98001;"+prepare+enroll+'rollback;')==''
+        assert run(seed+prepare+enroll+'rollback;')==f'98001|{digest}'
+        assert 'duplicate key' in run(seed+prepare+enroll+enroll,False)
+        for role in ('anon','authenticated','service_role'):
+            assert 'permission denied' in run(seed+f'set local role {role};'+prepare+enroll,False)
+        assert run('select count(*) from paper_version_ops.review_artifacts')=='0'
         subject = '00000000-0000-4000-8000-000000000001'
         claims = json.dumps(dict(sub=subject,session_id=subject))
         def read_as(token):
@@ -184,6 +201,8 @@ with tempfile.TemporaryDirectory(dir=pkg) as tmp:
         for role in ['anon','service_role']:
             assert 'permission denied' in run(f"set role {role};select stage_review_operation('findings','{{}}')",False)
         subprocess.run(['node','tests/review-ops.mjs'],cwd=pkg,env=env,check=True)
+        assert int(run("select count(*) from paper_version_ops.round_artifacts"))>0
+        assert "foreign key" in run("delete from paper_version_ops.review_artifacts",False)
         # The stdio suite leaves Convex at generation 4. Exercise real
         # transaction contention on a new synthetic finding before teardown.
         run(f"delete from paper_version_ops.review_operators where subject='{subject}' and capability='audit'")
