@@ -189,7 +189,7 @@ try {
     assert.equal(closed.truthAuditVerdict, verdict);
   }
   const paperSlug = "bulk";
-  const round = { paperSlug, paperVersionReviewed: "v1", roundLabel: "R2",
+  const round = { paperSlug, pdfSha256: "a".repeat(64), paperVersionReviewed: "v1", roundLabel: "R2",
     source: "direct", vendors: ["reviewer"] };
   await call(5, round, true);
   await admin(`insert into paper_version_ops.review_operators
@@ -198,6 +198,11 @@ try {
   await call(5, { ...round, promptText: "private" }, true);
   await call(5, { ...round, vendors: [null] }, true);
   await call(5, { ...round, paperVersionReviewed: "missing" }, true);
+  await call(5, round, true); // registered label without verified artifact
+  await admin("insert into paper_version_ops.review_artifacts values (10001,repeat('a',64))");
+  for (const digest of [undefined, "a".repeat(12), "b".repeat(64), "A".repeat(64)]) {
+    await call(5, { ...round, pdfSha256: digest }, true);
+  }
   const twice = async (i, args) => {
     const values = await Promise.all([call(i, args), call(i, args)]);
     assert.deepEqual(values[0], values[1]);
@@ -212,8 +217,20 @@ try {
     findingId: "D", classification: "MAJOR", location: "p1", claim: "original", proposedFix: "fix" };
   await call(7, ambiguous, true);
   assert.equal((await admin("select count(distinct claim) from findings where round_id='legacy-review'")).stdout.trim(), "2");
-  assert.equal(await call(5, { ...round, roundLabel: "archive" }), "legacy-review");
+  await call(5, { ...round, roundLabel: "archive" }, true);
+  await call(6, { paperSlug, roundId: "legacy-review" }, true);
+  // Duplicate label, distinct verified bytes. Only the matching row is eligible.
+  await admin(`insert into paper_versions(id,paper_slug,version,datestamp,tex_commit,pdf_md5,pdf_pages,pdf_size_bytes,changelog,created_at)
+    overriding system value values(80001,'bulk','v1','fixture','other','other',1,13,'other',1);
+    insert into paper_version_ops.review_artifacts values(80001,repeat('b',64))`);
   const roundId = await twice(5, round);
+  await call(5, { ...round, pdfSha256: "b".repeat(64) }, true);
+  assert.equal((await admin("select version_id from paper_version_ops.round_artifacts")).stdout.trim(), "10001");
+  await admin(`insert into paper_versions(id,paper_slug,version,datestamp,tex_commit,pdf_md5,pdf_pages,pdf_size_bytes,changelog,created_at)
+    overriding system value values(80002,'bulk','v1','fixture','duplicate','other',1,13,'other',1);
+    insert into paper_version_ops.review_artifacts values(80002,repeat('b',64))`);
+  await call(5, { ...round, roundLabel: "duplicate", pdfSha256: "b".repeat(64) }, true);
+  assert.equal((await admin("select count(*) from r_rounds where round_label='duplicate'")).stdout.trim(), "0");
   assert.match(roundId, /^sql-r-round:[0-9]+$/);
   await call(5, { ...round, source: "subagent" }, true);
   const finding = { paperSlug, roundId, reviewerName: "reviewer", findingId: "F2",

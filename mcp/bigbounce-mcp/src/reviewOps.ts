@@ -87,7 +87,8 @@ function intakeTool(
 
 export const intakeTools = [
   intakeTool("create_round", "Record a review for a registered paper version. Returns round ID. Does not contact reviewers or launch compute.",
-    ["paperVersionReviewed", "roundLabel", "source", "vendors"], {
+    ["paperVersionReviewed", "roundLabel", "source", "vendors", "pdfSha256"], {
+      pdfSha256: { type: "string", pattern: "^[0-9a-f]{64}$" },
       source: { enum: ["openrouter", "direct", "subagent", "houston-external"] },
       vendors: { type: "array", minItems: 1, items: { type: "string", minLength: 1 } },
     }),

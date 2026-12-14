@@ -99,7 +99,7 @@ For rollback before any SQL write, remove the review override; remove the paper 
 
 Set both `REVIEW_OPERATION_SOURCE` and `PAPER_VERSION_WRITE_SOURCE` to `supabase` in an isolated rehearsal with the operator credentials described above. Each tool needs its own generation-bound capability named by removing `bigbounce_` from the tool name. Each requires `paperSlug`. The authenticated RPC serializes intake for the same paper. It rejects unknown fields and ambiguous keys.
 
-1. Call `bigbounce_create_round` with `roundLabel`, `paperVersionReviewed`, `source` and a nonempty `vendors` array. Use a registered version exactly. Never include prompt text. The round label must identify one round within the paper. Identical retries return the same ID.
+1. Call `bigbounce_create_round` with `roundLabel`, `paperVersionReviewed`, `pdfSha256`, `source` and a nonempty `vendors` array. Use a registered version exactly. Never include prompt text. The round label must identify one round within the paper. Identical retries return the same ID.
 2. Pass that ID as `roundId` with `reviewerName`, `findingId`, `classification`, `location`, `claim` and `proposedFix` to `bigbounce_create_finding`. Within one round and reviewer the finding label must be unique. Save the returned row ID for audit. A conflicting retry or duplicate historical label requires reconciliation by row ID.
 3. Send `roundId` to `bigbounce_complete_round` after verifying all findings. It returns null. A completed round accepts only exact replays of existing findings. Completion says nothing about scientific validity.
 4. Call `bigbounce_upsert_caveat` with `label`, `description` and `status` (open or deferred). It returns the row ID. To change an existing caveat include `expectedRevision` from the list tool. Use the separate closure tool for evidence and closure. Closed items stay closed.
@@ -119,6 +119,7 @@ Example fixture for a database with this version registered
 ```json
 {
   "roundLabel": "R2", "paperSlug": "paper-1b", "paperVersionReviewed": "v1",
+  "pdfSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
   "source": "direct", "vendors": ["fixture"],
   "findings": [
     { "reviewerName": "fixture", "findingId": "F1", "classification": "MINOR",
@@ -141,3 +142,10 @@ The staged review RPC requires an approved BigBounce Supabase Auth session. Hubi
 2. A trusted database administrator records that subject, numeric GitHub ID and approved session UUID in the private `review_bindings` table. Provision each authorized capability separately in `review_operators`. Keep both empty until reconciliation and authorization are complete.
 3. The gateway validates the JWT. The RPC checks the subject and session against the private binding and current Auth records on each call. The account must be active and non-anonymous, and the GitHub identity must remain linked. This verifies a linked account and enrolled session. It does not independently attest which login method initiated the session.
 4. Delete the private binding to revoke all its grants. A binding cannot be edited in place. A new session requires fresh enrollment and grants. A writer generation change still invalidates previous write grants. Test both approved and unapproved subjects through the actual gateway before enabling any hosted writer.
+
+
+### PDF identity for staged review intake
+
+Before intake a trusted archivist checks the actual attachment against the archived file and exact paper_versions row. Compute SHA-256 over the PDF bytes and register that version row ID and full lowercase digest in the private paper_version_ops.review_artifacts table. The repeated a characters in the example are a placeholder. Never use a label, prefix or MD5 alone. No client role can enroll artifacts.
+
+Both create_round and import_round require pdfSha256. The slug, version and digest must identify exactly one registered row. A new round and its private round_artifacts link commit together. Reusing a label with another PDF fails. Legacy unbound rounds remain readable but cannot take new findings or completion through this interface. Preserve historical evidence separately. This binding identifies a document and does not claim a reviewer received it. Capture delivery acknowledgements separately. The SQL remains isolated staging only.

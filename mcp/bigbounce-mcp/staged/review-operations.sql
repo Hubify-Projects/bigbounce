@@ -28,11 +28,26 @@ create table paper_version_ops.review_operators (
   primary key (subject,capability)
 );
 revoke all on paper_version_ops.review_operators from public, anon, authenticated, service_role;
+-- A trusted archivist verifies the actual PDF against this exact version row.
+-- A version label alone is never evidence of attachment identity.
+create table paper_version_ops.review_artifacts (
+  version_id bigint primary key references public.paper_versions(id),
+  sha256 text not null check (sha256 ~ '^[0-9a-f]{64}$'),
+  unique (version_id,sha256)
+);
+create table paper_version_ops.round_artifacts (
+  round_id bigint primary key references public.r_rounds(id),
+  version_id bigint not null,
+  sha256 text not null,
+  foreign key (version_id,sha256) references paper_version_ops.review_artifacts(version_id,sha256)
+);
+revoke all on paper_version_ops.review_artifacts,paper_version_ops.round_artifacts
+  from public,anon,authenticated,service_role;
 create function public.stage_review_operation(operation text, args jsonb)
 returns jsonb language plpgsql security definer set search_path='' set timezone='UTC' as $$
 <<stage_review_operation_scope>>
 declare
-  batch_item jsonb; required_keys text[]; paper_id bigint; rr public.r_rounds%rowtype;
+  artifact_id bigint; batch_item jsonb; required_keys text[]; paper_id bigint; rr public.r_rounds%rowtype;
   operator_subject uuid; f public.findings%rowtype; c public.pathc_caveats%rowtype;
   target text:=args->>'findingId'; slug text:=args->>'paperSlug'; target_label text:=args->>'label';
   stamp text; expected text:=args->>'expectedRevision'; result jsonb; k text;
@@ -111,7 +126,7 @@ begin
     -- Serialize intake for one paper, including first inserts where no
     -- round or caveat row exists yet. Ambiguous historical keys fail closed.
     required_keys:=array['paperSlug'] || case operation
-      when 'create_round' then array['paperVersionReviewed','roundLabel','source']
+      when 'create_round' then array['paperVersionReviewed','roundLabel','source','pdfSha256']
       when 'complete_round' then array['roundId']
       when 'create_finding' then array['roundId','reviewerName','findingId','classification','location','claim','proposedFix']
       else array['label','description','status'] end;
@@ -128,17 +143,24 @@ begin
         or exists(select from jsonb_array_elements(args->'vendors') v
                   where jsonb_typeof(v)<>'string' or v#>>'{}' !~ '[^[:space:]]')
         then raise exception 'Expected reviewer names'; end if;
-      perform 1 from public.paper_versions v where v.paper_slug=slug and v.version=args->>'paperVersionReviewed' for share;
-      if not found then raise exception 'Unknown reviewed version'; end if;
+      select v.id into strict artifact_id
+        from public.paper_versions v join paper_version_ops.review_artifacts a on a.version_id=v.id
+        where v.paper_slug=slug and v.version=args->>'paperVersionReviewed'
+          and a.sha256=args->>'pdfSha256' for share of v,a;
       begin
         select * into strict rr from public.r_rounds t where t.paper_slug=slug and t.round_label=args->>'roundLabel' for update;
         if row(rr.paper_version_reviewed,rr.source,rr.vendors) is distinct from
            row(args->>'paperVersionReviewed',args->>'source',args->'vendors')
           then raise exception 'Conflicting round'; end if;
+        if not exists(select from paper_version_ops.round_artifacts a where a.round_id=rr.id
+                      and a.version_id=artifact_id and a.sha256=args->>'pdfSha256')
+          then raise exception 'Unbound or different review artifact'; end if;
       exception when no_data_found then
         insert into public.r_rounds(paper_slug,paper_version_reviewed,round_label,source,vendors,dispatched_at)
           values(slug,args->>'paperVersionReviewed',args->>'roundLabel',args->>'source',args->'vendors',
                  floor(extract(epoch from clock_timestamp())*1000)) returning * into rr;
+        insert into paper_version_ops.round_artifacts(round_id,version_id,sha256)
+          values(rr.id,artifact_id,args->>'pdfSha256');
       end;
       return to_jsonb(coalesce(rr.convex_id,'sql-r-round:'||rr.id));
     elsif operation='upsert_caveat' then
@@ -160,6 +182,10 @@ begin
     end if;
     select * into strict rr from public.r_rounds t where t.paper_slug=slug
       and coalesce(t.convex_id,'sql-r-round:'||t.id)=args->>'roundId' for update;
+    perform 1 from paper_version_ops.round_artifacts a join public.paper_versions v on v.id=a.version_id
+      where a.round_id=rr.id and v.paper_slug=rr.paper_slug and v.version=rr.paper_version_reviewed
+      for share of a,v;
+    if not found then raise exception 'Missing review artifact binding'; end if;
     if operation='complete_round' then
       update public.r_rounds set completed_at=floor(extract(epoch from clock_timestamp())*1000)
         where id=rr.id and completed_at is null;
