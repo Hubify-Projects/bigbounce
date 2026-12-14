@@ -1,3 +1,8 @@
+# Historical research recipe
+
+Retained as a record of the original operation.
+
+~~~~js
 import { ConvexHttpClient } from "convex/browser";
 import { api } from "../convex/_generated/api.js";
 
@@ -36,3 +41,4 @@ console.log("final state:", JSON.stringify({
   readinessComputed: state.readinessComputed,
   currentVersion: state.currentVersion,
 }, null, 2));
+~~~~

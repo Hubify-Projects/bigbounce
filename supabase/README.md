@@ -215,3 +215,148 @@ reappears is evaluated using its current provider state.
 grant. Older and exact-time writes cannot replace the
 current observation. The preview has no database write. Review the roster and
 verify a named account before enabling a publisher.
+
+## Review authority transition
+
+### Preparing the legacy review read switch
+
+The Convex review module has two internal queries for operator workflows.
+The verdict tool reads only the creation time, label and recommendation
+needed by the existing readiness formula. It verifies the paper is registered
+and the operator can read its scores before posting a verdict. The private archive command retains original Convex IDs
+and all raw fields for an explicit import. Review writers stay on Convex in
+this phase.
+
+The review reader requires `BIGBOUNCE_REVIEW_OPERATOR_KEY` for the named
+site-serving deployment. After authorizing an operator through existing
+provider access, use `python3 tools/convex_review_reader.py score paper-4p`
+to verify the read. Add `--require-registered` to exercise the verdict
+preflight. The `archive` subcommand accepts a new JSON filename
+and writes it under the owner-only `~/Code/.bigbounce-private` directory.
+The operation is snapshot-sized and rejects incomplete responses or
+responses larger than 16 MiB. It refuses an existing destination.
+
+For a review import, pass that archive filename as
+`BIGBOUNCE_REVIEW_ARCHIVE`. A review-only import requires it. A general
+import without an explicit private archive skips reviews. The committed
+site snapshot is for automated display metadata. It is unsuitable for
+review-history recovery. Use the retained private archive for recovery.
+
+Deploy the additive Convex module to the verified site-serving deployment
+with `BIGBOUNCE_REVIEW_PUBLIC_METADATA` unset. Verify both internal queries,
+the verdict operator and archive import before setting the flag to `1`.
+Then verify the existing public list and grouped list return only the
+automated display projection, and that anonymous calls to the internal
+queries are rejected. The migration does not rewrite repository history.
+
+The named backend dry run found a shared-bundle rebuild even though the
+authored backend change is confined to `externalReviews.ts`. Compare the
+actual bundle plan and retain the verified previous release before an
+operator pushes it. The review exporter, verdict scorer and readiness
+automation must be validated against the private paths before activation.
+
+### Source ordering for readiness replay
+
+The review importer preserves the original Convex creation time as epoch
+milliseconds when the `source_created_at_ms` column is installed. The review
+source timestamp stays private. Existing insert dates reflect import batches.
+
+Migration `20261206013035_review_source_creation_time.sql` adds a nullable
+column without populating existing rows. Supabase registered that exact
+migration on the hosted BigBounce project. The guarded backfill compares a
+checksum-pinned operator archive with the linked rows, including private
+fields, and fills only missing timestamps. Identity, content, prior timestamp,
+or public-access drift aborts the transaction. PostgreSQL-native rows without
+a Convex ID are outside the backfill.
+
+Point `PGHOST` and `PGDATABASE` at the intended database, with ordinary
+libpq credentials such as an owner-only password file. Run
+`python3 tools/backfill_review_source_time.py <archive-filename> --expect-sha256 <archive-sha256>`
+for a rolled-back rehearsal. After coordinating the operator window, add
+`--apply` to commit. An exact retry reports zero updates. Reconcile the source
+and target again before transferring the writer.
+
+### Staged external verdict writer
+
+The service-only Supabase verdict function records the review, recomputes
+the paper's readiness cap from the latest source times, and bootstraps an
+empty wave in one transaction. A same-identity retry preserves its source
+time. A populated adjudication stays intact. Read and write access to the
+authority setting are independently granted.
+
+For a disposable test, run `python3 supabase/tests/test_post_review_verdict.py`
+with PostgreSQL and PostgREST on PATH. The existing shell keeps its Convex
+default. `BIGBOUNCE_REVIEW_WRITE_SOURCE=supabase` selects the staged path
+with `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`; the database refuses it
+while Convex holds authority. Activating the database path requires
+coordinating the operators, fencing legacy review and readiness writes, and
+reconciling fresh review ordering first.
+
+### Convex review write fence
+
+Review additions, updates and removals, readiness-cap changes, and wave
+adjudication read the same Convex fence within their write transaction. The
+fence is closed to writes until it has a record. In a coordinated rollout,
+initialize the fence at epoch 0 while the operator has explicitly set legacy
+authority to Convex. An authorized re-initialization attempt returns the
+existing fence and preserves its state. A missing fence after restore
+blocks mutations and state transitions until an operator reconciles
+authority. A privileged transition to `fenced` advances the epoch. A review
+transaction that read the old fence can commit
+before the transition or retry against the closed fence. After the fence
+commits, it cannot commit a review write from the old state. Repeating an
+exact transition is safe. A stale epoch cannot change the current state.
+
+The environment flag `BIGBOUNCE_REVIEW_WRITE_AUTHORITY` remains a separate
+stop control. Unset or `convex` permits a write only when the transactional
+fence is also open. Other flag values deny writes. Paper metadata updates
+without a cap and rigor events remain available.
+
+During an approved operator window, stop legacy automation and confirm the
+transactional fence on the named serving deployment. Reconcile the frozen
+archive, readiness caps and wave history before granting Supabase authority.
+For rollback after Supabase has accepted a write, disable its writer first
+and reconcile those new records before reopening Convex. Disabling the
+Supabase writer waits for accepted writes holding the authority row lock.
+The disposable verdict test holds an in-flight write through PostgREST,
+checks that disabling waits, then confirms that subsequent writes fail.
+The fence epoch guards against stale operations. It does not attest to cross-provider
+reconciliation or authorize a production transition.
+
+### Staged wave adjudication and history import
+
+`tools/record_wave.sh` uses the same review authority setting and
+service connection as the verdict tool. Its Supabase path supports
+registered paper slugs, records direct adjudications by paper and wave,
+and preserves failed review legs, counters, notes and explicit ordering.
+Identical requests leave the existing row unchanged.
+
+`tools/backfill_readiness_metrics.py` accepts `--ext-rounds` and
+`--int-verdicts` to point at reviewed source files. In Supabase mode it
+fills missing wave identities and preserves every existing wave, including
+audited rows. Rigor-event backfill still runs through the legacy path.
+Run `python3 supabase/tests/test_post_review_verdict.py` to exercise both
+commands against disposable PostgreSQL and PostgREST.
+
+### Staged external review seed
+
+`tools/seed_external_reviews.mjs --dry-run` builds candidates from the
+current checkout. With `BIGBOUNCE_REVIEW_WRITE_SOURCE=supabase` the
+service-only writer accepts one bounded transaction keyed by paper,
+reviewer label and received date. It fills absent identities and preserves
+existing rows by default. `--replace-existing` permits a reviewed update
+for the same source and identity. That preserves the recorded paper
+version and original creation time. Source conflicts and invalid rows
+abort the batch. The seeder leaves stored readiness caps and wave records
+as they were.
+
+The hosted BigBounce project has installed the verdict, wave, and seed
+functions. All three remain dormant under Convex write authority.
+
+### Historical review replay recipes
+
+The dated H17 retest and three release-specific recipes are retained as
+source text in `tools/historical-review-recipes/`. Their hardcoded versions,
+caps and partial multi-operation sequences describe historical releases.
+Use the verdict, wave and bulk-seed commands above for current review work.
+The scheduled review template calls the same operator entry points.

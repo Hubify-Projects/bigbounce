@@ -1,0 +1,34 @@
+#!/usr/bin/env python3
+"""Call BigBounce's service-only Supabase review operations."""
+import json
+import os
+from urllib.error import URLError
+from urllib.parse import urlsplit
+from urllib.request import HTTPRedirectHandler, Request, build_opener
+
+
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def call_review_rpc(name, body):
+    host = os.environ.get("SUPABASE_URL", "").rstrip("/")
+    key = os.environ.get("SUPABASE_SERVICE_ROLE_KEY", "")
+    origin = urlsplit(host)
+    if (not key or origin.username or origin.password or origin.path or origin.query or origin.fragment
+            or not origin.hostname or (origin.scheme != "https"
+            and not (origin.scheme == "http" and origin.hostname in {"127.0.0.1", "::1"}))):
+        raise ValueError("Configure the intended Supabase URL and server-side service key.")
+    headers = {"Content-Type": "application/json", "apikey": key}
+    if not key.startswith("sb_secret_"):
+        headers["Authorization"] = "Bearer " + key
+    request = Request(host + "/rest/v1/rpc/" + name,
+                      data=json.dumps(body, allow_nan=False).encode(), headers=headers)
+    try:
+        with build_opener(NoRedirect()).open(request, timeout=25) as response:
+            receipt = json.load(response)
+    except URLError as error:
+        status = getattr(error, "code", None)
+        raise ValueError(f"Supabase review request failed{' (HTTP ' + str(status) + ')' if status else ''}.") from None
+    return receipt
