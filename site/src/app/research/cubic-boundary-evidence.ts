@@ -22,7 +22,10 @@ export const cubicBoundaryEvidence = {
       wavenumberRatio.toFixed(2), amount.format(gradual), amount.format(corrected),
     ]),
   },
-  report: source + "CUBIC_EXTERIOR_BOUNDARY.md",
-  data: source + "cubic-exterior-boundary.json",
-  followUp: { url: source + "check_cubic_exterior_boundary.py", label: "Direct replay code" },
+  references: [
+    { url: "/research/dhost-dressed-phase", label: "Explore the dressed phase maps" },
+    { url: source + "CUBIC_EXTERIOR_BOUNDARY.md", label: "Scalar boundary methods and replay" },
+    { url: source + "cubic-exterior-boundary.json", label: "Scalar boundary results" },
+    { url: source + "check_cubic_exterior_boundary.py", label: "Direct replay code" },
+  ],
 };
