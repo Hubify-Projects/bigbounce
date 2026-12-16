@@ -75,6 +75,26 @@ def run():
                     assert query(f"select has_column_privilege('{role}', 'papers_external_reviews', '{field}', 'select')") == "f"
                 assert query(f"set role {role}; select count(id) from papers_external_reviews where source <> 'internal-stage3'") == "0"
             assert query("set role service_role; select count(notes) from papers_external_reviews") == "6"
+            query("""
+                insert into r_rounds(convex_id,paper_slug,paper_version_reviewed,round_label,source,vendors,dispatched_at)
+                values ('conflict','paper-af','v1.2.1/v1.2.2','fixture','direct','[]',1),
+                       ('other','paper-2','v1.2.3','fixture','direct','[]',2),
+                       ('valid','paper-af','v1.2.3','fixture','direct','[]',3);
+                insert into papers_external_reviews
+                    (paper_slug,source,reviewer_label,received_at,blocker_count,major_count,minor_count,
+                     recommendation,paper_version_reviewed,r_round_id)
+                select 'paper-af','internal-stage3',id,'fixture',0,0,0,'pending','v1.2.3',id
+                from (values ('conflict'),('other'),('missing')) r(id);
+            """)
+            def matches():
+                return json.loads(query(f"set role anon; select {RPC}('{json.dumps(TARGET)}')"))
+            assert next(r for r in matches() if r["slug"] == "paper-af")["versionMatches"] == 3
+            subprocess.run(psql + ["-f", MIGRATIONS / "20261216000300_guard_review_version_links.sql"],
+                           env=env, check=True)
+            assert next(r for r in matches() if r["slug"] == "paper-af")["versionMatches"] == 0
+            assert query(f"select prosecdef from pg_proc where oid='{signature}'::regprocedure") == "f"
+            assert query("select has_column_privilege('anon','papers_external_reviews','r_round_id','select')") == "f"
+            query("update papers_external_reviews set r_round_id='valid' where r_round_id='missing'")
             connection = dict(env, PGRST_DB_URI=f"postgres://postgres@127.0.0.1:{db_port}/postgres",
                               PGRST_DB_ANON_ROLE="anon", PGRST_DB_SCHEMAS="public",
                               PGRST_SERVER_HOST="127.0.0.1", PGRST_SERVER_PORT=str(rest_port),
@@ -117,6 +137,10 @@ def run():
                 else:
                     raise AssertionError("Unexpected permission for a raw review read")
             assert len(result) == len(TARGET)
+            assert next(r for r in result if r["slug"] == "paper-af") == {
+                "slug": "paper-af", "version": "v1.2.3", "reviewRecords": 3,
+                "versionedRecords": 3, "versionMatches": 1,
+            }
             assert next(r for r in result if r["slug"] == "paper-a3m") == {
                 "slug": "paper-a3m", "version": "v1.2.3", "reviewRecords": 4,
                 "versionedRecords": 2, "versionMatches": 1,

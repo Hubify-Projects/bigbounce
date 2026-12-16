@@ -755,3 +755,13 @@ Replaying assigned IDs must reproduce every field and double precision value.
 This does not verify other publication metadata or authorize a papers overwrite.
 
 Run [the read-only lineage audit](../tools/audit_review_links.sql) before using historical review counts. See [AF input hashes and exclusions](REVIEW-LINEAGE.md).
+
+Migration 20261216000300 keeps public_publication_review_evidence as an
+anonymous security-invoker RPC. Counts retain the historical internal reviews
+and version labels. versionMatches excludes broken round references, conflicting
+paper or version labels, and blank versions. Unlinked labels remain simple
+metadata matches. Never use this count as proof of PDF review or acceptance.
+The private review_evidence schema must stay outside the exposed gateway
+schemas. Its barrier view returns only IDs of qualifying internal records.
+Run site/scripts/test-public-publication-review-evidence.py with disposable
+PostgreSQL tools and POSTGREST to check the before/after and anonymous API.
