@@ -669,3 +669,18 @@ A preserved row is not proof that a delayed payload was applied. Read back
 the current record before closing a disputed job. These rules protect
 recognized queued deliveries. They do not order direct operator edits or
 detect a previously unseen identity submitted late.
+
+### Check the gateway before enabling review workers
+
+After the transport migration is installed, run
+`python3 tools/check_review_transport.py` in a separate process using
+the BigBounce service environment. The script sends four requests to a
+service-only diagnostic function using a random decimal challenge. It
+expects the direct and queued header forms to match only their corresponding
+arguments. It never calls a writer or reads review records. The challenge
+has no authority and must never be used as a worker generation.
+
+Stop activation on any failure, including an unavailable diagnostic.
+A pass verifies this route on the tested gateway. It does not establish
+that workers use the queued client, hold the correct generation or have
+drained prior work.

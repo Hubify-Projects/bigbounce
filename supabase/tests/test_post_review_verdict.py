@@ -339,6 +339,7 @@ def main():
             sql((MIGRATIONS / '20261211115300_stage_rigor_event_writer.sql').read_text())
             sql((MIGRATIONS / '20261211124012_stage_review_authority_generation.sql').read_text())
             sql((MIGRATIONS / '20261216000100_fence_review_requests.sql').read_text())
+            sql((MIGRATIONS / '20261216000200_probe_review_transport.sql').read_text())
             for privilege in ('INSERT', 'UPDATE', 'DELETE', 'TRUNCATE'):
                 assert sql(f"select has_table_privilege('service_role','public.rigor_events','{privilege}');") == 'f'
             assert sql("select has_column_privilege('service_role','public.review_write_authority','backend','UPDATE');")=='f'
@@ -484,10 +485,13 @@ def main():
 
                 def do_POST(self):
                     assert self.path in {'/rest/v1/rpc/post_review_verdict', '/rest/v1/rpc/record_review_wave',
-                                         '/rest/v1/rpc/seed_external_reviews', '/rest/v1/rpc/record_rigor_event'}
+                                         '/rest/v1/rpc/seed_external_reviews', '/rest/v1/rpc/record_rigor_event',
+                                         '/rest/v1/rpc/check_review_transport'}
                     req = Request(f'http://127.0.0.1:{rest_port}'+self.path.removeprefix('/rest/v1'),
                                   data=self.rfile.read(int(self.headers['Content-Length'])),
                                   headers={k:self.headers[k] for k in ('Authorization','content-type','X-Review-Generation')})
+                    if getattr(self.server, 'strip_generation', False):
+                        req.remove_header('X-review-generation')
                     try:
                         response = urlopen(req, timeout=10)
                     except HTTPError as error:
@@ -515,6 +519,19 @@ def main():
                     assert result.returncode!=0
 
                 try:
+                    probe = [sys.executable, ROOT/'tools/check_review_transport.py']
+                    result = request(probe)
+                    assert result.returncode == 0, result.stderr
+                    assert json.loads(result.stdout)==dict(direct=True,queued=True,mismatch_rejected=True)
+                    for role in ('anon','authenticated'):
+                        denied = request(probe, role)
+                        assert denied.returncode and 'HTTP' in denied.stderr
+                    proxy.strip_generation = True
+                    try:
+                        missing = request(probe)
+                        assert missing.returncode and 'missing or altered' in missing.stderr
+                    finally:
+                        proxy.strip_generation = False
                     event_command = [sys.executable, ROOT/'tools/post_rigor_event.py']
                     event_args = {'label':'Fixture event','dateISO':'2026-12-11',
                                   'description':'Initial evidence','source':'Fixture source'}
@@ -779,7 +796,7 @@ def main():
                     assert request(explicit).returncode != 0
                     assert request(backfill).returncode != 0
                     assert event_request({'label':'Rejected after rollback'}).returncode != 0
-                    receipt={'checked_at':datetime.now(timezone.utc).isoformat(),'normal_shell_through_postgrest':True,
+                    receipt={'checked_at':datetime.now(timezone.utc).isoformat(),'normal_shell_through_postgrest':True,'review_transport_checked':True,
                              'default_authority_refused':True,'guarded_activation_rejects_concurrent_scope_change':True,
                              'guarded_activation_rejects_replay_after_rollback':True,
                              'guarded_activation_requires_writer_grants':True,
