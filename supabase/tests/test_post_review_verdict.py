@@ -767,7 +767,7 @@ def main():
                         [str(PG / 'psql'), '-h', '127.0.0.1', '-p', str(db_port), '-U', 'postgres',
                          '-XqAtv', 'ON_ERROR_STOP=1'],
                         stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True,
-                    ) as blocker, ThreadPoolExecutor(max_workers=2) as workers:
+                    ) as blocker, ThreadPoolExecutor(max_workers=3) as workers:
                         def wait_for_lock(predicate):
                             end = time.monotonic() + 4
                             while time.monotonic() < end:
@@ -780,9 +780,17 @@ def main():
                         blocker.stdin.flush()
                         assert select.select([blocker.stdout], [], [], 4)[0]
                         assert blocker.stdout.readline().strip() == 'held'
+                        high = float(sql("select max(source_created_at_ms) from papers_external_reviews;"))
                         accepted = workers.submit(run, label='Authority drain fixture')
                         try:
                             wait_for_lock("wait_event_type = 'Lock' and wait_event = 'advisory'")
+                            # The first writer holds the global clock while its insert is paused.
+                            # A different paper and RPC must queue behind that exact lock.
+                            other = dict(row, paperSlug='paper-2', reviewerLabel='Concurrent bulk')
+                            bulk = workers.submit(request, helper, body=json.dumps([other]))
+                            wait_for_lock("pid in (select pid from pg_locks where locktype='advisory' "
+                                          "and classid=16612 and objid=1 and objsubid=2 and not granted)")
+                            assert not bulk.done()
                             revoke = workers.submit(sql, "/* fixture authority rollback */ "
                                 "update review_write_authority set backend='convex' where singleton;")
                             wait_for_lock("wait_event_type = 'Lock' and cardinality(pg_blocking_pids(pid)) > 0 "
@@ -792,7 +800,14 @@ def main():
                             blocker.stdin.close()  # Ending this session releases the fixture lock.
                         blocker.wait(timeout=4)
                         accepted_id = accepted.result(timeout=8)['review_id']
+                        result = bulk.result(timeout=8)
+                        assert result.returncode == 0, result.stderr
+                        assert json.loads(result.stdout)['inserted'] == 1
                         revoke.result(timeout=8)
+                        clocks = sql("select source_created_at_ms from papers_external_reviews "
+                                     "where reviewer_label in ('Authority drain fixture','Concurrent bulk') "
+                                     "order by reviewer_label collate \"C\";")
+                        assert list(map(float, clocks.splitlines())) == [high + 1, high + 2]
                     assert sql("select backend from review_write_authority where singleton;") == 'convex'
                     assert sql("select id from papers_external_reviews "
                                "where reviewer_label='Authority drain fixture';") == str(accepted_id)
@@ -835,8 +850,12 @@ def main():
                             continue
                         raise AssertionError('Accepted invalid rollback evidence')
                     from restore_review_fixture import rehearse
-                    restored = rehearse(pg, db_port, temp, available_port())
-                    receipt={'rollback_inventory':inventory,'restore':restored,'checked_at':datetime.now(timezone.utc).isoformat(),'normal_shell_through_postgrest':True,'review_transport_checked':True,
+                    def check_restored(read):
+                        copy = json.loads(read(f"select row_to_json(target) from ({query}) target;"))
+                        assert reconcile(baseline, copy) == inventory
+
+                    restored = rehearse(pg, db_port, temp, available_port(), check_restored)
+                    receipt={'cross_paper_clock_contention':True,'rollback_inventory':inventory,'restore':restored,'checked_at':datetime.now(timezone.utc).isoformat(),'normal_shell_through_postgrest':True,'review_transport_checked':True,
                              'default_authority_refused':True,'guarded_activation_rejects_concurrent_scope_change':True,
                              'guarded_activation_rejects_replay_after_rollback':True,
                              'guarded_activation_requires_writer_grants':True,

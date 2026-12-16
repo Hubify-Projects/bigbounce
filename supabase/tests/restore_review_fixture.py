@@ -2,7 +2,7 @@
 import json
 
 
-def rehearse(pg, port, temp, recovery_port):
+def rehearse(pg, port, temp, recovery_port, check_restored):
     if not __debug__ or port == recovery_port:
         raise RuntimeError('Require distinct disposable clusters and assertions')
     data = temp/'recovery'
@@ -10,12 +10,12 @@ def rehearse(pg, port, temp, recovery_port):
     pg('pg_ctl', '-D', data, '-o', f"-p {recovery_port} -h 127.0.0.1 -k ''",
        '-l', temp/'recovery.log', '-w', 'start', check=True)
     try:
-        return compare(pg, port, temp, recovery_port)
+        return compare(pg, port, temp, recovery_port, check_restored)
     finally:
         pg('pg_ctl', '-D', data, '-m', 'fast', '-w', 'stop', check=True)
 
 
-def compare(pg, port, temp, recovery_port):
+def compare(pg, port, temp, recovery_port, check_restored):
     if not __debug__:
         raise RuntimeError('Run fixture with assertions enabled')
     connection = ['-h', '127.0.0.1', '-p', str(port), '-U', 'postgres']
@@ -109,6 +109,7 @@ def compare(pg, port, temp, recovery_port):
                 rollback;""")
     expected = snapshot(source)
     actual = snapshot(restored)
+    check_restored(lambda statement: query(restored, statement))
     if actual != expected:
         raise AssertionError([(x[:2],y[:2]) for x,y in zip(expected,actual) if x!=y])
     query(restored, """select nextval(pg_get_serial_sequence('public.papers_external_reviews','id'));""")
@@ -125,7 +126,7 @@ def compare(pg, port, temp, recovery_port):
     restricted = snapshot(restored)
     assert [x[:2] for x,y in zip(altered,restricted,strict=True) if x!=y] == [['role','service_role']]
     assert snapshot(source) == expected
-    return dict(independent_cluster=True, restored_fence_checked=True,
+    return dict(rollback_inventory_matched=True, independent_cluster=True, restored_fence_checked=True,
                 roles=sum(x[0]=='role' for x in actual),
                 memberships=sum(x[0]=='membership' for x in actual), role_drift_detected=True,
                 tables=len(tables),sequences=len(sequences),sequence_drift_detected=True,
