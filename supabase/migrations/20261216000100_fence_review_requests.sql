@@ -96,8 +96,10 @@ begin
             is distinct from row(p_recommendation, 0::double precision, p_major_count,
                                  p_minor_count, p_notes, p_pdf_url);
   else
+    -- Shared order across papers, after all paper locks.
+    perform pg_catalog.pg_advisory_xact_lock(16612, 1);
     select greatest(extract(epoch from clock_timestamp()) * 1000, max(source_created_at_ms) + 1)
-      into clock_ms from public.papers_external_reviews where paper_slug = p_paper_slug;
+      into clock_ms from public.papers_external_reviews;
     insert into public.papers_external_reviews (paper_slug, reviewer_label, received_at, source,
       recommendation, blocker_count, major_count, minor_count, notes, pdf_url, source_created_at_ms)
       values (p_paper_slug, p_reviewer_label, p_received_at, 'internal-stage3',
@@ -325,8 +327,10 @@ begin
       updated := updated + row_changed::integer;
       preserved := preserved + (not row_changed)::integer;
     else
+      -- Shared order across papers, after all paper locks.
+      perform pg_catalog.pg_advisory_xact_lock(16612, 1);
       select greatest(extract(epoch from clock_timestamp()) * 1000,max(source_created_at_ms)+1)
-        into created from public.papers_external_reviews where paper_slug=item."paperSlug";
+        into created from public.papers_external_reviews;
       insert into public.papers_external_reviews(paper_slug,reviewer_label,received_at,source,
         recommendation,blocker_count,major_count,minor_count,pdf_url,notes,source_created_at_ms)
       values(item."paperSlug",item."reviewerLabel",item."receivedAt",item.source,item.recommendation,

@@ -708,3 +708,9 @@ Keep both writers closed until every change including publication drift is
 reconciled independently. This cannot establish snapshot origin, recreate
 Convex system timestamps or IDs, or authorize reopening. Preserve the full
 database backup and test any reverse import on a disposable deployment first.
+
+Both review insert paths serialize timestamp allocation across papers with
+transaction advisory lock (16612, 1) after taking their paper locks. Under
+PostgREST READ COMMITTED the following statement sees the last commit. The
+clock tracks allocation order, not network arrival. Retries retain the first
+clock. The activation verifier pins both staged function bodies.

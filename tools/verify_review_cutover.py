@@ -239,11 +239,11 @@ begin
   -- Pin their bodies and configuration before changing execution context.
   for writer in select * from (values
       ('public.post_review_verdict(text,text,text,date,text,double precision,double precision,text,text)',
-       'cffb10a308379da3cd07863b13ec2c93a595f3c2417fba680a2f4768d80b743f'),
+       '9ab8a01fa7728e1137038ac08063028c5d227e7a87221bfbd32112e1f3c218b7'),
       ('public.record_review_wave(jsonb,boolean)',
        'ba9f108911cc075d16e37a42790c3d0d7ca60870375daca3cb8facf9131a4289'),
       ('public.seed_external_reviews(jsonb,boolean)',
-       '9e3c20491a7b2e419a8b8ac58b499139e46c3323fb9c72cf9db1aa781f0093e8'),
+       '8e29677254351e26f931773399f725d8b95ca65048ff07c663f50515b4c13dbd'),
       ('public.record_rigor_event(jsonb,boolean,double precision)',
        'c3136b6580cfba325a7e583649e335e4a2081447184e35d3df5bcef74ff3f393'),
       ('public.bump_working_paper_version(jsonb)',

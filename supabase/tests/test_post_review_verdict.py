@@ -355,7 +355,7 @@ def main():
                 insert into papers_external_reviews (paper_slug,source,reviewer_label,received_at,blocker_count,
                   major_count,minor_count,recommendation,source_created_at_ms,paper_version_reviewed)
                 values ('paper-4','internal-stage3','Baseline-Gemini','December 4, 2026',0,0,0,'major-revisions',100.25,'fixture-old'),
-                       ('paper-4','colleague-private','Private Reviewer','December 4, 2026',0,0,0,'reject',101.5,null);
+                       ('paper-4','colleague-private','Private Reviewer','December 4, 2026',0,0,0,'reject',4102444800000.5,null);
                 insert into rigor_events (convex_id, label, date_iso, description, source, created_at)
                 values ('legacy-event','Integrity gate','2026-06-26','Operator adjudication','Fixture source',100);
                 insert into readiness_metrics (paper_slug,paper_id,wave_label,date_iso,seq,genuinely_new_count,
@@ -656,6 +656,10 @@ def main():
                     assert sql("select count(*) from readiness_metrics where wave_label='Pending';")=='0'
                     run(paper='paper-unregistered',ok=False)
 
+                    # Imported clocks can be ahead of wall time. P2 has no prior reviews.
+                    high = float(sql("select max(source_created_at_ms) from papers_external_reviews;"))
+                    run(paper='P2',label='Cross-paper-Gemini')
+                    assert float(sql("select source_created_at_ms from papers_external_reviews where paper_slug='paper-2';")) == high + 1
                     # Fail after inserting a review and its cap, then prove rollback.
                     sql("""alter table readiness_metrics add constraint block_wave_fixture check(wave_label <> 'Rollback');
                            insert into papers_external_reviews (paper_slug,source,reviewer_label,received_at,
@@ -715,12 +719,14 @@ def main():
                     dry = request([*seed,'--dry-run'])
                     assert dry.returncode == 0 and json.loads(dry.stdout) == {'candidateRows':1,'wrote':False}
                     assert request(seed,'anon').returncode != 0
+                    high = float(sql("select max(source_created_at_ms) from papers_external_reviews;"))
                     first_seed = request(seed)
                     assert first_seed.returncode == 0, first_seed.stderr
                     assert json.loads(first_seed.stdout) == {'inserted':1,'updated':0,'preserved':0}
                     assert sql("select minor_count from papers_external_reviews where reviewer_label='Bulk fixture (Fixture)';")=='1'
                     sql("update papers_external_reviews set paper_version_reviewed='v-fixture' where reviewer_label='Bulk fixture (Fixture)';")
                     clock = sql("select source_created_at_ms from papers_external_reviews where reviewer_label='Bulk fixture (Fixture)';")
+                    assert float(clock) == high + 1
                     report['papers']['P4']['reviewers']['Fixture'].append({'raw_classification':'minor','truth_audit_verdict':'VERIFIED'})
                     fixture.write_text(json.dumps(report))
                     preserved = request(seed)
