@@ -300,6 +300,7 @@ def guarded_activation(sql, connection, check_import):
         'convex', f"supabase|3|3|{receipt['supabase_scope_sha256']}"
     ]
     check_direct_denials()
+    return fresh
 
 
 def main():
@@ -545,7 +546,7 @@ def main():
                     assert sql(before)=='2'
                     run(ok=False)
                     assert sql(before)=='2'
-                    guarded_activation(sql, [str(PG/'psql'), '-h', '127.0.0.1', '-p', str(db_port),
+                    baseline = guarded_activation(sql, [str(PG/'psql'), '-h', '127.0.0.1', '-p', str(db_port),
                                                '-U', 'postgres', '-XqAtv', 'ON_ERROR_STOP=1'], check_import)
                     for bad in ('', '03', '1', '5'):
                         rejected = request(event_command, body=json.dumps({'args':event_args}), generation=bad)
@@ -796,9 +797,33 @@ def main():
                     assert request(explicit).returncode != 0
                     assert request(backfill).returncode != 0
                     assert event_request({'label':'Rejected after rollback'}).returncode != 0
+                    from review_rollback import reconcile
+                    query = (ROOT/'tools/verify_review_cutover.sql').read_text().strip().removesuffix(';')
+                    after = json.loads(sql(f"select row_to_json(target) from ({query}) target;"))
+                    try:
+                        reconcile(baseline, after)
+                    except ValueError as error:
+                        assert 'review clock' in str(error)
+                    else:
+                        raise AssertionError('Accepted missing review clock')
+                    # Remove only the deliberate malformed fixture after proving rejection.
+                    assert sql("delete from papers_external_reviews where reviewer_label='Missing clock' returning 1;").splitlines()[0] == '1'
+                    after = json.loads(sql(f"select row_to_json(target) from ({query}) target;"))
+                    inventory = reconcile(baseline, after)
+                    assert not inventory['reopen_authorized']
+                    assert all(inventory['counts'][k]['unmapped'] for k in ('reviews','waves','events'))
+                    missing = json.loads(after['scope'])
+                    missing[0] = [r for r in missing[0] if r['convex_id'] is None]
+                    for bad in (dict(after, generation='6'), dict(after, authority='supabase'),
+                                dict(after, scope=json.dumps(missing))):
+                        try:
+                            reconcile(baseline, bad)
+                        except ValueError:
+                            continue
+                        raise AssertionError('Accepted invalid rollback evidence')
                     from restore_review_fixture import rehearse
                     restored = rehearse(pg, db_port, temp, available_port())
-                    receipt={'restore':restored,'checked_at':datetime.now(timezone.utc).isoformat(),'normal_shell_through_postgrest':True,'review_transport_checked':True,
+                    receipt={'rollback_inventory':inventory,'restore':restored,'checked_at':datetime.now(timezone.utc).isoformat(),'normal_shell_through_postgrest':True,'review_transport_checked':True,
                              'default_authority_refused':True,'guarded_activation_rejects_concurrent_scope_change':True,
                              'guarded_activation_rejects_replay_after_rollback':True,
                              'guarded_activation_requires_writer_grants':True,

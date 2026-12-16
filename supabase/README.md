@@ -692,3 +692,19 @@ Stop activation on any failure, including an unavailable diagnostic.
 A pass verifies this route on the tested gateway. It does not establish
 that workers use the queued client, hold the correct generation or have
 drained prior work.
+
+### Inventory after a review rollback
+
+Save the single row from tools/verify_review_cutover.sql as a private JSON
+object immediately before activation and again after draining and closing
+Supabase while Convex remains fenced. Use the same installation for both.
+
+    python3 tools/review_rollback.py before.json after.json
+
+This offline comparison checks consecutive generations, imported identities,
+logical keys and field encoding. It emits only counts, scope digests and flags.
+Unmapped rows have no Convex ID. Local ordinal labels exist only in memory.
+Keep both writers closed until every change including publication drift is
+reconciled independently. This cannot establish snapshot origin, recreate
+Convex system timestamps or IDs, or authorize reopening. Preserve the full
+database backup and test any reverse import on a disposable deployment first.
