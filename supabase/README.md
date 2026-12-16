@@ -730,3 +730,16 @@ Before a retry, freeze writes, recover the destination readback and persist
 each verified source table/key to destination ID binding privately. If the
 first import outcome is unknown, reconcile before retrying. This fixture
 does not validate the production schema or authorize any production import.
+
+With both executable variables set, the PostgREST verdict fixture also
+replays its synthetic PostgreSQL review projection through a local
+papers_externalReviews table. It substitutes local IDs for placeholder legacy
+IDs before testing the native additions. The fixture uses Python 3.11+.
+The backend has no application schema installed. This covers field and
+identity parity only, excluding round references and application validators.
+
+Use bind_review_readback only on a trusted complete readback from the intended
+deployment. Keep its returned mapping private alongside the frozen snapshot,
+deployment and generation. Supply that exact mapping as prior for retries.
+Do not establish a new baseline from a repeated import. This helper performs
+no persistence, network operations or authorization.

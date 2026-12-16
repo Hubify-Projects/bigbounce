@@ -61,6 +61,35 @@ def inspect_snapshot(snapshot, allow_native):
     return tables, bindings
 
 
+def bind_review_readback(snapshot, documents, *, prior=None):
+    """Return a private SQL-key to Convex-ID map. Never log these values."""
+    tables, bindings = inspect_snapshot(snapshot, True)
+    columns = FIELDS["reviews"]
+    fields = {field for _, field, _ in columns}
+    actual = index_rows(documents, columns, UNIQUE_KEYS["reviews"], source=True)
+    if any(set(doc) - fields or any(value is None for value in doc.values())
+           for doc in documents):
+        raise ValueError("Unexpected review field or explicit null")
+    by_clock = {row["source_created_at_ms"]: row for row in actual.values()}
+    expected = tables["reviews"]
+    if len(expected) != len(actual):
+        raise ValueError("Incomplete or extra review readback")
+    result = {}
+    for identity, row in expected.items():
+        found = by_clock.get(row["source_created_at_ms"])
+        if found is None or found["convex_id"].startswith("@"):
+            raise ValueError("Missing review or invalid destination ID")
+        destination = found["convex_id"]
+        if not identity.startswith("@") and identity != destination:
+            raise ValueError("Imported review ID changed")
+        if dict(row, convex_id=destination) != found:
+            raise ValueError("Destination review content changed")
+        result[bindings["reviews"][identity]] = destination
+    if prior is not None and result != prior:
+        raise ValueError("Review binding changed on retry")
+    return result
+
+
 def reconcile(before, after):
     original, old_ids = inspect_snapshot(before, False)
     current, new_ids = inspect_snapshot(after, True)
