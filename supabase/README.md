@@ -789,3 +789,10 @@ The full candidate passed the Convex type check. The loopback boundary
 test exercises six synthetic galaxy selection cases, also verified with
 the previous query. This does not fence galaxy imports or verify any
 catalogue contents.
+
+Run `python3 -B tools/tests/test_review_worker_cli.py` from a private
+staging directory alongside the installed tools tree. This checks four
+queue operations through separate processes and a loopback HTTP receiver.
+It uses synthetic credentials and checks file permissions, exclusive
+creation, digest tampering, authority drift and the queued header. A passing
+staged bundle does not prove that a scheduler uses it.
