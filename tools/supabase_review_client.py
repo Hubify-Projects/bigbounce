@@ -38,6 +38,8 @@ def call_review_rpc(name, body, *, pinned=None):
     key = os.environ.get("SUPABASE_SERVICE_ROLE_KEY", "")
     if not key:
         raise ValueError("Missing Supabase service key")
+    if pinned is not None:
+        generation += ":queued"
     headers = {"X-Review-Generation": generation, "Content-Type": "application/json", "apikey": key}
     if not key.startswith("sb_secret_"):
         headers["Authorization"] = "Bearer " + key

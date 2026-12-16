@@ -657,3 +657,15 @@ legacy files, changed files and mismatched activations. Never recalculate the
 digest or regenerate arguments on retry. Direct commands remain synchronous.
 Queue producers must explicitly use this interface. Serialize updates by review
 identity and reconcile uncertain outcomes before retrying any replacement.
+
+Queued delivery sends the original decimal generation with the suffix
+`:queued` in the same header. Deploy the client and SQL together and retire
+older consumers before activation. An identical queued verdict returns its
+existing ID without recalculating the cap or filling a wave. A conflicting
+verdict fails. Queued waves preserve existing adjudications and may return
+`changed=false` even for different content. Queued bulk replacement is
+refused. Rigor corrections still require the original expected clock.
+A preserved row is not proof that a delayed payload was applied. Read back
+the current record before closing a disputed job. These rules protect
+recognized queued deliveries. They do not order direct operator edits or
+detect a previously unseen identity submitted late.

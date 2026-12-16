@@ -589,9 +589,45 @@ def main():
                         return sql("select string_agg(id::text || ':' || xmin::text,',' order by id) from papers_external_reviews;")
                     stable=fingerprint()
                     assert run()==first and fingerprint()==stable
+                    saved_verdict = temp/'saved-verdict.json'
+                    original = sql(f'''select json_build_object('p_paper_slug',paper_slug,
+                        'p_reviewer_label',reviewer_label,'p_received_at',received_at,
+                        'p_review_date','2026-12-15','p_recommendation',recommendation,
+                        'p_major_count',major_count,'p_minor_count',minor_count,
+                        'p_notes',notes,'p_pdf_url',pdf_url) from papers_external_reviews
+                        where id={first['review_id']};''')
+                    captured = request(job+['prepare','post_review_verdict',saved_verdict],body=original)
+                    assert captured.returncode==0, captured.stderr
+                    replay = job+['deliver',saved_verdict,captured.stdout.strip()]
+                    assert json.loads(request(replay).stdout)==first and fingerprint()==stable
                     update=run(decision='minor-revisions')
                     assert update['readiness_cap']==68 and update['review_id']==first['review_id']
 
+                    updated = fingerprint()
+                    stale = request(replay)
+                    assert stale.returncode and 'HTTP' in stale.stderr and fingerprint()==updated
+                    assert sql(f"select recommendation from papers_external_reviews where id={first['review_id']};")=='minor-revisions'
+                    def delayed_rpc(operation, payload):
+                        packet = temp/(operation+'.json')
+                        saved = request(job+['prepare',operation,packet],body=json.dumps(payload))
+                        assert saved.returncode == 0, saved.stderr
+                        return request(job+['deliver',packet,saved.stdout.strip()])
+                    prior_wave = sql("select to_jsonb(t) from readiness_metrics t where wave_label='Rich';")
+                    late_wave = delayed_rpc('record_review_wave', {'p_wave':dict(
+                        paperSlug='paper-4',waveLabel='Rich',dateISO='2026-12-01',seq=1,
+                        genuinelyNewCount=0,cleanWaveStreak=0,openComputeCount=0,
+                        openVenueCount=0,verdicts=[dict(reviewer='Old',channel='INT',verdict='reject')],note='obsolete')})
+                    assert late_wave.returncode == 0, late_wave.stderr
+                    assert not json.loads(late_wave.stdout)['changed']
+                    assert sql("select to_jsonb(t) from readiness_metrics t where wave_label='Rich';")==prior_wave
+                    old = json.loads(original)
+                    replacement = delayed_rpc('seed_external_reviews',dict(p_replace_existing=True,
+                        p_reviews=[dict(paperSlug='paper-4',reviewerLabel=old['p_reviewer_label'],
+                        receivedAt=old['p_received_at'],source='internal-stage3',recommendation='accept',
+                        blockerCount=0,majorCount=0,minorCount=1)]))
+                    assert replacement.returncode and 'HTTP' in replacement.stderr and fingerprint()==updated
+                    assert not json.loads(request(dispatch).stdout)['changed']
+                    assert sql(f"select description from rigor_events where id={event_id};")=='Corrected evidence'
                     # Two concurrent submissions of the same identity create one row.
                     with ThreadPoolExecutor(max_workers=2) as pool:
                         pair=list(pool.map(lambda _:run(label='Race-ChatGPT'),range(2)))
@@ -762,7 +798,7 @@ def main():
                              'pending_wave_skipped':True,'missing_clock_refused':True,'late_failure_rolled_back':True,
                              'explicit_wave_failed_leg_preserved':True,'wave_backfill_preserved_adjudication':True,
                              'historic_backfill_retry_no_changes':True,'wave_operations_respect_authority':True,
-                             'real_bulk_seeder_fixture':True,'bulk_batch_late_failure_rolled_back':True,
+                             'delayed_review_conflict_checks':True,'real_bulk_seeder_fixture':True,'bulk_batch_late_failure_rolled_back':True,
                              'bulk_replacement_preserved_review_provenance':True,'bulk_refused_source_conflict':True,
                              'authority_rollback_waited_for_inflight_verdict':True,
                              'rigor_event_routing_and_fence':True,'rigor_event_same_key_race_and_replay':True,

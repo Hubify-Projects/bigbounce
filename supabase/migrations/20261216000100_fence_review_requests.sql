@@ -23,6 +23,8 @@ security invoker
 set search_path = ''
 as $verdict$
 declare
+  request_epoch text := nullif(current_setting('request.headers', true), '')::jsonb ->> 'x-review-generation';
+  delayed boolean := right(request_epoch, 7) = ':queued';
   backend text;
   paper public.papers%rowtype;
   prior public.papers_external_reviews%rowtype;
@@ -37,8 +39,8 @@ begin
     from public.review_write_authority authority where authority.singleton for share;
   if not exists (
     select 1 from public.review_write_authority a
-    where a.singleton and a.backend='supabase' and a.generation::text =
-      (nullif(current_setting('request.headers', true), '')::jsonb ->> 'x-review-generation')
+    where a.singleton and a.backend='supabase' and request_epoch in
+      (a.generation::text, a.generation::text || ':queued')
   ) then
     raise exception 'Missing or stale review generation' using errcode='55000';
   end if;
@@ -75,6 +77,15 @@ begin
         and reviewer_label = p_reviewer_label and received_at = p_received_at and id <> prior.id
     ) then
       raise exception 'Existing review identity is private or ambiguous' using errcode = '55000';
+    end if;
+    if delayed then
+      if row(prior.recommendation, prior.blocker_count, prior.major_count, prior.minor_count,
+             prior.notes, prior.pdf_url) is distinct from
+         row(p_recommendation, 0::double precision, p_major_count, p_minor_count, p_notes, p_pdf_url) then
+        raise exception 'Delayed verdict conflicts with existing decision' using errcode='55000';
+      end if;
+      return jsonb_build_object('review_id', prior.id, 'readiness_cap', paper.readiness_cap,
+                                'wave_changed', false);
     end if;
     review_id := prior.id;
     update public.papers_external_reviews
@@ -129,7 +140,7 @@ begin
         'auto from post_verdict.sh (' || p_reviewer_label || ')', extract(epoch from clock_timestamp()) * 1000)
       on conflict (paper_slug, wave_label) do update
         set verdicts = excluded.verdicts
-        where existing.verdicts = '[]'::jsonb;
+        where not delayed and existing.verdicts = '[]'::jsonb;
     wave_changed := found;
   end if;
 
@@ -144,6 +155,8 @@ security invoker
 set search_path = ''
 as $wave$
 declare
+  request_epoch text := nullif(current_setting('request.headers', true), '')::jsonb ->> 'x-review-generation';
+  delayed boolean := right(request_epoch, 7) = ':queued';
   owner_backend text;
   paper public.papers%rowtype;
   wave record;
@@ -156,8 +169,8 @@ begin
     from public.review_write_authority authority where authority.singleton for share;
   if not exists (
     select 1 from public.review_write_authority a
-    where a.singleton and a.backend='supabase' and a.generation::text =
-      (nullif(current_setting('request.headers', true), '')::jsonb ->> 'x-review-generation')
+    where a.singleton and a.backend='supabase' and request_epoch in
+      (a.generation::text, a.generation::text || ':queued')
   ) then
     raise exception 'Missing or stale review generation' using errcode='55000';
   end if;
@@ -209,7 +222,7 @@ begin
       genuinely_new_count=excluded.genuinely_new_count,clean_wave_streak=excluded.clean_wave_streak,
       open_compute_count=excluded.open_compute_count,open_venue_count=excluded.open_venue_count,
       verdicts=excluded.verdicts,note=excluded.note
-    where not p_insert_only and
+    where not delayed and not p_insert_only and
       row(existing.paper_id,existing.date_iso,existing.seq,existing.genuinely_new_count,
           existing.clean_wave_streak,existing.open_compute_count,existing.open_venue_count,existing.verdicts,existing.note)
       is distinct from
@@ -232,6 +245,8 @@ security invoker
 set search_path = ''
 as $bulk$
 declare
+  request_epoch text := nullif(current_setting('request.headers', true), '')::jsonb ->> 'x-review-generation';
+  delayed boolean := right(request_epoch, 7) = ':queued';
   owner_backend text;
   target_slug text;
   prior public.papers_external_reviews%rowtype;
@@ -246,15 +261,15 @@ begin
     from public.review_write_authority authority where authority.singleton for share;
   if not exists (
     select 1 from public.review_write_authority a
-    where a.singleton and a.backend='supabase' and a.generation::text =
-      (nullif(current_setting('request.headers', true), '')::jsonb ->> 'x-review-generation')
+    where a.singleton and a.backend='supabase' and request_epoch in
+      (a.generation::text, a.generation::text || ':queued')
   ) then
     raise exception 'Missing or stale review generation' using errcode='55000';
   end if;
   if owner_backend is distinct from 'supabase' then
     raise exception 'Supabase does not own BigBounce review imports' using errcode='55000';
   end if;
-  if jsonb_typeof(p_reviews) is distinct from 'array' or p_replace_existing is null then
+  if (delayed and p_replace_existing) or jsonb_typeof(p_reviews) is distinct from 'array' or p_replace_existing is null then
     raise exception 'Invalid bulk review input' using errcode='22023';
   end if;
   if jsonb_array_length(p_reviews) > 1000 then
@@ -332,6 +347,8 @@ security definer
 set search_path = ''
 as $event$
 declare
+  request_epoch text := nullif(current_setting('request.headers', true), '')::jsonb ->> 'x-review-generation';
+  delayed boolean := right(request_epoch, 7) = ':queued';
   owner_backend text;
   event_id bigint;
   changed boolean;
@@ -346,8 +363,8 @@ begin
     from public.review_write_authority authority where authority.singleton for share;
   if not exists (
     select 1 from public.review_write_authority a
-    where a.singleton and a.backend='supabase' and a.generation::text =
-      (nullif(current_setting('request.headers', true), '')::jsonb ->> 'x-review-generation')
+    where a.singleton and a.backend='supabase' and request_epoch in
+      (a.generation::text, a.generation::text || ':queued')
   ) then
     raise exception 'Missing or stale review generation' using errcode='55000';
   end if;
