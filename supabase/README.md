@@ -630,3 +630,30 @@ copies separately, including launchd jobs that reference copied scripts.
 Keep the job disabled throughout cutover. Verify the canonical
 `tools/bigbounce_cron_tick.sh` revision and observer configuration on each
 machine before enabling one designated scheduler.
+
+### Delayed review jobs
+
+For delayed delivery use the following commands from a private worker directory.
+Provide the script path relative to your checkout. The input is the final RPC
+argument object, including the original date, identity and any expected clock.
+Keep the queue outside the repository. Review content may be private.
+
+~~~sh
+digest=$(python3 "$ROOT/tools/review_job.py" prepare record_rigor_event "$job" < "$args") || exit 1
+~~~
+
+Enqueue the file reference and printed digest in trusted durable job metadata
+only after successful preparation. On delivery use that stored digest.
+
+~~~sh
+python3 "$ROOT/tools/review_job.py" deliver "$job" "$digest"
+~~~
+
+The digest detects changes only if the metadata is protected independently.
+The file is created exclusively with owner permissions. The client stores the
+origin and original generation and obtains credentials from the delivery
+environment. Do not put credentials in the argument object. Quarantine
+legacy files, changed files and mismatched activations. Never recalculate the
+digest or regenerate arguments on retry. Direct commands remain synchronous.
+Queue producers must explicitly use this interface. Serialize updates by review
+identity and reconcile uncertain outcomes before retrying any replacement.

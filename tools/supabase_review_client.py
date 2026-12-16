@@ -13,18 +13,31 @@ class NoRedirect(HTTPRedirectHandler):
         return None
 
 
-def call_review_rpc(name, body):
+def review_origin():
     host = os.environ.get("SUPABASE_URL", "").rstrip("/")
-    key = os.environ.get("SUPABASE_SERVICE_ROLE_KEY", "")
     origin = urlsplit(host)
-    if (not key or origin.username or origin.password or origin.path or origin.query or origin.fragment
+    if (origin.username is not None or origin.password is not None or origin.path or origin.query or origin.fragment
             or not origin.hostname or (origin.scheme != "https"
             and not (origin.scheme == "http" and origin.hostname in {"127.0.0.1", "::1"}))):
         raise ValueError("Configure the intended Supabase URL and server-side service key.")
+    return host
+
+
+def review_generation():
     # A worker keeps its original activation throughout its lifetime, including retries.
     generation = os.environ.get("BIGBOUNCE_REVIEW_GENERATION", "")
     if not re.fullmatch(r"[1-9][0-9]{0,18}", generation) or int(generation) > 2**63-1:
         raise ValueError("Set BIGBOUNCE_REVIEW_GENERATION from the original review activation.")
+    return generation
+
+
+def call_review_rpc(name, body, *, pinned=None):
+    host, generation = review_origin(), review_generation()
+    if pinned is not None and pinned != (host, generation):
+        raise ValueError("Review authority changed before dispatch")
+    key = os.environ.get("SUPABASE_SERVICE_ROLE_KEY", "")
+    if not key:
+        raise ValueError("Missing Supabase service key")
     headers = {"X-Review-Generation": generation, "Content-Type": "application/json", "apikey": key}
     if not key.startswith("sb_secret_"):
         headers["Authorization"] = "Bearer " + key

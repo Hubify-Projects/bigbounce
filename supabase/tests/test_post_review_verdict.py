@@ -549,6 +549,23 @@ def main():
                     assert attempts[0]['event_id'] == attempts[1]['event_id']
                     assert sum(response['changed'] for response in attempts) == 1
                     event_id = attempts[0]['event_id']
+                    # Capture once and retry through the real proxy with the original authority.
+                    job = [sys.executable, ROOT/'tools/review_job.py']
+                    path = temp/'saved-event.json'
+                    capture = job + ['prepare', 'record_rigor_event', path]
+                    payload = json.dumps({'p_event':event_args, 'p_insert_only':True})
+                    saved = request(capture, body=payload)
+                    assert saved.returncode == 0, saved.stderr
+                    assert path.stat().st_mode & 0o077 == 0
+                    assert request(capture, body=payload).returncode != 0
+                    dispatch = job + ['deliver', path, saved.stdout.strip()]
+                    assert 'Quarantine' in request(dispatch,generation='5').stderr
+                    assert 'Quarantine' in request(dispatch[:-1]+['0'*64]).stderr
+                    for _ in range(2):
+                        retry = request(dispatch)
+                        assert retry.returncode == 0, retry.stderr
+                        assert json.loads(retry.stdout)['event_id'] == event_id
+                        assert not json.loads(retry.stdout)['changed']
                     event_before = sql(f"select xmin::text || ':' || created_at::text from rigor_events where id={event_id};")
                     clock = attempts[0]['clock_ms']
                     assert attempts[1]['clock_ms'] == clock
