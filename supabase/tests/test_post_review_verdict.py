@@ -797,7 +797,7 @@ def main():
                     assert request(backfill).returncode != 0
                     assert event_request({'label':'Rejected after rollback'}).returncode != 0
                     from restore_review_fixture import rehearse
-                    restored = rehearse(pg, db_port, temp)
+                    restored = rehearse(pg, db_port, temp, available_port())
                     receipt={'restore':restored,'checked_at':datetime.now(timezone.utc).isoformat(),'normal_shell_through_postgrest':True,'review_transport_checked':True,
                              'default_authority_refused':True,'guarded_activation_rejects_concurrent_scope_change':True,
                              'guarded_activation_rejects_replay_after_rollback':True,

@@ -410,12 +410,11 @@ reconciliation or authorize a production transition.
 #### Rehearse the Supabase restore
 
 The disposable verdict test now requires matching PostgreSQL client tools
-including pg_dump, createdb and pg_restore. After the in-flight verdict drains,
-it restores a custom dump into a second database in the same temporary cluster.
+including pg_dump, pg_dumpall, createdb and pg_restore. After the in-flight verdict drains,
+it restores a custom dump into a second disposable PostgreSQL cluster. The fixture restores roles and memberships from a roles-only dump without passwords.
 The comparison checks binary row hashes, sequence state, table owners, RLS
 flags and explicit or default table and sequence grants. The test changes a
-review, a grant and a counter in the copy to verify detection. Roles are shared
-within this fixture. Test role recovery, hosted policy behavior and the separate
+review, a grant, a role attribute and a counter in the copy to verify detection. It checks the closed rigor writer under all three application roles on both clusters. Test hosted policy behavior and the separate
 Convex reconciliation independently before reopening either production writer.
 
 Keep the backup private. With all writers stopped, take a consistent database
