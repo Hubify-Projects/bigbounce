@@ -100,6 +100,23 @@ def test_import_archive(rows):
             thread.join(timeout=5)
 
 
+def check_galaxy_selection(origin, key):
+    # The same deployment also corrects the query initializer type.
+    assert origin.startswith("http://127.0.0.1:")
+    fixture = [dict(dr8_id=str(i), classification=label, p_cw=0.4, p_ccw=0.4,
+                    p_ns=0.2, confidence=0.4)
+               for i, label in enumerate(("CW", "CCW", "NOT_SPIRAL", "CW"))]
+    assert send(origin, "galaxies:importBatch", {"batch": fixture}, key)["value"] == 4
+    for args, expected in [({}, fixture), ({"limit": 2}, fixture[:2]),
+                           ({"classification": "CW"}, fixture[::3]),
+                           ({"classification": "CW", "limit": 1}, fixture[:1]),
+                           ({"classification": "CCW"}, fixture[1:2]),
+                           ({"classification": "unknown"}, [])]:
+        rows = send(origin, "galaxies:list", args)["value"]
+        assert [{k: v for k, v in row.items() if not k.startswith("_")} for row in rows] == expected
+    print("Galaxy list: six selection and limit cases passed.")
+
+
 def test_write_authority(origin, key, env, review_args, original):
     slug = review_args["paperSlug"]
     paper = {
@@ -445,6 +462,7 @@ export const closeWithSnapshot = internalMutation({
                     raise RuntimeError("The loopback Convex fixture never became ready.")
                 subprocess.run([CLI, "deploy", "--yes", "--codegen", "disable", "--typecheck", "disable"],
                                env=env, cwd=project, check=True, timeout=60, capture_output=True)
+                check_galaxy_selection(origin, key)
                 common = {"paperSlug": "paper-4p", "receivedAt": "December 5, 2026", "blockerCount": 0,
                           "majorCount": 0, "minorCount": 0, "notes": "fixture-only notes", "pdfUrl": "fixture-only URL"}
                 paper = {"paperSlug": common["paperSlug"]}

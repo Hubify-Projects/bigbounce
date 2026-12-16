@@ -776,3 +776,16 @@ All five functions allowed service_role and denied anon and authenticated.
 The live gateway passed direct and queued challenges and both mismatches.
 An anonymous diagnostic failed with HTTP 401. Authority remained convex,
 generation zero. No activation, queue drain or source fence is implied.
+
+### Convex deployment comparison
+
+The current review fence depends on a transactionally read state row.
+Installing the candidate before initializing that row denies existing review
+writers. Coordinate worker drain before any deployment. The December 16
+loopback baseline at 7f8bcf10 matched 31 hosted module hashes. The candidate
+changes nine review, publication and schema modules plus galaxies.ts.
+Restoring the old galaxy query alone reproduces TS2739 at line 68.
+The full candidate passed the Convex type check. The loopback boundary
+test exercises six synthetic galaxy selection cases, also verified with
+the previous query. This does not fence galaxy imports or verify any
+catalogue contents.
