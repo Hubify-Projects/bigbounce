@@ -10,6 +10,7 @@ import subprocess
 import tempfile
 import time
 from urllib.request import Request, urlopen
+from urllib.error import HTTPError
 
 site = Path(__file__).resolve().parents[1]
 migrations = site.parent / "supabase/migrations"
@@ -96,6 +97,26 @@ with tempfile.TemporaryDirectory(dir=Path.cwd()) as temp:
           values('secretPod','secretName','exited','secretGPU',5,10,1,1735776000004,1735776000005,2,
                  'secretPurpose',true,'["secretBackup"]',1735776000005);
         """)
+        baseline = snapshot(300)
+        assert query("set role anon; select prompt_text from r_rounds") == "secretPrompt"
+        migration = next(migrations.glob("*_protect_review_prompts.sql")).read_text()
+        query("grant select(prompt_text) on r_rounds to authenticated")
+        for _ in range(2):
+            query(migration)
+        for role in ("anon", "authenticated"):
+            assert query(f"set role {role}; select paper_slug from r_rounds") == "paper-1"
+            denied = subprocess.run(cmd + ["-c", f"set role {role}; select prompt_text from r_rounds"],
+                                    env=env, capture_output=True, text=True)
+            assert denied.returncode and "permission denied" in denied.stderr
+        assert query("set role service_role; select prompt_text from r_rounds") == "secretPrompt"
+        assert snapshot(300) == baseline
+        request = Request(endpoint + "/r_rounds?select=prompt_text", headers={"Authorization": "Bearer " + token})
+        try:
+            urlopen(request, timeout=5)
+            raise AssertionError("prompt remained readable")
+        except HTTPError as error:
+            assert error.code in (401, 403) and json.load(error)["code"] == "42501"
+        print("Reader prompts denied. Service read and activity unchanged.")
         result = snapshot(300)
         events = result["events"]
         assert len(events) == 8 and "secret" not in json.dumps(result)

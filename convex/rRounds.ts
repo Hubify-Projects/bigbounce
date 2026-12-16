@@ -1,5 +1,14 @@
+import { requireConvexReviewWriter } from "./reviewWriteAuthority";
 import { mutation, query } from "./_generated/server";
 import { v } from "convex/values";
+
+import type { Doc } from "./_generated/dataModel";
+
+// Only the private workflow snapshot carries the original prompt.
+export function publicRound(row: Doc<"r_rounds">) {
+  const { promptText: _private, ...metadata } = row;
+  return metadata;
+}
 
 export const listForPaper = query({
   args: { paperSlug: v.string() },
@@ -9,17 +18,18 @@ export const listForPaper = query({
       .withIndex("by_paper", (q) => q.eq("paperSlug", args.paperSlug))
       .collect();
     rounds.sort((a, b) => b.dispatchedAt - a.dispatchedAt);
-    return rounds;
+    return rounds.map(publicRound);
   },
 });
 
 export const getByLabel = query({
   args: { roundLabel: v.string() },
   handler: async (ctx, args) => {
-    return await ctx.db
+    const round = await ctx.db
       .query("r_rounds")
       .withIndex("by_label", (q) => q.eq("roundLabel", args.roundLabel))
       .unique();
+    return round ? publicRound(round) : null;
   },
 });
 
@@ -40,6 +50,7 @@ export const create = mutation({
     promptText: v.optional(v.string()),
   },
   handler: async (ctx, args) => {
+    await requireConvexReviewWriter(ctx);
     return await ctx.db.insert("r_rounds", {
       ...args,
       dispatchedAt: Date.now(),
@@ -50,6 +61,7 @@ export const create = mutation({
 export const markComplete = mutation({
   args: { roundId: v.id("r_rounds") },
   handler: async (ctx, args) => {
+    await requireConvexReviewWriter(ctx);
     await ctx.db.patch(args.roundId, { completedAt: Date.now() });
   },
 });

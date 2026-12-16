@@ -100,6 +100,23 @@ def test_import_archive(rows):
             thread.join(timeout=5)
 
 
+def check_galaxy_selection(origin, key):
+    # The same deployment also corrects the query initializer type.
+    assert origin.startswith("http://127.0.0.1:")
+    fixture = [dict(dr8_id=str(i), classification=label, p_cw=0.4, p_ccw=0.4,
+                    p_ns=0.2, confidence=0.4)
+               for i, label in enumerate(("CW", "CCW", "NOT_SPIRAL", "CW"))]
+    assert send(origin, "galaxies:importBatch", {"batch": fixture}, key)["value"] == 4
+    for args, expected in [({}, fixture), ({"limit": 2}, fixture[:2]),
+                           ({"classification": "CW"}, fixture[::3]),
+                           ({"classification": "CW", "limit": 1}, fixture[:1]),
+                           ({"classification": "CCW"}, fixture[1:2]),
+                           ({"classification": "unknown"}, [])]:
+        rows = send(origin, "galaxies:list", args)["value"]
+        assert [{k: v for k, v in row.items() if not k.startswith("_")} for row in rows] == expected
+    print("Galaxy list: six selection and limit cases passed.")
+
+
 def test_write_authority(origin, key, env, review_args, original):
     slug = review_args["paperSlug"]
     paper = {
@@ -129,7 +146,40 @@ def test_write_authority(origin, key, env, review_args, original):
         message = result.get("message") or result.get("errorMessage") or ""
         assert result["status"] == "error" and "does not own BigBounce review writes" in message, path
 
+    dispatch = {"paperSlug": slug, "paperVersionReviewed": "v1", "roundLabel": "local",
+                "source": "direct", "vendors": ["fixture"], "promptText": "private test prompt"}
+    rid = send(origin, "rRounds:create", dispatch, key)["value"]
+    listed = send(origin, "rRounds:listForPaper", {"paperSlug": slug})["value"]
+    single = send(origin, "rRounds:getByLabel", {"roundLabel": "local"})["value"]
+    state = send(origin, "papers:getPaperState", {"slug": slug})["value"]
+    assert listed == [single] and state["lastRRound"] == single and single["_id"] == rid
+    assert single["vendors"] == ["fixture"] and "promptText" not in single
+    assert "private test prompt" not in json.dumps(state)
+    assert send(origin, "rRounds:getByLabel", {"roundLabel": "absent"})["value"] is None
+    finding = {"roundId": rid, "paperSlug": slug, "reviewerName": "fixture", "findingId": "F1",
+               "classification": "MAJOR", "location": "p1", "claim": "fixture", "proposedFix": "fix"}
+    fid = send(origin, "findings:create", finding, key)["value"]
+    caveat = {"paperSlug": slug, "label": "C1", "description": "fixture", "status": "open"}
+    cid = send(origin, "pathcCaveats:upsert", caveat, key)["value"]
+    workflow = [
+        ("rRounds:create", dispatch),
+        ("rRounds:markComplete", {"roundId": rid}),
+        ("findings:create", finding),
+        ("findings:truthAudit", {"findingId": fid, "verdict": "VERIFIED", "evidence": "p1"}),
+        ("findings:close", {"findingId": fid, "closureStatus": "closed-by-real-action", "closureNote": "fixed"}),
+        ("pathcCaveats:upsert", {**caveat, "description": "changed"}),
+        ("pathcCaveats:close", {"paperSlug": slug, "label": "C1", "closureMethod": "real-computation"}),
+    ]
+    def check_workflow_closed():
+        for path, args in workflow:
+            assert_fenced(path, args)
+
     set_authority("supabase")
+    check_workflow_closed()
+    bootstrap = "reviewWriteAuthority:bootstrap"
+    closed_start = {"startFenced": True}
+    assert send(origin, bootstrap, closed_start, key)["status"] == "error"
+    assert send(origin, "reviewWriteAuthority:read", key=key)["value"] == {"state": "open", "epoch": 0}
     for path, args in (
         ("externalReviews:add", review_args),
         ("externalReviews:upsertByLabelDate", review_args),
@@ -145,11 +195,32 @@ def test_write_authority(origin, key, env, review_args, original):
     assert send(origin, "readinessMetrics:listWaves")["value"] == original_wave
     assert send(origin, "papers:getBySlug", {"slug": slug})["value"]["readinessCap"] == 73
 
-    metadata = {**paper, "title": "Metadata change during fence"}
+    metadata = {**paper, "title": "Edited", "sitePdfPath": "/edited.pdf"}
     del metadata["readinessCap"]
-    assert send(origin, "papers:upsert", metadata, key)["status"] == "success"
-    after = send(origin, "papers:getBySlug", {"slug": slug})["value"]
-    assert after["title"] == metadata["title"] and after["readinessCap"] == 73
+    version = dict(paperSlug=slug, version="fixture", datestamp="2026-06-11", texCommit="fixture",
+                   pdfMd5="fixture", pdfPages=1, pdfSizeBytes=100, changelog="fixture", sitePdfPath="/new.pdf")
+    publication = (
+        ("papers:upsert", metadata),
+        ("papers:setStatus", {"slug": slug, "status": "in-revision"}),
+        ("papers:setNovelty", {"slug": slug, "novelty": "N2"}),
+        ("papers:setHoustonSignOff", {"slug": slug, "signOffDate": "2026-12-12"}),
+        ("paperVersions:bump", version),
+        ("paperVersions:patchUtcLeakedDates", {}),
+    )
+
+    def publication_state():
+        return (send(origin, "papers:getBySlug", {"slug": slug})["value"],
+                send(origin, "paperVersions:listForPaper", {"paperSlug": slug})["value"])
+
+    def check_publication_closed():
+        before = publication_state()
+        for path, args in publication:
+            assert_fenced(path, args)
+        assert publication_state() == before
+
+    check_publication_closed()
+    after, versions = publication_state()
+    assert after["title"] == paper["title"] and after["readinessCap"] == 73 and not versions
     assert send(origin, "readinessMetrics:listRigorEvents")["value"] == original_events
 
     set_authority("unknown-owner")
@@ -193,9 +264,22 @@ def test_write_authority(origin, key, env, review_args, original):
                 assert response["value"] in fenced_ids
         assert {row["_id"] for row in reader.call("externalReviews:operatorArchive", {})["rows"]} == fenced_ids
 
+    check_workflow_closed()
+    archive = "reviewWriteAuthority:workflowSnapshot"
+    assert send(origin, archive, {"expectedEpoch": 1})["status"] == "error"
+    assert send(origin, archive, {"expectedEpoch": 0}, key)["status"] == "error"
+    frozen = send(origin, archive, {"expectedEpoch": 1}, key)["value"]
+    assert frozen["rounds"][0]["promptText"] == "private test prompt"
+    assert frozen["fence"] == closed
+    assert [r["_id"] for r in frozen["rounds"]] == [rid] and "completedAt" not in frozen["rounds"][0]
+    assert [f["_id"] for f in frozen["findings"]] == [fid] and frozen["findings"][0]["closureStatus"] == "open"
+    assert [c["_id"] for c in frozen["caveats"]] == [cid]
+    assert frozen["caveats"][0]["description"] == "fixture" and frozen["caveats"][0]["status"] == "open"
+    print("Seven workflow mutations fenced by both controls. Private epoch-bound snapshot verified.")
     assert send(origin, read_snapshot, {"expectedEpoch": 1})["status"] == "error"
     assert send(origin, read_snapshot, {"expectedEpoch": 0}, key)["status"] == "error"
     snapshot = send(origin, read_snapshot, {"expectedEpoch": 1}, key)["value"]
+    assert reader.call(read_snapshot, {"expectedEpoch": 1}) == snapshot
     assert snapshot["schema"] == "bigbounce/review-cutover/v1" and snapshot["fence"] == closed
     assert {row["_id"] for row in snapshot["reviews"]} == fenced_ids
     assert snapshot["waves"] == send(origin, "readinessMetrics:listWaves")["value"]
@@ -216,7 +300,7 @@ def test_write_authority(origin, key, env, review_args, original):
         ("readinessMetrics:recordRigorEvent", {**event, "description": "fenced"}),
     ):
         assert_fenced(path, args)
-    assert send(origin, "papers:upsert", metadata, key)["status"] == "success"
+    check_publication_closed()
     assert_fenced("papers:upsert", {**metadata, "slug": "new-during-closed-epoch"})
 
     # Roll back only in this disposable backend, where Supabase never owned writes.
@@ -228,20 +312,90 @@ def test_write_authority(origin, key, env, review_args, original):
     assert send(origin, transition, restore, key)["value"] == reopened
     assert send(origin, transition, fence_args, key)["status"] == "error"
     assert send(origin, "externalReviews:remove", {"id": original["_id"]}, key)["status"] == "success"
+    for path, args in publication:
+        assert send(origin, path, args, key)["status"] == "success", path
+    updated, versions = publication_state()
+    assert updated["sitePdfPath"] == "/new.pdf" and updated["title"] == "Edited"
+    assert len(versions) == 1 and versions[0]["datestamp"] == "2026-06-10"
+    # Restored versions may predate receipts. Never accept duplicate labels
+    # on the same paper or let a delayed retry overwrite the current PDF.
+    for retry in (version, {**version, "sitePdfPath": "/stale.pdf", "pdfMd5": "changed"}):
+        result = send(origin, "paperVersions:bump", retry, key)
+        assert result["status"] == "error" and "Version already recorded" in str(result), result["status"]
+        assert publication_state() == (updated, versions)
+    other = {**version, "paperSlug": "new-during-open-epoch"}
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        attempts = list(pool.map(lambda _: send(origin, "paperVersions:bump", other, key), range(4)))
+    assert sum(r["status"] == "success" for r in attempts) == 1
+    assert sum("Version already recorded" in str(r) for r in attempts) == 3
+    other_rows = send(origin, "paperVersions:listForPaper", {"paperSlug": other["paperSlug"]})["value"]
+    assert len(other_rows) == 1
+    other_id = other_rows[0]["_id"]
+    print("Publication retry: duplicate and pointer drift denied, one of four concurrent bumps accepted.")
     corrected = {**event, "description": "after reopen"}
     assert send(origin, "readinessMetrics:recordRigorEvent", corrected, key)["status"] == "success"
     restored = send(origin, "readinessMetrics:listRigorEvents")["value"]
     assert len(restored) == 1 and restored[0]["_id"] == original_events[0]["_id"]
     assert restored[0]["description"] == corrected["description"]
+    # Race version/PDF publication against a second close. The snapshot is
+    # fixture-only, read in the transaction that serializes the transition.
+    with ThreadPoolExecutor(max_workers=8) as workers:
+        barrier = threading.Barrier(9)
+
+        def publish(i):
+            barrier.wait(timeout=8)
+            return send(origin, "paperVersions:bump",
+                        {**version, "version": f"race-{i}", "sitePdfPath": f"/race-{i}.pdf"}, key)
+
+        pending = [workers.submit(publish, i) for i in range(8)]
+        barrier.wait(timeout=8)
+        captured = send(origin, "fixtureReviewFence:closeWithSnapshot",
+                        {"expectedEpoch": 2, "state": "fenced"}, key)["value"]
+        assert captured["fence"] == {"state": "fenced", "epoch": 3}
+        accepted = {versions[0]["_id"], other_id}
+        for future in pending:
+            response = future.result(timeout=10)
+            if response["status"] == "success":
+                accepted.add(response["value"])
+            else:
+                assert "does not own BigBounce review writes" in str(response)
+        assert accepted == set(captured["versionIds"])
+        closed_history = send(origin, read_snapshot, {"expectedEpoch": 3}, key)["value"]["versions"]
+        assert {v["_id"] for v in closed_history} == accepted
+        current, history = publication_state()
+        assert {v["_id"] for v in history} == accepted - {other_id}
+        assert current["sitePdfPath"] == captured["pointers"][slug]
+        assert current["sitePdfPath"] in {"/new.pdf"} | {
+            f"/{v['version']}.pdf" for v in history if v["version"].startswith("race-")
+        }
+        print(f"Publication race: {len(accepted)-2} of 8 committed before close, history and pointer matched.")
+    check_publication_closed()
     # A restore that omits the singleton must not quietly give Convex authority.
     assert send(origin, "fixtureReviewFence:omitForRestore", key=key)["status"] == "success"
     assert send(origin, read_fence, key=key)["value"] is None
     assert_fenced("externalReviews:add", review_args)
     assert_fenced("readinessMetrics:recordRigorEvent", event)
+    check_publication_closed()
     assert send(origin, transition, restore, key)["status"] == "error"
     assert send(origin, "reviewWriteAuthority:bootstrap", key=key)["status"] == "error"
+    assert send(origin, bootstrap, closed_start, key)["status"] == "error"
+    set_authority("supabase")
+    assert send(origin, bootstrap, closed_start, method="mutation")["status"] == "error"
+    assert send(origin, bootstrap, key=key)["status"] == "error"
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        starts = list(pool.map(lambda _: send(origin, bootstrap, closed_start, key)["value"], range(3)))
+    first = starts[0]
+    assert first["state"] == "fenced" and first["epoch"] > 3 and starts == [first] * 3
+    assert send(origin, read_snapshot, {"expectedEpoch": first["epoch"]}, key)["value"]["fence"] == first
+    set_authority("convex")
+    assert send(origin, bootstrap, closed_start, key)["status"] == "error"
+    assert send(origin, bootstrap, key=key)["value"] == first
+    assert send(origin, transition, restore, key)["status"] == "error"
+    assert_fenced("externalReviews:add", review_args)
+    check_publication_closed()
+    print("Closed initialization: three callers converged, stale reopen rejected, publication still denied.")
     print("Transaction fence: private controls, transaction-snapshot race, exact retry, stale epochs, reopen, and missing-row refusal passed.")
-    print("Loopback Convex write fence: review, readiness, and rigor writers denied, reads and unrelated writes preserved, rollback restored writes.")
+    print("Loopback Convex write fence: review, readiness, rigor, metadata and version writers denied, reads preserved, rollback restored writes.")
 
 
 def run():
@@ -270,7 +424,14 @@ export const closeWithSnapshot = internalMutation({
   handler: async (ctx, args) => {
     const fence = await transitionReviewWriteFence(ctx, args);
     const reviews = await ctx.db.query("papers_externalReviews").collect();
-    return { fence, reviewIds: reviews.map((review) => review._id) };
+    const versions = await ctx.db.query("paper_versions").collect();
+    const papers = await ctx.db.query("papers").collect();
+    return {
+      fence,
+      reviewIds: reviews.map((review) => review._id),
+      versionIds: versions.map((version) => version._id),
+      pointers: Object.fromEntries(papers.map((paper) => [paper.slug, paper.sitePdfPath])),
+    };
   },
 });
 """)
@@ -301,6 +462,7 @@ export const closeWithSnapshot = internalMutation({
                     raise RuntimeError("The loopback Convex fixture never became ready.")
                 subprocess.run([CLI, "deploy", "--yes", "--codegen", "disable", "--typecheck", "disable"],
                                env=env, cwd=project, check=True, timeout=60, capture_output=True)
+                check_galaxy_selection(origin, key)
                 common = {"paperSlug": "paper-4p", "receivedAt": "December 5, 2026", "blockerCount": 0,
                           "majorCount": 0, "minorCount": 0, "notes": "fixture-only notes", "pdfUrl": "fixture-only URL"}
                 paper = {"paperSlug": common["paperSlug"]}

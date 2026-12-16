@@ -1,3 +1,4 @@
+import { requireConvexReviewWriter } from "./reviewWriteAuthority";
 import { mutation, query } from "./_generated/server";
 import { v } from "convex/values";
 
@@ -32,6 +33,7 @@ export const upsert = mutation({
     status: v.union(v.literal("open"), v.literal("deferred"), v.literal("closed")),
   },
   handler: async (ctx, args) => {
+    await requireConvexReviewWriter(ctx);
     const existing = await ctx.db
       .query("pathc_caveats")
       .withIndex("by_paper", (q) => q.eq("paperSlug", args.paperSlug))
@@ -60,6 +62,7 @@ export const close = mutation({
     closureNote: v.optional(v.string()),
   },
   handler: async (ctx, args) => {
+    await requireConvexReviewWriter(ctx);
     const existing = await ctx.db
       .query("pathc_caveats")
       .withIndex("by_paper", (q) => q.eq("paperSlug", args.paperSlug))

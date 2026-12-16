@@ -10,7 +10,8 @@ from pathlib import Path
 import re
 import struct
 
-from backfill_review_source_time import COLUMNS as REVIEW_COLUMNS
+from backfill_review_source_time import COLUMNS as REVIEW_COLUMNS, DEPLOYMENT
+import convex_review_reader as reader
 
 WAVE_FIELDS = (
     ("paper_slug", "paperSlug", None),
@@ -86,16 +87,56 @@ def index_rows(rows, columns, unique_key, *, source):
     return indexed
 
 
+def publication_digest(value):
+    if not isinstance(value, str) or not re.fullmatch("[0-9a-f]{64}", value):
+        raise ValueError("Missing or invalid Supabase publication digest.")
+    return value
+
+
+def verified_archive(versions, archive):
+    if not isinstance(archive, dict) or not isinstance(archive.get("payload"), str):
+        raise ValueError("Missing private version archive.")
+    payload = archive["payload"]
+    digest = hashlib.sha256(payload.encode("utf-8")).hexdigest()
+    if digest != archive.get("sha256"):
+        raise ValueError("Version archive digest mismatch.")
+
+    def by_id(rows):
+        if not isinstance(rows, list) or not rows:
+            raise ValueError("Empty version history.")
+        result = {}
+        for row in rows:
+            key = row.get("_id") if isinstance(row, dict) else None
+            if not isinstance(key, str) or not key or key in result:
+                raise ValueError("Missing or duplicate version identity.")
+            # The CLI uses integers for whole JS numbers. The HTTP reader
+            # uses doubles. Normalize only exact, safe integer values.
+            record = {}
+            for field, value in row.items():
+                if type(value) is float and value.is_integer() and abs(value) < 2**53:
+                    value = int(value)
+                record[field] = value
+            result[key] = json.dumps(record, sort_keys=True, allow_nan=False)
+        return result
+
+    if by_id(versions) != by_id(json.loads(payload)):
+        raise ValueError("Closed version history differs from private archive.")
+    return digest
+
+
 def compare(source, target, expected_epoch):
     expected_source_schema = "bigbounce/review-cutover/v1" if expected_epoch is not None else "bigbounce/review-cutover-preflight/v1"
     if not isinstance(source, dict) or source.get("schema") != expected_source_schema:
         raise ValueError("The source snapshot has the wrong mode or schema.")
     if expected_epoch is not None:
         fence = source.get("fence")
-        if (not isinstance(fence, dict) or type(fence.get("epoch")) is not int
+        # Convex serializes its JS numbers as doubles, including epochs.
+        # Compare without rounding. Only the validated integer enters the receipt.
+        if (type(expected_epoch) is not int or not 1 <= expected_epoch <= 2**53 - 1
+                or not isinstance(fence, dict) or type(fence.get("epoch")) not in (int, float)
                 or fence != {"state": "fenced", "epoch": expected_epoch}):
             raise ValueError("The source snapshot does not match the expected closed epoch.")
-    if not isinstance(target, dict) or target.get("schema") != "bigbounce/review-cutover-target/v2":
+    if not isinstance(target, dict) or target.get("schema") != "bigbounce/review-cutover-target/v3":
         raise ValueError("Use the exact-byte Supabase snapshot query.")
     if target.get("authority") != "convex":
         raise ValueError("The Supabase writer must be closed during reconciliation.")
@@ -141,21 +182,28 @@ def compare(source, target, expected_epoch):
     return {
         "mode": "fenced" if expected_epoch is not None else "preflight",
         "convex_epoch": expected_epoch,
+        "version_archive_sha256": (verified_archive(source.get("versions"), target.get("version_archive"))
+                                   if expected_epoch is not None else None),
         "supabase_authority": target["authority"],
         "supabase_generation": generation,
         "supabase_observed_at": observed.astimezone(timezone.utc).isoformat(),
         "supabase_scope_sha256": hashlib.sha256(scope.encode("utf-8")).hexdigest(),
+        "supabase_publication_sha256": publication_digest(target.get("publication_sha256")),
         "equal": equal,
         "tables": summary,
     }
 
 
 def activation_sql(receipt):
+    publication = publication_digest(receipt.get("supabase_publication_sha256"))
+    archive = receipt.get("version_archive_sha256")
+    if not isinstance(archive, str) or not re.fullmatch("[0-9a-f]{64}", archive):
+        raise ValueError("A verified version archive is required.")
     epoch = receipt["convex_epoch"]
     generation = receipt["supabase_generation"]
     digest = receipt["supabase_scope_sha256"]
     if (receipt["mode"] != "fenced" or receipt["equal"] is not True
-            or type(epoch) is not int or epoch < 1
+            or type(epoch) is not int or not 1 <= epoch <= 2**53 - 1
             or type(generation) is not int or not 0 <= generation < (1 << 63)-1
             or not re.fullmatch("[0-9a-f]{64}", digest)):
         raise ValueError("Activation requires a matching closed epoch, scope and authority generation.")
@@ -166,10 +214,13 @@ set local statement_timeout = '30s';
 -- Take locks in the order used by the Supabase review writers.
 select backend from public.review_write_authority where singleton for update;
 lock table public.papers, public.papers_external_reviews, public.readiness_metrics,
-  public.rigor_events, public.paper_versions, paper_version_ops.bump_receipts in share mode;
+  public.rigor_events, public.paper_versions, paper_version_ops.bump_receipts,
+  paper_version_ops.source_snapshots in share mode;
 do $review_cutover$
 declare
   actual text;
+  actual_publication text;
+  actual_archive text;
   previous_backend text;
   previous_generation bigint;
   next_generation bigint;
@@ -188,13 +239,13 @@ begin
   -- Pin their bodies and configuration before changing execution context.
   for writer in select * from (values
       ('public.post_review_verdict(text,text,text,date,text,double precision,double precision,text,text)',
-       '5ff9f5a9636c2dbdacea7098658ef70b9f6e44e8e4f27270369d21bf2453e0e0'),
+       '9ab8a01fa7728e1137038ac08063028c5d227e7a87221bfbd32112e1f3c218b7'),
       ('public.record_review_wave(jsonb,boolean)',
-       'd123bc580c0785a2a611bcde88c3b857198c1316d643a3648e453246362be5fd'),
+       'ba9f108911cc075d16e37a42790c3d0d7ca60870375daca3cb8facf9131a4289'),
       ('public.seed_external_reviews(jsonb,boolean)',
-       '0c1cd34f173e4bdeed3bf6c728aa5cedffbc0cf03ef55cf70b15e8403812f840'),
+       '8e29677254351e26f931773399f725d8b95ca65048ff07c663f50515b4c13dbd'),
       ('public.record_rigor_event(jsonb,boolean,double precision)',
-       '10fafeafe0941d2dc6f04054d27b3fcfec88c7d6fd2c5ea819e43a06f83fb719'),
+       'c3136b6580cfba325a7e583649e335e4a2081447184e35d3df5bcef74ff3f393'),
       ('public.bump_working_paper_version(jsonb)',
        'ef787328bd31f312d2105a231e4ba710892bc3ead8fc5921d80f3863ca1b4874'),
       ('paper_version_ops.stamp(text)',
@@ -236,12 +287,20 @@ begin
   if has_table_privilege('service_role','public.rigor_events','INSERT, UPDATE, DELETE, TRUNCATE') then
     raise exception 'Supabase review writer entry points are not staged with the required permissions';
   end if;
-  select encode(sha256(convert_to(target.scope, 'UTF8')), 'hex') into strict actual
+  select encode(sha256(convert_to(target.scope, 'UTF8')), 'hex'), target.publication_sha256,
+         target.version_archive->>'sha256'
+    into strict actual, actual_publication, actual_archive
   from (
 {snapshot}
   ) as target;
+  if actual_archive is distinct from '{archive}' then
+    raise exception 'Private version archive changed after parity verification';
+  end if;
   if actual is distinct from '{digest}' then
     raise exception 'Supabase review scope changed after parity verification';
+  end if;
+  if actual_publication is distinct from '{publication}' then
+    raise exception 'Supabase publication data changed after parity verification';
   end if;
   -- Preserve service reads. Disable table writes, including changes to
   -- paper identities and caps, in the same transaction as activation.
@@ -286,6 +345,17 @@ commit;
 """
 
 
+def prepare_activation(receipt, target, epoch):
+    """Require a fresh read at the serving deployment before producing operator SQL."""
+    transaction = activation_sql(receipt)
+    if reader.ENDPOINT != f"https://{DEPLOYMENT}.convex.cloud/api/function":
+        raise ValueError("Unexpected serving deployment.")
+    fresh = reader.call("reviewWriteAuthority:snapshot", {"expectedEpoch": epoch})
+    if compare(fresh, target, epoch) != receipt:
+        raise ValueError("The live closed source no longer matches the target.")
+    return transaction
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("convex", type=Path)
@@ -304,7 +374,8 @@ def main():
             raise ValueError("The Supabase query must return exactly one snapshot row.")
         receipt = compare(json.loads(convex), target[0], args.expected_epoch)
         if args.activation_sql:
-            transaction = activation_sql(receipt)
+            transaction = prepare_activation(receipt, target[0], args.expected_epoch)
+            receipt["confirmed_serving_deployment"] = DEPLOYMENT
             with args.activation_sql.open("x", encoding="utf-8") as output:
                 output.write(transaction)
     except (ValueError, OSError):

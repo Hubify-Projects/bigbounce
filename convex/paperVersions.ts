@@ -1,4 +1,5 @@
-import { mutation, query, internalMutation } from "./_generated/server";
+import { requireConvexReviewWriter } from "./reviewWriteAuthority";
+import { mutation, query } from "./_generated/server";
 import { v } from "convex/values";
 
 /** Sort paper_versions newest-first. Datestamps are parsed as dates (handles
@@ -65,6 +66,18 @@ export const bump = mutation({
     sitePdfPath: v.optional(v.string()),
   },
   handler: async (ctx, args) => {
+    await requireConvexReviewWriter(ctx);
+    // Read in the insert transaction so simultaneous retries serialize.
+    // Restored versions lack Convex request receipts and historical labels
+    // can repeat. A match cannot safely authorize republishing the PDF.
+    const existing = await ctx.db
+      .query("paper_versions")
+      .withIndex("by_paper", (q) => q.eq("paperSlug", args.paperSlug))
+      .filter((q) => q.eq(q.field("version"), args.version))
+      .first();
+    if (existing) {
+      throw new Error("Version already recorded for this paper. Verify history and the current PDF before retrying.");
+    }
     const { sitePdfPath, ...versionFields } = args;
     const versionId = await ctx.db.insert("paper_versions", {
       ...versionFields,
@@ -92,6 +105,7 @@ export const bump = mutation({
 export const patchUtcLeakedDates = mutation({
   args: {},
   handler: async (ctx) => {
+    await requireConvexReviewWriter(ctx);
     const badDates = ["2026-06-11", "2026-06-12"];
     const correctDate = "2026-06-10";
     let patched = 0;

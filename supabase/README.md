@@ -134,6 +134,15 @@ anonymous API readback, then site release verification at `/activity`.
 
 ### Git-backed paper release imports
 
+The private recovery table `paper_version_ops.source_snapshots` retains
+complete Convex `paper_versions` exports as UTF-8 JSON arrays ordered by
+source ID. Key each capture by the SHA-256 of its exact payload. Use the
+named serving deployment and include every slug. A per-paper query misses
+historical spellings. Keep original IDs, creation clocks and conflicting
+versions unchanged. Never insert these aliases into the publication list
+or use an archive to select a current PDF. The three application roles
+have no privileges on this table. Keep exports and operator SQL private.
+
 Three public paper releases were registered from the canonical Git bundles. Their
 release PDFs matched the pinned source commits, the deployed repository revision,
 and the served files byte for byte.
@@ -146,7 +155,12 @@ and the served files byte for byte.
 
 The repair retains the original Git release dates, records the pinned
 commits, updates the three PDF pointers, and leaves earlier versions in
-history. These rows have no Convex ID. The publication board still requires
+history. These rows have no Convex ID. Even before the authority switch,
+the bootstrap importer refuses any selection containing `papers` if such
+rows exist. Otherwise the older snapshot could rewind the live PDF pointers.
+Exclude `papers` from unrelated imports and reconcile metadata separately
+with publishers stopped. This preflight does not lock concurrent publishers.
+The publication board still requires
 independent exact-version review and sign-off evidence. Research tracks
 display the recorded release beside each paper. The Status page carries the
 separate readiness estimates.
@@ -295,21 +309,58 @@ time. A populated adjudication stays intact. Read and write access to the
 authority setting are independently granted.
 
 For a disposable test, run `python3 supabase/tests/test_post_review_verdict.py`
-with PostgreSQL and PostgREST on PATH. The existing shell keeps its Convex
-default. `BIGBOUNCE_REVIEW_WRITE_SOURCE=supabase` selects the staged path
+with PostgreSQL and PostgREST on PATH. Both `tools/post_verdict.sh` and `tools/record_wave.sh` require
+an explicit `BIGBOUNCE_REVIEW_WRITE_SOURCE` of `convex` or `supabase`.
+If set, `PAPER_VERSION_WRITE_SOURCE` must agree. Missing, empty, invalid
+or conflicting review settings stop the operation. These checks select a
+client path. The database still enforces the actual authority.
+
+`tools/directive_g.sh` is a legacy Convex mirror. Even verification reads
+Convex, so set `PAPER_VERSION_WRITE_SOURCE=convex` explicitly only while
+that registry holds authority. A conflicting review setting prevents any
+local mirror changes. For Supabase version operations use the
+[staged MCP workflow](../mcp/bigbounce-mcp/README.md) after activation.
+The retired `tools/insert_arxiv_ids.sh` prints a checklist and rejects
+execution because it targets superseded manuscripts. Check these paths
+offline with `python3 tools/tests/test_review_shell_authority.py`.
+
+`BIGBOUNCE_REVIEW_WRITE_SOURCE=supabase` selects the staged path
 with `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`; the database refuses it
 while Convex holds authority. Activating the database path requires
 coordinating the operators, fencing legacy review and readiness writes, and
 reconciling fresh review ordering first.
 
+### Review request generation
+
+Install the generation fence while Convex owns writes, with review workers
+stopped. The updated activation verifier requires the four new function
+bodies. Keep each worker bound to the positive decimal
+`BIGBOUNCE_REVIEW_GENERATION` returned by its approved activation. The Python
+client sends it as `X-Review-Generation` on verdict, wave, bulk review and
+rigor event requests. Preserve that header through the API gateway. Each RPC
+checks it against the locked authority row before making changes.
+
+Persist the original generation with queued work. Quarantine jobs missing that
+value and drain old queues before restarting workers. Never assign the latest
+generation to an older retry. A rollback consumes a generation. A subsequent
+activation needs fresh clients. This check cannot detect out-of-order edits
+within a single generation. Verify the hosted gateway separately before launch.
+
 ### Convex review write fence
 
 Review additions, updates and removals, readiness-cap changes, wave
 adjudication, and rigor events read the same Convex fence within their write transaction. The
-fence is closed to writes until it has a record. In a coordinated rollout,
-initialize the fence at epoch 0 while the operator has explicitly set legacy
-authority to Convex. An authorized re-initialization attempt returns the
-existing fence and preserves its state. A missing fence after restore
+fence is closed to writes until it has a record. For initial cutover, stop the clients first. Set
+`BIGBOUNCE_REVIEW_WRITE_AUTHORITY=supabase` on the serving Convex instance
+to disable legacy writes. This flag does not authorize Supabase writes.
+After deploying the controls, call the internal `reviewWriteAuthority:bootstrap`
+with `{"startFenced":true}`. Record the returned positive millisecond epoch
+and confirm the closed snapshot at that exact epoch. Retrying preserves the
+closed record. An existing open record requires an epoch-checked transition.
+
+Only when intentionally retaining Convex writes, the empty argument form
+requires explicit `convex` and creates an open fence at epoch 0 if absent.
+It preserves an existing fence. A missing fence after restore
 blocks mutations and state transitions until an operator reconciles
 authority. A privileged transition to `fenced` advances the epoch. A review
 transaction that read the old fence can commit
@@ -319,9 +370,24 @@ exact transition is safe. A stale epoch cannot change the current state.
 
 The environment flag `BIGBOUNCE_REVIEW_WRITE_AUTHORITY` remains a separate
 stop control. Unset or `convex` permits a write only when the transactional
-fence is also open. Other flag values deny writes. Metadata updates on
-existing papers without a cap remain available. New paper registrations
-read the fence within their transaction to keep snapshot membership stable.
+fence is also open. Other flag values deny writes.
+The same transaction check covers all paper upserts, status, novelty,
+sign-off, readiness caps, version bumps (including PDF pointer changes)
+and version date repairs. Missing fence state stops those writes too.
+Initialize the fence on the scoped deployment before resuming publication.
+During closure, independently compare paper metadata, version history and
+PDF bytes. The closed snapshot includes every version, plus paper IDs, slugs, caps,
+reviews, waves and rigor events. Before reopening Convex,
+reconcile any Supabase changes to all these records, including versions.
+
+After reopening, Convex `paperVersions:bump` rejects an existing exact
+paper slug and version pair with `Version already recorded`, including
+identical retries. Existing duplicate rows stay intact. A rejected bump
+leaves history and the PDF pointer unchanged. After a lost response,
+read `paperVersions:listForPaper` and `papers:getBySlug` and verify the
+intended record and current PDF before proceeding. Resolve ambiguous
+matches using record IDs and checksums. Supabase keeps its own receipt
+semantics and returns the original handle for an exact replay.
 
 During an approved operator window, stop legacy automation and confirm the
 transactional fence on the named serving deployment. Reconcile the frozen
@@ -341,18 +407,60 @@ checks that disabling waits, then confirms that subsequent writes fail.
 The fence epoch guards against stale operations. It does not attest to cross-provider
 reconciliation or authorize a production transition.
 
+#### Rehearse the Supabase restore
+
+The disposable verdict test now requires matching PostgreSQL client tools
+including pg_dump, pg_dumpall, createdb and pg_restore. After the in-flight verdict drains,
+it restores a custom dump into a second disposable PostgreSQL cluster. The fixture restores roles and memberships from a roles-only dump without passwords.
+The comparison checks binary row hashes, sequence state, table owners, RLS
+flags and explicit or default table and sequence grants. The test changes a
+review, a grant, a role attribute and a counter in the copy to verify detection. It checks the closed rigor writer under all three application roles on both clusters. Test hosted policy behavior and the separate
+Convex reconciliation independently before reopening either production writer.
+
+Keep the backup private. With all writers stopped, take a consistent database
+backup including sequences, roles and permissions. Restore to an isolated
+instance. Check the complete rows of `papers`, `paper_versions`,
+`paper_version_ops.bump_receipts`, `papers_external_reviews`,
+`readiness_metrics`, `rigor_events` and `review_write_authority`. Compare
+each table in primary key order, including local IDs and insertion times.
+For the same schema and compatible PostgreSQL versions, a per-row check is
+`encode(sha256(record_send(t)), 'hex')` with `t` the table alias.
+
+For a supplemental JSON extract, use `SET LOCAL extra_float_digits = 3`
+inside the same read-only transaction before serializing. Transport the
+aggregate as text and validate the restored binary values. A management
+session with zero extra digits rounded review creation clocks even when
+the JSON was transported as text. Reject a mismatch and recapture. Keep
+the exact-byte review comparison below as an independent check.
+
+For each identity column, resolve the sequence with
+`pg_get_serial_sequence`. Record its increment, cache, cycle, `last_value`
+and `is_called` during the write freeze. Sequence changes can outlive a
+rolled-back transaction, so the largest row ID cannot reconstruct the
+counter. Compare sequence state before testing inserts. Exercise the next
+allocation only in the disposable restore. Check that activation closes
+direct writes, rollback advances the generation, replay of the old activation
+fails and the data hashes still match after a no-write round trip.
+
 #### Verify the closed review scope
 
 Keep the Supabase authority on `convex` and use the named Convex serving
 deployment. After closing the initialized Convex fence, read its returned
 epoch. Call `reviewWriteAuthority:snapshot` with that epoch using the
-authorized Convex CLI. It reads reviews, readiness waves, rigor events and
+authorized Convex CLI. It reads reviews, readiness waves, rigor events, all versions and
 paper caps in one transaction and rejects an open or different epoch.
 Suspend administrative imports and Supabase paper registration through
 the parity check and authority transition. Those operations use separate
 permissions from the application writer fences.
 Write the JSON under the owner-only `~/Code/.bigbounce-private` directory
 using `umask 077`. The snapshot includes private review contents.
+
+Confirm the newest private source archive matches the entire closed
+version table, including historical aliases. The verifier checks unique
+source IDs, original clocks and every field against the stored JSON.
+If history changed, retain the old snapshot and insert a new verified
+capture before retrying. The operator transaction locks the archive and
+rechecks the selected digest. Preflight alone cannot authorize transfer.
 
 Run `tools/verify_review_cutover.sql` as one SELECT against the independently
 verified linked BigBounce Supabase project, using
@@ -371,11 +479,19 @@ differences and 2 for an invalid snapshot or fence state.
 
 During the coordinated activation window, use the same command with
 `--activation-sql <new operator SQL file>` to prepare the transaction.
+For this mode only, provide `BIGBOUNCE_REVIEW_OPERATOR_KEY` through the
+private operator environment. The verifier re-reads the closed snapshot
+from the pinned site-serving endpoint and compares it to the same target
+before creating a file. A missing operator function, changed epoch, wrong
+endpoint or mismatch stops preparation. Plain snapshot comparison remains
+offline. A provider-default production selection points to a different
+deployment. Never substitute it for the site-serving endpoint.
+
 Preparation requires the staged Supabase authority-generation migration
 and parity at the expected closed epoch. The script
 binds the transaction to a digest of the exact scope text the verifier
 compared and the captured Supabase authority generation. The operator SQL
-contains the digest, generation and epoch, without review contents.
+contains both digests, generation and epoch, without review contents.
 Immediately before executing it,
 re-read the live Convex fence and confirm the same epoch is closed. The
 single writer coordinator must keep it closed throughout the operation.
@@ -405,8 +521,13 @@ Version publication remains independent of review authority. The version
 procedure can still lock the paper, append a child, set its PDF pointer and
 record the request atomically. Retrying an identical request returns the same
 handle. The service role cannot update the PDF pointer separately. Audit all
-existing versions, receipts and PDF pointers before activation. The extra locks
-serialize the grant change but do not add version history to the parity digest.
+existing versions, receipts and PDF pointers before activation. Use the v3
+target query for that audit and discard earlier activation files. Reconcile
+its publication fingerprint with the audited snapshot. The query hashes
+complete binary rows of papers, paper_versions and bump_receipts in key order,
+including local IDs and timestamps. This detects changes within Supabase
+between capture and activation. Cross-provider parity still covers only the
+reviews, waves, events and caps. Verify PDF bytes separately.
 Any inherited residual direct grant aborts activation.
 A later switch back to Convex leaves these restrictions in place. Recheck direct denials and procedure refusal before
 reopening the source. This check does not inventory other privileged functions,
@@ -414,9 +535,9 @@ operator accounts or external workers.
 
 The transaction locks the Supabase authority row, waits for writes to
 drain, and holds write-conflicting locks on the four scoped tables and both version tables while
-recomputing the digest. It checks that all four writer procedures are
+recomputing both digests. It checks that all four writer procedures are
 available to the service role and that legacy direct rigor-event writes
-are fenced. It changes authority only if the digest, generation and
+are fenced. It changes authority only if both digests, generation and
 previous authority still match. The database advances its generation on
 each authority change, including rollback, so a saved activation file
 expires after either transition. Check that the transaction committed and
@@ -471,9 +592,20 @@ functions. All three remain dormant under Convex write authority.
 
 ### Historical review replay recipes
 
-The dated H17 retest and three release-specific recipes are retained as
-source text in `tools/historical-review-recipes/`. Their hardcoded versions,
-caps and partial multi-operation sequences describe historical releases.
+The historical release scripts, initial Convex seed, bundle runner and
+H17 retest are retained as source text in `tools/historical-review-recipes/`.
+Old commands for the seed and bundled release exit with a migration notice.
+They no longer send writes. The archive includes obsolete identifiers and
+partial writes. Never replay it against a live deployment.
+
+For a new version, verify the registered slug, parent and actual PDF
+metadata. Follow [the MCP procedure](../mcp/bigbounce-mcp/README.md)
+for each approved record. This does not migrate old history or activate a
+writer. Before switching authority, verify every checkout and hosted
+control, including `reviewWriteAuthority:read` and the epoch-bound snapshot.
+Run `python3 tools/tests/test_retired_publication.py` to check the local
+entry points. Older deployments and independent callers need separate checks.
+
 Use the verdict, wave and bulk-seed commands above for current review work.
 The scheduled review template calls the same operator entry points.
 
@@ -497,3 +629,170 @@ Migration `20261212170300` applies the same browser restrictions to
 and the existing procedure-only path for rigor writes. Apply it in a
 separate transaction. Compare the archived version hashes, event contents,
 reader roles and service privileges before and after application.
+
+### Legacy scheduler cutoff
+
+The old `scripts/bigbounce-cron-tick.sh` bypassed the shared lease.
+It now exits before starting an agent or writing a heartbeat. Check installed
+copies separately, including launchd jobs that reference copied scripts.
+Keep the job disabled throughout cutover. Verify the canonical
+`tools/bigbounce_cron_tick.sh` revision and observer configuration on each
+machine before enabling one designated scheduler.
+
+### Delayed review jobs
+
+For delayed delivery use the following commands from a private worker directory.
+Provide the script path relative to your checkout. The input is the final RPC
+argument object, including the original date, identity and any expected clock.
+Keep the queue outside the repository. Review content may be private.
+
+~~~sh
+digest=$(python3 "$ROOT/tools/review_job.py" prepare record_rigor_event "$job" < "$args") || exit 1
+~~~
+
+Enqueue the file reference and printed digest in trusted durable job metadata
+only after successful preparation. On delivery use that stored digest.
+
+~~~sh
+python3 "$ROOT/tools/review_job.py" deliver "$job" "$digest"
+~~~
+
+The digest detects changes only if the metadata is protected independently.
+The file is created exclusively with owner permissions. The client stores the
+origin and original generation and obtains credentials from the delivery
+environment. Do not put credentials in the argument object. Quarantine
+legacy files, changed files and mismatched activations. Never recalculate the
+digest or regenerate arguments on retry. Direct commands remain synchronous.
+Queue producers must explicitly use this interface. Serialize updates by review
+identity and reconcile uncertain outcomes before retrying any replacement.
+
+Queued delivery sends the original decimal generation with the suffix
+`:queued` in the same header. Deploy the client and SQL together and retire
+older consumers before activation. An identical queued verdict returns its
+existing ID without recalculating the cap or filling a wave. A conflicting
+verdict fails. Queued waves preserve existing adjudications and may return
+`changed=false` even for different content. Queued bulk replacement is
+refused. Rigor corrections still require the original expected clock.
+A preserved row is not proof that a delayed payload was applied. Read back
+the current record before closing a disputed job. These rules protect
+recognized queued deliveries. They do not order direct operator edits or
+detect a previously unseen identity submitted late.
+
+### Check the gateway before enabling review workers
+
+After the transport migration is installed, run
+`python3 tools/check_review_transport.py` in a separate process using
+the BigBounce service environment. The script sends four requests to a
+service-only diagnostic function using a random decimal challenge. It
+expects the direct and queued header forms to match only their corresponding
+arguments. It never calls a writer or reads review records. The challenge
+has no authority and must never be used as a worker generation.
+
+Stop activation on any failure, including an unavailable diagnostic.
+A pass verifies this route on the tested gateway. It does not establish
+that workers use the queued client, hold the correct generation or have
+drained prior work.
+
+### Inventory after a review rollback
+
+Save the single row from tools/verify_review_cutover.sql as a private JSON
+object immediately before activation and again after draining and closing
+Supabase while Convex remains fenced. Use the same installation for both.
+
+    python3 tools/review_rollback.py before.json after.json
+
+This offline comparison checks consecutive generations, imported identities,
+logical keys and field encoding. It emits only counts, scope digests and flags.
+Unmapped rows have no Convex ID. The private rollback_ids field pairs each
+table's decimal primary keys with Convex IDs in scope order. Save both
+snapshots using this query version. Only binding hashes leave the checker.
+The native table and key identify a row within the installation, without
+assigning any synthetic identifier on the destination.
+Keep both writers closed until every change including publication drift is
+reconciled independently. This cannot establish snapshot origin, recreate
+Convex system timestamps or IDs, or authorize reopening. Preserve the full
+database backup and test any reverse import on a disposable deployment first.
+
+Both review insert paths serialize timestamp allocation across papers with
+transaction advisory lock (16612, 1) after taking their paper locks. Under
+PostgREST READ COMMITTED the following statement sees the last commit. The
+clock tracks allocation order, not network arrival. Retries retain the first
+clock. The activation verifier pins both staged function bodies.
+
+### Disposable Convex import test
+
+Set CONVEX_CLI and CONVEX_LOCAL_BACKEND to absolute executable paths and run
+`python3 supabase/tests/test_local_review_import.py`. It starts a temporary
+loopback backend with a fresh secret and synthetic documents. Tested with CLI
+1.34.1 and backend precompiled-2026-11-30-e48d3c8. Fractional creation
+times survived. A replacement without the newly assigned ID changed identity.
+Before a retry, freeze writes, recover the destination readback and persist
+each verified source table/key to destination ID binding privately. If the
+first import outcome is unknown, reconcile before retrying. This fixture
+does not validate the production schema or authorize any production import.
+
+With both executable variables set, the PostgREST verdict fixture also
+replays its synthetic PostgreSQL review projection through a local
+papers_externalReviews table. It substitutes local IDs for placeholder legacy
+IDs before testing the native additions. The fixture uses Python 3.11+.
+The combined fixture loads convex/schema.ts into the temporary backend,
+checks rejection of an invalid review and adds one local round link to the
+synthetic projection before replay. The standalone clock probe stays schemaless.
+Pass the trusted destination round documents as rounds to bind_review_readback.
+Missing or duplicate round IDs and incompatible paper or version links fail
+closed. Legacy linked reviews without a verified version need separate review.
+This exercise does not import production records or execute application functions.
+
+Use bind_review_readback only on a trusted complete readback from the intended
+deployment. Keep its returned mapping private alongside the frozen snapshot,
+deployment and generation. Supply that exact mapping as prior for retries.
+Do not establish a new baseline from a repeated import. This helper performs
+no persistence, network operations or authorization.
+
+The combined test also imports synthetic readiness waves and rigor events.
+It fills the required paper metadata with fixtures around the exported caps.
+Replaying assigned IDs must reproduce every field and double precision value.
+This does not verify other publication metadata or authorize a papers overwrite.
+
+Run [the read-only lineage audit](../tools/audit_review_links.sql) before using historical review counts. See [AF input hashes and exclusions](REVIEW-LINEAGE.md).
+
+Migration 20261216083131 keeps public_publication_review_evidence as an
+anonymous security-invoker RPC. Counts retain the historical internal reviews
+and version labels. versionMatches excludes broken round references, conflicting
+paper or version labels, and blank versions. Unlinked labels remain simple
+metadata matches. Never use this count as proof of PDF review or acceptance.
+The private review_evidence schema must stay outside the exposed gateway
+schemas. Its barrier view returns only IDs of qualifying internal records.
+Run site/scripts/test-public-publication-review-evidence.py with disposable
+PostgreSQL tools and POSTGREST to check the before/after and anonymous API.
+
+### BigBounce staging check, December 16
+
+Hosted migrations 20261216083355 and 20261216083357 installed the four
+generation-aware entry points and header diagnostic under Convex ownership.
+The migration service supplied its own transaction with a three-second lock
+timeout. The four deployed function body hashes matched the activation pins.
+All five functions allowed service_role and denied anon and authenticated.
+The live gateway passed direct and queued challenges and both mismatches.
+An anonymous diagnostic failed with HTTP 401. Authority remained convex,
+generation zero. No activation, queue drain or source fence is implied.
+
+### Convex deployment comparison
+
+The current review fence depends on a transactionally read state row.
+Installing the candidate before initializing that row denies existing review
+writers. Coordinate worker drain before any deployment. The December 16
+loopback baseline at 7f8bcf10 matched 31 hosted module hashes. The candidate
+changes nine review, publication and schema modules plus galaxies.ts.
+Restoring the old galaxy query alone reproduces TS2739 at line 68.
+The full candidate passed the Convex type check. The loopback boundary
+test exercises six synthetic galaxy selection cases, also verified with
+the previous query. This does not fence galaxy imports or verify any
+catalogue contents.
+
+Run `python3 -B tools/tests/test_review_worker_cli.py` from a private
+staging directory alongside the installed tools tree. This checks four
+queue operations through separate processes and a loopback HTTP receiver.
+It uses synthetic credentials and checks file permissions, exclusive
+creation, digest tampering, authority drift and the queued header. A passing
+staged bundle does not prove that a scheduler uses it.

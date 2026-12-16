@@ -1,3 +1,4 @@
+import { publicRound } from "./rRounds";
 import { mutation, query } from "./_generated/server";
 import { v } from "convex/values";
 import { requireConvexReviewWriter } from "./reviewWriteAuthority";
@@ -64,11 +65,11 @@ export const upsert = mutation({
     readinessCap: v.optional(v.number()),
   },
   handler: async (ctx, args) => {
+    await requireConvexReviewWriter(ctx);
     const existing = await ctx.db
       .query("papers")
       .withIndex("by_slug", (q) => q.eq("slug", args.slug))
       .unique();
-    if (!existing || args.readinessCap !== undefined) await requireConvexReviewWriter(ctx);
     if (existing) {
       await ctx.db.patch(existing._id, args);
       return existing._id;
@@ -89,6 +90,7 @@ export const setStatus = mutation({
     ),
   },
   handler: async (ctx, args) => {
+    await requireConvexReviewWriter(ctx);
     const paper = await ctx.db
       .query("papers")
       .withIndex("by_slug", (q) => q.eq("slug", args.slug))
@@ -111,6 +113,7 @@ export const setNovelty = mutation({
     ),
   },
   handler: async (ctx, args) => {
+    await requireConvexReviewWriter(ctx);
     const paper = await ctx.db
       .query("papers")
       .withIndex("by_slug", (q) => q.eq("slug", args.slug))
@@ -150,6 +153,7 @@ export const setHoustonSignOff = mutation({
     note: v.optional(v.string()),
   },
   handler: async (ctx, args) => {
+    await requireConvexReviewWriter(ctx);
     const paper = await ctx.db
       .query("papers")
       .withIndex("by_slug", (q) => q.eq("slug", args.slug))
@@ -220,7 +224,7 @@ export const getPaperState = query({
       .withIndex("by_paper", (q) => q.eq("paperSlug", args.slug))
       .collect();
     rRounds.sort((a, b) => b.dispatchedAt - a.dispatchedAt);
-    const lastRRound = rRounds[0] ?? null;
+    const lastRRound = rRounds[0] ? publicRound(rRounds[0]) : null;
 
     // Computed readiness — the source of truth that the site reads.
     // Formula: ceiling - penalties (96 in D-round), capped at an optional manual override (readinessCap).

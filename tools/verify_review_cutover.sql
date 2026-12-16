@@ -28,9 +28,29 @@ select
   ) order by convex_id collate "C", id), '[]') from public.papers) as caps
 )
 select
-  'bigbounce/review-cutover-target/v2' as schema,
+  'bigbounce/review-cutover-target/v3' as schema,
   statement_timestamp() as observed_at,
+  jsonb_build_array(
+    (select coalesce(jsonb_agg(jsonb_build_array(id::text, convex_id)
+      order by convex_id collate "C", id), '[]') from public.papers_external_reviews),
+    (select coalesce(jsonb_agg(jsonb_build_array(id::text, convex_id)
+      order by convex_id collate "C", id), '[]') from public.readiness_metrics),
+    (select coalesce(jsonb_agg(jsonb_build_array(id::text, convex_id)
+      order by convex_id collate "C", id), '[]') from public.rigor_events),
+    (select coalesce(jsonb_agg(jsonb_build_array(id::text, convex_id)
+      order by convex_id collate "C", id), '[]') from public.papers)
+  )::text as rollback_ids,
+  (select json_build_object('sha256', s.sha256, 'payload', s.payload)
+     from paper_version_ops.source_snapshots s
+     order by s.archived_at desc, s.sha256 limit 1) as version_archive,
   (select backend from public.review_write_authority where singleton) as authority,
   (select to_jsonb(a)->>'generation' from public.review_write_authority a where singleton) as generation,
+  -- Same-target drift only. Hash each complete binary row in stable key order.
+  encode(sha256(convert_to(jsonb_build_array(
+    (select jsonb_agg(encode(sha256(record_send(p)), 'hex') order by p.id) from public.papers p),
+    (select jsonb_agg(encode(sha256(record_send(v)), 'hex') order by v.id) from public.paper_versions v),
+    (select jsonb_agg(encode(sha256(record_send(b)), 'hex') order by b.version_id)
+       from paper_version_ops.bump_receipts b)
+  )::text, 'UTF8')), 'hex') as publication_sha256,
   jsonb_build_array(reviews, waves, events, caps)::text as scope
 from projection;
