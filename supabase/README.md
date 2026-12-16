@@ -703,7 +703,11 @@ Supabase while Convex remains fenced. Use the same installation for both.
 
 This offline comparison checks consecutive generations, imported identities,
 logical keys and field encoding. It emits only counts, scope digests and flags.
-Unmapped rows have no Convex ID. Local ordinal labels exist only in memory.
+Unmapped rows have no Convex ID. The private rollback_ids field pairs each
+table's decimal primary keys with Convex IDs in scope order. Save both
+snapshots using this query version. Only binding hashes leave the checker.
+The native table and key identify a row within the installation, without
+assigning any synthetic identifier on the destination.
 Keep both writers closed until every change including publication drift is
 reconciled independently. This cannot establish snapshot origin, recreate
 Convex system timestamps or IDs, or authorize reopening. Preserve the full

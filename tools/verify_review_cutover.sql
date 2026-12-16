@@ -30,6 +30,16 @@ select
 select
   'bigbounce/review-cutover-target/v3' as schema,
   statement_timestamp() as observed_at,
+  jsonb_build_array(
+    (select coalesce(jsonb_agg(jsonb_build_array(id::text, convex_id)
+      order by convex_id collate "C", id), '[]') from public.papers_external_reviews),
+    (select coalesce(jsonb_agg(jsonb_build_array(id::text, convex_id)
+      order by convex_id collate "C", id), '[]') from public.readiness_metrics),
+    (select coalesce(jsonb_agg(jsonb_build_array(id::text, convex_id)
+      order by convex_id collate "C", id), '[]') from public.rigor_events),
+    (select coalesce(jsonb_agg(jsonb_build_array(id::text, convex_id)
+      order by convex_id collate "C", id), '[]') from public.papers)
+  )::text as rollback_ids,
   (select json_build_object('sha256', s.sha256, 'payload', s.payload)
      from paper_version_ops.source_snapshots s
      order by s.archived_at desc, s.sha256 limit 1) as version_archive,

@@ -820,7 +820,14 @@ def main():
                     assert all(inventory['counts'][k]['unmapped'] for k in ('reviews','waves','events'))
                     missing = json.loads(after['scope'])
                     missing[0] = [r for r in missing[0] if r['convex_id'] is None]
-                    for bad in (dict(after, generation='6'), dict(after, authority='supabase'),
+                    swapped = json.loads(after['rollback_ids'])
+                    a, b = swapped[0][:2]
+                    a[0], b[0] = b[0], a[0]
+                    duplicate = json.loads(after['rollback_ids'])
+                    duplicate[0][-1][0] = duplicate[0][0][0]
+                    for bad in (dict(after, rollback_ids=json.dumps(swapped)),
+                                dict(after, rollback_ids=json.dumps(duplicate)),
+                                dict(after, generation='6'), dict(after, authority='supabase'),
                                 dict(after, scope=json.dumps(missing))):
                         try:
                             reconcile(baseline, bad)

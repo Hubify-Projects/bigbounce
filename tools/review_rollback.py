@@ -20,17 +20,34 @@ def inspect_snapshot(snapshot, allow_native):
     if not isinstance(scope, list):
         raise ValueError("Expected table array")
     tables = {}
-    for (table, columns), rows in zip(FIELDS.items(), scope, strict=True):
+    bindings = {}
+    ids = json.loads(snapshot["rollback_ids"])
+    if not isinstance(ids, list):
+        raise ValueError("Expected private identity arrays")
+    for (table, columns), rows, pairs in zip(FIELDS.items(), scope, ids, strict=True):
+        bindings[table] = {}
+        seen = set()
+        last_native = 0
         tagged = []
-        if not isinstance(rows, list):
+        if not isinstance(rows, list) or not isinstance(pairs, list):
             raise ValueError("Expected row array")
-        for i, row in enumerate(rows):
+        for pair, row in zip(pairs, rows, strict=True):
+            if not isinstance(pair, list) or len(pair) != 2:
+                raise ValueError("Malformed binding")
+            pk, imported = pair
+            if (not re.fullmatch("[1-9][0-9]{0,18}", pk) or int(pk) >= 2**63
+                    or pk in seen or imported != row["convex_id"]):
+                raise ValueError("Invalid database identity")
+            seen.add(pk)
             identity = row["convex_id"]
             if identity is None and allow_native:
-                # Temporary labels only for the shared uniqueness and encoding checks.
-                row = dict(row, convex_id=f"@native/{i}")
+                if int(pk) <= last_native:
+                    raise ValueError("Unordered native identities")
+                last_native = int(pk)
+                row = dict(row, convex_id=f"@native/{table}/{pk}")
             elif not isinstance(identity, str) or identity.startswith("@"):
                 raise ValueError("Invalid identity")
+            bindings[table][row["convex_id"]] = pk
             tagged.append(row)
         indexed = index_rows(tagged, columns, UNIQUE_KEYS[table], source=False)
         projected = [
@@ -41,12 +58,12 @@ def inspect_snapshot(snapshot, allow_native):
         if index_rows(projected, columns, UNIQUE_KEYS[table], source=True) != indexed:
             raise ValueError("Field projection loses information")
         tables[table] = indexed
-    return tables
+    return tables, bindings
 
 
 def reconcile(before, after):
-    original = inspect_snapshot(before, False)
-    current = inspect_snapshot(after, True)
+    original, old_ids = inspect_snapshot(before, False)
+    current, new_ids = inspect_snapshot(after, True)
     if int(after["generation"]) != int(before["generation"]) + 2:
         raise ValueError("Expected exactly one activation and rollback")
     counts = {}
@@ -54,6 +71,8 @@ def reconcile(before, after):
         latest = current[table]
         if {key for key in latest if not key.startswith("@")} != rows.keys():
             raise ValueError("Imported identity set changed")
+        if any(old_ids[table][key] != new_ids[table][key] for key in rows):
+            raise ValueError("Imported database identity changed")
         if any(row[key] != latest[identity][key] for identity, row in rows.items()
                for key in UNIQUE_KEYS[table]):
             raise ValueError("Logical identity changed")
@@ -61,6 +80,8 @@ def reconcile(before, after):
         counts[table] = dict(changed=changed, unchanged=len(rows)-changed,
                              unmapped=len(latest)-len(rows))
     return dict(reopen_authorized=False, counts=counts,
+                binding_sha256=[hashlib.sha256(s["rollback_ids"].encode()).hexdigest()
+                                for s in (before, after)],
                 publication_changed=before["publication_sha256"] != after["publication_sha256"],
                 scope_sha256=[hashlib.sha256(s["scope"].encode()).hexdigest()
                               for s in (before, after)])
