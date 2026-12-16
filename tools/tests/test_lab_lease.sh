@@ -168,10 +168,12 @@ expect_exit 1 "${auto_preview[@]}" BIGBOUNCE_REVIEW_WRITE_SOURCE=supabase "$cron
 expect_exit 1 "${auto_preview[@]}" BIGBOUNCE_REVIEW_WRITE_SOURCE=convex PAPER_VERSION_WRITE_SOURCE=supabase "$cron"
 expect_exit 1 "${auto_preview[@]}" BIGBOUNCE_REVIEW_WRITE_SOURCE=supabase PAPER_VERSION_WRITE_SOURCE=convex "$cron"
 expect_exit 1 "${auto_preview[@]}" BIGBOUNCE_REVIEW_WRITE_SOURCE=invalid PAPER_VERSION_WRITE_SOURCE=invalid "$cron"
-for source in convex supabase; do
-  driver_out="$("${auto_preview[@]}" BIGBOUNCE_REVIEW_WRITE_SOURCE="$source" PAPER_VERSION_WRITE_SOURCE="$source" "$cron")"
-  [[ "$driver_out" == *"role=driver"* && "$driver_out" == *"no_state=1"* ]]
+# The legacy checkout cannot safely drive Supabase, even with a valid generation.
+for generation in "" 0 03 9223372036854775808 3; do
+  expect_exit 1 "${auto_preview[@]}" BIGBOUNCE_REVIEW_WRITE_SOURCE=supabase PAPER_VERSION_WRITE_SOURCE=supabase BIGBOUNCE_REVIEW_GENERATION="$generation" "$cron"
 done
+driver_out="$("${auto_preview[@]}" BIGBOUNCE_REVIEW_WRITE_SOURCE=convex PAPER_VERSION_WRITE_SOURCE=convex "$cron")"
+[[ "$driver_out" == *"role=driver"* && "$driver_out" == *"no_state=1"* ]]
 expect_exit 1 "${cron_common[@]}" BIGBOUNCE_CRON_ROLE_POLICY=lease-free BIGBOUNCE_CRON_DRY_RUN_ROLE=driver "$TMP/a/tools/bigbounce_cron_tick.sh"
 cat > "$TMP/fixture-codex" <<'SH'
 #!/bin/bash

@@ -70,7 +70,7 @@ starting an agent:
 BIGBOUNCE_INT_WAVE_DRY_RUN=1 tools/int_wave.sh P1U
 BIGBOUNCE_INT_WAVE_DRY_RUN=1 tools/int_wave_apjs.sh
 BIGBOUNCE_CRON_DRY_RUN=1 tools/bigbounce_cron_tick.sh
-BIGBOUNCE_CRON_ROLE_POLICY=auto BIGBOUNCE_REVIEW_WRITE_SOURCE=supabase PAPER_VERSION_WRITE_SOURCE=supabase BIGBOUNCE_CRON_DRY_RUN=1 BIGBOUNCE_CRON_DRY_RUN_ROLE=driver tools/bigbounce_cron_tick.sh
+BIGBOUNCE_CRON_ROLE_POLICY=auto BIGBOUNCE_REVIEW_GENERATION="${BIGBOUNCE_REVIEW_GENERATION:?use the original activation}" BIGBOUNCE_REVIEW_WRITE_SOURCE=supabase PAPER_VERSION_WRITE_SOURCE=supabase BIGBOUNCE_CRON_DRY_RUN=1 BIGBOUNCE_CRON_DRY_RUN_ROLE=driver tools/bigbounce_cron_tick.sh
 BIGBOUNCE_WATCHDOG_DRY_RUN=1 tools/loop_watchdog.sh
 ```
 
@@ -120,6 +120,12 @@ For `auto`, explicitly set both `BIGBOUNCE_REVIEW_WRITE_SOURCE` and
 `PAPER_VERSION_WRITE_SOURCE` to the same active backend (`convex` or
 `supabase`). Missing or conflicting values stop the tick before lease
 acquisition. Matching settings do not establish database authority.
+Supabase auto mode requires the original BIGBOUNCE_REVIEW_GENERATION
+and byte-identical writer tools in the configured checkout. Refresh the
+embedded SHA-256 pins only with a tested writer release. An adjacent
+staging directory cannot satisfy this check. The tick starts a research
+session. It neither enqueues nor delivers review jobs. Check live authority
+separately and quarantine work from previous activations.
 Only switch the designated machine to `auto` after its
 canonical lease destination and active review-writer authority are verified.
 Set that machine's `BIGBOUNCE_WATCHDOG_EXPECTED_ROLE` to `driver` in the same

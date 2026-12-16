@@ -31,7 +31,36 @@ case "$ROLE_POLICY" in auto|lease-free) ;; *) echo "FAIL: BIGBOUNCE_CRON_ROLE_PO
 # Reject ambiguous writer routing before login, lock, lease or heartbeat.
 if [ "$ROLE_POLICY" = auto ]; then
   case "${BIGBOUNCE_REVIEW_WRITE_SOURCE-}:${PAPER_VERSION_WRITE_SOURCE-}" in
-    convex:convex|supabase:supabase) ;;
+    convex:convex) ;;
+    supabase:supabase)
+      # Verify the actual checkout before any lease. Pins from publication candidate 30ce8f6c20.
+      python3 -I -B - "$REPO" <<'PYTHON' || exit 1
+import hashlib, os, re, sys
+from pathlib import Path
+generation = os.environ.get("BIGBOUNCE_REVIEW_GENERATION", "")
+if not re.fullmatch("[1-9][0-9]{0,18}", generation) or int(generation) >= 2**63:
+    sys.exit("FAIL: missing or invalid review generation")
+tools = Path(sys.argv[1]) / "tools"
+if tools.is_symlink():
+    sys.exit("FAIL: unexpected writer tools symlink")
+pins = {
+    "review_job.py": "0b45cbd53a5889a0e2681cd1831634280580fc5a0c5d5b24aa4a11cb5516e650",
+    "supabase_review_client.py": "b9eb5f4619337322714dc861ab1809f1147b2cea3810864712e755817992c3dd",
+    "post_review_verdict.py": "9e5f627e00b7d1ef75979f48783c1c08578e2d991265097d5f6797876ec0a55a",
+    "post_review_wave.py": "8371279bd9a720069a26ce02ce006eccd5d34d0a2a0549b80e9c58c637980fcb",
+    "post_rigor_event.py": "d6d8475ca2c2229a18692bdc64364dd5ddc98fa03ef9c495afe9d16048b67e8e",
+    "post_verdict.sh": "ecbbe2d5bdf684aa63455679a7a2c3ab0d8b4c29bdfc3430b23dc315c135265f",
+    "record_wave.sh": "62eeeeb587e2b4089447509979a1e1534dc5ab876f59e1e16229ec05837a9160",
+    "seed_external_reviews.mjs": "555dcf6a54f8c19cd1be169a7414716329923069ca55b27f7409f35df79627ec",
+    "seed_external_reviews_supabase.py": "8b84bdabca7398e771b0195e13e327491197de46a1143c9cc8c7db7983bdac84",
+    "directive_g.sh": "dbe52818b3720ae1110b2c4d7aa8f332aa275543f7854923d4171c4c753d1463",
+}
+for name, expected in pins.items():
+    path = tools / name
+    if path.is_symlink() or not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != expected:
+        sys.exit("FAIL: missing or unverified review client " + name)
+PYTHON
+      ;;
     *) echo "FAIL: auto requires explicit matching review and version sources" >&2; exit 1 ;;
   esac
 fi
