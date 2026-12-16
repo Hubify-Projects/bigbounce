@@ -765,3 +765,14 @@ The private review_evidence schema must stay outside the exposed gateway
 schemas. Its barrier view returns only IDs of qualifying internal records.
 Run site/scripts/test-public-publication-review-evidence.py with disposable
 PostgreSQL tools and POSTGREST to check the before/after and anonymous API.
+
+### BigBounce staging check, December 16
+
+Hosted migrations 20261216083355 and 20261216083357 installed the four
+generation-aware entry points and header diagnostic under Convex ownership.
+The migration service supplied its own transaction with a three-second lock
+timeout. The four deployed function body hashes matched the activation pins.
+All five functions allowed service_role and denied anon and authenticated.
+The live gateway passed direct and queued challenges and both mismatches.
+An anonymous diagnostic failed with HTTP 401. Authority remained convex,
+generation zero. No activation, queue drain or source fence is implied.
