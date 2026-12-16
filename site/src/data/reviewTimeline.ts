@@ -12228,6 +12228,14 @@ export const skillsSeries: SkillsPoint[] = [
   { id: "autolog-2026-09-07", dateISO: "2026-09-07", patterns: 79, promptRules: 42, tooling: 44, note: "Auto-logged 2 skill/process/tooling commit(s) since 2026-09-05 (both bigbounce, +2 new tools/ scripts): tools/su_convex_bump_v1S_0_8.mjs and tools/a3m_convex_bump_v3M_0_24.mjs, the routine per-round Convex bump scripts for the A2 lapse-monopole reconciliation wave (paper-su v1S.0.8, A3M v3M.0.24). patterns/promptRules unchanged at 79/42; tooling 42->44." },
   { id: "brand-pass-reverted-2026-09-08", dateISO: "2026-09-08", patterns: 79, promptRules: 42, tooling: 44, note: "Brand-unification pass on the lab site (2026-09-08, commits fa5a8211..eae25baf) REVERTED at Houston's direction (commit 00d769ea): synced Hubify tokens with a teal accent override, a five-act homepage recomposition, journal-style paper pages, mark/lockup components and the tools/sync_brand_tokens.sh sync script are all removed; the 2026-09-04 design he approved is restored byte-for-byte. Process learning, not a tooling delta (counters unchanged at 79/42/44): the lab site is the REFERENCE standard for the portfolio's visual language -- Hubify moves toward it (more white space, calmer minimalism, its palette), never the reverse; a cross-property brand pass must be proposed against the reference and approved before any lane touches the reference itself. The shared brand system, token file and coordination notes remain in the hubify repo for that property's own use." },
   { id: "autolog-2026-09-18", dateISO: "2026-09-18", patterns: 79, promptRules: 42, tooling: 45, note: "Auto-logged 1 skill/process/tooling commit since 2026-09-08: bigbounce 95affd13 opened the legacy-2025 archaeology campaign and added tools/archaeology_activity_add.mjs, a generic Convex activityFeed:add helper for campaign live-monitoring events (tooling 44→45). No new catalog pattern or reviewer-prompt rule; patterns/promptRules unchanged at 79/42." },
+  {
+    id: "release-verification-2026-12-12",
+    dateISO: "2026-12-12",
+    patterns: 79,
+    promptRules: 42,
+    tooling: 47,
+    note: "Two release checks bring the documented tooling count from 45 to 47. One resolves candidate versions from PostgreSQL history (15c171ce2). The other checks each paper card against its linked PDF before publication (9e2f0ffe6). The scheduler tests cover isolated launches (7fc43e1c1), recovery receipts (e18eeae89), all twelve paper histories (bd04f9163) review dates (a9a92625b) same-day history (f449a9396) and the distinction between a paused review and a live heartbeat (a0cdf9386). These tests do not count as new research findings or additional tools.",
+  },
 ];
 
 export function getReviewRoundByReportSlug(slug: string): ReviewRound | undefined {

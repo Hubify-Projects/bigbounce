@@ -6,14 +6,14 @@
 # Surface sync used to depend on agents remembering; this checks it mechanically.
 #
 # Checks (exit 1 if ANY stale, exit 0 = all fresh):
-#   1. Banner   — live-status.ts lastUpdatedISO vs newest wave (Convex listWaves)
+#   1. Banner   — live-status.ts lastUpdatedISO vs newest wave (Supabase readiness_metrics)
 #                 and newest harvested EXT manifest row. Stale if >6h older.
 #   2. Skills   — last skillsSeries point vs newest lesson-commit
 #                 (~/.claude/scistack .../bigbounce-r-round/SKILL.md) and newest
 #                 tools/ commit. Stale if a commit is >12h newer.
 #   3. Board    — latest externalVerdictRounds date vs newest harvested round.
 #                 Stale if a harvested round has no board entry after 6h.
-#   4. Versions — Convex paperVersions:current per paper MUST appear in
+#   4. Versions — Supabase current version per paper MUST appear in
 #                 live-status.ts. Reports each mismatch.
 #
 # Flags:
@@ -26,12 +26,12 @@
 
 set -uo pipefail
 
-REPO="/Users/houstongolden/Desktop/CODE_YOU/bigbounce"
+REPO="${BIGBOUNCE_REPO:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 LIVE_STATUS="$REPO/site/src/data/live-status.ts"
 REVIEW_TIMELINE="$REPO/site/src/data/reviewTimeline.ts"
 EXT_REAL="$REPO/project-context/peer-reviews/EXT_real"
-CONVEX_URL="https://brilliant-panther-471.convex.cloud"
-SCISTACK="$HOME/.claude/scistack"
+HELPERS="$(cd "$(dirname "$0")" && pwd)" || exit 2
+SCISTACK="$HOME/Code/scistack"
 SKILL_MD_REL="astrostack/bigbounce-r-round/SKILL.md"
 
 REPORT=0
@@ -45,11 +45,11 @@ done
 # lines "STATUS<TAB>SURFACE<TAB>DETAIL" then a final "OVERALL<TAB>PASS|FAIL".
 HEARTBEAT="$REPO/project-context/LOOP_HEARTBEAT.json"
 PAPERS_TS="$REPO/site/src/data/papers.ts"
-PYOUT="$(python3 - "$LIVE_STATUS" "$REVIEW_TIMELINE" "$EXT_REAL" "$CONVEX_URL" "$SCISTACK/$SKILL_MD_REL" "$REPO" "$HEARTBEAT" "$PAPERS_TS" <<'PY'
-import sys, os, re, json, subprocess, glob
+PYOUT="$(python3 -IB - "$LIVE_STATUS" "$REVIEW_TIMELINE" "$EXT_REAL" "$HELPERS" "$SCISTACK/$SKILL_MD_REL" "$REPO" "$HEARTBEAT" "$PAPERS_TS" <<'PY'
+import sys, os, re, json, subprocess
 from datetime import datetime, timezone
 
-live_status, review_timeline, ext_real, convex_url, skill_md, repo, heartbeat, papers_ts = sys.argv[1:9]
+live_status, review_timeline, ext_real, helpers, skill_md, repo, heartbeat, papers_ts = sys.argv[1:9]
 
 def now_utc():
     return datetime.now(timezone.utc)
@@ -83,36 +83,6 @@ def read(path):
             return f.read()
     except Exception:
         return ""
-
-def _convex_query_once(path, args=None):
-    body = json.dumps({"path": path, "args": args or {}})
-    try:
-        p = subprocess.run(
-            ["curl", "-s", "-X", "POST", f"{convex_url}/api/query",
-             "-H", "Content-Type: application/json", "-d", body],
-            capture_output=True, text=True, timeout=30)
-        d = json.loads(p.stdout)
-        if d.get("status") != "success":
-            return None
-        return d.get("value")
-    except Exception:
-        return None
-
-def convex_query(path, args=None):
-    """Convex query with retry-once-3s-backoff on transient failure.
-
-    A single transient Convex failure (network blip, cold edge) used to declare
-    each paper version "Convex current unavailable" STALE and block a push
-    (gate FAIL ~2026-07-14, resolved on immediate re-run). Only a failure on
-    BOTH attempts is treated as unreachable, and callers distinguish that from
-    real staleness so the operator knows it is infra, not a data problem.
-    """
-    import time
-    v = _convex_query_once(path, args)
-    if v is not None:
-        return v
-    time.sleep(3)
-    return _convex_query_once(path, args)
 
 def git_last_commit_iso(cwd, path):
     try:
@@ -153,54 +123,27 @@ ls_text = read(live_status)
 rt_text = read(review_timeline)
 
 # ---------------------------------------------------------------------------
-# newest wave dateISO (Convex) + newest harvested EXT manifest row
-# ---------------------------------------------------------------------------
-waves = convex_query("readinessMetrics:listWaves") or []
-newest_wave = None
-newest_wave_label = ""
-for w in waves:
-    d = parse_iso(w.get("dateISO", ""))
-    if d and (newest_wave is None or d > newest_wave):
-        newest_wave = d
-        newest_wave_label = w.get("waveLabel", "?")
+# Archive failures do not establish whether the site is stale.
+sys.path.insert(0, helpers)
+try:
+    from freshness_archive import public_reader, read_archive, site_versions, matches_pdf, last_review
+    archive, newest_wave = read_archive(public_reader())
+    versions = {slug: r["version"] for slug, r in archive.items()}
+    displayed = site_versions(ls_text)
+except Exception as exc:
+    print("UNAVAILABLE: archive or site version check failed (%s). "
+          "Check the BigBounce publishable key, response completeness and date formats."
+          % type(exc).__name__, file=sys.stderr)
+    sys.exit(2)
 
-# newest harvested manifest row: use directory-name date + file mtime as the
-# freshness signal (manifest rows have inconsistent per-row date fields).
-newest_harvest = None
-newest_harvest_src = ""
-for mf in glob.glob(os.path.join(ext_real, "**", "manifest.jsonl"), recursive=True):
-    # any row with a harvested-ish status counts; else fall back to file mtime.
-    has_harvest = False
-    try:
-        for line in open(mf):
-            line = line.strip()
-            if not line:
-                continue
-            try:
-                r = json.loads(line)
-            except Exception:
-                continue
-            st = str(r.get("status", "")).lower()
-            if "harvest" in st or r.get("verdict"):
-                has_harvest = True
-                break
-    except Exception:
-        pass
-    # date from the directory name (…/LABEL_YYYY-MM-DD/…)
-    dm = re.search(r'(\d{4}-\d{2}-\d{2})', mf)
-    dir_date = parse_iso(dm.group(1)) if dm else None
-    mtime = datetime.fromtimestamp(os.path.getmtime(mf), tz=timezone.utc)
-    cand = mtime if not dir_date else max(dir_date, mtime) if False else mtime
-    # use file mtime (real harvest write time) when the row is harvested;
-    # else the directory date (submission day).
-    cand = mtime if has_harvest else (dir_date or mtime)
-    if cand and (newest_harvest is None or cand > newest_harvest):
-        newest_harvest = cand
-        newest_harvest_src = os.path.relpath(mf, repo)
+# Count actual review receipts, independently of checkout time.
+try:
+    newest_harvest, path = last_review(ext_real)
+    newest_harvest_src = os.path.relpath(path, repo) if path else ""
+except (OSError, ValueError, TypeError, AttributeError):
+    print("UNAVAILABLE: invalid or undated review manifest", file=sys.stderr)
+    sys.exit(2)
 
-# ---------------------------------------------------------------------------
-# 1. BANNER
-# ---------------------------------------------------------------------------
 # The exported liveStatus overrides historicalLiveStatus, so the LIVE banner
 # is the newest lastUpdatedISO in the file — not the first match (2026-07-16
 # fix: first-match parsing false-flagged a fresh banner as stale).
@@ -209,7 +152,7 @@ banner_values = [b for b in (parse_iso(x) for x in banner_matches) if b is not N
 banner = max(banner_values) if banner_values else None
 newest_activity = None
 na_src = ""
-for cand, src in ((newest_wave, "Convex wave %s" % newest_wave_label),
+for cand, src in ((newest_wave, "Supabase wave"),
                   (newest_harvest, "harvest %s" % newest_harvest_src)):
     if cand and (newest_activity is None or cand > newest_activity):
         newest_activity = cand
@@ -228,7 +171,7 @@ else:
         overall_fail = True
     else:
         results.append(("FRESH", "banner",
-            "banner %s within 6h of newest %s (%s; lag %.1fh)" %
+            "banner %s no more than 6h behind newest %s (%s; lag %.1fh)" %
             (banner.isoformat(), na_src, newest_activity.isoformat(), lag)))
 
 # ---------------------------------------------------------------------------
@@ -281,34 +224,9 @@ board_block = slice_array(rt_text, "externalVerdictRounds")
 board_dates = [parse_iso(x) for x in re.findall(r'dateISO:\s*"([0-9-]+)"', board_block)]
 board_dates = [d for d in board_dates if d]
 last_board = max(board_dates) if board_dates else None
-# newest harvested round: use the directory-date of any manifest that has a
-# harvested row (a submitted round with results the board must reflect).
-newest_harvested_round = None
-nhr_src = ""
-for mf in glob.glob(os.path.join(ext_real, "**", "manifest.jsonl"), recursive=True):
-    harvested = False
-    try:
-        for line in open(mf):
-            line = line.strip()
-            if not line:
-                continue
-            try:
-                r = json.loads(line)
-            except Exception:
-                continue
-            st = str(r.get("status", "")).lower()
-            if "harvest" in st or r.get("verdict"):
-                harvested = True
-                break
-    except Exception:
-        pass
-    if not harvested:
-        continue
-    dm = re.search(r'(\d{4}-\d{2}-\d{2})', mf)
-    dd = parse_iso(dm.group(1)) if dm else None
-    if dd and (newest_harvested_round is None or dd > newest_harvested_round):
-        newest_harvested_round = dd
-        nhr_src = os.path.relpath(mf, repo)
+# Use the same completed-review evidence as the banner.
+newest_harvested_round = newest_harvest
+nhr_src = newest_harvest_src
 if last_board is None:
     results.append(("STALE", "board", "no externalVerdictRounds dates found"))
     overall_fail = True
@@ -329,28 +247,15 @@ else:
             (last_board.date().isoformat(), newest_harvested_round.date().isoformat())))
 
 # ---------------------------------------------------------------------------
-# 4. VERSIONS (Convex paperVersions:current must appear in live-status.ts)
-# ---------------------------------------------------------------------------
-slugs = ["paper-1a", "paper-1b", "paper-2", "paper-3", "paper-4", "paper-5"]
+# 4. Compare each paper to its own displayed version.
 mismatches = []
 oks = []
-for slug in slugs:
-    cur = convex_query("paperVersions:current", {"paperSlug": slug})
-    if not isinstance(cur, dict):
-        # Both attempts (retry-once-3s-backoff) failed — this is infra, not a
-        # data-staleness problem. Say so plainly so the operator does not chase
-        # a nonexistent stale surface (a single transient failure used to block
-        # a push here; resolved on immediate re-run).
-        mismatches.append("%s: Convex unreachable x2 - infra, not staleness" % slug)
-        continue
-    ver = cur.get("version", "")
-    if not ver:
-        mismatches.append("%s: Convex version empty" % slug)
-        continue
-    if ver in ls_text:
-        oks.append("%s=%s" % (slug, ver))
+for slug in sorted(versions.keys() | displayed.keys()):
+    if versions.get(slug) != displayed.get(slug):
+        mismatches.append("%s: archive %s, site %s" %
+                          (slug, versions.get(slug, "missing"), displayed.get(slug, "missing")))
     else:
-        mismatches.append("%s: Convex %s NOT in live-status.ts" % (slug, ver))
+        oks.append("%s=%s" % (slug, versions[slug]))
 if mismatches:
     for mm in mismatches:
         results.append(("STALE", "versions", mm))
@@ -360,30 +265,36 @@ else:
 
 # ---------------------------------------------------------------------------
 # 5. HEARTBEAT (loop liveness — report-level; the launchd watchdog is the actor)
-#    STALE if LOOP_HEARTBEAT.json lastTickUTC is >45min old (or missing), unless
+#    STALE if LOOP_HEARTBEAT.json lastTickUTC is 75 minutes old or older (or missing), unless
 #    live-status.ts explicitly records that no autonomous review wave is running.
 #    This is a REPORT signal only: tools/loop_watchdog.sh (launchd, ~15min) is
-#    what actually notifies + posts a Convex alert + fires recovery.
+#    responsible for notifications and read-only diagnostics.
 # ---------------------------------------------------------------------------
 loop_intentionally_paused = "No autonomous review wave is running" in ls_text
 if loop_intentionally_paused:
-    results.append(("FRESH", "heartbeat",
-        "autonomous review loop intentionally paused by anti-loop stop rule"))
+    results.append(("PAUSED", "heartbeat",
+        "site records no autonomous review wave. Live scheduler state unverified"))
 else:
   try:
     hb = json.load(open(heartbeat))
     last = parse_iso(hb.get("lastTickUTC", ""))
-    if last is None:
+    if hb.get("source") != "cron-tick" or hb.get("role") != "driver":
+        results.append(("STALE", "heartbeat", "driver cron heartbeat missing"))
+        overall_fail = True
+    elif last is None:
         results.append(("STALE", "heartbeat", "LOOP_HEARTBEAT.json has no parseable lastTickUTC"))
         overall_fail = True
     else:
         age_min = (now_utc() - last).total_seconds() / 60.0
-        if age_min > 45:
+        if age_min < 0:
+            results.append(("STALE", "heartbeat", "driver cron timestamp is in the future"))
+            overall_fail = True
+        elif age_min >= 75:
             results.append(("STALE", "heartbeat",
-                "loop heartbeat %.0fmin old (>45min) — watchdog should have fired; check LOOP_WATCHDOG_LOG.md" % age_min))
+                "driver cron heartbeat %.0fmin old (75min or more) — watchdog should have fired; check LOOP_WATCHDOG_LOG.md" % age_min))
             overall_fail = True
         else:
-            results.append(("FRESH", "heartbeat", "loop heartbeat %.0fmin old" % age_min))
+            results.append(("FRESH", "heartbeat", "driver cron heartbeat %.0fmin old" % age_min))
   except FileNotFoundError:
       results.append(("STALE", "heartbeat", "LOOP_HEARTBEAT.json missing — loop never started / watchdog down"))
       overall_fail = True
@@ -406,12 +317,14 @@ def core_ver(s):
 
 pt = read(papers_ts)
 if not pt:
-    results.append(("WARN", "papers", "papers.ts unreadable — skipping link check"))
+    print("UNAVAILABLE: papers.ts unreadable", file=sys.stderr)
+    sys.exit(2)
 else:
     # split into per-paper blocks on `slug:` lines
     blocks = re.split(r'\n\s*slug:\s*', pt)[1:]
     bad = []
     okc = 0
+    seen = set()
     for b in blocks:
         sm = re.match(r'"([^"]+)"', b.strip())
         slug = sm.group(1) if sm else "?"
@@ -428,18 +341,19 @@ else:
             bad.append("%s: chip=%s meta=%s href=%s disagree" % (slug, chip, meta, href))
         else:
             okc += 1
-        # href file must also exist on disk (a link to a missing PDF is stale too)
-        if hm:
-            fpath = os.path.join(repo, "site/public", hm.group(1).lstrip("/"))
-            fpath2 = os.path.join(repo, "public", hm.group(1).lstrip("/"))
-            if not (os.path.exists(fpath) or os.path.exists(fpath2)):
-                bad.append("%s: href %s resolves to no served file" % (slug, hm.group(1)))
+        if slug in seen or slug not in archive:
+            bad.append("%s: duplicate or unknown paper" % slug)
+        elif not hm or not matches_pdf(repo, hm.group(1), archive[slug]["pdf_md5"]):
+            bad.append("%s: missing PDF or archive checksum mismatch" % slug)
+        seen.add(slug)
+    for slug in sorted(archive.keys() - seen):
+        bad.append("%s: paper block missing" % slug)
     if bad:
         for x in bad:
             results.append(("STALE", "papers", x))
         overall_fail = True
     else:
-        results.append(("FRESH", "papers", "all %d paper blocks: version chip == pdfMeta == href" % okc))
+        results.append(("FRESH", "papers", "%d paper blocks checked against archive PDF checksums" % okc))
 
 # emit
 for status, surface, detail in results:
@@ -449,7 +363,8 @@ PY
 )"
 
 RC=$?
-if [ $RC -ne 0 ] && [ -z "$PYOUT" ]; then
+if [ $RC -eq 2 ]; then exit 2; fi
+if [ $RC -ne 0 ] || [ -z "$PYOUT" ]; then
   echo "site_freshness_check: internal error running checks" >&2
   exit 2
 fi
@@ -468,7 +383,7 @@ if [ -x "$SKILLSLOG_SH" ]; then
   if [ "$SKILLSLOG_RC" -eq 2 ]; then
     SKILLSLOG_ROW="WARN	skillslog	${SKILLSLOG_MSG:-unlogged skill/process improvements found}"
   elif [ "$SKILLSLOG_RC" -eq 0 ]; then
-    SKILLSLOG_ROW="FRESH	skillslog	all skill/process improvements logged in reviewTimeline.ts"
+    SKILLSLOG_ROW="FRESH	skillslog	no uncited changes found since the latest skills entry"
   else
     SKILLSLOG_ROW="WARN	skillslog	skills_autolog --check error (rc=$SKILLSLOG_RC): ${SKILLSLOG_MSG}"
   fi
