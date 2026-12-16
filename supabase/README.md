@@ -330,6 +330,22 @@ while Convex holds authority. Activating the database path requires
 coordinating the operators, fencing legacy review and readiness writes, and
 reconciling fresh review ordering first.
 
+### Review request generation
+
+Install the generation fence while Convex owns writes, with review workers
+stopped. The updated activation verifier requires the four new function
+bodies. Keep each worker bound to the positive decimal
+`BIGBOUNCE_REVIEW_GENERATION` returned by its approved activation. The Python
+client sends it as `X-Review-Generation` on verdict, wave, bulk review and
+rigor event requests. Preserve that header through the API gateway. Each RPC
+checks it against the locked authority row before making changes.
+
+Persist the original generation with queued work. Quarantine jobs missing that
+value and drain old queues before restarting workers. Never assign the latest
+generation to an older retry. A rollback consumes a generation. A subsequent
+activation needs fresh clients. This check cannot detect out-of-order edits
+within a single generation. Verify the hosted gateway separately before launch.
+
 ### Convex review write fence
 
 Review additions, updates and removals, readiness-cap changes, wave

@@ -239,13 +239,13 @@ begin
   -- Pin their bodies and configuration before changing execution context.
   for writer in select * from (values
       ('public.post_review_verdict(text,text,text,date,text,double precision,double precision,text,text)',
-       '5ff9f5a9636c2dbdacea7098658ef70b9f6e44e8e4f27270369d21bf2453e0e0'),
+       '54adbabfef701c6c0d076be9284eced24664dfd0ca4f9d8a08b1d1c552fc9649'),
       ('public.record_review_wave(jsonb,boolean)',
-       'd123bc580c0785a2a611bcde88c3b857198c1316d643a3648e453246362be5fd'),
+       '3e3d8e0c9b5aca7dc2e4b3b3fe5b5b2fc2304cb68631fd57c5d49a1da8c7c6be'),
       ('public.seed_external_reviews(jsonb,boolean)',
-       '0c1cd34f173e4bdeed3bf6c728aa5cedffbc0cf03ef55cf70b15e8403812f840'),
+       '2f325ff51ae29f170a94515dc0506b9e541ddd9fa4d1c3a5dca141d5b9e32d57'),
       ('public.record_rigor_event(jsonb,boolean,double precision)',
-       '10fafeafe0941d2dc6f04054d27b3fcfec88c7d6fd2c5ea819e43a06f83fb719'),
+       '61d702628dd65388f7b7ab70fec108d9231f7880d00985bbfc6ace1d07e20978'),
       ('public.bump_working_paper_version(jsonb)',
        'ef787328bd31f312d2105a231e4ba710892bc3ead8fc5921d80f3863ca1b4874'),
       ('paper_version_ops.stamp(text)',

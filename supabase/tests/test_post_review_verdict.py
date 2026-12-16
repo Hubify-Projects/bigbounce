@@ -338,6 +338,7 @@ def main():
             sql('grant select,insert,update,delete,truncate on public.rigor_events to service_role;')
             sql((MIGRATIONS / '20261211115300_stage_rigor_event_writer.sql').read_text())
             sql((MIGRATIONS / '20261211124012_stage_review_authority_generation.sql').read_text())
+            sql((MIGRATIONS / '20261216000100_fence_review_requests.sql').read_text())
             for privilege in ('INSERT', 'UPDATE', 'DELETE', 'TRUNCATE'):
                 assert sql(f"select has_table_privilege('service_role','public.rigor_events','{privilege}');") == 'f'
             assert sql("select has_column_privilege('service_role','public.review_write_authority','backend','UPDATE');")=='f'
@@ -486,7 +487,7 @@ def main():
                                          '/rest/v1/rpc/seed_external_reviews', '/rest/v1/rpc/record_rigor_event'}
                     req = Request(f'http://127.0.0.1:{rest_port}'+self.path.removeprefix('/rest/v1'),
                                   data=self.rfile.read(int(self.headers['Content-Length'])),
-                                  headers={k:self.headers[k] for k in ('Authorization','content-type')})
+                                  headers={k:self.headers[k] for k in ('Authorization','content-type','X-Review-Generation')})
                     try:
                         response = urlopen(req, timeout=10)
                     except HTTPError as error:
@@ -501,8 +502,8 @@ def main():
             with ThreadingHTTPServer(('127.0.0.1',0), Proxy) as proxy:
                 thread = threading.Thread(target=proxy.serve_forever,daemon=True)
                 thread.start()
-                def request(command, role='service_role', body=None):
-                    env={**os.environ,'SUPABASE_URL':f'http://127.0.0.1:{proxy.server_port}',
+                def request(command, role='service_role', body=None, generation='3'):
+                    env={**os.environ,'BIGBOUNCE_REVIEW_GENERATION':generation,'SUPABASE_URL':f'http://127.0.0.1:{proxy.server_port}',
                          'SUPABASE_SERVICE_ROLE_KEY':token(secret,role),'BIGBOUNCE_REVIEW_WRITE_SOURCE':'supabase'}
                     return subprocess.run(command, env=env,input=body,text=True,capture_output=True,timeout=15)
 
@@ -529,6 +530,10 @@ def main():
                     assert sql(before)=='2'
                     guarded_activation(sql, [str(PG/'psql'), '-h', '127.0.0.1', '-p', str(db_port),
                                                '-U', 'postgres', '-XqAtv', 'ON_ERROR_STOP=1'], check_import)
+                    for bad in ('', '03', '1', '5'):
+                        rejected = request(event_command, body=json.dumps({'args':event_args}), generation=bad)
+                        assert rejected.returncode != 0
+                        assert ('HTTP' if bad in ('1','5') else 'BIGBOUNCE_REVIEW_GENERATION') in rejected.stderr, rejected.stderr
                     check_import(True, tables='activity_feed')
                     for role in ('anon','authenticated'):
                         run(role=role,ok=False)

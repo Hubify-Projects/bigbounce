@@ -2,6 +2,7 @@
 """Call BigBounce's service-only Supabase review operations."""
 import json
 import os
+import re
 from urllib.error import URLError
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
@@ -20,7 +21,11 @@ def call_review_rpc(name, body):
             or not origin.hostname or (origin.scheme != "https"
             and not (origin.scheme == "http" and origin.hostname in {"127.0.0.1", "::1"}))):
         raise ValueError("Configure the intended Supabase URL and server-side service key.")
-    headers = {"Content-Type": "application/json", "apikey": key}
+    # A worker keeps its original activation throughout its lifetime, including retries.
+    generation = os.environ.get("BIGBOUNCE_REVIEW_GENERATION", "")
+    if not re.fullmatch(r"[1-9][0-9]{0,18}", generation) or int(generation) > 2**63-1:
+        raise ValueError("Set BIGBOUNCE_REVIEW_GENERATION from the original review activation.")
+    headers = {"X-Review-Generation": generation, "Content-Type": "application/json", "apikey": key}
     if not key.startswith("sb_secret_"):
         headers["Authorization"] = "Bearer " + key
     request = Request(host + "/rest/v1/rpc/" + name,
