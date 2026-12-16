@@ -61,7 +61,7 @@ def inspect_snapshot(snapshot, allow_native):
     return tables, bindings
 
 
-def bind_review_readback(snapshot, documents, *, prior=None):
+def bind_review_readback(snapshot, documents, *, rounds=(), prior=None):
     """Return a private SQL-key to Convex-ID map. Never log these values."""
     tables, bindings = inspect_snapshot(snapshot, True)
     columns = FIELDS["reviews"]
@@ -70,6 +70,19 @@ def bind_review_readback(snapshot, documents, *, prior=None):
     if any(set(doc) - fields or any(value is None for value in doc.values())
            for doc in documents):
         raise ValueError("Unexpected review field or explicit null")
+    round_index = {}
+    for record in rounds:
+        key = record.get("_id")
+        if not isinstance(key, str) or not key or key in round_index:
+            raise ValueError("Missing or ambiguous round identity")
+        round_index[key] = record
+    for doc in documents:
+        if "rRoundId" in doc:
+            record = round_index.get(doc["rRoundId"])
+            if (not record or record.get("paperSlug") != doc["paperSlug"]
+                    or not doc.get("paperVersionReviewed")
+                    or record.get("paperVersionReviewed") != doc["paperVersionReviewed"]):
+                raise ValueError("Unverified round, paper or manuscript version")
     by_clock = {row["source_created_at_ms"]: row for row in actual.values()}
     expected = tables["reviews"]
     if len(expected) != len(actual):

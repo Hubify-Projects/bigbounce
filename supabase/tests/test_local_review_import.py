@@ -1,7 +1,7 @@
 """Test synthetic imports on an ephemeral loopback Convex backend only."""
 import json, os, secrets, socket, subprocess as sp, tempfile, time, urllib.request, pathlib
 
-def check_projection(snapshot, put):
+def check_projection(snapshot, put, read):
     from review_rollback import bind_review_readback, FIELDS
     import struct
 
@@ -11,6 +11,12 @@ def check_projection(snapshot, put):
     docs = [{name: struct.unpack('>d', bytes.fromhex(row[key]))[0] if kind else row[key]
              for key, name, kind in FIELDS['reviews'] if key != 'convex_id' and row[key] is not None}
             for row in rows]
+    linked = next(i for i, doc in enumerate(docs) if doc.get('paperVersionReviewed'))
+    doc = docs[linked]
+    rounds = put([dict(paperSlug=doc['paperSlug'], paperVersionReviewed=doc['paperVersionReviewed'],
+                       roundLabel='fixture', source='direct', vendors=['fixture'], dispatchedAt=1)],
+                 '--replace', 'r_rounds')
+    rows[linked]['r_round_id'] = doc['rRoundId'] = rounds[0]['_id']
     # PostgreSQL fixtures use placeholder IDs. Obtain real legacy IDs before adding native rows.
     legacy = put([doc for row, doc in zip(rows, docs) if row['convex_id']], '--replace')
     keys = {doc['_creationTime']: doc['_id'] for doc in legacy}
@@ -19,10 +25,10 @@ def check_projection(snapshot, put):
             pair[1] = row['convex_id'] = doc['_id'] = keys[doc['_creationTime']]
     snapshot = dict(snapshot, scope=json.dumps(scope), rollback_ids=json.dumps(ids))
     readback = put(docs, '--replace')
-    mapping = bind_review_readback(snapshot, readback)
+    mapping = bind_review_readback(snapshot, readback, rounds=rounds)
     assert len(mapping) == len(rows)
     retry = put(readback, '--replace')
-    assert bind_review_readback(snapshot, retry[::-1], prior=mapping) == mapping
+    assert bind_review_readback(snapshot, retry[::-1], prior=mapping, rounds=rounds) == mapping
     for bad in (retry[1:], retry + retry[:1],
                 [dict(retry[0], paperVersionReviewed='wrong')] + retry[1:],
                 retry[:-1] + [dict(retry[-1], _id=retry[0]['_id'])],
@@ -30,11 +36,20 @@ def check_projection(snapshot, put):
                 retry[:-1] + [dict(retry[-1], _creationTime=retry[0]['_creationTime'])],
                 put(docs, '--replace')):
         try:
-            bind_review_readback(snapshot, bad, prior=mapping)
+            bind_review_readback(snapshot, bad, prior=mapping, rounds=rounds)
         except ValueError:
             continue
         raise AssertionError('Accepted corrupt or blindly replayed review')
-    assert bind_review_readback(snapshot, put(retry, '--replace'), prior=mapping) == mapping
+    assert bind_review_readback(snapshot, put(retry, '--replace'), prior=mapping, rounds=rounds) == mapping
+    assert read('r_rounds') == rounds
+    for invalid in ([], rounds * 2, [dict(rounds[0], paperSlug='other')],
+                    [dict(rounds[0], paperVersionReviewed='other')]):
+        try:
+            bind_review_readback(snapshot, retry, prior=mapping, rounds=invalid)
+        except ValueError as error:
+            assert 'round' in str(error)
+        else:
+            raise AssertionError('Accepted mismatched round')
     return len(mapping)
 
 
@@ -62,13 +77,16 @@ def main(snapshot=None):
             def run(*cmd):
                 r = sp.run([cli, *cmd], env=env, capture_output=True, text=True, timeout=22)
                 if r.returncode:
-                    raise RuntimeError('Local fixture CLI failed')
+                    raise RuntimeError('Local fixture CLI failed ' + r.stderr.replace(key, '[redacted]')[-350:])
                 return r.stdout
 
-            def put(rows, mode):
+            def put(rows, mode, table='papers_externalReviews'):
                 pathlib.Path('rows.json').write_text(json.dumps(rows))
-                run('import', '--table', 'papers_externalReviews', mode, '--yes', 'rows.json')
-                return json.loads(run('data', 'papers_externalReviews', '--format', 'jsonArray', '--order', 'asc'))
+                run('import', '--table', table, mode, '--yes', 'rows.json')
+                return read(table)
+
+            def read(table):
+                return json.loads(run('data', table, '--format', 'jsonArray', '--order', 'asc'))
             server = sp.Popen([backend, *args, '--disable-beacon', '-i', '127.0.0.1', '-p', p, '--site-proxy-port', port()], stdout=sp.DEVNULL, stderr=sp.DEVNULL)
             try:
                 for i in range(80):
@@ -81,7 +99,21 @@ def main(snapshot=None):
                 else:
                     raise RuntimeError('startup')
                 if snapshot is not None:
-                    return check_projection(snapshot, put)
+                    schema = root / 'convex/schema.ts'
+                    content = schema.read_bytes() if schema.exists() else sp.check_output(
+                        ['git', 'show', 'HEAD:convex/schema.ts'], cwd=root)
+                    pathlib.Path('convex').mkdir()
+                    pathlib.Path('convex/schema.ts').write_bytes(content)
+                    pathlib.Path('node_modules').mkdir()
+                    pathlib.Path('node_modules/convex').symlink_to(cli.resolve().parents[1])
+                    run('deploy', '--yes', '--typecheck', 'disable', '--codegen', 'disable')
+                    try:
+                        put([{'test': 'invalid'}], '--append')
+                    except RuntimeError as error:
+                        assert 'reviewerLabel: v.string()' in str(error), str(error)
+                    else:
+                        raise AssertionError('Application schema did not reject invalid review')
+                    return check_projection(snapshot, put, read)
                 first = put([{'_creationTime': 100.25, 'test': 'original'}], '--append')
                 print('initial clock', first[0]['_creationTime'])
                 rows = first + [{'_creationTime': 1790000000000.125, 'test': 'native'}]

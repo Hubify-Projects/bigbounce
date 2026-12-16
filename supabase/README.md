@@ -735,8 +735,13 @@ With both executable variables set, the PostgREST verdict fixture also
 replays its synthetic PostgreSQL review projection through a local
 papers_externalReviews table. It substitutes local IDs for placeholder legacy
 IDs before testing the native additions. The fixture uses Python 3.11+.
-The backend has no application schema installed. This covers field and
-identity parity only, excluding round references and application validators.
+The combined fixture loads convex/schema.ts into the temporary backend,
+checks rejection of an invalid review and adds one local round link to the
+synthetic projection before replay. The standalone clock probe stays schemaless.
+Pass the trusted destination round documents as rounds to bind_review_readback.
+Missing or duplicate round IDs and incompatible paper or version links fail
+closed. Legacy linked reviews without a verified version need separate review.
+This exercise does not import production records or execute application functions.
 
 Use bind_review_readback only on a trusted complete readback from the intended
 deployment. Keep its returned mapping private alongside the frozen snapshot,
