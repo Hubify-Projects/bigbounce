@@ -50,7 +50,35 @@ def check_projection(snapshot, put, read):
             assert 'round' in str(error)
         else:
             raise AssertionError('Accepted mismatched round')
-    return len(mapping)
+    counts = {'reviews': len(mapping)}
+    for index, (kind, table) in enumerate([('waves', 'readinessMetrics'),
+                                          ('events', 'rigorEvents'), ('caps', 'papers')], 1):
+        documents = []
+        for row in scope[index]:
+            item = {name: struct.unpack('>d', bytes.fromhex(row[key]))[0] if number else row[key]
+                    for key, name, number in FIELDS[kind] if key != 'convex_id' and row[key] is not None}
+            if kind == 'caps':
+                item.update(number=item['slug'][-1], title='Fixture', shortTitle='Fixture',
+                            targetJournal='PRD', status='active-drive-to-100', texPath='fixture.tex',
+                            sitePdfPath='fixture.pdf', focusAreas=[])
+            documents.append(item)
+        assert documents
+        saved = put(documents, '--replace', table)
+        def canonical(values):
+            def normalize(value):
+                if type(value) in (int, float):
+                    return ('number', struct.pack('>d', value).hex())
+                if isinstance(value, list):
+                    return tuple(map(normalize, value))
+                if isinstance(value, dict):
+                    return tuple((k, normalize(v)) for k, v in sorted(value.items()))
+                return (type(value).__name__, value)
+            return sorted(map(normalize, values), key=repr)
+        assert canonical([{k: v for k, v in entry.items() if k not in ('_id', '_creationTime')}
+                          for entry in saved]) == canonical(documents)
+        assert canonical(put(saved, '--replace', table)) == canonical(saved)
+        counts[kind] = len(saved)
+    return counts
 
 
 def main(snapshot=None):

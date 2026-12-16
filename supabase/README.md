@@ -748,3 +748,8 @@ deployment. Keep its returned mapping private alongside the frozen snapshot,
 deployment and generation. Supply that exact mapping as prior for retries.
 Do not establish a new baseline from a repeated import. This helper performs
 no persistence, network operations or authorization.
+
+The combined test also imports synthetic readiness waves and rigor events.
+It fills the required paper metadata with fixtures around the exported caps.
+Replaying assigned IDs must reproduce every field and double precision value.
+This does not verify other publication metadata or authorize a papers overwrite.

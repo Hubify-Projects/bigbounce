@@ -859,7 +859,7 @@ def main():
                     if os.environ.get('CONVEX_LOCAL_BACKEND'):
                         from test_local_review_import import main as local_import
                         imported = local_import(after)
-                    receipt={'local_convex_review_count':imported,'cross_paper_clock_contention':True,'rollback_inventory':inventory,'restore':restored,'checked_at':datetime.now(timezone.utc).isoformat(),'normal_shell_through_postgrest':True,'review_transport_checked':True,
+                    receipt={'local_convex_projection_counts':imported,'cross_paper_clock_contention':True,'rollback_inventory':inventory,'restore':restored,'checked_at':datetime.now(timezone.utc).isoformat(),'normal_shell_through_postgrest':True,'review_transport_checked':True,
                              'default_authority_refused':True,'guarded_activation_rejects_concurrent_scope_change':True,
                              'guarded_activation_rejects_replay_after_rollback':True,
                              'guarded_activation_requires_writer_grants':True,
