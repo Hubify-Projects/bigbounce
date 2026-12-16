@@ -89,7 +89,7 @@ def run():
             def matches():
                 return json.loads(query(f"set role anon; select {RPC}('{json.dumps(TARGET)}')"))
             assert next(r for r in matches() if r["slug"] == "paper-af")["versionMatches"] == 3
-            subprocess.run(psql + ["-f", MIGRATIONS / "20261216000300_guard_review_version_links.sql"],
+            subprocess.run(psql + ["-f", MIGRATIONS / "20261216083131_guard_review_version_links.sql"],
                            env=env, check=True)
             assert next(r for r in matches() if r["slug"] == "paper-af")["versionMatches"] == 0
             assert query(f"select prosecdef from pg_proc where oid='{signature}'::regprocedure") == "f"

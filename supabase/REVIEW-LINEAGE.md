@@ -21,3 +21,12 @@ Reproduce each hash with `git show REVISION:public/papers/anomaly_flagship_VERSI
 At 4c8c990ec1 both vAF.0.2 aliases under public and site/public resolve to
 the vAF.0.3 digest. Use the historical objects above. This audit records
 repository bytes and board history, without asserting live serving behavior.
+
+## Hosted check on December 16
+
+Migration 20261216083131 changed only reporting. Across 676 registered
+paper/version pairs, the aggregate version match count went from 35 to 32.
+An independent join found one mismatched pair before and zero after.
+Anonymous vAF.0.4 results retained three records and zero matches.
+vAF.0.8 stayed at zero. Both notes and round links remained inaccessible.
+Review write authority remained Convex generation zero.

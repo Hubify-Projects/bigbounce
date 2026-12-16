@@ -339,8 +339,8 @@ def main():
             sql('grant select,insert,update,delete,truncate on public.rigor_events to service_role;')
             sql((MIGRATIONS / '20261211115300_stage_rigor_event_writer.sql').read_text())
             sql((MIGRATIONS / '20261211124012_stage_review_authority_generation.sql').read_text())
-            sql((MIGRATIONS / '20261216000100_fence_review_requests.sql').read_text())
-            sql((MIGRATIONS / '20261216000200_probe_review_transport.sql').read_text())
+            sql((MIGRATIONS / '20261216083200_fence_review_requests.sql').read_text())
+            sql((MIGRATIONS / '20261216083300_probe_review_transport.sql').read_text())
             for privilege in ('INSERT', 'UPDATE', 'DELETE', 'TRUNCATE'):
                 assert sql(f"select has_table_privilege('service_role','public.rigor_events','{privilege}');") == 'f'
             assert sql("select has_column_privilege('service_role','public.review_write_authority','backend','UPDATE');")=='f'

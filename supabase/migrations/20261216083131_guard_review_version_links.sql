@@ -1,3 +1,15 @@
+-- Refuse a stale release without changing the current report.
+do $guard$
+begin
+  if not exists (
+    select 1 from pg_proc where oid='public.public_publication_review_evidence(jsonb)'::regprocedure
+      and not prosecdef and md5(prosrc)='ad11e1a2eee79e4a1c8d9ba67a0c1acd'
+      and has_function_privilege('anon', oid, 'execute')
+      and not has_function_privilege('authenticated', oid, 'execute')
+      and not has_function_privilege('service_role', oid, 'execute')
+  ) then raise exception 'Review reporting baseline changed'; end if;
+end
+$guard$;
 -- Preserve the public invoker RPC without opening round IDs, prompts or private reviews.
 create schema review_evidence;
 revoke all on schema review_evidence from public, anon, authenticated, service_role;
@@ -52,3 +64,15 @@ returns jsonb language sql stable security invoker set search_path = '' as $$
 $$;
 revoke all on function public.public_publication_review_evidence(jsonb) from public, anon, authenticated, service_role;
 grant execute on function public.public_publication_review_evidence(jsonb) to anon;
+
+do $check$
+begin
+  if exists (
+    select 1 from pg_proc where oid='public.public_publication_review_evidence(jsonb)'::regprocedure
+      and (prosecdef or md5(prosrc)<>'7f01dc89316346e87abcb53228d8b214')
+  ) or has_column_privilege('anon','public.papers_external_reviews','r_round_id','select')
+    or has_column_privilege('anon','public.papers_external_reviews','notes','select')
+    or has_table_privilege('anon','review_evidence.consistent_review_ids','insert,update,delete')
+  then raise exception 'Review report privilege or body mismatch'; end if;
+end
+$check$;

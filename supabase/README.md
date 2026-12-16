@@ -756,7 +756,7 @@ This does not verify other publication metadata or authorize a papers overwrite.
 
 Run [the read-only lineage audit](../tools/audit_review_links.sql) before using historical review counts. See [AF input hashes and exclusions](REVIEW-LINEAGE.md).
 
-Migration 20261216000300 keeps public_publication_review_evidence as an
+Migration 20261216083131 keeps public_publication_review_evidence as an
 anonymous security-invoker RPC. Counts retain the historical internal reviews
 and version labels. versionMatches excludes broken round references, conflicting
 paper or version labels, and blank versions. Unlinked labels remain simple
