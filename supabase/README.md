@@ -718,3 +718,15 @@ transaction advisory lock (16612, 1) after taking their paper locks. Under
 PostgREST READ COMMITTED the following statement sees the last commit. The
 clock tracks allocation order, not network arrival. Retries retain the first
 clock. The activation verifier pins both staged function bodies.
+
+### Disposable Convex import test
+
+Set CONVEX_CLI and CONVEX_LOCAL_BACKEND to absolute executable paths and run
+`python3 supabase/tests/test_local_review_import.py`. It starts a temporary
+loopback backend with a fresh secret and synthetic documents. Tested with CLI
+1.34.1 and backend precompiled-2026-11-30-e48d3c8. Fractional creation
+times survived. A replacement without the newly assigned ID changed identity.
+Before a retry, freeze writes, recover the destination readback and persist
+each verified source table/key to destination ID binding privately. If the
+first import outcome is unknown, reconcile before retrying. This fixture
+does not validate the production schema or authorize any production import.
