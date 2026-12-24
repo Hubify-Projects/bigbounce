@@ -29,6 +29,11 @@ fi
 if "$CHECK" --report; then
   exit 0
 else
+  rc=$?
+  if [ "$rc" -ne 1 ]; then
+    echo "pre-push blocked because freshness could not be verified." >&2
+    exit "$rc"
+  fi
   echo "" >&2
   echo "pre-push BLOCKED: a public surface is stale (see table above)." >&2
   echo "Fix the flagged surface(s) in this commit, or override with:" >&2

@@ -36,8 +36,8 @@ set -uo pipefail
 # ---------------------------------------------------------------------------
 # Config
 # ---------------------------------------------------------------------------
-REPO="/Users/houstongolden/Desktop/CODE_YOU/bigbounce"
-SCISTACK="$HOME/.claude/scistack"
+REPO="${BIGBOUNCE_REPO:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
+SCISTACK="$HOME/Code/scistack"
 REVIEW_TIMELINE="$REPO/site/src/data/reviewTimeline.ts"
 GH_BASE="https://github.com/Hubify-Projects/bigbounce"
 
@@ -97,6 +97,11 @@ PY
 )"
 
 # ---------------------------------------------------------------------------
+# Date-only Git filters inherit the time of day. Include the full local day.
+if [[ "$SINCE" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
+  SINCE="$SINCE 00:00:00"
+fi
+
 # Read last skillsSeries counters (patterns, promptRules, tooling)
 # ---------------------------------------------------------------------------
 LAST_COUNTERS="$(python3 - "$REVIEW_TIMELINE" <<'PY'
@@ -179,21 +184,11 @@ SC_COMMITS="$(collect_commits "$SCISTACK" "scistack" "astrostack/")"
 ALL_COMMITS_RAW="$(printf '%s\n%s\n' "$BB_COMMITS" "$SC_COMMITS" | grep -v '^[[:space:]]*$' || true)"
 
 # ---------------------------------------------------------------------------
-# De-duplicate and sort via python3 (use a temp file to avoid stdin conflict
-# between the pipe and the heredoc — python3 reads the data file, the script
-# is supplied as the heredoc via process substitution).
-# ---------------------------------------------------------------------------
-_TMPRAW="$(mktemp /tmp/skills_autolog_raw.XXXXXX)"
-printf '%s\n' "$ALL_COMMITS_RAW" > "$_TMPRAW"
-COMMITS_DEDUPED="$(python3 <<PY
-import sys, os
-
-raw_path = "$_TMPRAW"
-try:
-    with open(raw_path) as fh:
-        raw = fh.read()
-except Exception:
-    raw = ""
+# Keep commit text on a separate input descriptor from the Python source.
+COMMITS_DEDUPED="$(python3 3<<<"$ALL_COMMITS_RAW" <<'PY'
+import os
+with os.fdopen(3) as source:
+    raw = source.read()
 
 seen = {}
 lines = []
@@ -209,10 +204,10 @@ for line in raw.splitlines():
         seen[sha] = True
         lines.append(line)
 lines.sort(key=lambda l: l.split(None, 3)[2])
-print("\\n".join(lines))
+print("\n".join(lines))
 PY
 )"
-rm -f "$_TMPRAW"
+
 
 BB_COUNT="$(printf '%s\n' "$ALL_COMMITS_RAW" | grep -c 'bigbounce' 2>/dev/null | tr -dc '0-9' || true)"
 BB_COUNT="${BB_COUNT:-0}"
@@ -254,7 +249,7 @@ if [ "$CHECK_MODE" -eq 1 ]; then
     [ -z "$line" ] && continue
     SHA="$(echo "$line" | awk '{print $1}')"
     if [ -z "$SHA" ]; then continue; fi
-    if ! printf '%s' "$TIMELINE_TEXT" | grep -qF "$SHA"; then
+    if [[ "$TIMELINE_TEXT" != *"$SHA"* ]]; then
       UNLOGGED_COUNT=$(( UNLOGGED_COUNT + 1 ))
     fi
   done <<EOF
