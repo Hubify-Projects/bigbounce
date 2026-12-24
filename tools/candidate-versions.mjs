@@ -4,7 +4,7 @@ const maxAgeMs = 15 * 60_000;
 
 export function assertFresh(witness, now = Date.now()) {
   const age = now - Date.parse(witness?.observedAt);
-  if (witness?.source !== "papers:listAllPaperStates" || !Number.isFinite(age) || age < 0 || age > maxAgeMs)
+  if (!["papers:listAllPaperStates","supabase-release"].includes(witness?.source) || !Number.isFinite(age) || age < 0 || age > maxAgeMs)
     throw new Error("Missing, expired or future version comparison");
 }
 
@@ -17,7 +17,7 @@ export function verifiedVersion(slug, papers, history, witness) {
         || !Number.isFinite(Date.parse(row.datestamp)) || !Number.isSafeInteger(row.created_at))
       throw new Error("Unorderable release history: " + slug);
   }
-  // Convex sorts by parsed publication datestamp, then createdAt; inserted_at is replication time.
+  // Order by parsed publication datestamp, then createdAt; inserted_at is replication time.
   const ordered = [...history].sort((a,b) => Date.parse(b.datestamp)-Date.parse(a.datestamp) || b.created_at-a.created_at);
   const [first, second] = ordered;
   if (second && Date.parse(second.datestamp) === Date.parse(first.datestamp) && second.created_at === first.created_at)
@@ -29,8 +29,24 @@ export function verifiedVersion(slug, papers, history, witness) {
   return first.version;
 }
 
+export async function publishedVersions(){
+  const origin="https://bigbounce.hubify.app";
+  const res=await fetch(origin+"/api/papers",{redirect:"error",cache:"no-store",signal:AbortSignal.timeout(15000)});
+  if(!res.ok)throw new Error("Release unavailable");
+  const {papers}=await res.json();
+  if(!Array.isArray(papers)||!papers.length)throw new Error("Missing published records");
+  return {observedAt:new Date().toISOString(),source:"supabase-release",papers:papers.map(p=>{
+    const current=p.live?.versions?.[0], pdf=new URL(p.urls.pdf);
+    if(p.live?.source!=="supabase"||!current||current.version!==p.version||pdf.origin!==origin||
+       !pdf.pathname.startsWith("/papers/")||pdf.search||pdf.hash)throw new Error("Release mismatch");
+    return {slug:p.slug,currentVersion:p.version,lastUpdated:current.date,sitePdfPath:pdf.pathname};
+  })};
+}
+
 export async function candidateVersions(slugs) {
-  const witness = JSON.parse(readFileSync(process.env.FIGURE_VERSION_COMPARISON, "utf8"));
+  const witness = process.env.FIGURE_VERSION_COMPARISON
+    ? JSON.parse(readFileSync(process.env.FIGURE_VERSION_COMPARISON, "utf8"))
+    : await publishedVersions();
   assertFresh(witness);
   const base = process.env.SUPABASE_URL, key = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!base || !key) throw new Error("Supabase writer credentials required");
