@@ -1,46 +1,16 @@
 #!/usr/bin/env node
-/**
- * Bigbounce MCP server — Phase 2 of the data-model rebuild
- * (project-context/DATA_MODEL_ARCHITECTURE.md).
- *
- * Exposes the Convex-backed paper-orchestration state as MCP tools so
- * Claude Code (and any other MCP-aware agent) can read/write live paper
- * status, R-round findings, §pathc_caveats closures, pod lifecycle, and
- * tasks without hand-editing 5+ unsynced files.
- *
- * Stdio transport. Wire into Claude Code via bigbounce/.claude/mcp_servers.json:
- *
- *   {
- *     "mcpServers": {
- *       "bigbounce": {
- *         "command": "node",
- *         "args": ["./mcp/bigbounce-mcp/dist/index.js"],
- *         "env": { "CONVEX_URL": "<your-convex-deployment-url>" }
- *       }
- *     }
- *   }
- */
+// BigBounce Supabase tools. Provider credentials stay in the local operator process.
 import { Server } from "@modelcontextprotocol/sdk/server/index.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import {
   CallToolRequestSchema,
   ListToolsRequestSchema,
 } from "@modelcontextprotocol/sdk/types.js";
-import { ConvexHttpClient } from "convex/browser";
+import { listRecords } from "./records.js";
 import { intakeTools, reviewOperation } from "./reviewOps.js";
 import { readReview } from "./review.js";
 import { bumpPaperVersion, readPaperState } from "./bump.js";
 import { z } from "zod";
-
-const CONVEX_URL = process.env.CONVEX_URL || process.env.NEXT_PUBLIC_CONVEX_URL;
-if (!CONVEX_URL) {
-  console.error(
-    "FATAL: CONVEX_URL (or NEXT_PUBLIC_CONVEX_URL) env var required. See bigbounce/.claude/mcp_servers.json for how to set it."
-  );
-  process.exit(1);
-}
-
-const convex = new ConvexHttpClient(CONVEX_URL);
 
 // ──────────────────────────────────────────────────────────────────────
 // Tool descriptors — the tools per DATA_MODEL_ARCHITECTURE.md Layer 2.
@@ -54,7 +24,7 @@ const TOOLS = [
     description:
       "List all 6 (or however many) papers with their computed-readiness state. Returns each paper's number, slug, shortTitle, status (active-drive-to-100 | paused-houston-external | submitted-arxiv | ...), currentVersion, lastUpdated, readinessComputed (0-100, derived from open findings + open caveats; capped at 95 pre-Houston-sign-off), and counts of open BLOCKER/MAJOR/MINOR findings + open §pathc_caveats items. Read-only. The single canonical 'where are we?' query.",
     inputSchema: { type: "object", properties: {}, required: [] },
-    handler: async () => readPaperState(null, () => convex.query("papers:listAllPaperStates" as any, {})),
+    handler: async () => readPaperState(null),
   },
   {
     name: "bigbounce_get_paper",
@@ -68,7 +38,7 @@ const TOOLS = [
       required: ["slug"],
     },
     handler: async (args: { slug: string }) =>
-      readPaperState(args.slug, () => convex.query("papers:getPaperState" as any, { slug: args.slug })),
+      readPaperState(args.slug),
   },
   {
     name: "bigbounce_list_open_findings",
@@ -81,15 +51,7 @@ const TOOLS = [
       },
       required: [],
     },
-    handler: async (args: { paperSlug?: string; findingId?:string }) => reviewOperation("findings", args, async () => {
-      if (args.paperSlug) {
-        return convex.query("findings:listForPaper" as any, {
-          paperSlug: args.paperSlug,
-          status: "open",
-        });
-      }
-      return convex.query("findings:listOpen" as any, {});
-    }),
+    handler: async (args: { paperSlug?: string; findingId?:string }) => reviewOperation("findings", args),
   },
   {
     name: "bigbounce_truth_audit_finding",
@@ -113,16 +75,12 @@ const TOOLS = [
       verdict: string;
       evidence: string;
     }) =>
-      reviewOperation("audit",args,()=>convex.mutation("findings:truthAudit" as any, {
-        findingId: args.findingId as any,
-        verdict: args.verdict as any,
-        evidence: args.evidence,
-      })),
+      reviewOperation("audit", args),
   },
   {
     name: "bigbounce_close_finding",
     description:
-      "Close a finding atomically. Always requires closureStatus: closed-by-real-action | closed-by-truth-audit-falsification | closed-by-artifact-verification | deferred-genuine (rare; needs explicit Houston OK). Provide closureCommit (git SHA) and closureArtifact (path to script/JSON that proves closure) where applicable. The site re-renders on Convex subscription; no manual papers.ts edit needed.",
+      "Close a finding atomically. Always requires closureStatus: closed-by-real-action | closed-by-truth-audit-falsification | closed-by-artifact-verification | deferred-genuine (rare; needs explicit Houston OK). Provide closureCommit (git SHA) and closureArtifact (path to script/JSON that proves closure) where applicable.",
     inputSchema: {
       type: "object",
       properties: {
@@ -144,18 +102,12 @@ const TOOLS = [
       required: ["findingId", "closureStatus"],
     },
     handler: async (args: any) =>
-      reviewOperation("close_finding",args,()=>convex.mutation("findings:close" as any, {
-        findingId: args.findingId as any,
-        closureStatus: args.closureStatus,
-        closureCommit: args.closureCommit,
-        closureArtifact: args.closureArtifact,
-        closureNote: args.closureNote,
-      })),
+      reviewOperation("close_finding", args),
   },
   {
     name: "bigbounce_bump_paper_version",
     description:
-      "Record a working manuscript revision and optional PDF pointer atomically. The default backend is Convex. The staged SQL writer requires an expected parent and returns a namespaced SQL handle. Args: paperSlug, version (e.g. 'v3.1.70'), datestamp (ISO), texCommit (git SHA), pdfMd5, pdfPages, pdfSizeBytes, changelog (short human summary), arxivTarballPath/Size optional.",
+      "Record a working manuscript revision and optional PDF pointer atomically. The Supabase writer requires an expected parent and returns a namespaced SQL handle. Args: paperSlug, version (e.g. 'v3.1.70'), datestamp (ISO), texCommit (git SHA), pdfMd5, pdfPages, pdfSizeBytes, changelog (short human summary), arxivTarballPath/Size optional.",
     inputSchema: {
       type: "object",
       properties: {
@@ -184,7 +136,7 @@ const TOOLS = [
       ],
     },
     handler: async (args: any) =>
-      bumpPaperVersion(args, (fields) => convex.mutation("paperVersions:bump" as any, fields)),
+      bumpPaperVersion(args),
   },
   {
     name: "bigbounce_list_pathc_caveats",
@@ -196,7 +148,7 @@ const TOOLS = [
       required: ["paperSlug"],
     },
     handler: async (args: { paperSlug: string }) =>
-      reviewOperation("caveats",args,()=>readReview(args.paperSlug, "caveats", () => convex.query("pathcCaveats:listForPaper" as any, { paperSlug: args.paperSlug }))),
+      process.env.REVIEW_OPERATOR_JWT ? reviewOperation("caveats", args) : readReview(args.paperSlug, "caveats"),
   },
   {
     name: "bigbounce_close_pathc_caveat",
@@ -224,12 +176,12 @@ const TOOLS = [
       required: ["paperSlug", "label", "closureMethod"],
     },
     handler: async (args: any) =>
-      reviewOperation("close_caveat",args,()=>convex.mutation("pathcCaveats:close" as any, args)),
+      reviewOperation("close_caveat", args),
   },
   {
     name: "bigbounce_list_pods",
     description:
-      "List RunPod state from Convex (synced periodically from RunPod GraphQL). Each row has podId, name, status (running | exited | terminated), gpu, volume/container sizes, hourlyCostUsd, totalCostUsd, purpose, artifactsBackedUp boolean, backupLocations array. Read-only.",
+      "Read recorded compute status and cost from Supabase. Filter by running, exited or terminated.",
     inputSchema: {
       type: "object",
       properties: {
@@ -240,12 +192,7 @@ const TOOLS = [
       },
       required: [],
     },
-    handler: async (args: { statusFilter?: string }) => {
-      if (args.statusFilter === "running") {
-        return convex.query("pods:listRunning" as any, {});
-      }
-      return convex.query("pods:list" as any, {});
-    },
+    handler: async (args: { statusFilter?: string }) => listRecords("pods", args),
   },
   {
     name: "bigbounce_get_external_review_prompt",
@@ -257,7 +204,7 @@ const TOOLS = [
       required: ["slug"],
     },
     handler: async (args: { slug: string }) =>
-      readReview(args.slug, "prompt", () => convex.query("papers:getExternalReviewPrompt" as any, { slug: args.slug })),
+      readReview(args.slug, "prompt"),
   },
   {
     name: "bigbounce_list_tasks",
@@ -275,7 +222,7 @@ const TOOLS = [
       },
       required: [],
     },
-    handler: async (args: any) => convex.query("tasks:list" as any, args),
+    handler: async (args: any) => listRecords("tasks", args),
   },
 ];
 
@@ -325,5 +272,5 @@ const transport = new StdioServerTransport();
 await server.connect(transport);
 
 console.error(
-  `bigbounce-mcp v0.1.0 ready. ${TOOLS.length} tools registered. CONVEX_URL=${CONVEX_URL}`
+  `bigbounce-mcp v0.1.0 ready. ${TOOLS.length} tools registered. Supabase`
 );

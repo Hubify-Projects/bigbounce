@@ -304,10 +304,10 @@ try {
   const old=await open("unused","convex");
   try {
     for(const [idx,args,path] of [[0,{},"findings:listOpen"],[1,{findingId:fid,verdict:"STALE",evidence:"ok"},"findings:truthAudit"],[2,{findingId:fid,closureStatus:"deferred-genuine"},"findings:close"],[3,{paperSlug:"bulk"},"pathcCaveats:listForPaper"],[4,{paperSlug:"bulk",label:"c",closureMethod:"real-computation"},"pathcCaveats:close"]]){
-      assert.equal(await call(idx,args,false,old),path);
+      await call(idx,args,true,old);
     }
     assert.ok(!(await old.listTools()).tools.some(tool => names.slice(5).includes(tool.name)));
-    assert.equal(legacyHits,5);
+    assert.equal(legacyHits,0);
   } finally {await old.close();}
   console.log(
     "Scoped MCP audit, closures, exact readback, same-content replay, competing decisions and denial passed.",

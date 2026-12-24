@@ -2,22 +2,11 @@ type Args = Record<string, unknown>;
 export async function reviewOperation(
   operation: string,
   args: Args,
-  legacy: () => Promise<unknown>,
 ) {
-  const provider = process.env.REVIEW_OPERATION_SOURCE ?? "convex";
-  if (provider === "convex") {
-    if (
-      "expectedRevision" in args ||
-      (operation === "findings" && "findingId" in args)
-    )
-      throw new Error(
-        "Revision and finding lookup require staged SQL review operations",
-      );
-    return legacy();
-  }
+  const provider = process.env.REVIEW_OPERATION_SOURCE ?? "supabase";
   if (
     provider !== "supabase" ||
-    process.env.PAPER_VERSION_WRITE_SOURCE !== "supabase"
+    (process.env.PAPER_VERSION_WRITE_SOURCE ?? "supabase") !== "supabase"
   )
     throw new Error("Review SQL requires both staged SQL providers");
   const base = process.env.SUPABASE_URL,
@@ -79,9 +68,7 @@ function intakeTool(
       },
       required,
     },
-    handler: (args: Args) => reviewOperation(operation, args, async () => {
-      throw new Error("Intake requires staged Supabase review operations");
-    }),
+    handler: (args: Args) => reviewOperation(operation, args),
   };
 }
 

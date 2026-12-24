@@ -1,13 +1,7 @@
 export async function bumpPaperVersion(
   args: Record<string, unknown>,
-  legacy: (args: Record<string, unknown>) => Promise<unknown>,
 ) {
-  const provider = process.env.PAPER_VERSION_WRITE_SOURCE ?? "convex";
-  if (provider === "convex") {
-    if ("expectedParentId" in args)
-      throw new Error("expectedParentId requires the staged Supabase writer");
-    return legacy(args);
-  }
+  const provider = process.env.PAPER_VERSION_WRITE_SOURCE ?? "supabase";
   if (provider !== "supabase")
     throw new Error("Unknown paper version write source");
   if (!("expectedParentId" in args))
@@ -94,10 +88,8 @@ interface Projection {
 }
 export async function readPaperState(
   slug: string | null,
-  legacy: () => Promise<unknown>,
 ) {
-  const provider = process.env.PAPER_VERSION_WRITE_SOURCE ?? "convex";
-  if (provider === "convex") return legacy();
+  const provider = process.env.PAPER_VERSION_WRITE_SOURCE ?? "supabase";
   if (provider !== "supabase")
     throw new Error("Unknown paper version provider");
   if (slug !== null && (typeof slug !== "string" || !slug))
