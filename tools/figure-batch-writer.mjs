@@ -2,12 +2,11 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 
 export function resolveFigureWriter(env) {
-  const authority = env.FIGURE_AUTHORITY || "convex";
-  if (!["convex", "supabase"].includes(authority)) throw new Error("Invalid FIGURE_AUTHORITY");
-  const writer = env.FIGURE_WRITE_SOURCE || authority;
-  if (!["convex", "supabase"].includes(writer)) throw new Error("Invalid FIGURE_WRITE_SOURCE");
-  if (authority === "supabase" && writer === "convex") throw new Error("Legacy figure writes disabled");
-  return writer;
+  for(const name of ["FIGURE_AUTHORITY","FIGURE_WRITE_SOURCE"]){
+    if(env[name]==="convex")throw new Error("Legacy figure writes disabled");
+    if(env[name] && env[name]!=="supabase")throw new Error("Invalid "+name);
+  }
+  return "supabase";
 }
 export const figureBackend = resolveFigureWriter(process.env);
 
@@ -21,7 +20,7 @@ export async function writeFigureBatch(paper, kind, rows) {
   if (path && (approval?.input !== input || !/^[a-f0-9]{64}$/.test(approval?.expected) || !Array.isArray(approval?.retract)))
     throw new Error("Missing reviewed checksum or retraction list for " + paper);
   const response = await fetch(new URL("/rest/v1/rpc/sync_figure_batch", url), {
-    method: "POST",
+    method: "POST", redirect:"error", signal:AbortSignal.timeout(30000),
     headers: { apikey: key, Authorization: "Bearer " + key, "Content-Type": "application/json" },
     body: JSON.stringify({ p_paper: paper, p_kind: kind, p_rows: rows,
       p_expected: approval?.expected ?? null, p_retract: approval?.retract ?? [] }),

@@ -10,26 +10,18 @@
  *      known mirror locations; falls back to the paper-local figures/ dir
  *      if a copy lives at site/public/images/<basename>.png)
  *   3. Extract the nearest \caption{...} and \label{fig:...} (paren-balanced)
- *   4. Upsert into Convex paper_figures via figures:upsertByOrdinal
- *
- * Stale figures are pruned by calling figures:removeByPaper before each
- * paper's upsert wave, so figures removed from the .tex in a revision
- * round disappear automatically.
- *
+ *   4. Preview a Supabase batch. Apply only with exact approval and explicit retractions.
  * Idempotent. Safe to re-run.
  */
 import { readFileSync, existsSync, copyFileSync, mkdirSync } from "node:fs";
 import { resolve, dirname, basename, extname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { inPaperVersions } from "./in-paper-release.mjs";
-import { figureBackend, writeFigureBatch } from "./figure-batch-writer.mjs";
+import { writeFigureBatch } from "./figure-batch-writer.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 const REPO = resolve(__dirname, "..");
-
-const CONVEX_URL =
-  process.env.CONVEX_URL || "https://brilliant-panther-471.convex.cloud";
 
 
 const paperFlagIndex = process.argv.indexOf("--paper");
@@ -334,30 +326,13 @@ function resolveAsset(figFile, publicRoots, extraSourceDirs = []) {
 
 async function loadPaperCards() {
   const cards = new URL("../site/src/data/papers.ts", import.meta.url);
-  try {
-    return await import(cards.href);
-  } catch (error) {
-    if (error.code !== "ERR_UNKNOWN_FILE_EXTENSION") throw error;
-    // Older Node runtimes can use the TypeScript transform shipped with Convex.
-    const { createRequire } = await import("node:module");
-    const require = createRequire(import.meta.url);
-    const { transformSync } = createRequire(require.resolve("convex/package.json"))("esbuild");
-    const { code } = transformSync(readFileSync(cards, "utf8"), { loader: "ts", format: "esm" });
-    return import("data:text/javascript;base64," + Buffer.from(code).toString("base64"));
-  }
+  return import(cards.href);
 }
 
 // ──────────────────────────────────────────────────────────────────
 // Main
 // ──────────────────────────────────────────────────────────────────
 async function main() {
-  let client, api;
-  if (figureBackend === "convex") {
-    const { ConvexHttpClient } = await import("convex/browser");
-    ({ api } = await import("../convex/_generated/api.js"));
-    client = new ConvexHttpClient(CONVEX_URL);
-  }
-  const missing = [];
   let totalUpserted = 0;
   const counts = {};
 
@@ -369,16 +344,14 @@ async function main() {
   }
 
   // Read the same structured release cards as the site. Verify every selected
-  // release before a legacy prune or a Supabase batch can start.
+  // release before a Supabase batch can start.
   const { papers } = await loadPaperCards();
   const versions = inPaperVersions(selectedPapers.map(p => p.slug), papers, join(REPO, "public"));
 
   for (const paper of selectedPapers) {
     const texPath = join(REPO, paper.tex);
     if (!existsSync(texPath)) {
-      if (figureBackend === "supabase") throw new Error("Missing paper: " + paper.tex);
-      console.warn(`✗ ${paper.label}: .tex not found at ${paper.tex}`);
-      continue;
+      throw new Error("Missing paper: " + paper.tex);
     }
     const figures = extractFigures(texPath);
     console.log(
@@ -386,25 +359,13 @@ async function main() {
       `in ${paper.tex}`
     );
 
-    // Prune stale in-paper rows before re-seeding (figures removed from .tex
-    // disappear). status="in-paper" filter preserves candidate rows seeded
-    // by tools/seed_paper_figure_candidates.mjs.
     const batch = [];
-    const removed = figureBackend === "supabase" ? 0 : await client.mutation(api.figures.removeByPaper, {
-      paperSlug: paper.slug,
-      status: "in-paper",
-    });
-    if (removed > 0) console.log(`  ↳ pruned ${removed} stale in-paper rows`);
-
     const version = versions.get(paper.slug);
     let kept = 0;
     for (const fig of figures) {
       const asset = resolveAsset(fig.figFile, paper.publicRoots);
       if (asset.missing) {
-        if (figureBackend === "supabase") throw new Error("Missing asset: " + fig.figFile);
-        missing.push({ paper: paper.slug, figure: fig.figFile });
-        console.log(`  ⚠ missing on disk: ${fig.figFile}`);
-        continue;
+        throw new Error("Missing asset: " + fig.figFile);
       }
       const title = captionTitle(fig.caption);
       const desc = truncate(fig.caption, 360);
@@ -420,12 +381,11 @@ async function main() {
         citationLabel: fig.label || undefined,
         status: "in-paper",
       };
-      if (figureBackend === "supabase") batch.push(row);
-      else await client.mutation(api.figures.upsertByOrdinal, row);
+      batch.push(row);
       kept++;
       totalUpserted++;
     }
-    if (figureBackend === "supabase") await writeFigureBatch(paper.slug, "in-paper", batch);
+    await writeFigureBatch(paper.slug, "in-paper", batch);
     counts[paper.slug] = kept;
     console.log(`  ✔ ${kept} figures processed (version=${version})`);
   }
@@ -434,10 +394,6 @@ async function main() {
   console.log(`Total processed: ${totalUpserted}`);
   for (const [slug, n] of Object.entries(counts)) {
     console.log(`  ${slug.padEnd(10)} ${n}`);
-  }
-  if (missing.length) {
-    console.log(`\nMissing assets (${missing.length}) — flag in commit body:`);
-    for (const m of missing) console.log(`  ${m.paper}  ${m.figure}`);
   }
 }
 

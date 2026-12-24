@@ -34,7 +34,9 @@ test("only approved identical inputs reach the RPC in write mode", async (t) => 
 
 test("each current seeder follows authority before issuing a mutation", async () => {
   const {resolveFigureWriter} = await import("./figure-batch-writer.mjs");
-  assert.equal(resolveFigureWriter({}),"convex");
+  assert.equal(resolveFigureWriter({}),"supabase");
+  assert.throws(()=>resolveFigureWriter({FIGURE_AUTHORITY:"convex"}),/disabled/);
+  assert.throws(()=>resolveFigureWriter({FIGURE_WRITE_SOURCE:"convex"}),/disabled/);
   assert.equal(resolveFigureWriter({FIGURE_WRITE_SOURCE:"supabase"}),"supabase");
   assert.equal(resolveFigureWriter({FIGURE_AUTHORITY:"supabase"}),"supabase");
   assert.throws(()=>resolveFigureWriter({FIGURE_AUTHORITY:"supabase",FIGURE_WRITE_SOURCE:"convex"}),/disabled/);
