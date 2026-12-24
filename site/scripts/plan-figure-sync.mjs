@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
@@ -90,15 +91,14 @@ if (
   process.argv[1] &&
   import.meta.url === pathToFileURL(resolve(process.argv[1])).href
 ) {
-  const { legacyRows, supabaseRows, supabaseEndpoint } =
+  const { supabaseRows, supabaseEndpoint } =
     await import("./sync-figure-index.mjs");
   const rest = supabaseEndpoint(process.env);
   if (!rest)
     throw new Error("Set the public Supabase URL or local PostgREST override");
-  const [source, target] = await Promise.all([
-    legacyRows(process.env),
-    supabaseRows(rest, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY),
-  ]);
+  // Compare a frozen archive to SQL without contacting the retired provider.
+  const source = JSON.parse(readFileSync(new URL("./supabase/snapshot/paper_figures.json", import.meta.url), "utf8"));
+  const target = await supabaseRows(rest, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY);
   const receipt = planFigureSync(source, target);
   console.log(JSON.stringify(receipt, null, 2));
   if (!receipt.matches) process.exitCode = 2;

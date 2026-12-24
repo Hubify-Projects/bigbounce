@@ -127,105 +127,24 @@ export function supabaseEndpoint(env) {
   );
 }
 
-export async function legacyRows(env, request = fetch) {
-  const origin =
-    env.CONVEX_URL ||
-    env.NEXT_PUBLIC_CONVEX_URL ||
-    "https://brilliant-panther-471.convex.cloud";
-  const resp = await request(origin.replace(/\/$/, "") + "/api/query", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ path: "figures:listAll", args: {}, format: "json" }),
-    signal: AbortSignal.timeout(20000),
-  });
-  if (!resp.ok) throw new Error(`Convex HTTP ${resp.status}`);
-  const result = await resp.json();
-  if (
-    result.status !== "success" ||
-    typeof result.value !== "object" ||
-    !result.value ||
-    Array.isArray(result.value) ||
-    Object.values(result.value).some((group) => !Array.isArray(group))
-  )
-    throw new Error("Invalid Convex response");
-  return Object.values(result.value).flat();
-}
-
 export async function readFigureIndex(env = process.env, request = fetch) {
-  const authority = env.FIGURE_AUTHORITY || "convex";
-  if (!["convex", "supabase"].includes(authority)) throw new Error("Invalid FIGURE_AUTHORITY");
-  if (authority === "supabase") {
-    if (env.FIGURE_INDEX_SOURCE && env.FIGURE_INDEX_SOURCE !== "supabase")
-      throw new Error("Figure reader conflicts with Supabase authority");
-    const rest = supabaseEndpoint(env);
-    if (!rest) throw new Error("Missing authoritative PostgREST endpoint");
-    // Fail the build on an incomplete authoritative read; the deployed static release stays available.
-    const rows = await supabaseRows(rest, env.NEXT_PUBLIC_SUPABASE_ANON_KEY, request, { publishedOnly: true });
-    const { indexFigureRows } = await import("./plan-figure-sync.mjs");
-    indexFigureRows(rows);
-    return { source: "supabase", readMode: "supabase-primary", sections: sectionsFromRows(rows) };
+  const rest = supabaseEndpoint(env);
+  const production = env.VERCEL_ENV === "production";
+  if (env.FIGURE_AUTHORITY && env.FIGURE_AUTHORITY !== "supabase")
+    throw new Error("Figure writer conflicts with Supabase authority");
+  const source = env.FIGURE_INDEX_SOURCE ||
+    (!production && (env.DATA_SOURCE === "snapshot" || !rest) ? "snapshot" : "supabase");
+  if (source === "snapshot" && !production && !env.FIGURE_AUTHORITY) {
+    const rows = JSON.parse(readFileSync(resolve(site, "scripts/supabase/snapshot/paper_figures.json"), "utf8"));
+    return { source, readMode: "snapshot-selected", sections: sectionsFromRows(rows) };
   }
-  // Production serves the SQL projection only after the current writer agrees
-  // on every row. Local builds, explicit snapshots and rollback overrides retain their modes.
-  const productionBuild = env.VERCEL_ENV === "production";
-  const defaultSource = env.DATA_SOURCE === "snapshot" ? "snapshot"
-    : productionBuild ? "supabase" : "convex";
-  let source = env.FIGURE_INDEX_SOURCE || defaultSource;
-  const requireLiveWriter = productionBuild && source === "supabase";
-  if (!["snapshot", "convex", "supabase"].includes(source))
-    throw new Error("Invalid FIGURE_INDEX_SOURCE");
-  let sections;
-  let readMode = source === "snapshot" ? "snapshot-selected" : "convex-primary";
-  try {
-    if (source !== "snapshot") {
-      const legacy = await legacyRows(env, request);
-      sections = sectionsFromRows(legacy);
-      if (source === "supabase") {
-        // The existing figure seeders still publish to Convex. A mismatch keeps the legacy projection.
-        try {
-          const rest = supabaseEndpoint(env);
-          if (!rest) throw new Error("Missing PostgREST endpoint");
-          const mirror = await supabaseRows(
-            rest,
-            env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
-            request,
-          );
-          const { planFigureSync } = await import("./plan-figure-sync.mjs");
-          if (planFigureSync(legacy, mirror).matches) {
-            sections = sectionsFromRows(mirror);
-            readMode = "supabase-verified-mirror";
-          } else {
-            console.warn("[figure-index] Figure mirror differs from active writer; using verified legacy read");
-            source = "convex";
-            readMode = "convex-after-mirror-drift";
-          }
-        } catch (error) {
-          console.warn(
-            `[figure-index] ${error.message}; using verified legacy read`,
-          );
-          source = "convex";
-          readMode = "convex-after-mirror-error";
-        }
-      }
-    }
-  } catch (error) {
-    if (requireLiveWriter) throw new Error("Live authoritative figure read unavailable", {cause:error});
-    console.warn(
-      `[figure-index] ${source} unavailable (${error.message}); using committed snapshot`,
-    );
-    source = "snapshot";
-    readMode = "snapshot-after-legacy-error";
-  }
-  if (source === "snapshot")
-    sections = sectionsFromRows(
-      JSON.parse(
-        readFileSync(
-          resolve(site, "scripts/supabase/snapshot/paper_figures.json"),
-          "utf8",
-        ),
-      ),
-    );
-  return { source, readMode, sections };
+  if (source !== "supabase") throw new Error("Figure reader conflicts with Supabase authority");
+  if (!rest) throw new Error("Missing authoritative PostgREST endpoint");
+  const rows = await supabaseRows(rest, env.NEXT_PUBLIC_SUPABASE_ANON_KEY, request, { publishedOnly: true });
+  const { indexFigureRows } = await import("./plan-figure-sync.mjs");
+  indexFigureRows(rows);
+  if (production && !rows.length) throw new Error("Refusing an empty production gallery");
+  return { source, readMode: "supabase-primary", sections: sectionsFromRows(rows) };
 }
 
 export async function syncFigureIndex(env = process.env) {
