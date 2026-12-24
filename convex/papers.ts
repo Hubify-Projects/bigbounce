@@ -65,7 +65,7 @@ export const upsert = mutation({
     readinessCap: v.optional(v.number()),
   },
   handler: async (ctx, args) => {
-    if (args.readinessCap !== undefined) requireConvexReviewWriter();
+    await requireConvexReviewWriter(ctx);
     const existing = await ctx.db
       .query("papers")
       .withIndex("by_slug", (q) => q.eq("slug", args.slug))
@@ -90,6 +90,7 @@ export const setStatus = mutation({
     ),
   },
   handler: async (ctx, args) => {
+    await requireConvexReviewWriter(ctx);
     const paper = await ctx.db
       .query("papers")
       .withIndex("by_slug", (q) => q.eq("slug", args.slug))
@@ -112,6 +113,7 @@ export const setNovelty = mutation({
     ),
   },
   handler: async (ctx, args) => {
+    await requireConvexReviewWriter(ctx);
     const paper = await ctx.db
       .query("papers")
       .withIndex("by_slug", (q) => q.eq("slug", args.slug))
@@ -129,7 +131,7 @@ export const setReadinessCap = mutation({
     cap: v.union(v.number(), v.null()),
   },
   handler: async (ctx, args) => {
-    requireConvexReviewWriter();
+    await requireConvexReviewWriter(ctx);
     const paper = await ctx.db
       .query("papers")
       .withIndex("by_slug", (q) => q.eq("slug", args.slug))
@@ -151,6 +153,7 @@ export const setHoustonSignOff = mutation({
     note: v.optional(v.string()),
   },
   handler: async (ctx, args) => {
+    await requireConvexReviewWriter(ctx);
     const paper = await ctx.db
       .query("papers")
       .withIndex("by_slug", (q) => q.eq("slug", args.slug))

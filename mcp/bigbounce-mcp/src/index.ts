@@ -27,7 +27,7 @@ import {
   ListToolsRequestSchema,
 } from "@modelcontextprotocol/sdk/types.js";
 import { ConvexHttpClient } from "convex/browser";
-import { reviewOperation } from "./reviewOps.js";
+import { intakeTools, reviewOperation } from "./reviewOps.js";
 import { readReview } from "./review.js";
 import { bumpPaperVersion, readPaperState } from "./bump.js";
 import { z } from "zod";
@@ -43,10 +43,12 @@ if (!CONVEX_URL) {
 const convex = new ConvexHttpClient(CONVEX_URL);
 
 // ──────────────────────────────────────────────────────────────────────
-// Tool descriptors — the 10 tools per DATA_MODEL_ARCHITECTURE.md Layer 2.
+// Tool descriptors — the tools per DATA_MODEL_ARCHITECTURE.md Layer 2.
 // ──────────────────────────────────────────────────────────────────────
 
 const TOOLS = [
+  ...(process.env.REVIEW_OPERATION_SOURCE === "supabase" &&
+    process.env.PAPER_VERSION_WRITE_SOURCE === "supabase" ? intakeTools : []),
   {
     name: "bigbounce_list_papers",
     description:
@@ -102,7 +104,7 @@ const TOOLS = [
           type: "string",
           enum: ["VERIFIED", "FALSIFIED", "STALE", "OUT-OF-SCOPE", "OPINION"],
         },
-        evidence: { type: "string" },
+        evidence: { type: "string", description: "Give the observation or calculation supporting the verdict." },
       },
       required: ["findingId", "verdict", "evidence"],
     },
@@ -136,7 +138,7 @@ const TOOLS = [
           ],
         },
         closureCommit: { type: "string" },
-        closureArtifact: { type: "string" },
+        closureArtifact: { type: "string", description: "Required for SQL artifact verification. Identify the evidence to inspect." },
         closureNote: { type: "string" },
       },
       required: ["findingId", "closureStatus"],
@@ -215,7 +217,7 @@ const TOOLS = [
             "text-only-no-real-action",
           ],
         },
-        closureArtifact: { type: "string" },
+        closureArtifact: { type: "string", description: "Required for SQL artifact verification. Identify the evidence to inspect." },
         closureCommit: { type: "string" },
         closureNote: { type: "string" },
       },

@@ -200,6 +200,8 @@ class DirectiveGRetentionGateTests(unittest.TestCase):
         env.update(
             {
                 "HOME": str(self.home),
+                "PAPER_VERSION_WRITE_SOURCE": "convex",
+                "BIGBOUNCE_REVIEW_WRITE_SOURCE": "convex",
                 "PATH": str(self.fake_bin) + os.pathsep + env["PATH"],
                 "EVENT_LOG": str(self.events),
                 "EXPECTED_VERSION": VERSION,

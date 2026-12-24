@@ -73,6 +73,12 @@ PY
 # ---------------------------------------------------------------------------
 # Args
 # ---------------------------------------------------------------------------
+# This legacy mirror reads Convex even in verification mode. Stop before
+# retention, TeX compilation or filesystem changes on the wrong authority.
+[ "${PAPER_VERSION_WRITE_SOURCE-}" = convex ] &&
+  [ "${BIGBOUNCE_REVIEW_WRITE_SOURCE-convex}" = convex ] ||
+  die "Convex-only mirror requires explicit PAPER_VERSION_WRITE_SOURCE=convex and compatible review authority. For Supabase use the authorized MCP version workflow."
+
 VERIFY_ONLY=0
 if [ "${1:-}" = "--verify-only" ]; then
   VERIFY_ONLY=1
