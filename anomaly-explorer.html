@@ -371,7 +371,7 @@
     <div id="commentsList" style="margin-bottom:8px;"></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
       <input type="text" id="commentName" placeholder="Your name" style="width:120px;padding:6px 10px;border:1px solid var(--border);font-size:13px;background:var(--bg);color:var(--text);">
-      <input type="text" id="commentInput" placeholder="Add a review note..." style="flex:1;padding:6px 10px;border:1px solid var(--border);font-size:13px;background:var(--bg);color:var(--text);" onkeydown="if(event.key==='Enter')addComment()">
+      <input type="text" id="commentInput" placeholder="Note for this tab only…" style="flex:1;padding:6px 10px;border:1px solid var(--border);font-size:13px;background:var(--bg);color:var(--text);" onkeydown="if(event.key==='Enter')addComment()">
       <button onclick="addComment()" class="btn btn-primary" style="font-size:13px;cursor:pointer;">Add</button>
     </div>
   </div>
@@ -492,40 +492,18 @@ function closePanel() {
   currentModalIdx = -1;
 }
 
-// Convex-backed comment system
-const convexUrl = 'https://brilliant-panther-471.convex.cloud';
-
-async function loadComments(tid) {
-  try {
-    const resp = await fetch(convexUrl + '/api/query', {
-      method: 'POST',
-      headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({path: 'reviews:byPipelineObject', args: {pipelineId: 'desi_dr1_anomaly', objectId: String(tid)}})
-    });
-    const data = await resp.json();
-    return data.value || [];
-  } catch(e) { return []; }
+// Archive annotations stay in this tab. The signed-in workspace owns research notes.
+function loadComments(tid) {
+  try { return JSON.parse(sessionStorage.getItem("anomaly:"+tid) || "[]"); }
+  catch { return []; }
 }
-
-async function saveComment(tid, name, text) {
+function saveComment(tid, reviewerName, humanNotes) {
   try {
-    await fetch(convexUrl + '/api/mutation', {
-      method: 'POST',
-      headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({path: 'reviews:add', args: {
-        pipelineId: 'desi_dr1_anomaly',
-        objectId: String(tid),
-        label: 'human_review',
-        aiLabel: '',
-        aiReason: '',
-        humanNotes: text,
-        reviewerName: name,
-        reviewedAt: Date.now(),
-        metadata: {}
-      }})
-    });
+    const rows = loadComments(tid);
+    rows.push({reviewerName, humanNotes, reviewedAt:Date.now()});
+    sessionStorage.setItem("anomaly:"+tid, JSON.stringify(rows));
     return true;
-  } catch(e) { return false; }
+  } catch { return false; }
 }
 
 async function renderComments(tid) {
@@ -555,7 +533,7 @@ async function addComment() {
   if (ok) {
     await renderComments(tid);
     input.value = '';
-  }
+  } else document.getElementById('commentsList').textContent = 'Could not save in this tab.';
 }
 
 function escapeHtml(str) {
@@ -672,16 +650,6 @@ renderTable(DATA);
 setTimeout(drawSkyMap, 100);
 window.addEventListener('resize', drawSkyMap);
 </script>
-<script src="https://unpkg.com/convex@1.34.0/dist/browser.bundle.js"></script>
 <script src="/astro/chat-widget.js" defer></script>
-<script>
-(function() {
-  try {
-    var c = new convex.ConvexHttpClient("https://brilliant-panther-471.convex.cloud");
-    var sh = (function(s) { for (var h = 0, i = 0; i < s.length; i++) h = ((h << 5) - h + s.charCodeAt(i)) | 0; return Math.abs(h).toString(36); })(navigator.userAgent + screen.width);
-    c.mutation("analytics:logView", { path: location.pathname, referrer: document.referrer || undefined, sessionHash: sh });
-  } catch(e) {}
-})();
-</script>
 </body>
 </html>

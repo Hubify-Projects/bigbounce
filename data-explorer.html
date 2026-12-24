@@ -160,7 +160,6 @@ main { max-width: none; padding: 0; }
 [data-theme="dark"] .data-table th.sorted .sort-arrow { color: var(--accent-link); }
 [data-theme="dark"] .data-table tr:hover td { background: #161e28; }
 </style>
-<script src="https://unpkg.com/convex@1.34.0/dist/browser.bundle.js"></script>
 <!-- nav.js disabled — this page has its own sidebar layout -->
 </head>
 <body>
@@ -2930,14 +2929,5 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
 
 <script src="/astro/chat-widget.js" defer></script>
-<script>
-(function() {
-  try {
-    var c = new convex.ConvexHttpClient("https://brilliant-panther-471.convex.cloud");
-    var sh = (function(s) { for (var h = 0, i = 0; i < s.length; i++) h = ((h << 5) - h + s.charCodeAt(i)) | 0; return Math.abs(h).toString(36); })(navigator.userAgent + screen.width);
-    c.mutation("analytics:logView", { path: location.pathname, referrer: document.referrer || undefined, sessionHash: sh });
-  } catch(e) {}
-})();
-</script>
 </body>
 </html>

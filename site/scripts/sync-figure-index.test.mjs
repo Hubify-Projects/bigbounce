@@ -108,33 +108,6 @@ test("dry-run detects absent, retracted and rebound records without mutating eit
 });
 
 import { readFigureIndex } from "./sync-figure-index.mjs";
-test("an opt-in mirror mismatch retains the authoritative rows; default never calls the mirror", async () => {
-  const row = { ...base, _id: "stable", addedAt: 5, status: "in-paper" };
-  const calls = [];
-  const request = async (url) => {
-    calls.push(String(url));
-    if (String(url).includes("/api/query"))
-      return Response.json({ status: "success", value: { "paper-2": [row] } });
-    return Response.json([{ ...row, status: "retracted" }], {
-      headers: { "content-range": "0-0/1" },
-    });
-  };
-  const cfg = {
-    CONVEX_URL: "http://legacy",
-    SUPABASE_REST_URL: "http://mirror",
-  };
-  const fallback = await readFigureIndex(
-    { ...cfg, FIGURE_INDEX_SOURCE: "supabase" },
-    request,
-  );
-  assert.equal(fallback.source, "convex");
-  assert.equal(fallback.sections[0].items.length, 1);
-  assert.equal(calls.length, 2);
-  calls.length = 0;
-  assert.equal((await readFigureIndex(cfg, request)).source, "convex");
-  assert.equal(calls.length, 1);
-});
-
 test("Supabase authority reads only PostgREST and does not publish a stale fallback", async () => {
   const row = { ...base, _id: "stable", addedAt: 5, status: "in-paper" };
   const env = {FIGURE_AUTHORITY:"supabase",SUPABASE_REST_URL:"https://example.invalid/rest/v1",
@@ -165,43 +138,18 @@ test("primary reader rejects a misfiltered retraction or unknown paper before re
   }
 });
 
-test("release provenance distinguishes primary, checked mirror, drift, outage and explicit snapshot", async () => {
-  const cfg = { CONVEX_URL: "https://legacy.example", NEXT_PUBLIC_SUPABASE_URL: "https://mirror.example" };
-  const row = { ...base, _id:"id", addedAt:5, status:"in-paper" };
-  const mirror = {...cfg, FIGURE_INDEX_SOURCE:"supabase"};
-  const adapter = (status, rows) => async url => String(url).includes("/api/query")
-    ? Response.json({status:"success",value:{"paper-2":[row]}})
-    : Response.json(rows,{status,headers:{"content-range":"0-0/1"}});
-  const mode = async (env, request) => (await readFigureIndex(env, request)).readMode;
-  assert.equal(await mode(cfg,adapter(200,[row])),"convex-primary");
-  assert.equal(await mode(mirror,adapter(200,[row])),"supabase-verified-mirror");
-  assert.equal(await mode(mirror,adapter(200,[{...row,title:"changed"}])),"convex-after-mirror-drift");
-  assert.equal(await mode(mirror,adapter(503,[])),"convex-after-mirror-error");
-  assert.equal(await mode(mirror,async()=>new Response("",{status:503})),"snapshot-after-legacy-error");
-  assert.equal(await mode({...cfg,FIGURE_INDEX_SOURCE:"snapshot"},()=>{throw Error("unexpected fetch")}),"snapshot-selected");
-  assert.equal(await mode({...cfg,FIGURE_AUTHORITY:"supabase"},adapter(200,[row])),"supabase-primary");
-});
-
-test("normal production build uses the checked SQL mirror and never republishes an unverified snapshot", async () => {
-  const env = {VERCEL_ENV:"production",NEXT_PUBLIC_SUPABASE_URL:"https://mirror.example"};
-  const row = { ...base, _id:"old-id", addedAt:5, status:"in-paper" };
-  function read(legacyRows, mirrorRows) {
-    return async url => String(url).includes("/api/query")
-      ? Response.json({status:"success",value:{"paper-2":legacyRows}})
-      : Response.json(mirrorRows,{headers:{"content-range":mirrorRows.length?"0-0/1":"*/0"}});
-  }
-  const current=await readFigureIndex(env,read([row],[row]));
-  assert.equal(current.source,"supabase");
-  assert.equal(current.readMode,"supabase-verified-mirror");
-  for (const edits of [[],[{...row,_id:"replacement",addedAt:7}],[{...row,status:"retracted"}]]) {
-    const result=await readFigureIndex(env,read(edits,[row]));
-    assert.equal(result.readMode,"convex-after-mirror-drift");
-    assert.deepEqual(result.sections,sectionsFromRows(edits));
-  }
-  assert.deepEqual((await readFigureIndex(env,read([],[]))).sections,[]);
-  await assert.rejects(readFigureIndex(env,async()=>new Response("",{status:503})),/authoritative figure read unavailable/);
-  const rollback=await readFigureIndex({...env,FIGURE_INDEX_SOURCE:"convex"},read([row],[]));
-  assert.equal(rollback.readMode,"convex-primary");
-  const explicit=await readFigureIndex({...env,FIGURE_INDEX_SOURCE:"snapshot"},()=>{throw Error("unexpected fetch");});
-  assert.equal(explicit.readMode,"snapshot-selected");
+test("production accepts only Supabase, including on failures", async () => {
+  const env = {VERCEL_ENV:"production",NEXT_PUBLIC_SUPABASE_URL:"https://sql.example"};
+  const row = {...base, _id:"stable", addedAt:5, status:"in-paper"};
+  const request = async url => {
+    assert.equal(url.hostname,"sql.example");
+    return Response.json([row],{headers:{"content-range":"0-0/1"}});
+  };
+  assert.equal((await readFigureIndex(env,request)).readMode,"supabase-primary");
+  await assert.rejects(readFigureIndex({...env,FIGURE_AUTHORITY:"convex"},request),/conflicts/);
+  await assert.rejects(readFigureIndex({...env,FIGURE_INDEX_SOURCE:"snapshot"},request),/conflicts/);
+  await assert.rejects(readFigureIndex({VERCEL_ENV:"production"},request),/Missing/);
+  await assert.rejects(readFigureIndex(env,async()=>Response.json([],{headers:{"content-range":"*/0"}})),/empty/);
+  await assert.rejects(readFigureIndex(env,async()=>{throw Error("offline")}),/offline/);
+  assert.equal((await readFigureIndex({DATA_SOURCE:"snapshot"},()=>assert.fail())).readMode,"snapshot-selected");
 });

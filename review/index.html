@@ -16,10 +16,10 @@
 <meta name="twitter:description" content="Human review dashboards for AI-enhanced discovery pipelines.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="../style.css">
-<script src="https://unpkg.com/convex@1.34.0/dist/browser.bundle.js"></script>
 <script src="../nav.js" defer></script>
 </head>
 <body>
+<p>Archived review. <a href="/reviews">Current review record</a></p>
 <main class="container">
 
 <div class="hero" style="padding-bottom: 16px;">
@@ -75,53 +75,6 @@
 </main>
 <footer><p>&copy; 2026 Houston Golden &middot; <a href="https://bigbounce.hubify.app">bigbounce.hubify.app</a></p></footer>
 <script src="/astro/chat-widget.js" defer></script>
-<script>
-// Live pipeline status from Convex (fallback: hardcoded HTML remains)
-(function() {
-  try {
-    var client = new convex.ConvexHttpClient("https://brilliant-panther-471.convex.cloud");
-    client.query("pipelineState:all").then(function(pipelines) {
-      if (!pipelines || !pipelines.length) return;
-      pipelines.forEach(function(p) {
-        var card = document.querySelector('[data-pipeline="' + p.pipelineId + '"]');
-        if (!card) return;
-        // Update status line
-        var statusDiv = card.querySelector('.pipeline-status');
-        if (statusDiv && p.status) {
-          var parts = [];
-          if (p.gatesPassed !== undefined && p.gatesTotalCount !== undefined) {
-            parts.push('Status: ' + p.gatesPassed + '/' + p.gatesTotalCount + ' gates');
-          }
-          if (p.status) parts.push(p.status);
-          if (p.lastUpdated) {
-            var d = new Date(p.lastUpdated);
-            parts.push('Updated: ' + d.toLocaleDateString());
-          }
-          statusDiv.innerHTML = '<span style="font-family:var(--font-mono); font-size:12px; color:var(--text-muted);">' + parts.join(' &middot; ') + '</span>';
-        }
-        // If pipeline has become active, update card styling
-        if (p.status && p.status !== 'not_started') {
-          card.style.opacity = '1';
-          if (!card.getAttribute('href') && p.pipelineId === 'A') {
-            card.style.borderLeftColor = '#2563eb';
-          }
-        }
-      });
-    }).catch(function(e) {
-      // Convex unreachable — hardcoded HTML remains as fallback
-    });
-  } catch(e) {}
-})();
-</script>
 </div>
-<script>
-(function() {
-  try {
-    var c = new convex.ConvexHttpClient("https://brilliant-panther-471.convex.cloud");
-    var sh = (function(s) { for (var h = 0, i = 0; i < s.length; i++) h = ((h << 5) - h + s.charCodeAt(i)) | 0; return Math.abs(h).toString(36); })(navigator.userAgent + screen.width);
-    c.mutation("analytics:logView", { path: location.pathname, referrer: document.referrer || undefined, sessionHash: sh });
-  } catch(e) {}
-})();
-</script>
 </body>
 </html>

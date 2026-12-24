@@ -16,7 +16,6 @@
   <meta name="twitter:title" content="Mathematics — BigBounce Cosmology">
   <meta name="twitter:description" content="Complete mathematical derivations for spin-torsion cosmology: from Planck-scale microphysics to observational predictions, with every step shown.">
   <link rel="stylesheet" href="style.css">
-  <script src="https://unpkg.com/convex@1.34.0/dist/browser.bundle.js"></script>
   <script src="nav.js" defer></script>
   <script>
     MathJax = {
@@ -1125,14 +1124,5 @@
   </footer>
 
 <script src="/astro/chat-widget.js" defer></script>
-<script>
-(function() {
-  try {
-    var c = new convex.ConvexHttpClient("https://brilliant-panther-471.convex.cloud");
-    var sh = (function(s) { for (var h = 0, i = 0; i < s.length; i++) h = ((h << 5) - h + s.charCodeAt(i)) | 0; return Math.abs(h).toString(36); })(navigator.userAgent + screen.width);
-    c.mutation("analytics:logView", { path: location.pathname, referrer: document.referrer || undefined, sessionHash: sh });
-  } catch(e) {}
-})();
-</script>
 </body>
 </html>
