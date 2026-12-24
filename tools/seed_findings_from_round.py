@@ -1,5 +1,8 @@
 """
-Parse R-round markdown outputs and bulk-seed Convex findings.
+Import an explicitly reviewed SQL manifest or use the legacy Convex parser.
+SQL usage with both providers set to supabase:
+  python3 tools/seed_findings_from_round.py ROUND PAPER --reviewed VERSION MANIFEST.json
+See mcp/bigbounce-mcp/README.md for the batch contract.
 
 For each reviewer file project-context/peer-reviews/<round-label>_<paper>_R-round_direct_<reviewer>.md:
   - Create one r_rounds row (or reuse if it already exists)
@@ -20,6 +23,7 @@ import json
 import os
 import re
 import sys
+from urllib.parse import urlsplit
 import urllib.request
 import urllib.error
 import ssl
@@ -32,7 +36,7 @@ except Exception:
     _CTX = ssl.create_default_context()
 
 CONVEX_URL = os.environ.get("CONVEX_URL", "https://brilliant-panther-471.convex.cloud")
-REPO = Path("/Users/houstongolden/Desktop/CODE_2025/bigbounce")
+REPO = Path(__file__).resolve().parents[1]
 PR_DIR = REPO / "project-context" / "peer-reviews"
 
 
@@ -163,12 +167,63 @@ def parse_findings(md_path: Path) -> list[dict]:
     return findings
 
 
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *args, **kwargs):
+        return None
+
+
+def import_reviewed(round_label, paper_slug, version, manifest):
+    """One operator-scoped SQL transaction. Never infer version from current state."""
+    base = urlsplit(os.environ["SUPABASE_URL"])
+    if (base.scheme != "https" and not (base.scheme == "http" and
+            base.hostname in ("127.0.0.1", "localhost", "::1"))) or (
+            not base.hostname or base.username is not None or base.path not in ("", "/")
+            or base.query or base.fragment):
+        raise ValueError("Invalid review origin")
+    args = json.loads(Path(manifest).read_text())
+    if (args["roundLabel"], args["paperSlug"], args["paperVersionReviewed"]) != (
+            round_label, paper_slug, version):
+        raise ValueError("Review identity mismatch")
+    key = os.environ["SUPABASE_ANON_KEY"]
+    token = os.environ["REVIEW_OPERATOR_JWT"]
+    if not key or not token:
+        raise ValueError("Missing review credentials")
+    request = urllib.request.Request(
+        base._replace(path="/rest/v1/rpc/stage_review_operation").geturl(),
+        data=json.dumps({"operation": "import_round", "args": args}, allow_nan=False).encode(),
+        headers={"Content-Type": "application/json", "apikey": key, "Authorization": "Bearer " + token})
+    client = urllib.request.build_opener(NoRedirect, urllib.request.HTTPSHandler(context=_CTX))
+    with client.open(request, timeout=30) as response:
+        receipt = json.load(response)
+    if (not isinstance(receipt, dict) or not isinstance(receipt.get("roundId"), str)
+            or not receipt["roundId"] or type(receipt.get("count")) is not int
+            or receipt["count"] != len(args["findings"])):
+        raise ValueError("Invalid import receipt")
+    print(json.dumps({"roundId": receipt["roundId"], "count": receipt["count"]}))
+    return 0
+
+
 def main():
     if len(sys.argv) < 3:
         print(f"Usage: {sys.argv[0]} <round_label> <paper_slug>")
         return 1
     round_label = sys.argv[1]
     paper_slug = sys.argv[2]
+
+    provider = os.environ.get("REVIEW_OPERATION_SOURCE", "convex")
+    writer = os.environ.get("PAPER_VERSION_WRITE_SOURCE", "convex")
+    if provider == writer == "supabase":
+        if len(sys.argv) != 6 or sys.argv[3] != "--reviewed":
+            print("Supply --reviewed VERSION MANIFEST.json", file=sys.stderr)
+            return 1
+        try:
+            return import_reviewed(round_label, paper_slug, sys.argv[4], sys.argv[5])
+        except (KeyError, OSError, ValueError, TypeError, AttributeError):
+            print("Review import unconfirmed. Inspect the round before retrying the identical manifest.", file=sys.stderr)
+            return 3
+    if provider != "convex" or writer != "convex" or len(sys.argv) != 3:
+        print("Refusing mixed providers or unexpected arguments", file=sys.stderr)
+        return 1
 
     paper = query("papers:getBySlug", {"slug": paper_slug})
     if not paper or paper.get("status") == "error":

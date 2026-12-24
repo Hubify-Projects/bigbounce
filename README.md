@@ -281,3 +281,10 @@ Outputs go to `public/data/` (JSON) and `public/downloads/` (XLSX). The pipeline
 **Houston Golden**
 houston@hubify.com
 [bigbounce.hubify.app](https://bigbounce.hubify.app)
+
+### Scheduled research
+
+The [scheduler runtime guide](tools/CODEX_SUBSCRIPTION_RUNTIME.md) describes
+observation and driver roles. Supabase driver mode checks the original
+review generation and pinned writer scripts in the selected checkout before
+acquiring a lease. Keep observers read-only during deployment and rollback.

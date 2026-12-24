@@ -2,6 +2,12 @@ import { defineSchema, defineTable } from "convex/server";
 import { v } from "convex/values";
 
 export default defineSchema({
+  reviewWriteFence: defineTable({
+    name: v.literal("reviews"),
+    state: v.union(v.literal("open"), v.literal("fenced")),
+    epoch: v.number(),
+  }).index("by_name", ["name"]),
+
   // ── Review System ──
   reviews: defineTable({
     pipelineId: v.string(),

@@ -71,10 +71,8 @@ export function formatReview(paper: ReviewInput) {
 export async function readReview(
   slug: string,
   kind: "prompt" | "caveats",
-  legacy: () => Promise<unknown>,
 ) {
-  const provider = process.env.PAPER_VERSION_WRITE_SOURCE ?? "convex";
-  if (provider === "convex") return legacy();
+  const provider = process.env.PAPER_VERSION_WRITE_SOURCE ?? "supabase";
   if (provider !== "supabase") throw new Error("Unknown paper provider");
   if (typeof slug !== "string" || !slug) throw new Error("Paper slug required");
   if (kind === "caveats") {

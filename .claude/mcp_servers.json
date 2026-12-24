@@ -2,9 +2,12 @@
   "mcpServers": {
     "bigbounce": {
       "command": "node",
-      "args": ["./mcp/bigbounce-mcp/dist/index.js"],
+      "args": [
+        "./mcp/bigbounce-mcp/dist/index.js"
+      ],
       "env": {
-        "CONVEX_URL": "${CONVEX_URL}"
+        "PAPER_VERSION_WRITE_SOURCE": "supabase",
+        "REVIEW_OPERATION_SOURCE": "supabase"
       }
     }
   }

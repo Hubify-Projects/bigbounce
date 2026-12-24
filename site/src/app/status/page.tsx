@@ -3,7 +3,6 @@ import Link from "next/link";
 import {
   getLivePapers,
   isLive as hasLiveState,
-  getRunningPods,
   displayVersion,
   type LivePaperState,
 } from "@/lib/livePapers";
@@ -60,11 +59,11 @@ function daysAgo(iso: string | null): number | null {
 }
 
 export default async function StatusPage() {
-  const [livePapers, runningPods] = await Promise.all([getLivePapers(), getRunningPods()]);
+  const livePapers = await getLivePapers();
   const origin = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   const computeAvailable = origin && key && isPublicComputeKey(key) &&
-    !["convex", "snapshot"].includes(process.env.DATA_SOURCE ?? "");
+    process.env.DATA_SOURCE !== "snapshot";
   const isLive = hasLiveState(livePapers);
 
   const totalOpenBlockers = livePapers.reduce((s, p) => s + p.openBlockers, 0);
@@ -79,7 +78,7 @@ export default async function StatusPage() {
     <>
       <Band>
         <PageHeader
-          eyebrow={isLive ? `Live portfolio status · ${livePapers[0].source === "supabase" ? "Supabase" : "Convex"}` : "Static fallback"}
+          eyebrow={isLive ? "Live portfolio status · Supabase" : "Static fallback"}
           title="Research program status"
           lead="One honest picture of where every work stands. Dates below are real last-update dates — a two-month-old date is a backlog signal, not a display bug."
           actions={[
@@ -207,20 +206,8 @@ export default async function StatusPage() {
         <PageHeader level="h2" eyebrow="Compute" title="Active compute" />
         {computeAvailable ? (
           <ComputeObservationPanel rest={origin.replace(/\/$/, "") + "/rest/v1"} publicKey={key} />
-        ) : runningPods === null ? (
-          <p className="row-purpose">Compute telemetry is unavailable.</p>
-        ) : runningPods.length === 0 ? (
-          <p className="row-purpose">The compute source reported zero running pods when this page was built.</p>
         ) : (
-          <>
-            <p className="row-purpose">Running pods reported by the compute source at build time.</p>
-            <StatRow
-              items={runningPods.map((pod) => ({
-                value: `$${pod.hourlyCostUsd.toFixed(2)}/hr`,
-                label: `${pod.name} · ${pod.gpu}`,
-              }))}
-            />
-          </>
+          <p className="row-purpose">Compute telemetry is unavailable.</p>
         )}
       </Band>
 

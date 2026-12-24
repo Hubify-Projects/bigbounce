@@ -1,3 +1,4 @@
+import { writeFile, unlink } from "node:fs/promises";
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
 import { execFile } from "node:child_process";
@@ -27,6 +28,7 @@ const server = createServer(async (req, res) => {
     const { operation, args } = JSON.parse(Buffer.concat(chunks));
     assert.ok(
       [
+        "import_round", "create_round", "complete_round", "create_finding", "upsert_caveat",
         "audit",
         "close_finding",
         "close_caveat",
@@ -40,7 +42,7 @@ const server = createServer(async (req, res) => {
       "-v",
       "ON_ERROR_STOP=1",
       "-c",
-      `set role authenticated;set request.jwt.claims='{"sub":"${who}"}';select stage_review_operation('${operation}',convert_from(decode('${data}','hex'),'UTF8')::jsonb);`,
+      `set role authenticated;set request.jwt.claims='{"sub":"${who}","session_id":"${who}"}';select stage_review_operation('${operation}',convert_from(decode('${data}','hex'),'UTF8')::jsonb);`,
     ]);
     res.end(stdout);
   } catch {
@@ -79,6 +81,8 @@ try {
     "bigbounce_close_finding",
     "bigbounce_list_pathc_caveats",
     "bigbounce_close_pathc_caveat",
+    "bigbounce_create_round", "bigbounce_complete_round",
+    "bigbounce_create_finding", "bigbounce_upsert_caveat",
   ];
   const call = async (i, args, fail = false, client = c) => {
     let r = await client.callTool({ name: names[i], arguments: args });
@@ -107,6 +111,13 @@ try {
     },
     true,
   );
+  await call(1, { ...audit, evidence: " \n\t" }, true);
+  assert.deepEqual((await call(0, { findingId: fid }))[0], f);
+  const admin = async (sql) => psql("psql", ["-XqAt", "-v", "ON_ERROR_STOP=1", "-c", sql]);
+  // A valid operator alone cannot claim the writer.
+  await call(1, audit, true);
+  assert.deepEqual((await call(0, { findingId: fid }))[0], f);
+  await admin("update review_write_authority set backend='supabase'");
   await call(1, audit);
   await call(1, audit);
   assert.deepEqual(await call(0, { paperSlug: "fixture" }), []);
@@ -118,6 +129,17 @@ try {
     closureStatus: "closed-by-real-action",
     closureNote: "source fixed",
   };
+  await call(2, { ...close, closureStatus: "closed-by-artifact-verification" }, true);
+  await call(2, { ...close, closureStatus: "closed-by-truth-audit-falsification" }, true);
+  await call(2, { ...close, closureNote: " " }, true);
+  await call(2, { ...close, closureNote: undefined }, true);
+  assert.deepEqual((await call(0, { findingId: fid }))[0], current);
+  await admin("update review_write_authority set backend='convex'");
+  await call(2, close, true);
+  await admin("update review_write_authority set backend='supabase'");
+  await call(2, close, true);
+  assert.deepEqual((await call(0, { findingId: fid }))[0], current);
+  await admin("update paper_version_ops.review_operators set generation=3 where capability='close_finding'");
   const race = await Promise.all(
     [close, { ...close, closureNote: "different decision" }].map((arguments_) =>
       c.callTool({ name: names[2], arguments: arguments_ }),
@@ -137,19 +159,155 @@ try {
     closureArtifact: "proof",
   };
   await call(4, cc, true, denied);
+  await call(4, cc, true);
+  await admin("update paper_version_ops.review_operators set generation=3 where capability='close_caveat'");
+  await call(4, { ...cc, closureMethod: "real-computation", closureArtifact: undefined }, true);
+  await call(4, { ...cc, closureArtifact: "  " }, true);
+  await call(4, { ...cc, closureArtifact: undefined, closureNote: "no artifact" }, true);
+  assert.deepEqual((await call(3, { paperSlug: "bulk" }))[0], cv);
   await call(4, cc);
   const final = (await call(3, { paperSlug: "bulk" }))[0];
   await call(4, cc);
   assert.deepEqual((await call(3, { paperSlug: "bulk" }))[0], final);
   assert.equal(final.status, "closed");
   await call(4, { ...cc, closureArtifact: "overwrite" }, true);
+  // Positive controls distinguish a verified refusal from a broken endpoint.
+  await admin("update paper_version_ops.review_operators set generation=3 where capability='audit'");
+  for (const [index, verdict] of ["FALSIFIED","STALE","OPINION","OUT-OF-SCOPE"].entries()) {
+    const findingId = `rebuttal-${index}`;
+    await psql("psql", ["-XqAt", "-v", "ON_ERROR_STOP=1", "-c", `
+      insert into findings(convex_id,round_id,paper_slug,reviewer_name,finding_id,classification,location,claim,proposed_fix,closure_status)
+      values ('${findingId}','fixture-round','fixture','fixture','F${index+2}','MAJOR','p2','claim','fix','open');
+    `]);
+    const read = async () => (await call(0, { findingId }))[0];
+    await call(1, { findingId, expectedRevision: (await read()).revision,
+      verdict, evidence: "Fixture table 2, commit 123abcd" });
+    const closureStatus = "closed-by-truth-audit-falsification";
+    await call(2, { findingId, expectedRevision: (await read()).revision, closureStatus });
+    const closed = await read();
+    assert.equal(closed.closureStatus, closureStatus);
+    assert.equal(closed.truthAuditVerdict, verdict);
+  }
+  const paperSlug = "bulk";
+  const round = { paperSlug, pdfSha256: "a".repeat(64), paperVersionReviewed: "v1", roundLabel: "R2",
+    source: "direct", vendors: ["reviewer"] };
+  await call(5, round, true);
+  await admin(`insert into paper_version_ops.review_operators
+    select '${allowed}', cap, 3 from unnest(array['create_round','complete_round','create_finding','upsert_caveat']) cap`);
+  await call(5, round, true, reader);
+  await call(5, { ...round, promptText: "private" }, true);
+  await call(5, { ...round, vendors: [null] }, true);
+  await call(5, { ...round, paperVersionReviewed: "missing" }, true);
+  await call(5, round, true); // registered label without verified artifact
+  await admin("insert into paper_version_ops.review_artifacts values (10001,repeat('a',64))");
+  for (const digest of [undefined, "a".repeat(12), "b".repeat(64), "A".repeat(64)]) {
+    await call(5, { ...round, pdfSha256: digest }, true);
+  }
+  const twice = async (i, args) => {
+    const values = await Promise.all([call(i, args), call(i, args)]);
+    assert.deepEqual(values[0], values[1]);
+    return values[0];
+  };
+  await admin(`insert into r_rounds(convex_id,paper_slug,paper_version_reviewed,round_label,source,vendors,dispatched_at)
+    values('legacy-review','bulk','v1','archive','direct','["reviewer"]',1);
+    insert into findings(round_id,paper_slug,reviewer_name,finding_id,classification,location,claim,proposed_fix,closure_status)
+    select 'legacy-review','bulk','reviewer','D','MAJOR','p1',claim,'fix','open'
+    from unnest(array['original','distinct']) claim`);
+  const ambiguous = { paperSlug, roundId: "legacy-review", reviewerName: "reviewer",
+    findingId: "D", classification: "MAJOR", location: "p1", claim: "original", proposedFix: "fix" };
+  await call(7, ambiguous, true);
+  assert.equal((await admin("select count(distinct claim) from findings where round_id='legacy-review'")).stdout.trim(), "2");
+  await call(5, { ...round, roundLabel: "archive" }, true);
+  await call(6, { paperSlug, roundId: "legacy-review" }, true);
+  // Duplicate label, distinct verified bytes. Only the matching row is eligible.
+  await admin(`insert into paper_versions(id,paper_slug,version,datestamp,tex_commit,pdf_md5,pdf_pages,pdf_size_bytes,changelog,created_at)
+    overriding system value values(80001,'bulk','v1','fixture','other','other',1,13,'other',1);
+    insert into paper_version_ops.review_artifacts values(80001,repeat('b',64))`);
+  const roundId = await twice(5, round);
+  await call(5, { ...round, pdfSha256: "b".repeat(64) }, true);
+  assert.equal((await admin("select version_id from paper_version_ops.round_artifacts")).stdout.trim(), "10001");
+  await admin(`insert into paper_versions(id,paper_slug,version,datestamp,tex_commit,pdf_md5,pdf_pages,pdf_size_bytes,changelog,created_at)
+    overriding system value values(80002,'bulk','v1','fixture','duplicate','other',1,13,'other',1);
+    insert into paper_version_ops.review_artifacts values(80002,repeat('b',64))`);
+  await call(5, { ...round, roundLabel: "duplicate", pdfSha256: "b".repeat(64) }, true);
+  assert.equal((await admin("select count(*) from r_rounds where round_label='duplicate'")).stdout.trim(), "0");
+  const selected = { ...round, roundLabel: "selected", pdfSha256: "b".repeat(64), paperVersionId: "80002" };
+  for (const paperVersionId of [null, 80002, "080002", "10001", "999999", " 80002"]) {
+    await call(5, { ...selected, paperVersionId }, true);
+  }
+  const selectedId = await twice(5, selected);
+  await call(5, { ...selected, paperVersionId: "80001" }, true);
+  assert.equal((await admin("select version_id from paper_version_ops.round_artifacts where round_id=" +
+    selectedId.split(":")[1])).stdout.trim(), "80002");
+  assert.match(roundId, /^sql-r-round:[0-9]+$/);
+  await call(5, { ...round, source: "subagent" }, true);
+  const finding = { paperSlug, roundId, reviewerName: "reviewer", findingId: "F2",
+    classification: "MAJOR", location: "p1", claim: "test", proposedFix: "fix" };
+  await call(7, { ...finding, paperSlug: "fixture" }, true);
+  await call(7, { ...finding, claim: " " }, true);
+  const newId = await twice(7, finding);
+  assert.equal((await call(0, { findingId: newId }))[0].roundId, roundId);
+  await call(7, { ...finding, claim: "changed" }, true);
+  await call(6, { paperSlug: "fixture", roundId }, true);
+  assert.equal(await twice(6, { paperSlug, roundId }), null);
+  const completion = async () => (await admin("select completed_at from r_rounds where round_label='R2'")).stdout.trim();
+  const completedAt = await completion();
+  assert.ok(Number(completedAt) > 0);
+  await call(6, { paperSlug, roundId });
+  assert.equal(await completion(), completedAt);
+  assert.equal(await call(7, finding), newId);
+  await call(7, { ...finding, findingId: "F3" }, true);
+  const caveat = { paperSlug, label: "new", description: "test", status: "open" };
+  await call(8, { ...caveat, label: "c" }, true);
+  await call(8, { ...caveat, status: "closed" }, true);
+  const cid = await twice(8, caveat);
+  const readC = async () => (await call(3, { paperSlug })).find(row => row._id === cid);
+  const expectedRevision = (await readC()).revision;
+  await call(8, { ...caveat, status: "deferred" }, true);
+  assert.equal(await call(8, { ...caveat, expectedRevision, status: "deferred" }), cid);
+  await call(8, { ...caveat, expectedRevision }, true);
+  assert.equal((await readC()).status, "deferred");
+  const { roundId: ignoredRound, paperSlug: ignoredSlug, ...item } = finding;
+  const manifest = { ...round, roundLabel: "batch",
+    findings: [item, { ...item, findingId: "F4" }] };
+  const seed = async (data, overrides = {}) => {
+    const path = "review-fixture-" + process.pid + ".json";
+    await writeFile(path, JSON.stringify(data), { flag: "wx", mode: 0o600 });
+    try {
+      const { stdout } = await psql("python3", ["../../tools/seed_findings_from_round.py",
+        "batch", paperSlug, "--reviewed", "v1", path], { env: {
+          PATH: process.env.PATH, SUPABASE_URL: origin, CONVEX_URL: origin,
+          REVIEW_OPERATION_SOURCE: "supabase", PAPER_VERSION_WRITE_SOURCE: "supabase",
+          REVIEW_OPERATOR_JWT: "local-operator", SUPABASE_ANON_KEY: "anon", ...overrides,
+        } });
+      return JSON.parse(stdout);
+    } finally { await unlink(path); }
+  };
+  await assert.rejects(seed(manifest, { REVIEW_OPERATOR_JWT: "read-only" }));
+  await assert.rejects(seed(manifest, { REVIEW_OPERATION_SOURCE: "convex" }));
+  await assert.rejects(seed({ ...manifest, paperVersionReviewed: "v2" }));
+  await assert.rejects(seed({ ...manifest, findings: [item, item] }));
+  await assert.rejects(seed({ ...manifest, findings: [item, { ...item, findingId: "bad", claim: "" }] }));
+  assert.equal((await admin("select count(*) from r_rounds where round_label='batch'")).stdout.trim(), "0");
+  const pinned = { ...manifest, roundLabel: "batch", pdfSha256: "b".repeat(64), paperVersionId: "80001" };
+  await assert.rejects(seed({ ...pinned, paperVersionId: "10001" }));
+  const receipt = await seed(pinned);
+  await assert.rejects(seed({ ...pinned, paperVersionId: "80002" }));
+  assert.equal(receipt.count, 2);
+  assert.deepEqual(await seed(pinned), receipt);
+  assert.equal((await call(0, { paperSlug })).filter(x => x.roundId === receipt.roundId).length, 2);
+  console.log("Python import passed atomic rollback, version, scope, retry and no-fallback checks.");
+  await admin("update review_write_authority set backend='convex'");
+  await call(5, round, true);
+  console.log("Four intake operations passed scoped writes, concurrent retries and closure checks.");
   assert.equal(legacyHits,0);
   const old=await open("unused","convex");
   try {
     for(const [idx,args,path] of [[0,{},"findings:listOpen"],[1,{findingId:fid,verdict:"STALE",evidence:"ok"},"findings:truthAudit"],[2,{findingId:fid,closureStatus:"deferred-genuine"},"findings:close"],[3,{paperSlug:"bulk"},"pathcCaveats:listForPaper"],[4,{paperSlug:"bulk",label:"c",closureMethod:"real-computation"},"pathcCaveats:close"]]){
-      assert.equal(await call(idx,args,false,old),path);
+      await call(idx,args,true,old);
     }
-    assert.equal(legacyHits,5);
+    assert.ok(!(await old.listTools()).tools.some(tool => names.slice(5).includes(tool.name)));
+    assert.equal(legacyHits,0);
   } finally {await old.close();}
   console.log(
     "Scoped MCP audit, closures, exact readback, same-content replay, competing decisions and denial passed.",

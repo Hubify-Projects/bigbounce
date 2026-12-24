@@ -221,9 +221,9 @@ try {
         name: tool,
         arguments: arguments_,
       });
-      assert.equal(JSON.parse(response.content[0].text), "legacy:" + path);
+      assert.equal(response.isError, true, path);
     }
-    assert.equal(legacyHits, 5);
+    assert.equal(legacyHits, 0);
     assert.equal(sqlHits, oldSql);
   } finally {
     await rollback.close();

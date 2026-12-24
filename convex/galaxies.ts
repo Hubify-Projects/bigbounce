@@ -62,16 +62,12 @@ export const list = query({
   },
   handler: async (ctx, args) => {
     const limit = args.limit ?? 50;
-    let q = ctx.db.query("galaxies");
-
-    if (args.classification) {
-      q = q.withIndex("by_classification", (idx) =>
-        idx.eq("classification", args.classification!)
-      );
-    }
-
-    const results = await q.take(limit);
-    return results;
+    const galaxies = ctx.db.query("galaxies");
+    const classification = args.classification;
+    const selection = classification
+      ? galaxies.withIndex("by_classification", (idx) => idx.eq("classification", classification))
+      : galaxies;
+    return await selection.take(limit);
   },
 });
 

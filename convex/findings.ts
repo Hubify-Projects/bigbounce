@@ -1,3 +1,4 @@
+import { requireConvexReviewWriter } from "./reviewWriteAuthority";
 import { mutation, query } from "./_generated/server";
 import { v } from "convex/values";
 
@@ -64,6 +65,7 @@ export const create = mutation({
     proposedFix: v.string(),
   },
   handler: async (ctx, args) => {
+    await requireConvexReviewWriter(ctx);
     return await ctx.db.insert("findings", {
       ...args,
       closureStatus: "open",
@@ -87,6 +89,7 @@ export const truthAudit = mutation({
     evidence: v.string(),
   },
   handler: async (ctx, args) => {
+    await requireConvexReviewWriter(ctx);
     await ctx.db.patch(args.findingId, {
       truthAuditVerdict: args.verdict,
       truthAuditEvidence: args.evidence,
@@ -109,6 +112,7 @@ export const close = mutation({
     closureNote: v.optional(v.string()),
   },
   handler: async (ctx, args) => {
+    await requireConvexReviewWriter(ctx);
     await ctx.db.patch(args.findingId, {
       closureStatus: args.closureStatus,
       closureCommit: args.closureCommit,
