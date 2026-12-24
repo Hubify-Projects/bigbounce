@@ -19,7 +19,7 @@
 import { readFileSync, existsSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { figureBackend, writeFigureBatch } from "./figure-batch-writer.mjs";
+import { writeFigureBatch } from "./figure-batch-writer.mjs";
 import { candidateVersions, assertFresh } from "./candidate-versions.mjs";
 
 
@@ -27,28 +27,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 const REPO = resolve(__dirname, "..");
 
-function loadEnv() {
-  const path = resolve(REPO, ".env.local");
-  if (!existsSync(path)) return {};
-  const out = {};
-  for (const line of readFileSync(path, "utf8").split("\n")) {
-    const m = line.match(/^([A-Z_][A-Z0-9_]*)=(.*)$/);
-    if (m) out[m[1]] = m[2].trim();
-  }
-  return out;
-}
-
 async function main() {
-  const env = figureBackend === "convex" ? loadEnv() : {};
-  const url =
-    process.env.NEXT_PUBLIC_CONVEX_URL ||
-    env.NEXT_PUBLIC_CONVEX_URL ||
-    env.CONVEX_URL;
-  if (figureBackend === "convex" && !url) {
-    console.error("No NEXT_PUBLIC_CONVEX_URL in env or .env.local — abort");
-    process.exit(1);
-  }
-
   const manifestPath = resolve(
     REPO,
     "project-context/figure-candidates.json",
@@ -62,28 +41,11 @@ async function main() {
   }
   const selected = args.length ? [[args[1], manifest.candidates[args[1]]]] : Object.entries(manifest.candidates);
 
-  let client, api, comparison;
-  let liveVersions = {};
-  if (figureBackend === "supabase") {
-    const result = await candidateVersions(selected.map(([slug]) => slug));
-    liveVersions = result.versions;
-    comparison = result.witness;
-  } else {
-    const { ConvexHttpClient } = await import("convex/browser");
-    ({ api } = await import("../convex/_generated/api.js"));
-    client = new ConvexHttpClient(url);
-    try {
-      const live = await client.query(api.papers.listAllPaperStates);
-      for (const p of live || []) liveVersions[p.slug] = p.currentVersion || "live";
-    } catch (e) {
-      console.warn("[candidates] could not read live paper versions:", e.message);
-    }
-  }
-
+  const {versions:liveVersions,witness:comparison} = await candidateVersions(selected.map(([slug])=>slug));
   let total = 0;
   for (const [slug, candidates] of selected) {
     const batch = [];
-    const version = liveVersions[slug] || "candidate-pool";
+    const version = liveVersions[slug];
     console.log(`\n${slug} (${version}): ${candidates.length} candidates`);
     for (const c of candidates) {
       // Sanity: confirm the asset exists under site/public.
@@ -92,33 +54,23 @@ async function main() {
         "site/public" + c.src,
       );
       if (!existsSync(assetPath)) {
-        if (figureBackend === "supabase") throw new Error("Missing asset: " + c.src);
-        console.warn(`  SKIP #${c.ordinal} ${c.title} — missing asset ${c.src}`);
-        continue;
+        throw new Error("Missing asset: " + c.src);
       }
-      try {
-        const row = {
-          paperSlug: slug,
-          ordinal: c.ordinal,
-          src: c.src,
-          alt: c.alt,
-          title: c.title,
-          desc: c.desc,
-          paperVersion: version,
-          status: "candidate",
-        };
-        if (figureBackend === "supabase") batch.push(row);
-        else await client.mutation(api.figures.upsertByOrdinal, row);
-        if (figureBackend === "convex") console.log(`  OK   #${c.ordinal} ${c.title}`);
-        total++;
-      } catch (e) {
-        console.error(`  FAIL #${c.ordinal} ${c.title}: ${e.message}`);
-      }
+      const row = {
+        paperSlug: slug,
+        ordinal: c.ordinal,
+        src: c.src,
+        alt: c.alt,
+        title: c.title,
+        desc: c.desc,
+        paperVersion: version,
+        status: "candidate",
+      };
+      batch.push(row);
+      total++;
     }
-    if (figureBackend === "supabase") {
-      assertFresh(comparison);
-      await writeFigureBatch(slug, "candidate", batch);
-    }
+    assertFresh(comparison);
+    await writeFigureBatch(slug, "candidate", batch);
   }
 
   console.log(`\nProcessed ${total} candidate figures across ${selected.length} papers.`);

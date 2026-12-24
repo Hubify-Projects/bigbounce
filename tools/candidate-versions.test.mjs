@@ -34,3 +34,20 @@ test("PostgREST contract requires complete results; resolver never calls Convex"
   assert.equal((await candidateVersions([slug])).versions[slug],version);
   truncated=true;await assert.rejects(candidateVersions([slug]),/Incomplete/);
 });
+
+test("production compares against the public Supabase edition without forwarding secrets",async t=>{
+  const {publishedVersions}=await import("./candidate-versions.mjs");
+  const item={slug,version,live:{source:"supabase",versions:[{version,date}]},
+    urls:{pdf:"https://bigbounce.hubify.app"+state.sitePdfPath}};
+  t.mock.method(globalThis,"fetch",async (url,options)=>{
+    assert.equal(url,"https://bigbounce.hubify.app/api/papers");
+    assert.equal(options.headers,undefined);
+    assert.equal(options.redirect,"error");
+    return Response.json({papers:[item]});
+  });
+  assert.equal(verifiedVersion(slug,papers,[row],await publishedVersions()),version);
+  item.live.source="snapshot";
+  await assert.rejects(publishedVersions(),/mismatch/);
+  item.live.source="supabase";item.version="older";
+  await assert.rejects(publishedVersions(),/mismatch/);
+});
