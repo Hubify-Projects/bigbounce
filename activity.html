@@ -18,7 +18,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
 <link rel="stylesheet" href="style.css">
-<script src="https://unpkg.com/convex@1.34.0/dist/browser.bundle.js"></script>
 <style>
   .status-banner {
     background: var(--bg-subtle);
@@ -1154,58 +1153,5 @@
 </main>
 <footer><p>&copy; 2026 Houston Golden &middot; <a href="https://bigbounce.hubify.app">bigbounce.hubify.app</a> &middot; Last updated April 29, 2026 13:06 PDT (R36 polish, all 4 PDFs recompiled, SSOT 100% all four)</p></footer>
 <script src="/astro/chat-widget.js" defer></script>
-<script>
-(function() {
-  try {
-    var c = new convex.ConvexHttpClient("https://brilliant-panther-471.convex.cloud");
-    var sh = (function(s) { for (var h = 0, i = 0; i < s.length; i++) h = ((h << 5) - h + s.charCodeAt(i)) | 0; return Math.abs(h).toString(36); })(navigator.userAgent + screen.width);
-    c.mutation("analytics:logView", { path: location.pathname, referrer: document.referrer || undefined, sessionHash: sh });
-  } catch(e) {}
-})();
-</script>
-<script>
-// ── Load Convex activity feed items and prepend to timeline ──
-(function() {
-  try {
-    var c = new convex.ConvexHttpClient("https://brilliant-panther-471.convex.cloud");
-    c.query("activityFeed:list", { limit: 50 }).then(function(items) {
-      if (!items || items.length === 0) return;
-      var feed = document.querySelector('.feed');
-      if (!feed) return;
-      var frag = document.createDocumentFragment();
-      for (var i = items.length - 1; i >= 0; i--) {
-        var item = items[i];
-        var div = document.createElement('div');
-        div.className = 'feed-item ' + (item.type || '');
-        var dateDiv = document.createElement('div');
-        dateDiv.className = 'feed-date';
-        dateDiv.textContent = item.date || '';
-        div.appendChild(dateDiv);
-        var titleDiv = document.createElement('div');
-        titleDiv.className = 'feed-title';
-        titleDiv.textContent = item.title || '';
-        div.appendChild(titleDiv);
-        var bodyP = document.createElement('p');
-        bodyP.className = 'feed-body';
-        bodyP.textContent = item.body || '';
-        div.appendChild(bodyP);
-        if (item.tags && item.tags.length > 0) {
-          var tagsDiv = document.createElement('div');
-          tagsDiv.className = 'feed-tags';
-          for (var j = 0; j < item.tags.length; j++) {
-            var span = document.createElement('span');
-            span.className = 'feed-tag ' + (item.tags[j].kind || '');
-            span.textContent = item.tags[j].label || '';
-            tagsDiv.appendChild(span);
-          }
-          div.appendChild(tagsDiv);
-        }
-        frag.appendChild(div);
-      }
-      feed.insertBefore(frag, feed.firstChild);
-    }).catch(function(e) { console.warn('Activity feed load failed:', e); });
-  } catch(e) {}
-})();
-</script>
 </body>
 </html>
