@@ -67,18 +67,6 @@ interface NavGroup {
   sections: string[];
 }
 
-const TABLES = [
-  { name: "papers", purpose: "Canonical per-paper metadata. Readiness is COMPUTED, never hand-set.", keys: "slug · title · novelty (N1–N3) · readinessComputed · sitePdfPath" },
-  { name: "paper_versions", purpose: "Append-only .tex version history.", keys: "paperSlug · version · texCommit · pdfMd5 · pages · changelog" },
-  { name: "papers_notables", purpose: "Notable-contribution bullets shown on /papers/[slug].", keys: "paperSlug · ordinal · bullet · citationKey?" },
-  { name: "papers_externalReviews", purpose: "External / journal / colleague review pass log.", keys: "paperSlug · source enum · reviewerLabel · severity counts · recommendation" },
-  { name: "r_rounds", purpose: "Cross-vendor peer-review round dispatches.", keys: "paperSlug · roundN · source (openrouter/direct/subagent/houston-external) · vendor" },
-  { name: "findings", purpose: "Individual reviewer findings.", keys: "rRoundId · severity · truthAuditVerdict · closureStatus · closureCommit?" },
-  { name: "pathc_caveats", purpose: "Paper-internal §pathc_caveats deferral list. Guards against caveat-as-closure.", keys: "paperSlug · label · closureMethod enum" },
-  { name: "pods", purpose: "RunPod lifecycle + cost accounting.", keys: "podId · status · gpu · costAccrued · artifactsBackedUp · backupLocations" },
-  { name: "tasks", purpose: "Open work queue.", keys: "priority · owner · blockedBy · paperSlug?" },
-];
-
 const MCP_TOOLS = [
   { name: "bigbounce_list_papers", summary: "Cross-paper dashboard with computed-readiness state.", input: null as Record<string, string> | null, returns: "Array<PaperState>" },
   { name: "bigbounce_get_paper", summary: "Full state for one paper by slug.", input: { slug: "p1a | p1b | p2 | p3 | p4 | p5" }, returns: "PaperState" },
@@ -88,7 +76,7 @@ const MCP_TOOLS = [
   { name: "bigbounce_bump_paper_version", summary: "Atomic .tex version bump → site re-renders within seconds.", input: { paperSlug: "slug", version: "vX.Y.Z", changelog: "what changed" }, returns: "Id<paper_versions>" },
   { name: "bigbounce_list_pathc_caveats", summary: "Per-paper §pathc_caveats deferral list.", input: { paperSlug: "slug" }, returns: "Array<PathcCaveat>" },
   { name: "bigbounce_close_pathc_caveat", summary: "Close caveat with explicit closureMethod enum (⚠️ flags caveat-as-closure).", input: { paperSlug: "slug", label: "caveat label", closureMethod: "real-computation | artifact-verification | truth-audit-falsification | text-only-no-real-action" }, returns: "void" },
-  { name: "bigbounce_list_pods", summary: "RunPod state synced from Convex.", input: { statusFilter: "optional" }, returns: "Array<Pod>" },
+  { name: "bigbounce_list_pods", summary: "RunPod state synced from Supabase.", input: { statusFilter: "optional" }, returns: "Array<Pod>" },
   { name: "bigbounce_get_external_review_prompt", summary: "Dynamic copy/paste external-review prompt — replaces hardcoded focusAreas.", input: { slug: "paper slug" }, returns: "{ paperSlug, paperVersion, pdfPath, prompt }" },
   { name: "bigbounce_list_tasks", summary: "Cross-paper + per-paper open task queue.", input: { status: "optional", owner: "optional", paperSlug: "optional" }, returns: "Array<Task>" },
   { name: "bigbounce_add_notable", summary: "Insert/update a notable-contribution bullet.", input: { paperSlug: "slug", ordinal: "number", bullet: "text" }, returns: "void" },
@@ -98,12 +86,12 @@ const MCP_TOOLS = [
 const SKILLS = [
   // astrostack — the full bigbounce-specific namespace (18 skills)
   { cmd: "/bigbounce-status", desc: "Print live paper-state dashboard (calls list_papers).", origin: "astrostack" },
-  { cmd: "/bigbounce-r-round", desc: "Fire direct-vendor R-round (4 vendors parallel), write findings to Convex.", origin: "astrostack" },
+  { cmd: "/bigbounce-r-round", desc: "Fire direct-vendor R-round (4 vendors parallel), write findings to Supabase.", origin: "astrostack" },
   { cmd: "/bigbounce-truth-audit", desc: "Apply verdict per peer-review-truth-audit protocol. REQUIRED before close.", origin: "astrostack" },
   { cmd: "/bigbounce-close", desc: "Atomic finding/caveat closure with closureStatus enum.", origin: "astrostack" },
   { cmd: "/bigbounce-bump", desc: "Atomic .tex version bump; site re-renders.", origin: "astrostack" },
   { cmd: "/bigbounce-version-bump", desc: "Paper version bump driver (pairs with /bigbounce-paper-pdf-mirror).", origin: "astrostack" },
-  { cmd: "/bigbounce-post-bump-sync", desc: "Mandatory full-surface sync after every bump (papers.ts, live-status.ts, SSOT, Convex, mirror PDFs, commit, push, curl-verify).", origin: "astrostack" },
+  { cmd: "/bigbounce-post-bump-sync", desc: "Mandatory full-surface sync after every bump (papers.ts, live-status.ts, SSOT, Supabase, mirror PDFs, commit, push, curl-verify).", origin: "astrostack" },
   { cmd: "/bigbounce-site-sync", desc: "Same-commit dual sync of public site surfaces with SSOT.", origin: "astrostack" },
   { cmd: "/bigbounce-paper-pdf-mirror", desc: "Mirror versioned PDFs into site/public/papers/ with metadata refresh.", origin: "astrostack" },
   { cmd: "/bigbounce-claims-table-sync", desc: "Replace a quantitative claim at every site simultaneously (claims table).", origin: "astrostack" },
@@ -138,44 +126,8 @@ const SECTIONS: DocSection[] = [
     title: "Overview",
     icon: BookOpen,
     status: "stable",
-    blurb:
-      "How the BigBounce orchestration layer is wired together — Convex as canonical truth, bigbounce-mcp as the local agent surface, the Next.js site as the read-only public view.",
-    body: (
-      <>
-        <p>
-          BigBounce is an end-to-end research orchestration stack for three
-          research tracks — Track A (bounce vs. inflation), Track B (the ECH Note), and
-          galaxy chirality — spanning six versioned manuscripts and releases:
-          P2 (lead theory result) with specialist support from P1A and P1B;
-          P3 as an integrated supporting data release, not a standalone
-          discovery paper; and P4 (lead catalog result) with P5 as its
-          standalone companion. It consists of three layers:
-        </p>
-        <ol>
-          <li>
-            <strong>Convex DB</strong> — canonical source of truth for paper
-            versions, findings, R-rounds, novelty, notables, external reviews,
-            pods, tasks, caveats.
-          </li>
-          <li>
-            <strong>bigbounce-mcp</strong> — a local MCP server (stdio
-            transport) that exposes typed tools for the agents (Claude Code,
-            Codex, Cursor) to read and mutate Convex state with guardrails
-            (truth-audit-before-close, novelty cap at N3, no caveat-as-closure).
-          </li>
-          <li>
-            <strong>bigbounce.hubify.app</strong> — read-only static export
-            that subscribes to Convex via React useQuery. No write paths, no
-            API keys in the bundle.
-          </li>
-        </ol>
-        <p>
-          Everything you see at <code>bigbounce.hubify.app/papers/&lt;slug&gt;</code>{" "}
-          reflects the live state of the Convex tables documented below.
-          When a paper version bumps, the site re-renders within seconds.
-        </p>
-      </>
-    ),
+    blurb: "Follow a published result back to its paper and review history.",
+    body: <p>The public site reads Supabase when it builds. The local MCP server provides tools for authorized operators. The public paper list is available at <a href="/api/papers">/api/papers</a>.</p>,
   },
   {
     id: "data-flow",
@@ -183,185 +135,35 @@ const SECTIONS: DocSection[] = [
     title: "Data flow",
     icon: Workflow,
     status: "stable",
-    blurb:
-      "The atomic loop: edit .tex → recompile → atomic Convex bump → site re-renders. No manual website updates anywhere.",
-    body: (
-      <pre className="docs-codeblock" data-lang="text">{`  .tex source  ──►  pdflatex (revtex4-2, 4 passes)  ──►  paper.pdf
-       │                                                      │
-       │                                                      ▼
-       │                                          site/public/papers/<slug>_v<ver>.pdf
-       │                                                      │
-       ▼                                                      ▼
-  bigbounce-mcp tool  ────►  Convex mutation  ────►  papers + paper_versions
-  (e.g. paperVersions:bump)         │                         │
-                                    ▼                         ▼
-                            findings, notables,        React useQuery
-                            externalReviews            (real-time subs)
-                                    │                         │
-                                    └─────────►   bigbounce.hubify.app
-                                                  ├── /              (dashboard)
-                                                  ├── /papers/<slug> (detail + dynamic review prompt)
-                                                  ├── /contributions (N1–N4 novelty)
-                                                  ├── /figures       (auto-updated per .tex)
-                                                  ├── /activity      (event feed)
-                                                  └── /docs          (you are here)`}</pre>
-    ),
+    blurb: "From a manuscript revision to the public site",
+    body: <p>Each working revision names its parent. Supabase checks that parent before storing the new version and PDF path together. A site build reads the public record. If that read fails, some views show a labeled snapshot.</p>,
   },
   {
     id: "convex-schema",
     group: "Backend",
-    title: "Convex schema",
+    title: "Supabase schema",
     icon: Database,
     status: "stable",
-    blurb:
-      "Canonical tables. Readiness is computed, not hand-set. Novelty caps at N3 (the schema validator rejects N4).",
-    body: (
-      <>
-        <p>
-          The deployment URL is{" "}
-          <code>https://brilliant-panther-471.convex.cloud</code> (public
-          read-only). Mutations require the deployment access token, which
-          lives in <code>~/.convex/config.json</code> on Houston&apos;s
-          machine.
-        </p>
-        <div className="table-scroll">
-        <table className="docs-table">
-          <thead>
-            <tr>
-              <th>Table</th>
-              <th>Purpose</th>
-              <th>Key fields</th>
-            </tr>
-          </thead>
-          <tbody>
-            {TABLES.map((t) => (
-              <tr key={t.name}>
-                <td>
-                  <code>{t.name}</code>
-                </td>
-                <td>{t.purpose}</td>
-                <td>
-                  <code>{t.keys}</code>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        </div>
-      </>
-    ),
+    blurb: "Papers, versions and the evidence behind them",
+    body: <p><code>papers</code> holds the current PDF path. <code>paper_versions</code> records each revision. The review record includes rounds, findings, caveats and external verdicts. Private prompts and review notes stay outside the public projection.</p>,
   },
   {
     id: "convex-queries",
     group: "Backend",
-    title: "Convex read API",
+    title: "Read the portfolio",
     icon: Search,
     status: "stable",
-    blurb:
-      "Public read-only queries the site uses. No auth — these are safe for the static bundle.",
-    endpoints: [
-      {
-        method: "QUERY",
-        name: "papers:listPapersWithVersions",
-        description:
-          "Cross-paper dashboard: all papers joined with their latest paper_versions row.",
-        returns: "Array<PaperWithVersion>",
-        example: `useQuery(api.papers.listPapersWithVersions)
-// → [{ slug: "p3", title: "Multi-Survey Anomaly Catalog",
-//      latestVersion: "3.1.111", readinessComputed: 99, ... }, ...]`,
-      },
-      {
-        method: "QUERY",
-        name: "papers:getPaperState",
-        description:
-          "Full state for one paper: latest version, novelty, all open findings, caveats, R-rounds, notables, external reviews.",
-        input: [
-          { name: "slug", type: "string", required: true, description: "p1a | p1b | p2 | p3 | p4 | p5" },
-        ],
-        returns: "PaperState",
-      },
-      {
-        method: "QUERY",
-        name: "notables:list",
-        description:
-          "Notable contributions for one paper (rendered on /papers/[slug] under 'Notable contributions').",
-        input: [
-          { name: "paperSlug", type: "string", required: true, description: "paper slug" },
-        ],
-        returns: "Array<{ ordinal, bullet, citationKey? }>",
-      },
-      {
-        method: "QUERY",
-        name: "externalReviews:list",
-        description:
-          "External review entries (journal / arxiv / colleague-private / internal-stage3) for one paper.",
-        input: [
-          { name: "paperSlug", type: "string", required: true, description: "paper slug" },
-        ],
-        returns: "Array<ExternalReview>",
-      },
-      {
-        method: "QUERY",
-        name: "findings:listOpen",
-        description: "Open R-round findings (closureStatus = open | in-progress) across all papers.",
-        input: [{ name: "paperSlug?", type: "string", description: "optional filter" }],
-        returns: "Array<Finding>",
-      },
-    ],
+    blurb: "Inspect the source before relying on a result.",
+    body: <p>Open <a href="/api/papers">the paper catalog</a> and find a paper by slug. Check the version, the PDF under <code>urls.pdf</code> and the source under <code>live.source</code>. An older review may refer to a different PDF.</p>,
   },
   {
     id: "convex-mutations",
     group: "Backend",
-    title: "Convex mutations (local only)",
+    title: "Write access",
     icon: Server,
     status: "internal",
-    blurb:
-      "Mutation surface — locked behind the deployment access token. The static bundle does not expose these.",
-    endpoints: [
-      {
-        method: "MUTATION",
-        name: "paperVersions:bump",
-        description:
-          "Atomic .tex version bump. Patches papers.sitePdfPath in the same transaction so the new versioned PDF is canonical immediately.",
-        input: [
-          { name: "paperSlug", type: "string", required: true, description: "paper slug" },
-          { name: "version", type: "string", required: true, description: "vX.Y.Z" },
-          { name: "datestamp", type: "string", required: true, description: "YYYY-MM-DD" },
-          { name: "texCommit", type: "string", required: true, description: "git SHA of the .tex source" },
-          { name: "pdfMd5", type: "string", required: true, description: "md5 of the compiled PDF" },
-          { name: "pdfPages", type: "number", required: true, description: "page count" },
-          { name: "pdfSizeBytes", type: "number", required: true, description: "PDF size" },
-          { name: "changelog", type: "string", required: true, description: "what changed in this bump" },
-          { name: "sitePdfPath?", type: "string", description: "/papers/<slug>_v<ver>.pdf (atomic patch on bump)" },
-        ],
-        returns: "Id<paper_versions>",
-      },
-      {
-        method: "MUTATION",
-        name: "notables:upsertByOrdinal",
-        description:
-          "Insert or update a notable-contribution bullet for a paper (ordinal-stable so updates don't churn the list).",
-        input: [
-          { name: "paperSlug", type: "string", required: true, description: "paper slug" },
-          { name: "ordinal", type: "number", required: true, description: "1-indexed display order" },
-          { name: "bullet", type: "string", required: true, description: "the notable bullet text" },
-          { name: "citationKey?", type: "string", description: "BibTeX key if any" },
-        ],
-        returns: "void",
-      },
-      {
-        method: "MUTATION",
-        name: "findings:applyTruthAudit",
-        description:
-          "REQUIRED before close. Records the truth-audit verdict (VERIFIED / STALE / FALSIFIED / OPINION / LOW-RIGOR) with evidence citations.",
-        input: [
-          { name: "findingId", type: "Id<findings>", required: true, description: "finding to audit" },
-          { name: "verdict", type: "enum", required: true, description: "VERIFIED | STALE | FALSIFIED | OPINION | LOW-RIGOR" },
-          { name: "evidence", type: "string", required: true, description: "file:line citations or commit refs" },
-        ],
-        returns: "void",
-      },
-    ],
+    blurb: "The web reader cannot publish a revision.",
+    body: <p>Trusted workers send the assigned generation with each review. Supabase rejects a stale job. A working revision needs the expected parent. Author approval and submission are separate decisions.</p>,
   },
   {
     id: "mcp-tools",
@@ -370,7 +172,7 @@ const SECTIONS: DocSection[] = [
     icon: Network,
     status: "stable",
     blurb:
-      "Local MCP server (stdio transport). Wired into Claude Code via bigbounce/.claude/mcp_servers.json with CONVEX_URL + CONVEX_DEPLOYMENT_TOKEN env vars.",
+      "Local stdio tools use Supabase. Review changes require a scoped operator session.",
     endpoints: MCP_TOOLS.map((t) => ({
       method: "POST" as HttpMethod,
       name: t.name,
@@ -444,7 +246,7 @@ const SECTIONS: DocSection[] = [
     body: (
       <>
         <p>
-          Every paper carries a <code>papers.novelty</code> field. The Convex
+          Every paper carries a <code>papers.novelty</code> field. The database
           schema validator rejects N4 at the type level:
         </p>
         <pre className="docs-codeblock" data-lang="ts">{`novelty: v.optional(v.union(
@@ -553,48 +355,11 @@ const SECTIONS: DocSection[] = [
   {
     id: "security",
     group: "Security",
-    title: "Security posture",
+    title: "Access and privacy",
     icon: ShieldCheck,
     status: "stable",
-    blurb:
-      "Static site, stdio-only MCP, no public mutation endpoints, no API keys in bundle, no auth flow. Only operators with local credentials can mutate.",
-    body: (
-      <ul>
-        <li>
-          <strong>No public mutation endpoints.</strong> The Convex deployment
-          URL is referenced from the site for <em>read</em> queries only
-          (papers, findings, caveats, activity rollup). Mutations require the
-          deployment access token in <code>~/.convex/config.json</code>.
-        </li>
-        <li>
-          <strong>API keys never exposed in build output.</strong> Vendor keys
-          (Anthropic, OpenAI, Gemini, Grok, Perplexity) live in local{" "}
-          <code>.env.local</code> files only — they never reach the static
-          export. RunPod, HuggingFace, Vercel OIDC keys: same.
-        </li>
-        <li>
-          <strong>MCP server is stdio-only.</strong> <code>bigbounce-mcp</code>{" "}
-          runs as a subprocess of Claude Code or another local agent. There
-          is no HTTP listener.
-        </li>
-        <li>
-          <strong>Site is static.</strong> <code>next.config.ts</code> sets{" "}
-          <code>output: &quot;export&quot;</code>. No server-side routes, no
-          API handlers, no auth flow, no session.
-        </li>
-        <li>
-          <strong>External-review prompts are read-only.</strong> The{" "}
-          <code>/papers/&lt;slug&gt;</code> page generates a copy-pasteable
-          text prompt. Houston manually pastes into ChatGPT / Gemini /
-          Claude. No agent invocation happens through the site.
-        </li>
-        <li>
-          <strong>Schema validator hard gates.</strong> N4 novelty is rejected
-          at the Convex validator. closureMethod enum includes{" "}
-          <code>text-only-no-real-action</code> as an explicit ⚠️ flag.
-        </li>
-      </ul>
-    ),
+    blurb: "Separate public evidence from operator credentials.",
+    body: <p>The public site uses limited read access. Configure the local MCP process with the permissions its operator needs. Keep service keys and operator tokens outside the site bundle and repository.</p>,
   },
   {
     id: "agent-files",

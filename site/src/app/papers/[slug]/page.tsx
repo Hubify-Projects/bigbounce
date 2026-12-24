@@ -50,7 +50,7 @@ const P2_SPHEREX_OVERLAP_SOURCE =
   "https://github.com/Hubify-Projects/bigbounce/blob/db2e54356886462ccc6cd806326c0e18f7fb9f83/project-context/peer-reviews/pre-review-checks/spherex-dr1-overlap/fresh-field/README.md#detector-coverage-of-the-overlap-comparison";
 const P2_SPHEREX_OVERLAP_FIGURE = "/research/paper-2/spherex-detector-overlap.png";
 
-const SOURCE_LABEL = { supabase: "Supabase", convex: "Convex (legacy)", snapshot: "Snapshot" } as const;
+const SOURCE_LABEL = { supabase: "Supabase", snapshot: "Snapshot" } as const;
 
 export default async function PaperReader({ params }: { params: Params }) {
   const { slug } = await params;

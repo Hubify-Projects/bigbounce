@@ -9,10 +9,8 @@ import {
 import { papers } from "@/data/papers";
 import { AllAMeter, GapClosureChart, GapPerPaperDeltas, SkillsGrowthChart } from "./ProgressViz";
 import { ChartShell } from "./ChartShell";
-import { PublicationStatusWidget } from "@/components/PublicationStatusWidget";
 import { PublicationReviewEvidenceTable } from "@/components/PublicationReviewEvidenceTable";
 import { getPublicationReviewEvidence } from "@/lib/publicationReviewEvidence";
-import { getPublicationStatus } from "@/lib/publicationStatus";
 import { getReadinessArchive } from "@/lib/liveReadiness";
 import { getLivePapers } from "@/lib/livePapers";
 import {
@@ -62,10 +60,8 @@ function timelineEntries(): TimelineEntry[] {
 }
 
 export default async function ReviewsPage() {
-  const legacy = process.env.DATA_SOURCE === "convex";
   const [livePapers, archive] = await Promise.all([getLivePapers(), getReadinessArchive()]);
-  const publicationStatus = legacy ? await getPublicationStatus() : null;
-  const publicationEvidence = legacy ? null : await getPublicationReviewEvidence(livePapers);
+  const publicationEvidence = await getPublicationReviewEvidence(livePapers);
 
   return (
     <>
@@ -104,10 +100,8 @@ export default async function ReviewsPage() {
       </Band>
 
       <Band id="publication-status">
-        <PageHeader level="h2" title={legacy ? "What's left before publication" : "Publication review evidence"} />
-        {legacy
-          ? <PublicationStatusWidget status={publicationStatus} livePapers={livePapers} />
-          : <PublicationReviewEvidenceTable rows={publicationEvidence} />}
+        <PageHeader level="h2" title="Publication review evidence" />
+        <PublicationReviewEvidenceTable rows={publicationEvidence} />
       </Band>
 
       <Band tone="alt" width="full">

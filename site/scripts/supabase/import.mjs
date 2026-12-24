@@ -22,6 +22,11 @@ const H = { "content-type": "application/json", ...(KEY ? { apikey: KEY, authori
 const SNAP = join(dirname(fileURLToPath(import.meta.url)), "snapshot");
 const only = process.env.IMPORT_ONLY?.split(",").map(t => t.trim());
 if (only?.some(t => !/^[a-z][a-z0-9_]*$/.test(t))) throw new Error("Invalid IMPORT_ONLY table list.");
+// The historical public export contains addresses held separately after import.
+if ((!only || only.includes("activity_feed")) &&
+    !["localhost", "127.0.0.1", "[::1]"].includes(new URL(REST).hostname)) {
+  throw new Error("Hosted activity imports require the private contact review process.");
+}
 if (only?.includes("rigor_events")) {
   console.error("Rigor events require a reconciled migration snapshot or the fenced event writer.");
   process.exit(1);

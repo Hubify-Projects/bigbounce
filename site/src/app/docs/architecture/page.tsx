@@ -8,7 +8,7 @@ import {
   type DataTableColumn,
 } from "@/components/primitives";
 
-// Readiness caps sourced from papers.ts (canonical static mirror of Convex) so
+// Readiness caps sourced from papers.ts (canonical static mirror of Supabase) so
 // this board can never drift out of sync with the paper pages.
 const capBySlug = new Map(papers.map((p) => [p.slug, p.readiness]));
 const capOf = (slug: string) => capBySlug.get(slug) ?? 0;
@@ -19,7 +19,7 @@ const avgCap = Math.round(
 export const metadata: Metadata = {
   title: "Architecture — API & MCP",
   description:
-    "BigBounce data model, Convex API, and MCP tool catalog — the discoverable interface for any agent (Claude Code, Codex, Cursor) contributing to the project.",
+    "BigBounce data model, Supabase API, and MCP tool catalog — the discoverable interface for any agent (Claude Code, Codex, Cursor) contributing to the project.",
 };
 
 interface McpTool {
@@ -68,7 +68,7 @@ const MCP_TOOLS: McpTool[] = [
   {
     name: "bigbounce_bump_paper_version",
     summary:
-      "Atomic .tex version bump. Site re-renders on Convex subscription — eliminates a 5-file hand-edit.",
+      "Atomic .tex version bump. The next site build reads the saved revision.",
     input: "{ paperSlug, version, datestamp, texCommit, pdfMd5, pdfPages, pdfSizeBytes, changelog, arxivTarballPath?, arxivTarballSizeBytes? }",
     returns: "Id<paper_versions>",
   },
@@ -86,7 +86,7 @@ const MCP_TOOLS: McpTool[] = [
   },
   {
     name: "bigbounce_list_pods",
-    summary: "RunPod state synced from Convex. Includes cost accounting + backup-location tracking.",
+    summary: "RunPod state synced from Supabase. Includes cost accounting + backup-location tracking.",
     input: "{ statusFilter?: 'running'|'exited'|'terminated' }",
     returns: "Array<Pod>",
   },
@@ -104,7 +104,7 @@ const MCP_TOOLS: McpTool[] = [
   },
 ];
 
-const CONVEX_TABLES = [
+const PAPER_TABLES = [
   { name: "papers", purpose: "Canonical per-paper state (NOT readiness — that's computed)." },
   { name: "paper_versions", purpose: "Append-only .tex version history." },
   { name: "r_rounds", purpose: "Cross-vendor peer-review rounds." },
@@ -114,7 +114,7 @@ const CONVEX_TABLES = [
   { name: "tasks", purpose: "Open work queue (cross-paper + infrastructure)." },
 ];
 
-const tableColumns: DataTableColumn<(typeof CONVEX_TABLES)[number]>[] = [
+const tableColumns: DataTableColumn<(typeof PAPER_TABLES)[number]>[] = [
   { key: "name", header: "Table", mono: true, accessor: (t) => t.name },
   { key: "purpose", header: "Purpose", accessor: (t) => t.purpose },
 ];
@@ -142,7 +142,7 @@ const toolColumns: DataTableColumn<McpTool>[] = [
 
 const SKILLS = [
   { cmd: "/bigbounce-status", desc: "dashboard" },
-  { cmd: "/bigbounce-r-round <paper-slug>", desc: "fire direct-vendor R-round, write findings to Convex" },
+  { cmd: "/bigbounce-r-round <paper-slug>", desc: "fire direct-vendor R-round, write findings to Supabase" },
   { cmd: "/bigbounce-truth-audit <findingId> <verdict> <evidence>", desc: "required before close" },
   { cmd: "/bigbounce-close", desc: "atomic finding/caveat closure" },
   { cmd: "/bigbounce-bump <paper-slug> <version>", desc: "atomic version bump, site re-renders" },
@@ -176,18 +176,7 @@ export default function ArchitectureDocPage() {
           title="Architecture — API & MCP"
           lead={
             <>
-              BigBounce paper-orchestration state lives in Convex. The <code>bigbounce-mcp</code>{" "}
-              server exposes 11 tools any MCP-aware agent (Claude Code, Codex, Cursor) can call to
-              read or mutate that state — no hand-editing the unsynced surfaces this project used
-              to maintain. See{" "}
-              <a
-                href="https://github.com/Hubify-Projects/bigbounce/blob/main/project-context/DATA_MODEL_ARCHITECTURE.md"
-                target="_blank"
-                rel="noreferrer"
-              >
-                DATA_MODEL_ARCHITECTURE.md
-              </a>{" "}
-              for the full rebuild plan.
+              Supabase stores manuscript revisions and review records. The site reads a public projection at build time. Use the <code>bigbounce-mcp</code> server for authorized research operations.
             </>
           }
           actions={[{ label: "Docs home", href: "/docs" }]}
@@ -196,14 +185,13 @@ export default function ArchitectureDocPage() {
 
       <Band width="content">
         <h2 className="page-header-title" style={{ fontSize: 22 }}>
-          Convex schema
+          Supabase schema
         </h2>
         <p style={{ maxWidth: "72ch", color: "var(--ink-2)", marginTop: 8 }}>
-          7 paper-orchestration tables in <code>convex/schema.ts</code>, alongside the existing 9
-          object-level tables for galaxies, MCMC, and related science state:
+          These tables link paper versions, findings and review decisions.
         </p>
         <div style={{ marginTop: 12 }}>
-          <DataTable columns={tableColumns} rows={CONVEX_TABLES} rowKey={(t) => t.name} />
+          <DataTable columns={tableColumns} rows={PAPER_TABLES} rowKey={(t) => t.name} />
         </div>
         <p style={{ maxWidth: "72ch", color: "var(--ink-3)", fontSize: 13.5, marginTop: 12 }}>
           The load-bearing query is <code>papers.getPaperState(slug)</code> — it computes
@@ -224,9 +212,7 @@ export default function ArchitectureDocPage() {
           MCP tool catalog
         </h2>
         <p style={{ maxWidth: "72ch", color: "var(--ink-2)", marginTop: 8 }}>
-          Wire into Claude Code via <code>bigbounce/.claude/mcp_servers.json</code> with a{" "}
-          <code>CONVEX_URL</code> env var. See <code>mcp/bigbounce-mcp/README.md</code> for
-          install/build steps.
+          Connect a local stdio client using the Supabase setup in <code>mcp/bigbounce-mcp/README.md</code>.
         </p>
         <div style={{ marginTop: 12 }}>
           <DataTable columns={toolColumns} rows={MCP_TOOLS} rowKey={(t) => t.name} />
@@ -238,7 +224,7 @@ export default function ArchitectureDocPage() {
           Skill package
         </h2>
         <p style={{ maxWidth: "72ch", color: "var(--ink-2)", marginTop: 8 }}>
-          5 Convex-backed slash commands at <code>bigbounce/.claude/skills/</code>, auto-loaded by
+          5 Supabase-backed slash commands at <code>bigbounce/.claude/skills/</code>, auto-loaded by
           Claude Code per-project:
         </p>
         <div style={{ marginTop: 4 }}>

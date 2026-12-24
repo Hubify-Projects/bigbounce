@@ -65,7 +65,7 @@ function toEntry(e: ActivityEvent, now: number): TimelineEntry {
 
 export default async function ActivityPage() {
   const { events, summary, source, fetchedAt } = await getRecentActivity(300);
-  const live = source === "supabase" || source === "convex";
+  const live = source === "supabase";
 
   return (
     <>
