@@ -1,0 +1,52 @@
+{
+  "real_space_original": {
+    "template": "bounce",
+    "channel": "full",
+    "sigma_fnl_b1_fixed": 0.6308443307145062,
+    "sigma_fnl_bias_marginalized": 0.6883505676373972,
+    "F_ff": 2.5127865051368765,
+    "F_bb": 5682808.878224451,
+    "F_fb": 1512.0341568016836,
+    "n_triangles_total": 2330
+  },
+  "real_space_windowed_differentiated_leg": {
+    "template": "bounce",
+    "channel": "full",
+    "sigma_fnl_b1_fixed": 1.9005260825055115,
+    "sigma_fnl_bias_marginalized": 2.289483656207092,
+    "F_ff": 0.2768549747516551,
+    "F_bb": 5682808.878224451,
+    "F_fb": 699.4050693113362,
+    "n_triangles_total": 2330
+  },
+  "source_sha256": {
+    "c13_independent_bounce_fisher.py": "9d618de6a30735a505dae10396bc8b58f76ab7c71cd08f13f0f9681f87c04c00",
+    "c14_rsd_multipole_fisher.py": "c9864db420d5a5380ebd04eb1410ff7aedff94cec9cc91116134e3548a5d59d4",
+    "data/galaxy_density_v28_base_cbe.txt": "0e793dd9e47fa9b9760f3e21b774e4623eb40bb4943c36c15fb170b472e669b1"
+  },
+  "orientation_grid": [
+    8,
+    8
+  ],
+  "original": {
+    "template": "bounce",
+    "channel": "full",
+    "sigma_fnl_b_fixed": 0.41652328672418526,
+    "sigma_fnl_bias_marginalized": 0.4491201853639798,
+    "F_ff": 5.763966215765132,
+    "F_bb": 15104851.049551606,
+    "F_fb": 3489.9084347555863,
+    "n_triangles_total": 2330
+  },
+  "windowed_differentiated_leg": {
+    "template": "bounce",
+    "channel": "full",
+    "sigma_fnl_b_fixed": 1.4039017062474517,
+    "sigma_fnl_bias_marginalized": 1.6491198503529656,
+    "F_ff": 0.5073721166508448,
+    "F_bb": 15104851.049551606,
+    "F_fb": 1452.4812617736336,
+    "n_triangles_total": 2330
+  },
+  "four_replays_wall_seconds_after_import": 29.61705920798704
+}

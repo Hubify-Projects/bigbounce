@@ -1,0 +1,4 @@
+SELECT tileid,tilera,tiledec,nexp FROM desi_dr1.tile
+WHERE survey='main' AND program='bright' AND nexp>0
+AND tilera BETWEEN 201 AND 219 AND tiledec BETWEEN 2 AND 18
+ORDER BY tileid

@@ -1,0 +1,18 @@
+{
+  "original": {
+    "active_responses": 29,
+    "common_mean_prior_width": 0.3,
+    "contrast_width_zero": 2.323796412851112,
+    "contrast_width_30pct": 2.2687551221738387,
+    "contrast_width_free": 1.276543737138286,
+    "two_sigma_max_contrast_width": 1.2963181599466715
+  },
+  "windowed_differentiated_leg": {
+    "active_responses": 29,
+    "common_mean_prior_width": 0.3,
+    "contrast_width_zero": 0.8792722290478369,
+    "contrast_width_30pct": 0.8667379647142464,
+    "contrast_width_free": 0.5071238278666308,
+    "two_sigma_max_contrast_width": null
+  }
+}

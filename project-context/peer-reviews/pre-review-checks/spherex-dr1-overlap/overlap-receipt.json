@@ -1,0 +1,70 @@
+{
+  "desi_sha256": "2b8199b95c184f3bd65ddb122786ab3fc35b5a9eb565d5b607ee06c089a20c40",
+  "desi_bytes": 1177920,
+  "cone_eligible": 23,
+  "matches": [
+    {
+      "targetid": "39627568986458862",
+      "ra": 55.97391707935291,
+      "dec": -8.980595831413059,
+      "z": 0.7267918423187502,
+      "zerr": 0.00017674521674469388,
+      "distance_deg": 0.03225255798409315,
+      "query": "https://irsa.ipac.caltech.edu/SIA?COLLECTION=spherex_dr1&POS=circle+55.97391708+-8.98059583+0.0001&RESPONSEFORMAT=HTML",
+      "payload_bytes": 507742,
+      "response_sha256": "a8f0dd7927589b12c0a7fe2321606d3e13ff635388ebecaa7ffbe3284b9d0521",
+      "obs_image_count": 242,
+      "band_counts": {
+        "SPHEREx-D1": 38,
+        "SPHEREx-D2": 44,
+        "SPHEREx-D3": 39,
+        "SPHEREx-D4": 38,
+        "SPHEREx-D5": 43,
+        "SPHEREx-D6": 40
+      },
+      "first_exposure": "https://irsa.ipac.caltech.edu/ibe/data/spherex/dr1/level2/2025W32_1A/l2b-v27-2026-226/1/level2_2025W32_1A_0051_1D1_spx_l2b-v27-2026-226.fits"
+    },
+    {
+      "targetid": "39627568986459672",
+      "ra": 56.00664834901275,
+      "dec": -9.03619539429192,
+      "z": 1.3334098928059144,
+      "zerr": 6.567380504091805e-05,
+      "distance_deg": 0.03678615402818573,
+      "query": "https://irsa.ipac.caltech.edu/SIA?COLLECTION=spherex_dr1&POS=circle+56.00664835+-9.03619539+0.0001&RESPONSEFORMAT=HTML",
+      "payload_bytes": 507745,
+      "response_sha256": "9012d5749c9a80489456b534b492e103449a8beec749e8cc2050824be0272d71",
+      "obs_image_count": 242,
+      "band_counts": {
+        "SPHEREx-D1": 38,
+        "SPHEREx-D2": 42,
+        "SPHEREx-D3": 41,
+        "SPHEREx-D4": 39,
+        "SPHEREx-D5": 41,
+        "SPHEREx-D6": 41
+      },
+      "first_exposure": "https://irsa.ipac.caltech.edu/ibe/data/spherex/dr1/level2/2025W32_1A/l2b-v27-2026-226/1/level2_2025W32_1A_0051_1D1_spx_l2b-v27-2026-226.fits"
+    },
+    {
+      "targetid": "39627568986458540",
+      "ra": 55.96212246145067,
+      "dec": -8.995954281149391,
+      "z": 1.002240021813065,
+      "zerr": 0.00013465936474615214,
+      "distance_deg": 0.037629531151439126,
+      "query": "https://irsa.ipac.caltech.edu/SIA?COLLECTION=spherex_dr1&POS=circle+55.96212246+-8.99595428+0.0001&RESPONSEFORMAT=HTML",
+      "payload_bytes": 509832,
+      "response_sha256": "14b744bbf606bf7c6a3cdc7295867a873aa154ea46b37004ef20faebbb41ed85",
+      "obs_image_count": 243,
+      "band_counts": {
+        "SPHEREx-D1": 38,
+        "SPHEREx-D2": 44,
+        "SPHEREx-D3": 39,
+        "SPHEREx-D4": 38,
+        "SPHEREx-D5": 43,
+        "SPHEREx-D6": 41
+      },
+      "first_exposure": "https://irsa.ipac.caltech.edu/ibe/data/spherex/dr1/level2/2025W32_1A/l2b-v27-2026-226/1/level2_2025W32_1A_0051_1D1_spx_l2b-v27-2026-226.fits"
+    }
+  ]
+}

@@ -2,6 +2,9 @@
 
 `research/focused_paper_source_integration/02_full_draft.tex` · slug `paper-2` · **current version: v1.7.98 (2026-07-06)**
 
+> Historical handoff for v1.7.98. For the served v1.7.131 package,
+> use the [exact-package review and current scientific gates](../../project-context/peer-reviews/pre-review-checks/paper-2_2026-12-10_exact-package.md).
+
 ## Headline result
 
 The matter-bounce local non-Gaussianity is **f_NL = −35/16 = −2.1875**. P2's
@@ -67,6 +70,10 @@ correctness defect that survives truth-audit.
    - Judgment call: **is a clearly-labeled single-source sensitivity recast publishable
      as-is, or does PRD want an independent bounce-fiducial multi-tracer Fisher re-run
      before the significance envelope can appear as a headline?**
+
+   - December 11 follow-up: the [SPHEREx DR1 development checks](../../project-context/peer-reviews/pre-review-checks/paper-2_2026-12-10_exact-package.md#spherex-dr1-development-checks)
+     add extraction and repeat-fit evidence. The survey covariance and
+     tracer calibration questions still require separate evidence.
 
 3. **Cubic-order bispectrum transmission through the bounce.**
    - Concern: f_NL = −35/16 assumes faithful cubic-order transfer through the bounce.
